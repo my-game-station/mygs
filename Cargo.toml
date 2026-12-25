@@ -1,0 +1,72 @@
+[workspace]
+resolver = "2"
+# The sign-in helper builds with the native app and the test game only for a test.
+members = [
+    "host",
+    "core",
+    "core/page",
+    "stores/contract",
+    "stores/steam",
+    "stores/epic",
+    "stores/amazon",
+    "stores/gog",
+    "platform/discovery",
+    "platform/downloads",
+    "platform/extension",
+    "input/myinput",
+    "input/steam-shim",
+    "platform/runners",
+    "platform/recomp",
+    "mss/audio",
+    "mss/capture",
+    "mss/mynav",
+    "mss/media",
+    "mss/player",
+    "mss/session",
+    "mss/transport",
+    "mss/usbip-relay",
+    "mss/vulkan-layer",
+    "mss/window",
+    "apps/android/native",
+    "bridge",
+    "apps/sign-in",
+    "tools/mygs-testgame",
+]
+default-members = [
+    "host",
+    "core",
+    "core/page",
+    "stores/contract",
+    "stores/steam",
+    "stores/epic",
+    "stores/amazon",
+    "stores/gog",
+    "platform/discovery",
+    "platform/downloads",
+    "platform/extension",
+    "input/myinput",
+    "platform/runners",
+    "platform/recomp",
+    "mss/audio",
+    "mss/capture",
+    "mss/media",
+    "mss/player",
+    "mss/session",
+    "mss/transport",
+    "mss/usbip-relay",
+    "mss/vulkan-layer",
+    "mss/window",
+    "apps/android/native",
+    "bridge",
+]
+
+[workspace.package]
+version = "0.53.0"
+edition = "2024"
+license = "MIT"
+
+[workspace.dependencies]
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full", "test-util"] }

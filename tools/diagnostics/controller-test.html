@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controller test</title>
+<style>
+  :root { --bg: #f4f5f7; --fg: #1d2330; --muted: #5d6677; --card: #ffffff; --line: #d8dce3; --on: #2f6fdb; --ok: #1e8a4c; --bad: #b3261e; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #14171d; --fg: #e7eaf0; --muted: #9aa3b2; --card: #1d222b; --line: #2e3542; --on: #6ea0ff; --ok: #4cc488; --bad: #ff7a70; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: var(--bg); color: var(--fg); font: 15px/1.4 system-ui, sans-serif; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p.hint { color: var(--muted); margin: 0 0 16px; }
+  .pad { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  .pad h2 { font-size: 16px; margin: 0 0 4px; }
+  .meta { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  .btn { min-width: 36px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; text-align: center; font-size: 12px; }
+  .btn.on { background: var(--on); color: #fff; border-color: var(--on); }
+  .axes { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+  .axis { font-size: 12px; }
+  .bar { height: 8px; background: var(--line); border-radius: 8px; position: relative; overflow: hidden; }
+  .bar span { position: absolute; top: 0; bottom: 0; background: var(--on); }
+  button { font: inherit; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); cursor: pointer; }
+  button:hover { border-color: var(--on); }
+  .result { font-size: 13px; margin-top: 8px; min-height: 1.4em; }
+  .result.ok { color: var(--ok); } .result.bad { color: var(--bad); }
+  .empty { color: var(--muted); }
+</style>
+</head>
+<body>
+<h1>Controller test</h1>
+<p class="hint">Open in Chrome or Firefox on the machine the controller is plugged into, then press any button on it. Buttons and sticks light up below; the rumble buttons ask the browser to vibrate the pad.</p>
+<div id="pads"><p class="empty">No controller yet. Press a button on it.</p></div>
+<script>
+// Uses only the browser Gamepad API: no install, nothing leaves this machine.
+const names = ["A / Cross", "B / Circle", "X / Square", "Y / Triangle", "LB / L1", "RB / R1", "LT / L2", "RT / R2",
+  "Back / Share", "Start / Options", "L3", "R3", "Up", "Down", "Left", "Right", "Guide / PS", "Extra"];
+const axisNames = ["Left X", "Left Y", "Right X", "Right Y"];
+const built = new Map();
+
+function build(pad) {
+  const card = document.createElement("div");
+  card.className = "pad";
+  const actuator = pad.vibrationActuator;
+  const effects = actuator && actuator.effects ? actuator.effects.join(", ") : (actuator ? actuator.type || "dual-rumble" : "none");
+  card.innerHTML = `
+    <h2>Player ${pad.index + 1}: ${pad.id}</h2>
+    <div class="meta">Mapping: ${pad.mapping || "unknown"} · rumble support reported: ${effects}</div>
+    <div class="row buttons"></div>
+    <div class="axes"></div>
+    <div class="row">
+      <button data-fx="strong">Heavy motor 1 s</button>
+      <button data-fx="weak">Light motor 1 s</button>
+      <button data-fx="both">Both 1 s</button>
+      <button data-fx="left">Left trigger 1 s</button>
+      <button data-fx="right">Right trigger 1 s</button>
+    </div>
+    <div class="result"></div>`;
+  const buttons = card.querySelector(".buttons");
+  pad.buttons.forEach((_, i) => {
+    const b = document.createElement("span");
+    b.className = "btn";
+    b.textContent = names[i] || `B${i}`;
+    buttons.appendChild(b);
+  });
+  const axes = card.querySelector(".axes");
+  pad.axes.forEach((_, i) => {
+    const a = document.createElement("div");
+    a.className = "axis";
+    a.innerHTML = `${axisNames[i] || "Axis " + i} <span class="v">0.00</span><div class="bar"><span></span></div>`;
+    axes.appendChild(a);
+  });
+  card.querySelectorAll("button[data-fx]").forEach(btn => btn.addEventListener("click", () => rumble(pad.index, btn.dataset.fx, card)));
+  return card;
+}
+
+async function rumble(index, fx, card) {
+  const out = card.querySelector(".result");
+  const pad = navigator.getGamepads()[index];
+  const actuator = pad && pad.vibrationActuator;
+  if (!actuator || !actuator.playEffect) { show(out, "This browser offers no rumble for this pad.", false); return; }
+  const params = { duration: 1000, startDelay: 0, strongMagnitude: 0, weakMagnitude: 0, leftTrigger: 0, rightTrigger: 0 };
+  if (fx === "strong" || fx === "both") params.strongMagnitude = 1;
+  if (fx === "weak" || fx === "both") params.weakMagnitude = 1;
+  if (fx === "left") params.leftTrigger = 1;
+  if (fx === "right") params.rightTrigger = 1;
+  const type = fx === "left" || fx === "right" ? "trigger-rumble" : "dual-rumble";
+  try {
+    const result = await actuator.playEffect(type, params);
+    show(out, `${type}: the browser reports "${result}". Did you feel it?`, result === "complete");
+  } catch (error) {
+    show(out, `${type}: refused (${error.message || error}).`, false);
+  }
+}
+
+function show(out, text, ok) { out.textContent = text; out.className = "result " + (ok ? "ok" : "bad"); }
+
+function frame() {
+  const pads = [...navigator.getGamepads()].filter(Boolean);
+  const host = document.getElementById("pads");
+  if (pads.length && host.querySelector(".empty")) host.innerHTML = "";
+  for (const [index, card] of built) if (!pads.some(p => p.index === index)) { card.remove(); built.delete(index); }
+  for (const pad of pads) {
+    if (!built.has(pad.index)) { const card = build(pad); built.set(pad.index, card); host.appendChild(card); }
+    const card = built.get(pad.index);
+    card.querySelectorAll(".buttons .btn").forEach((b, i) => b.classList.toggle("on", !!(pad.buttons[i] && pad.buttons[i].pressed)));
+    card.querySelectorAll(".axis").forEach((a, i) => {
+      const v = pad.axes[i] || 0;
+      a.querySelector(".v").textContent = v.toFixed(2);
+      const span = a.querySelector(".bar span");
+      span.style.left = (v < 0 ? 50 + v * 50 : 50) + "%";
+      span.style.width = Math.abs(v) * 50 + "%";
+    });
+  }
+  if (!pads.length && !host.querySelector(".empty")) host.innerHTML = '<p class="empty">No controller yet. Press a button on it.</p>';
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

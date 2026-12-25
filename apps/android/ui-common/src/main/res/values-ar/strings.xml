@@ -1,0 +1,972 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Arabic. A first machine-drafted translation: for the owner's review before it is relied on.
+ Keep %s, %d and %% as they are; %s and %s reorder the changing parts.
+-->
+<resources>
+ <!-- words used inside other texts -->
+ <string name="s_tv">التلفزيون</string>
+ <string name="s_phone">الهاتف</string>
+ <string name="s_phone_2">الهاتف</string>
+ <string name="s_tablet">الجهاز اللوحي</string>
+ <string name="s_device">الجهاز</string>
+ <string name="s_the_host">المضيف</string>
+ <string name="s_another_device">جهاز آخر</string>
+ <string name="s_a_game">لعبة</string>
+ <string name="s">→</string>
+ <!-- common actions and states -->
+ <string name="s_on">تشغيل</string>
+ <string name="s_off">إيقاف</string>
+ <string name="s_auto">تلقائي</string>
+ <string name="s_automatic">تلقائي</string>
+ <string name="s_default">الافتراضي</string>
+ <string name="s_save">حفظ</string>
+ <string name="s_cancel">إلغاء</string>
+ <string name="s_done">تم</string>
+ <string name="s_clear">مسح</string>
+ <string name="s_remove">إزالة</string>
+ <string name="s_delete">حذف</string>
+ <string name="s_rename">إعادة تسمية</string>
+ <string name="s_duplicate">تكرار</string>
+ <string name="s_edit">تعديل</string>
+ <string name="s_edit_a_copy">تعديل نسخة</string>
+ <string name="s_add">إضافة</string>
+ <string name="s_new">جديد</string>
+ <string name="s_open">فتح</string>
+ <string name="s_back">رجوع</string>
+ <string name="s_more">المزيد</string>
+ <string name="s_retry">إعادة المحاولة</string>
+ <string name="s_try">جرّب</string>
+ <string name="s_pause">إيقاف مؤقت</string>
+ <string name="s_resume">متابعة</string>
+ <string name="s_play">تشغيل اللعبة</string>
+ <string name="s_play_here">العب هنا</string>
+ <string name="s_leave">مغادرة</string>
+ <string name="s_stay">البقاء</string>
+ <string name="s_undo">تراجع</string>
+ <string name="s_reset">إعادة ضبط</string>
+ <string name="s_test">اختبار</string>
+ <string name="s_show">إظهار</string>
+ <string name="s_hide">إخفاء</string>
+ <string name="s_reject">رفض</string>
+ <string name="s_join">انضمام</string>
+ <string name="s_pair">إقران</string>
+ <string name="s_wake">إيقاظ</string>
+ <string name="s_search">بحث</string>
+ <string name="s_filter">تصفية</string>
+ <string name="s_sort">ترتيب</string>
+ <string name="s_sort_by">ترتيب حسب</string>
+ <string name="s_filter_sort">التصفية والترتيب</string>
+ <string name="s_clear_search">مسح البحث</string>
+ <string name="s_not_now">ليس الآن</string>
+ <string name="s_stop">إنهاء</string>
+ <string name="s_yes">نعم</string>
+ <string name="s_no">لا</string>
+ <string name="s_nothing_changes">لا يتغير شيء.</string>
+ <string name="s_now">الآن</string>
+ <string name="s_none">لا يوجد</string>
+ <string name="s_unknown">غير معروف</string>
+ <string name="s_not_set">غير محدد</string>
+ <string name="s_online">متصل</string>
+ <string name="s_offline">غير متصل</string>
+ <string name="s_checking">جارٍ التحقق</string>
+ <string name="s_removed">تمت الإزالة</string>
+ <string name="s_removing">جارٍ الإزالة</string>
+ <string name="s_connected">متصل</string>
+ <string name="s_connecting">جارٍ الاتصال</string>
+ <string name="s_reconnecting">جارٍ إعادة الاتصال</string>
+ <string name="s_applying">جارٍ التطبيق</string>
+ <string name="s_preparing">جارٍ التحضير</string>
+ <string name="s_starting">جارٍ البدء</string>
+ <string name="s_signing_in">جارٍ تسجيل الدخول</string>
+ <string name="s_starting_steam">جارٍ تشغيل Steam</string>
+ <string name="s_installing_requirements">جارٍ تثبيت المتطلبات</string>
+ <string name="s_syncing_saves">جارٍ مزامنة الحفظ</string>
+ <string name="s_starting_game">جارٍ بدء اللعبة</string>
+ <string name="s_slow_to_answer">الرد بطيء</string>
+ <string name="s_checking_again">جارٍ التحقق مرة أخرى</string>
+ <string name="s_starting_steam_again">جارٍ تشغيل Steam مرة أخرى</string>
+ <string name="s_signing_in_again">جارٍ تسجيل الدخول مرة أخرى</string>
+ <string name="s_installing_requirements_again">جارٍ تثبيت المتطلبات مرة أخرى</string>
+ <string name="s_syncing_saves_again">جارٍ مزامنة الحفظ مرة أخرى</string>
+ <string name="s_starting_game_again">جارٍ بدء اللعبة مرة أخرى</string>
+ <string name="s_resuming">جارٍ المتابعة</string>
+ <string name="s_waiting">في الانتظار</string>
+ <string name="s_playing">قيد اللعب</string>
+ <string name="s_live">مباشر</string>
+ <string name="s_locked">مقفل</string>
+ <string name="s_hidden_card">بطاقة مخفية</string>
+ <string name="s_value">القيمة</string>
+ <string name="s_minimum">الحد الأدنى</string>
+ <string name="s_maximum">الحد الأقصى</string>
+ <string name="s_name">الاسم</string>
+ <string name="s_password">كلمة المرور</string>
+ <string name="s_address">العنوان</string>
+ <string name="s_version">الإصدار</string>
+ <string name="s_version_s" formatted="false">الإصدار %s</string>
+ <string name="s_status">الحالة</string>
+ <string name="s_source">المصدر</string>
+ <string name="s_host">المضيف</string>
+ <string name="s_hosts">المضيفون</string>
+ <string name="s_game">اللعبة</string>
+ <string name="s_store">المتجر</string>
+ <string name="s_edition">النسخة</string>
+ <string name="s_released">تاريخ الإصدار</string>
+ <string name="s_genres">الأنواع</string>
+ <string name="s_size">الحجم</string>
+ <string name="s_installed">مثبتة</string>
+ <string name="s_installation">التثبيت</string>
+ <string name="s_installing">جارٍ التثبيت</string>
+ <string name="s_library">المكتبة</string>
+ <string name="s_devices">الأجهزة</string>
+ <string name="s_controllers">أذرع التحكم</string>
+ <string name="s_settings">الإعدادات</string>
+ <string name="s_downloads">التنزيلات</string>
+ <string name="s_actions">الإجراءات</string>
+ <string name="s_variants">النسخ</string>
+ <string name="s_about">حول</string>
+ <string name="s_advanced">متقدم</string>
+ <string name="s_maintenance">الصيانة</string>
+ <string name="s_display">العرض</string>
+ <string name="s_mods">التعديلات</string>
+ <string name="s_stream">البث</string>
+ <string name="s_stats">الإحصاءات</string>
+ <string name="s_picture">الصورة</string>
+ <string name="s_streaming">البث</string>
+ <string name="s_input">الإدخال</string>
+ <string name="s_add_ons">الإضافات</string>
+ <string name="s_app">التطبيق</string>
+ <string name="s_menu">القائمة</string>
+ <string name="s_controls">عناصر التحكم</string>
+ <string name="s_text">نص</string>
+ <string name="s_keyboard">لوحة المفاتيح</string>
+ <string name="s_mouse">الفأرة</string>
+ <string name="s_battery">البطارية</string>
+ <string name="s_screen">الشاشة</string>
+ <string name="s_decoder">فك الترميز</string>
+ <string name="s_updates">التحديثات</string>
+ <string name="s_update">تحديث</string>
+ <!-- tabs of a game or extension page -->
+ <string name="s_not_while_the_game_is_running">غير متاح أثناء تشغيل اللعبة</string>
+ <!-- language row -->
+ <string name="s_language">اللغة</string>
+ <string name="s_the_language_of_this_app_s_screens_system_default_follows">لغة شاشات هذا التطبيق. الخيار «افتراضي النظام» يتبع لغة هذا الجهاز.</string>
+ <string name="s_system_default">افتراضي النظام</string>
+ <!-- about -->
+ <string name="s_one_library">مكتبة واحدة</string>
+ <string name="s_stores_emulators_and_your_own_installs_side_by_side">المتاجر والمحاكيات وألعابك المثبتة يدويًا، جنبًا إلى جنب.</string>
+ <string name="s_play_anywhere">العب في أي مكان</string>
+ <string name="s_on_the_host_itself_or_streamed_to_a_tv_laptop_or_phone">على المضيف نفسه، أو بالبث إلى تلفزيون أو حاسوب محمول أو هاتف.</string>
+ <string name="s_no_hassle">بلا عناء</string>
+ <string name="s_choose_a_game_and_play_mygs_prepares_everything_else">اختر لعبة والعب. يجهّز MyGS كل ما عدا ذلك.</string>
+ <string name="s_one_set_of_settings">إعدادات موحّدة</string>
+ <string name="s_picture_streaming_and_emulator_options_all_in_the_same_pla">خيارات الصورة والبث والمحاكيات كلها في مكان واحد.</string>
+ <string name="s_android_s" formatted="false">أندرويد %s</string>
+ <string name="s_up_to_s_frames_a_second" formatted="false">حتى %s إطارًا في الثانية</string>
+ <string name="s_d_paired" formatted="false">المقترنة: %d</string>
+ <string name="s_d_online" formatted="false">المتصلة: %d</string>
+ <string name="s_added_by_you">أضفتها أنت</string>
+ <string name="s_all_your_games_in_one_place_play_them_anywhere">كل ألعابك في مكان واحد. العبها في أي مكان.</string>
+ <string name="s_your_games_come_from">مصادر ألعابك</string>
+ <string name="s_built_with">بُني باستخدام</string>
+ <string name="s_open_source_under_the_mit_license_made_by_mygs_contributors">مفتوح المصدر برخصة MIT. من صنع المساهمين في MyGS.</string>
+ <string name="s_mygs_is_a_game_station_it_brings_every_game_you_own_into_on">MyGS محطة ألعاب. يجمع كل ألعابك في مكتبة واحدة ويتيح لك لعب أي منها من أي جهاز من أجهزتك، دون العناء المعتاد مع المشغّلات وإعداد البث والإعدادات المبعثرة.</string>
+ <string name="s_your_games_run_on_your_hosts_pick_up_a_controller_at_the_t">ألعابك تعمل على مضيفيك. أمسك ذراع التحكم أمام التلفزيون أو افتح حاسوبًا محمولًا أو التقط هاتفك، ثم اختر لعبة والعب. يشغّلها MyGS ويبثّها ويحفظ تقدمك.</string>
+ <!-- covers and library -->
+ <string name="s_d_hosts" formatted="false">المضيفون: %d</string>
+ <string name="s_all_hosts">كل المضيفين</string>
+ <string name="s_no_host_paired">لا يوجد مضيف مقترن</string>
+ <string name="s_looking_for_games">جارٍ البحث عن ألعاب</string>
+ <string name="s_no_games_yet">لا توجد ألعاب بعد</string>
+ <string name="s_no_games_on_your_hosts">لا توجد ألعاب على مضيفيك</string>
+ <string name="s_favorites">المفضلة</string>
+ <string name="s_all_sources">كل المصادر</string>
+ <string name="s_demos_and_test_versions">النسخ التجريبية والاختبارية</string>
+ <string name="s_show_hidden_games">إظهار الألعاب المخفية</string>
+ <string name="s_1_game">لعبة واحدة</string>
+ <string name="s_d_games" formatted="false">الألعاب: %d</string>
+ <string name="s_no_games_named_s" formatted="false">لا توجد ألعاب باسم «%s»</string>
+ <string name="s_ready_to_play">جاهزة للعب</string>
+ <string name="s_title_a_z">العنوان أ–ي</string>
+ <string name="s_title_z_a">العنوان ي–أ</string>
+ <string name="s_recently_played">لُعبت مؤخرًا</string>
+ <string name="s_no_games_to_show">لا توجد ألعاب لعرضها</string>
+ <string name="s_no_hidden_games">لا توجد ألعاب مخفية</string>
+ <string name="s_no_favorites_yet">لا توجد مفضلة بعد</string>
+ <string name="s_no_matching_games">لا توجد ألعاب مطابقة</string>
+ <string name="s_demo">تجريبية</string>
+ <string name="s_update_required">يلزم تحديث</string>
+ <string name="s_failed">فشل</string>
+ <string name="s_needs_you">بانتظارك</string>
+ <string name="s_retrying">جارٍ إعادة المحاولة</string>
+ <string name="s_paused">متوقف مؤقتًا</string>
+ <string name="s_queued">في قائمة الانتظار</string>
+ <string name="s_downloading">جارٍ التنزيل</string>
+ <string name="s_running">قيد التشغيل</string>
+ <string name="s_completed">اكتمل</string>
+ <string name="s_cancelled">أُلغي</string>
+ <string name="s_local_game">لعبة محلية</string>
+ <string name="s_emulator">محاكي</string>
+ <string name="s_playing_on_s" formatted="false">قيد اللعب على %s</string>
+ <string name="s_installed_on_s" formatted="false">مثبتة على %s</string>
+ <string name="s_not_installed">غير مثبتة</string>
+ <string name="s_setup_needed">يلزم التجهيز</string>
+ <string name="s_installing_on_s" formatted="false">جارٍ التثبيت على %s</string>
+ <string name="s_s_could_not_start_the_install" formatted="false">تعذّر على %s بدء التثبيت</string>
+ <string name="s_playing_s" formatted="false">يلعب %s</string>
+ <string name="s_d_games_ready" formatted="false">الألعاب الجاهزة: %d</string>
+ <string name="s_s_did_not_wake_up" formatted="false">لم يستيقظ %s</string>
+ <!-- game page -->
+ <string name="s_this_game_is_no_longer_on_your_hosts">لم تعد هذه اللعبة على مضيفيك</string>
+ <string name="s_close_s" formatted="false">إغلاق %s؟</string>
+ <string name="s_close_game">إغلاق اللعبة</string>
+ <string name="s_s_s_stream_ends_unsaved_progress_may_be_lost" formatted="false">سينتهي بث %s. قد يضيع التقدم غير المحفوظ.</string>
+ <string name="s_closing_s" formatted="false">جارٍ إغلاق %s</string>
+ <string name="s_s_closed" formatted="false">أُغلقت %s</string>
+ <string name="s_the_game_keeps_running">تبقى اللعبة قيد التشغيل.</string>
+ <string name="s_install_on_s" formatted="false">تثبيت على %s</string>
+ <string name="s_install">تثبيت</string>
+ <string name="s_install_on_s_2" formatted="false">تثبيت على %s؟</string>
+ <string name="s_download">تنزيل</string>
+ <string name="s_download_on_s" formatted="false">تنزيل على %s؟</string>
+ <string name="s_it_will_be_installed_on_s" formatted="false">سيُثبَّت على %s.</string>
+ <string name="s_now_playing">يُلعب الآن</string>
+ <string name="s_s_is_offline" formatted="false">%s غير متصل</string>
+ <string name="s_remove_favorite">إزالة من المفضلة</string>
+ <string name="s_add_favorite">إضافة إلى المفضلة</string>
+ <string name="s_s_could_not_save_it" formatted="false">تعذّر على %s حفظها</string>
+ <string name="s_game_copy">نسخة اللعبة</string>
+ <string name="s_identifiers">المعرّفات</string>
+ <string name="s_game_id">معرّف اللعبة</string>
+ <string name="s_store_id">معرّف المتجر</string>
+ <string name="s_change_on_the_host">غيّرها من المضيف</string>
+ <string name="s_this_game">هذه اللعبة</string>
+ <string name="s_use_defaults">استخدام الافتراضيات</string>
+ <string name="s_changed_for_this_game">مغيّر لهذه اللعبة</string>
+ <string name="s_keyboard_and_mouse_are_not_available_on_this_host">لوحة المفاتيح والفأرة غير متاحتين على هذا المضيف</string>
+ <string name="s_reconnects_the_controller">يعيد توصيل ذراع التحكم</string>
+ <!-- take over and player -->
+ <string name="s_s_is_still_running" formatted="false">%s ما زالت تعمل</string>
+ <string name="s_close_it_to_start_s" formatted="false">أغلقها لبدء %s</string>
+ <string name="s_moves_from_s_to_this_tv" formatted="false">تنتقل من %s إلى هذا التلفزيون</string>
+ <string name="s_moves_from_s_to_this_phone" formatted="false">تنتقل من %s إلى هذا الهاتف</string>
+ <string name="s_s_closes_unsaved_progress_may_be_lost" formatted="false">ستُغلق %s. قد يضيع التقدم غير المحفوظ.</string>
+ <string name="s_keeps_playing_where_you_are_s_s_stream_stops" formatted="false">يستمر اللعب من حيث أنت. يتوقف بث %s.</string>
+ <string name="s_s_is_playing_on_s" formatted="false">%s تُلعب على %s</string>
+ <string name="s_s_is_testing_a_connection_try_again_soon" formatted="false">%s يختبر اتصالًا. حاول مجددًا بعد قليل.</string>
+ <string name="s_s_is_still_running_close_it_and_start_s" formatted="false">%s ما زالت تعمل. أتريد إغلاقها وبدء %s؟</string>
+ <string name="s_s_is_playing_on_s_play_it_here" formatted="false">%s تُلعب على %s. أتريد لعبها هنا؟</string>
+ <string name="s_close_and_start">إغلاق وبدء</string>
+ <string name="s_the_connection_to_s_was_lost" formatted="false">انقطع الاتصال بـ%s</string>
+ <string name="s_could_not_reach_s_try_again" formatted="false">تعذّر الوصول إلى %s. حاول مجددًا.</string>
+ <string name="s_continued_on_s" formatted="false">استمرت على %s</string>
+ <string name="s_the_game_could_not_start">تعذّر بدء اللعبة</string>
+ <string name="s_game_window_never_shown">لم تُفتح نافذة اللعبة.</string>
+ <string name="s_game_first_frame_missing">فُتحت نافذة اللعبة لكن لم تظهر فيها أي صورة.</string>
+ <string name="s_game_did_not_start">لم تبدأ اللعبة.</string>
+ <string name="s_launch_update_required">حدّث هذه اللعبة على المضيف أولًا.</string>
+ <string name="s_launch_update_still_running">لا يزال التحديث جاريًا. العب مجددًا عند انتهائه.</string>
+ <string name="s_launch_signin_required">سجّل الدخول إلى متجر هذه اللعبة على المضيف أولًا.</string>
+ <string name="s_launch_store_unreachable">تعذّر الوصول إلى المتجر. حاول مجددًا بعد قليل.</string>
+ <string name="s_launch_keyring_locked">افتح قفل حلقة المفاتيح على المضيف أولًا.</string>
+ <string name="s_launch_environment_required">تجهيز هذه اللعبة يحتاج إلى مراجعة على المضيف.</string>
+ <string name="s_launch_runtime_required">بيئة تشغيل تحتاجها هذه اللعبة غير مُجهّزة على المضيف.</string>
+ <string name="s_launch_close_required">أغلق تطبيق المتجر نفسه على المضيف أولًا.</string>
+ <string name="s_launch_game_requirement">لا يمكن تشغيل هذه اللعبة بهذه الطريقة.</string>
+ <string name="s_launch_backup_space">لا توجد مساحة على المضيف للنسخة الاحتياطية من الحفظ.</string>
+ <string name="s_launch_busy">المضيف مشغول بهذه اللعبة. حاول مجددًا بعد قليل.</string>
+ <string name="s_install_add_on">أضف إضافة</string>
+ <string name="s_use_the_games_own_copy">استخدم نسخة اللعبة نفسها</string>
+ <string name="s_cloud_and_the_host_have_different_progress_resolve_it_on">السحابة والمضيف لديهما تقدم مختلف. حُلّ ذلك على المضيف.</string>
+ <string name="s_mygs_cannot_check_cloud_with_this_steam_client_version">تعذّر على MyGS التحقق من السحابة مع هذا الإصدار من عميل Steam. ابدأ اللعبة على المضيف.</string>
+ <string name="s_cloud_sync_is_unavailable_try_again_or_start_the_game">مزامنة السحابة غير متاحة. حاول مجددًا أو ابدأ اللعبة على المضيف.</string>
+ <string name="s_the_host_has_progress_from_another_account">على المضيف تقدم من حساب آخر</string>
+ <string name="s_cloud_and_the_host_have_different_progress">السحابة والمضيف لديهما تقدم مختلف</string>
+ <string name="s_mygs_cannot_check_cloud_with_this_steam_client_version_short">تعذّر على MyGS التحقق من السحابة مع هذا الإصدار من عميل Steam</string>
+ <string name="s_cloud_sync_is_unavailable">مزامنة السحابة غير متاحة</string>
+ <string name="s_mygs_could_not_start_the_game">تعذّر على MyGS بدء اللعبة</string>
+ <string name="s_cloud_s" formatted="false">السحابة: %s</string>
+ <string name="s_from_s" formatted="false">من %s</string>
+ <string name="s_steam_account_s" formatted="false">حساب Steam …%s</string>
+ <string name="s_use_cloud">استخدام السحابة</string>
+ <string name="s_use_s" formatted="false">استخدام %s</string>
+ <string name="s_use_this_host">استخدام هذا المضيف</string>
+ <string name="s_play_without_cloud">اللعب بدون السحابة</string>
+ <string name="s_play_through_steam">اللعب عبر Steam</string>
+ <string name="s_play_with_mygs">اللعب عبر MyGS</string>
+ <string name="s_the_other_side_is_backed_up_first">تُحفظ نسخة احتياطية من الجهة الأخرى أولًا</string>
+ <string name="s_the_backup_failed_so_nothing_was_changed">فشل النسخ الاحتياطي، فلم يتغيّر شيء.</string>
+ <string name="s_waiting_for_the_picture">في انتظار الصورة</string>
+ <string name="s_the_host_could_not_stream_the_game">تعذّر على المضيف بث اللعبة</string>
+ <string name="s_the_host_is_no_longer_paired">المضيف لم يعد مقترنًا</string>
+ <string name="s_the_game_is_no_longer_running">اللعبة لم تعد تعمل</string>
+ <string name="s_the_game_could_not_be_closed">تعذّر إغلاق اللعبة</string>
+ <string name="s_the_players_could_not_be_moved">تعذّر نقل اللاعبين</string>
+ <string name="s_s_did_not_answer" formatted="false">لم يستجب %s</string>
+ <string name="s_controller_not_accepted_by_the_host">لم يقبل المضيف ذراع التحكم</string>
+ <string name="s_poor_connection">اتصال سيئ</string>
+ <string name="s_weak_connection">اتصال ضعيف</string>
+ <string name="s_close_the_game">إغلاق اللعبة؟</string>
+ <string name="s_leave_the_game">مغادرة اللعبة؟</string>
+ <string name="s_leave_mygs">مغادرة MyGS؟</string>
+ <string name="s_no_figures_from_the_host_yet">لا توجد أرقام من المضيف بعد</string>
+ <string name="s_paste_as_typing">لصق ككتابة</string>
+ <string name="s_aim_with_stick">التصويب بالعصا</string>
+ <string name="s_edit_layout">تعديل التخطيط</string>
+ <string name="s_guide_button">زر Guide</string>
+ <string name="s_gyro_sensitivity">حساسية الجيروسكوب</string>
+ <string name="s_stream_stopped_turn_on_notifications_to_keep_it">توقف البث. فعّل الإشعارات لإبقائه.</string>
+ <string name="s_mygs_could_not_keep_the_stream_while_away">تعذّر على MyGS إبقاء البث أثناء غيابك</string>
+ <string name="s_notifications_are_off_so_leaving_mygs_left_the_game">الإشعارات متوقفة، لذا أدّت مغادرة MyGS إلى مغادرة اللعبة</string>
+ <string name="s_mygs_could_not_keep_the_controller_while_away">تعذّر على MyGS إبقاء ذراع التحكم أثناء غيابك</string>
+ <string name="s_playing_s_as_a_controller_on_s" formatted="false">تلعب %s كذراع تحكم على %s</string>
+ <string name="s_s_is_running" formatted="false">%s قيد التشغيل</string>
+ <string name="s_return_to_the_controller_or_leave_the_game">عُد إلى ذراع التحكم أو غادر اللعبة.</string>
+ <string name="s_running_on_s" formatted="false">تعمل على %s</string>
+ <string name="s_return">عودة</string>
+ <string name="s_running_game">لعبة قيد التشغيل</string>
+ <string name="s_return_to_a_game_running_on_a_host_or_close_it">العودة إلى لعبة تعمل على مضيف، أو إغلاقها</string>
+ <!-- join as a controller -->
+ <string name="s_no_game_is_running">لا توجد لعبة قيد التشغيل</string>
+ <string name="s_no_controller_can_join">لا يمكن لأي ذراع تحكم الانضمام</string>
+ <string name="s_hold_guide_to_leave">اضغط مطولًا على Guide للمغادرة</string>
+ <string name="s_joining_s" formatted="false">جارٍ الانضمام إلى %s</string>
+ <string name="s_playing_with_s" formatted="false">تلعب مع %s</string>
+ <string name="s_the_game_cannot_use_this_controller">لا يمكن للعبة استخدام ذراع التحكم هذا</string>
+ <string name="s_four_players_already_play">يلعب أربعة لاعبين بالفعل</string>
+ <string name="s_the_host_did_not_accept_the_controller">لم يقبل المضيف ذراع التحكم</string>
+ <string name="s_hosting_is_off_on_the_host">الاستضافة متوقفة على المضيف</string>
+ <string name="s_this_phone_already_plays_in_this_game">هذا الهاتف يلعب في هذه اللعبة بالفعل</string>
+ <string name="s_this_phone_shows_the_game_play_from_the_stream">هذا الهاتف يعرض اللعبة؛ العب من البث</string>
+ <string name="s_the_host_no_longer_trusts_this_phone">المضيف لم يعد يثق بهذا الهاتف</string>
+ <string name="s_the_host_cannot_take_controllers_from_this_phone">لا يستطيع المضيف قبول أذرع تحكم من هذا الهاتف</string>
+ <string name="s_the_connection_to_the_host_was_lost">انقطع الاتصال بالمضيف</string>
+ <string name="s_the_host_refused_the_controller">رفض المضيف ذراع التحكم</string>
+ <!-- direct links -->
+ <string name="s_this_host_is_not_paired_with_this_device">هذا المضيف غير مقترن بهذا الجهاز</string>
+ <string name="s_s_no_longer_trusts_this_device" formatted="false">%s لم يعد يثق بهذا الجهاز</string>
+ <string name="s_this_game_is_not_on_s" formatted="false">هذه اللعبة ليست على %s</string>
+ <!-- downloads -->
+ <string name="s_no_downloads">لا توجد تنزيلات</string>
+ <string name="s_job">مهمة</string>
+ <string name="s_uninstalling">جارٍ إلغاء التثبيت</string>
+ <string name="s_uninstall_s_from_s" formatted="false">إلغاء تثبيت %s من %s؟</string>
+ <string name="s_uninstall_s" formatted="false">إلغاء تثبيت %s؟</string>
+ <string name="s_keep_game">إبقاء اللعبة</string>
+ <string name="s_uninstall_setup_lost">تُفقد تغييرات التجهيز. وتبقى التعديلات والملفات الأخرى التي أضفتها.</string>
+ <string name="s_latest_progress_not_uploaded">آخر تقدم لم يُرفع بعد</string>
+ <string name="s_upload_first">ارفع أولاً</string>
+ <string name="s_delete_saves">احذف الحفظ</string>
+ <string name="s_remove_saves_too">هل تحذف الحفظ أيضاً؟</string>
+ <string name="s_saves_kept_on_s" formatted="false">بقي الحفظ على %s</string>
+ <string name="s_answer">أجب</string>
+ <string name="s_cancel_s" formatted="false">إلغاء %s؟</string>
+ <string name="s_0_bytes">0 بايت</string>
+ <string name="s_downloading_now">جارٍ التنزيل الآن</string>
+ <string name="s_finished">المنتهية</string>
+ <string name="s_no_active_downloads">لا توجد تنزيلات نشطة</string>
+ <string name="s_d_active" formatted="false">النشطة: %d</string>
+ <string name="s_open_home">فتح الرئيسية</string>
+ <string name="s_open_library">فتح المكتبة</string>
+ <string name="s_updated">تم التحديث</string>
+ <string name="s_verified">تم التحقق</string>
+ <string name="s_repaired">تم الإصلاح</string>
+ <string name="s_just_now">الآن</string>
+ <string name="s_d_min_ago" formatted="false">قبل %d دقيقة</string>
+ <string name="s_d_h_ago" formatted="false">قبل %d ساعة</string>
+ <string name="s_yesterday">أمس</string>
+ <string name="s_d_s_left" formatted="false">متبقٍ %d ثانية</string>
+ <string name="s_d_min_left" formatted="false">متبقٍ %d دقيقة</string>
+ <string name="s_d_h_d_min_left" formatted="false">متبقٍ %d ساعة و%d دقيقة</string>
+ <string name="s_d_h_left" formatted="false">متبقٍ %d ساعة</string>
+ <!-- devices and pairing -->
+ <string name="s_this_tv">هذا التلفزيون</string>
+ <string name="s_this_phone">هذا الهاتف</string>
+ <string name="s_this_device">هذا الجهاز</string>
+ <string name="s_add_device">إضافة جهاز</string>
+ <string name="s_find_devices">البحث عن أجهزة</string>
+ <string name="s_looking_for_devices">جارٍ البحث عن أجهزة</string>
+ <string name="s_network">الشبكة</string>
+ <string name="s_rename_device">إعادة تسمية الجهاز</string>
+ <string name="s_join_the_s_network" formatted="false">الانضمام إلى شبكة %s</string>
+ <string name="s_joining_the_s_network" formatted="false">جارٍ الانضمام إلى شبكة %s</string>
+ <string name="s_leave_the_s_network" formatted="false">مغادرة شبكة %s</string>
+ <string name="s_s_wants_to_join_the_s_network" formatted="false">%s يريد الانضمام إلى شبكة %s</string>
+ <string name="s_the_request_expired">انتهت صلاحية الطلب.</string>
+ <string name="s_nearby">بالقرب</string>
+ <string name="s_d_on" formatted="false">المتصلة: %d</string>
+ <string name="s_remove_s" formatted="false">إزالة %s</string>
+ <string name="s_remove_s_2" formatted="false">إزالة %s؟</string>
+ <string name="s_quiet_mode_while_streaming">الوضع الهادئ أثناء البث</string>
+ <string name="s_browse_games">تصفح الألعاب</string>
+ <string name="s_d_ready" formatted="false">الجاهزة: %d</string>
+ <string name="s_check_now">تحقق الآن</string>
+ <string name="s_press_again_to_remove_s" formatted="false">اضغط مجددًا لإزالة %s</string>
+ <string name="s_could_not_reach_s" formatted="false">تعذّر الوصول إلى %s</string>
+ <string name="s_could_not_reach_s_2" formatted="false">تعذّر الوصول إلى %s.</string>
+ <string name="s_this_tv_is_removed_from_every_device">يُزال هذا التلفزيون من كل الأجهزة</string>
+ <string name="s_join_s" formatted="false">الانضمام إلى %s</string>
+ <string name="s_joined_the_s_network" formatted="false">تم الانضمام إلى شبكة %s</string>
+ <string name="s_pair_with_s" formatted="false">الإقران مع %s</string>
+ <string name="s_pairing">الإقران</string>
+ <string name="s_ask_to_join">طلب الانضمام</string>
+ <string name="s_waiting_for_approval">في انتظار الموافقة</string>
+ <string name="s_space">مسافة</string>
+ <string name="s_s_removed_s" formatted="false">%s أزال %s</string>
+ <string name="s_no_controllers">لا توجد أذرع تحكم</string>
+ <string name="s_1_controller">ذراع تحكم واحد</string>
+ <string name="s_d_controllers" formatted="false">أذرع التحكم: %d</string>
+ <string name="s_the_host_is_busy_with_a_game_try_again_after_the_game">المضيف مشغول بلعبة. حاول مجددًا بعد انتهائها.</string>
+ <string name="s_too_many_requests_try_again_in_a_few_minutes">طلبات كثيرة جدًا. حاول مجددًا بعد بضع دقائق.</string>
+ <string name="s_the_host_is_offline">المضيف غير متصل.</string>
+ <string name="s_the_host_is_offline_2">المضيف غير متصل</string>
+ <!-- controllers and the test page -->
+ <string name="s_controller">ذراع التحكم</string>
+ <string name="s_on_screen_controllers">أذرع التحكم على الشاشة</string>
+ <string name="s_d_copies" formatted="false">النسخ: %d</string>
+ <string name="s_layout_language_sounds">اللغة والحركة والأصوات</string>
+ <string name="s_quality_sound_network">الجودة والصوت والشبكة</string>
+ <string name="s_on_screen_controller_vibration">ذراع التحكم على الشاشة والاهتزاز</string>
+ <string name="s_the_performance_bar">شريط الأداء</string>
+ <string name="s_each_emulators_own_settings">إعدادات كل محاكٍ</string>
+ <string name="s_version_and_licenses">الإصدار والتراخيص</string>
+ <string name="s_on_screen">على الشاشة</string>
+ <string name="s_new_controller">ذراع تحكم جديد</string>
+ <string name="s_could_not_save">تعذّر الحفظ</string>
+ <string name="s_could_not_delete">تعذّر الحذف</string>
+ <string name="s_delete_s" formatted="false">حذف %s؟</string>
+ <string name="s_controller_not_found">لم يُعثر على ذراع التحكم</string>
+ <string name="s_s_is_playing_a_game" formatted="false">%s يشغّل لعبة</string>
+ <string name="s_this_controller_cannot_be_tested_now">لا يمكن اختبار ذراع التحكم هذا الآن</string>
+ <string name="s_waiting_for_input">في انتظار الإدخال</string>
+ <string name="s_sticks">العصي</string>
+ <string name="s_triggers">الزنادات</string>
+ <string name="s_touchpad_and_motion">لوحة اللمس والحركة</string>
+ <string name="s_motion">الحركة</string>
+ <string name="s_tested">تم الاختبار</string>
+ <string name="s_not_tested">لم يُختبر</string>
+ <string name="s_rumble">الاهتزاز</string>
+ <string name="s_light">خفيف</string>
+ <string name="s_medium">متوسط</string>
+ <string name="s_strong">قوي</string>
+ <string name="s_player_lights">أضواء اللاعب</string>
+ <string name="s_adaptive_triggers">الزنادات التكيفية</string>
+ <string name="s_start_test">بدء الاختبار</string>
+ <string name="s_hold_s_to_finish">اضغط مطولًا على %s للإنهاء</string>
+ <string name="s_possible_drift">انحراف محتمل</string>
+ <string name="s_stops_short_of_100_percent" formatted="false">لا يصل إلى 100%%</string>
+ <string name="s_centred">في المنتصف</string>
+ <string name="s_full_travel">مدى كامل</string>
+ <string name="s_buttons_pressed">الأزرار المضغوطة</string>
+ <string name="s_left">يسار</string>
+ <string name="s_right">يمين</string>
+ <string name="s_up">أعلى</string>
+ <string name="s_down">أسفل</string>
+ <string name="s_middle">وسط</string>
+ <string name="s_resistance">مقاومة</string>
+ <string name="s_trigger">زناد</string>
+ <string name="s_vibrate">اهتزاز</string>
+ <string name="s_nothing_pressed">لا شيء مضغوط</string>
+ <string name="s_left_click">نقرة يسرى</string>
+ <string name="s_right_click">نقرة يمنى</string>
+ <string name="s_middle_click">نقرة وسطى</string>
+ <string name="s_bluetooth_controller_or_remote_connected">ذراع تحكم أو جهاز تحكم عن بُعد متصل عبر البلوتوث</string>
+ <string name="s_charging">قيد الشحن</string>
+ <string name="s_charging_d_percent" formatted="false">قيد الشحن %d%%</string>
+ <string name="s_battery_d_percent" formatted="false">البطارية %d%%</string>
+ <string name="s_motion_only">الحركة فقط</string>
+ <string name="s_gyro_mouse">فأرة جيروسكوبية</string>
+ <string name="s_1_control">عنصر تحكم واحد</string>
+ <string name="s_d_controls" formatted="false">عناصر التحكم: %d</string>
+ <string name="s_keyboard_mouse">لوحة المفاتيح والفأرة</string>
+ <string name="s_s_copy" formatted="false">نسخة من %s</string>
+ <!-- layout editor -->
+ <string name="s_always">دائمًا</string>
+ <string name="s_while_touching">أثناء اللمس</string>
+ <string name="s_while_holding_a_control">أثناء الضغط على عنصر تحكم</string>
+ <string name="s_width">العرض</string>
+ <string name="s_height">الارتفاع</string>
+ <string name="s_opacity">الشفافية</string>
+ <string name="s_sends">يرسل</string>
+ <string name="s_auto_fire">إطلاق تلقائي</string>
+ <string name="s_arrows">الأسهم</string>
+ <string name="s_four_keys">أربعة مفاتيح</string>
+ <string name="s_vibration_tick">نبضة اهتزاز</string>
+ <string name="s_gyro">الجيروسكوب</string>
+ <string name="s_sensitivity">الحساسية</string>
+ <string name="s_active">نشط</string>
+ <string name="s_held_control">عنصر التحكم المضغوط</string>
+ <string name="s_button">زر</string>
+ <string name="s_stick">عصا</string>
+ <string name="s_d_pad">الأسهم الاتجاهية</string>
+ <string name="s_touchpad">لوحة اللمس</string>
+ <string name="s_key">مفتاح</string>
+ <string name="s_stick_to_keys">عصا إلى مفاتيح</string>
+ <string name="s_mouse_area">منطقة الفأرة</string>
+ <string name="s_click">نقر</string>
+ <string name="s_scroll">تمرير</string>
+ <string name="s_accelerometer">مقياس التسارع</string>
+ <string name="s_vibration">الاهتزاز</string>
+ <string name="s_left_stick">العصا اليسرى</string>
+ <string name="s_right_stick">العصا اليمنى</string>
+ <string name="s_left_trigger">الزناد الأيسر</string>
+ <string name="s_right_trigger">الزناد الأيمن</string>
+ <string name="s_import">استيراد</string>
+ <string name="s_export">تصدير</string>
+ <string name="s_not_a_layout_file">ليس ملف تخطيط</string>
+ <string name="s_save_changes">حفظ التغييرات؟</string>
+ <string name="s_keep_editing">متابعة التعديل</string>
+ <string name="s_discard">تجاهل</string>
+ <string name="s_keys">المفاتيح</string>
+ <!-- page controls -->
+ <string name="s_presets">إعدادات مسبقة</string>
+ <string name="s_choose_s" formatted="false">اختر %s</string>
+ <string name="s_choose_s_to_s" formatted="false">اختر من %s إلى %s</string>
+ <string name="s_maximum_must_be_at_least_the_minimum">يجب ألا يقل الحد الأقصى عن الحد الأدنى</string>
+ <string name="s_enter_a_whole_number_from_s_to_s" formatted="false">أدخل عددًا صحيحًا من %s إلى %s</string>
+ <string name="s_enter_a_whole_number_of_at_least_s" formatted="false">أدخل عددًا صحيحًا لا يقل عن %s</string>
+ <string name="s_enter_a_whole_number_no_greater_than_s" formatted="false">أدخل عددًا صحيحًا لا يزيد على %s</string>
+ <string name="s_enter_a_whole_number">أدخل عددًا صحيحًا</string>
+ <string name="s_use_at_most_s_characters" formatted="false">استخدم %s حرفًا على الأكثر</string>
+ <string name="s_use_control_input_on_one_line">استخدم Control=Input في سطر واحد</string>
+ <string name="s_use_rrggbb">استخدم الصيغة #rrggbb</string>
+ <string name="s_next_start">عند التشغيل التالي</string>
+ <string name="s_this_s_this_game" formatted="false">هذا %s، هذه اللعبة</string>
+ <string name="s_this_s" formatted="false">هذا %s</string>
+ <string name="s_all_devices">كل الأجهزة</string>
+ <string name="s_applies_on_reconnect">يُطبَّق عند إعادة الاتصال</string>
+ <string name="s_applies_on_restart">يُطبَّق عند إعادة التشغيل</string>
+ <string name="s_settings_changed_try_again">تغيّرت الإعدادات. حاول مجددًا.</string>
+ <string name="s_this_change_is_unavailable">هذا التغيير غير متاح</string>
+ <string name="s_this_is_no_longer_available">لم يعد هذا متاحًا</string>
+ <string name="s_the_add_on_is_off">الإضافة متوقفة</string>
+ <string name="s_the_add_on_is_not_available">الإضافة غير متاحة</string>
+ <string name="s_the_action_did_not_finish">لم يكتمل الإجراء</string>
+ <string name="s_already_in_progress">قيد التنفيذ بالفعل</string>
+ <string name="s_the_host_is_busy">المضيف مشغول</string>
+ <string name="s_the_host_did_not_answer">لم يستجب المضيف</string>
+ <string name="s_not_saved">لم يُحفظ</string>
+ <string name="s_ready">جاهز</string>
+ <string name="s_not_working">لا يعمل</string>
+ <string name="s_read_only">للقراءة فقط</string>
+ <string name="s_reading_the_settings">جارٍ قراءة الإعدادات</string>
+ <string name="s_settings_not_available_now">الإعدادات غير متاحة الآن</string>
+ <string name="s_no_settings_available">لا توجد إعدادات متاحة</string>
+ <string name="s_no_host_online">لا يوجد مضيف متصل</string>
+ <string name="s_no_add_ons_installed">لا توجد إضافات مثبتة</string>
+ <string name="s_your_add_ons">إضافاتك</string>
+ <string name="s_this_s_s_own_settings_for_s_the_host_keeps_them_for_each_d" formatted="false">إعدادات هذا %s الخاصة بـ%s. يحفظها المضيف لكل جهاز.</string>
+ <!-- connection test -->
+ <string name="s_testing_connection">جارٍ اختبار الاتصال</string>
+ <string name="s_test_connection">اختبار الاتصال</string>
+ <string name="s_end_your_stream_before_testing_the_connection">أنهِ البث قبل اختبار الاتصال.</string>
+ <string name="s_this_host_is_already_testing_a_connection">هذا المضيف يختبر اتصالًا بالفعل.</string>
+ <string name="s_could_not_test_the_connection">تعذّر اختبار الاتصال.</string>
+ <string name="s_highest_clean_rate_s_mbps" formatted="false">أعلى معدل نظيف %s Mbps</string>
+ <string name="s_no_clean_rate">لا يوجد معدل نظيف</string>
+ <string name="s_jitter_s_ms" formatted="false">التذبذب %s ms</string>
+ <string name="s_automatic_bitrate">معدل بت تلقائي</string>
+ <string name="s_settings_saved">حُفظت الإعدادات</string>
+ <string name="s_use_these_settings">استخدام هذه الإعدادات</string>
+ <string name="s_100_mbps_ethernet_can_limit_4k">إيثرنت بسرعة 100 Mbps قد يحدّ من 4K.</string>
+ <string name="s_link_speed_s_mbps" formatted="false">سرعة الارتباط %s Mbps</string>
+ <string name="s_band_s" formatted="false">النطاق %s</string>
+ <string name="s_weak_wi_fi_signal_s_dbm_move_the_router_or_mesh_closer_or" formatted="false">إشارة Wi-Fi ضعيفة (%s dBm). قرّب الموجّه أو نقطة الشبكة، أو استخدم إيثرنت.</string>
+ <string name="s_drops_on_2_4_ghz_wi_fi_with_a_bluetooth_controller_or_remo">انقطاعات على Wi-Fi بتردد 2.4 GHz مع ذراع تحكم أو جهاز تحكم عن بُعد متصل عبر البلوتوث. استخدم Wi-Fi بتردد 5 GHz أو إيثرنت.</string>
+ <string name="s_drops_on_2_4_ghz_wi_fi_use_5_ghz_wi_fi_or_ethernet">انقطاعات على Wi-Fi بتردد 2.4 GHz. استخدم Wi-Fi بتردد 5 GHz أو إيثرنت.</string>
+ <string name="s_screen_has_no_hdr">الشاشة لا تدعم HDR</string>
+ <string name="s_no_hdr_decoder">لا يوجد فك ترميز HDR</string>
+ <string name="s_no_hdr">بلا HDR</string>
+ <!-- settings home -->
+ <string name="s_look_feel_and_interface_sounds">المظهر والحركة وأصوات الواجهة</string>
+ <string name="s_motion_and_interface_sounds_on_this_tv">الحركة وأصوات الواجهة على هذا التلفزيون.</string>
+ <string name="s_resolution_frame_rate_and_hdr">الدقة ومعدل الإطارات و HDR</string>
+ <string name="s_what_this_tv_asks_a_host_to_send">ما يطلبه هذا التلفزيون من المضيف أن يرسله.</string>
+ <string name="s_capture_encoding_audio_and_delivery">الفيديو والصوت والتسليم</string>
+ <string name="s_how_a_game_reaches_this_tv">كيف تصل اللعبة إلى هذا التلفزيون.</string>
+ <string name="s_each_host_s_add_ons_and_their_settings">إضافات كل مضيف وإعداداتها</string>
+ <string name="s_choose_an_add_on_to_adjust_this_tv_s_settings">اختر إضافة لضبط إعدادات هذا التلفزيون.</string>
+ <string name="s_version_and_information">الإصدار والمعلومات</string>
+ <string name="s_look_and_navigation_sounds_on_this_phone">المظهر وأصوات التنقل على هذا الهاتف.</string>
+ <string name="s_what_this_phone_asks_a_host_to_send_and_how_it_fits_the_sc">ما يطلبه هذا الهاتف من المضيف أن يرسله، وكيف يلائم الشاشة.</string>
+ <string name="s_how_a_game_reaches_this_phone">كيف تصل اللعبة إلى هذا الهاتف.</string>
+ <string name="s_the_on_screen_controller_vibration_buttons_and_sticks">ذراع التحكم على الشاشة والاهتزاز والأزرار والعصي.</string>
+ <string name="s_the_performance_bar_over_a_game">شريط الأداء فوق اللعبة.</string>
+ <string name="s_choose_an_add_on_to_adjust_this_phone_s_own_settings">اختر إضافة لضبط إعدادات هذا الهاتف الخاصة.</string>
+ <!-- added after the coverage check -->
+ <string name="s_keep_downloading">متابعة التنزيل</string>
+ <string name="s_keep_going">متابعة</string>
+ <string name="s_cancel_download">إلغاء التنزيل</string>
+ <string name="s_cancel_update">إلغاء التحديث</string>
+ <string name="s_cancel_verification">إلغاء التحقق</string>
+ <string name="s_cancel_repair">إلغاء الإصلاح</string>
+ <string name="s_cancel_import">إلغاء الاستيراد</string>
+ <string name="s_cancel_move">إلغاء النقل</string>
+ <string name="s_cancel_upload">إلغاء الرفع</string>
+ <string name="s_cancel_uninstall">إيقاف إلغاء التثبيت</string>
+ <string name="s_cancel_install">إيقاف التثبيت</string>
+ <string name="s_layout">التخطيط</string>
+ <string name="s_this_phone_is_removed_from_every_device">يُزال هذا الهاتف من كل الأجهزة.</string>
+ <string name="s_remove_from_this_phone">إزالة من هذا الهاتف</string>
+ <string name="s_remove_from_this_tv">إزالة من هذا التلفاز</string>
+ <string name="s_error">خطأ</string>
+ <string name="s_drift">انحراف</string>
+ <string name="s_peak_s" formatted="false">الذروة %s</string>
+ <string name="s_release_s" formatted="false">الإفلات %s</string>
+ <string name="s_key_s" formatted="false">مفتاح %s</string>
+ <string name="s_button_s" formatted="false">زر %s</string>
+ <string name="s_mouse_mode_hold_start_to_leave">وضع الفأرة (اضغط مطولًا على Start للخروج)</string>
+ <!-- settings rows (core/settings/Pages.kt) -->
+ <string name="s_takes_effect">يسري</string>
+ <string name="s_next_launch">عند التشغيل التالي للعبة</string>
+ <string name="s_next_play_or_resume">عند اللعب أو المتابعة التالية</string>
+ <string name="s_next_game_start">عند بدء اللعبة التالي</string>
+ <string name="s_applies_now">يُطبَّق الآن</string>
+ <string name="s_range">المدى</string>
+ <string name="s_look_feel">المظهر والإحساس</string>
+ <string name="s_reduce_motion">تقليل الحركة</string>
+ <string name="s_reduce_page_movement_and_focus_animations">تقليل حركة الصفحات وحركات التركيز.</string>
+ <string name="s_copy_device_report">نسخ تقرير الجهاز</string>
+ <string name="s_copies_what_this_device_decodes_codec_largest_size_and_rat">ينسخ إلى الحافظة ما يفك هذا الجهاز ترميزه (الترميز وأكبر حجم ومعدل، بالعتاد أو بالبرمجيات) لإرساله مع بلاغ عن خلل.</string>
+ <string name="s_interface_sounds">أصوات الواجهة</string>
+ <string name="s_navigation_sounds">أصوات التنقل</string>
+ <string name="s_play_feedback_for_navigation_confirmation_back_and_switche">تشغيل أصوات للتنقل والتأكيد والرجوع والمفاتيح.</string>
+ <string name="s_sound_volume">مستوى الصوت</string>
+ <string name="s_interface_feedback_volume_this_does_not_change_the_game_s">مستوى أصوات الواجهة. لا يغيّر صوت اللعبة.</string>
+ <string name="s_0_to_100_percent" formatted="false">من 0 إلى 100%%</string>
+ <string name="s_while_playing">أثناء اللعب</string>
+ <string name="s_performance_bar">شريط الأداء</string>
+ <string name="s_show_the_stream_s_figures_over_the_game_while_it_plays">عرض أرقام البث فوق اللعبة أثناء تشغيلها.</string>
+ <string name="s_bar_position">موضع الشريط</string>
+ <string name="s_where_the_performance_bar_sits_over_the_game">مكان شريط الأداء فوق اللعبة.</string>
+ <string name="s_top_centre">أعلى الوسط</string>
+ <string name="s_top_left">أعلى اليسار</string>
+ <string name="s_top_right">أعلى اليمين</string>
+ <string name="s_bottom_centre">أسفل الوسط</string>
+ <string name="s_bottom_left">أسفل اليسار</string>
+ <string name="s_bottom_right">أسفل اليمين</string>
+ <string name="s_capture_mouse">التقاط الفأرة</string>
+ <string name="s_lock_an_attached_mouse_to_the_game_for_raw_unlimited_motio">قفل الفأرة الموصولة على اللعبة لحركة خام غير محدودة. الإيقاف يُبقي المؤشر حرًا.</string>
+ <string name="s_resolution">الدقة</string>
+ <string name="s_the_largest_picture_this_s_asks_a_host_for_the_game_and_th" formatted="false">أكبر صورة يطلبها هذا %s من المضيف. قد ترسل اللعبة والمضيف أقل منها.</string>
+ <string name="s_this_s_s_screen" formatted="false">شاشة هذا %s</string>
+ <string name="s_frame_rate">معدل الإطارات</string>
+ <string name="s_the_most_frames_a_second_this_s_asks_for_display_refresh_f" formatted="false">أكبر عدد إطارات في الثانية يطلبه هذا %s. الخيار «تحديث الشاشة» يتبع الشاشة. يبقى على اللعبة والمضيف بلوغه.</string>
+ <string name="s_display_refresh">تحديث الشاشة</string>
+ <string name="s_up_to_s" formatted="false">حتى %s</string>
+ <string name="s_use_hdr_when_the_game_the_host_and_this_s_support_it" formatted="false">استخدام HDR عندما تدعمه اللعبة والمضيف وهذا %s.</string>
+ <string name="s_video">الفيديو</string>
+ <string name="s_video_codec">ترميز الفيديو</string>
+ <string name="s_automatic_chooses_a_codec_this_s_and_the_host_both_handle" formatted="false">«تلقائي» يختار ترميزًا يتعامل معه هذا %s والمضيف معًا.</string>
+ <string name="s_start_from_recent_delivery_on_this_connection_and_adjust_t">البدء من أحدث أداء لهذا الاتصال وضبط معدل البت أثناء اللعب.</string>
+ <string name="s_bitrate">معدل البت</string>
+ <string name="s_a_fixed_bitrate_from_the_marked_points_more_keeps_more_det">معدل بت ثابت من النقاط المحددة. الأعلى يحفظ تفاصيل أكثر لكنه يحتاج اتصالًا موثوقًا.</string>
+ <string name="s_5_to_360_mbps">من 5 إلى 360 Mbps</string>
+ <string name="s_maximum_bitrate">الحد الأقصى لمعدل البت</string>
+ <string name="s_the_most_automatic_bitrate_uses_on_this_s_lower_it_if_the_p" formatted="false">أعلى معدل يستخدمه معدل البت التلقائي على هذا %s. اخفضه إذا توقفت الصورة على هذا الاتصال.</string>
+ <string name="s_audio">الصوت</string>
+ <string name="s_audio_codec">ترميز الصوت</string>
+ <string name="s_opus_compresses_the_game_s_sound_pcm_sends_it_uncompressed">Opus يضغط صوت اللعبة. PCM يرسله بلا ضغط ويحتاج نطاقًا تردديًا أكبر.</string>
+ <string name="s_delivery">التسليم</string>
+ <string name="s_latency">زمن التأخير</string>
+ <string name="s_how_much_sound_this_s_keeps_ready_less_is_quicker_more_rid" formatted="false">مقدار الصوت الذي يُبقيه هذا %s جاهزًا ومدة انتظاره لحزمة فيديو متأخرة. الأقل أسرع. الأكثر يتحمل اتصالًا غير مستقر.</string>
+ <string name="s_lowest_latency">أقل تأخير</string>
+ <string name="s_balanced">متوازن</string>
+ <string name="s_smoothest">الأكثر سلاسة</string>
+ <string name="s_sound_held">الصوت المحتفَظ به</string>
+ <string name="s_frame_pacing">توقيت الإطارات</string>
+ <string name="s_auto_follows_latency_balanced_and_smoothest_show_one_frame">«تلقائي» يتبع زمن التأخير: «متوازن» و«الأكثر سلاسة» يعرضان إطارًا واحدًا لكل تحديث للشاشة. «إيقاف» يعرض أحدث إطار فورًا في كل الأوضاع.</string>
+ <string name="s_forward_error_correction">تصحيح الأخطاء الأمامي</string>
+ <string name="s_send_recovery_data_for_lost_packets">إرسال بيانات استرداد للحزم المفقودة.</string>
+ <string name="s_adaptive">تكيفي</string>
+ <string name="s_chroma">دقة الألوان</string>
+ <string name="s_444_keeps_small_text_and_coloured_edges_sharp">يُبقي 4:4:4 النص الصغير وحواف الألوان حادة، على سطح المكتب غالبًا. يحتاج إلى مضيف يدعمه.</string>
+ <string name="s_stream_audio">بث الصوت</string>
+ <string name="s_off_keeps_the_games_sound_on_the_host">الإيقاف يُبقي صوت اللعبة على المضيف ولا يرسل شيئًا.</string>
+ <string name="s_audio_packet_length">طول حزمة الصوت</string>
+ <string name="s_10_ms_halves_the_audio_packets_for_a_slow_s" formatted="false">10 مللي ثانية تُنصّف حزم الصوت على %s بطيء وتضيف 5 مللي ثانية من تأخير الصوت.</string>
+ <string name="s_standard">قياسي</string>
+ <string name="s_watch">مشاهدة</string>
+ <string name="s_s_keeps_playing_no_controls_here" formatted="false">%s يواصل اللعب. لا تحكم من هنا.</string>
+ <string name="s_s_keeps_playing_you_join_beside_it" formatted="false">%s يواصل اللعب. وتنضم أنت بجانبه.</string>
+ <string name="s_stream_stats_overlay">لوحة إحصاءات البث</string>
+ <string name="s_show_stream_statistics_while_playing">عرض إحصاءات البث أثناء اللعب.</string>
+ <string name="s_late_packet_window">نافذة الحزم المتأخرة</string>
+ <string name="s_software">برمجي</string>
+ <string name="s_hardware">عتادي</string>
+ <string name="s_match_refresh_rate">مطابقة معدل التحديث</string>
+ <string name="s_switch_this_s_s_screen_to_a_refresh_rate_that_fits_the_str" formatted="false">تحويل شاشة هذا %s إلى معدل تحديث يلائم معدل إطارات البث، بالدقة نفسها. «مطابقة» لا تخفض معدل الشاشة أبدًا. «إيقاف» يكتفي بالتلميح إلى المعدل.</string>
+ <string name="s_library_layout">تخطيط المكتبة</string>
+ <string name="s_how_the_library_shows_your_games">كيف تعرض المكتبة ألعابك.</string>
+ <string name="s_grid">شبكة</string>
+ <string name="s_shelf">رف</string>
+ <string name="s_avoid_cutout">تجنب فتحة الكاميرا</string>
+ <string name="s_stream_the_screen_s_size_less_the_camera_cutout_so_no_part">بث حجم الشاشة ناقصًا فتحة الكاميرا، كي لا يقع أي جزء من الصورة خلفها.</string>
+ <string name="s_picture_fit">ملاءمة الصورة</string>
+ <string name="s_fit_shows_the_whole_picture_fill_fills_the_screen_and_crop">«ملاءمة» تعرض الصورة كاملة، «ملء» يملأ الشاشة ويقص الحواف، «تمديد» يملؤها ويغيّر الشكل.</string>
+ <string name="s_fit">ملاءمة</string>
+ <string name="s_fill">ملء</string>
+ <string name="s_stretch">تمديد</string>
+ <string name="s_swap_face_buttons">تبديل أزرار الوجه</string>
+ <string name="s_swap_a_with_b_and_x_with_y_for_the_game">تبديل A مع B و X مع Y للعبة.</string>
+ <string name="s_swap_mouse_buttons">تبديل أزرار الفأرة</string>
+ <string name="s_swap_the_left_and_right_buttons_of_a_mouse_for_the_game">تبديل الزرين الأيسر والأيمن للفأرة في اللعبة.</string>
+ <string name="s_reverse_scroll">عكس التمرير</string>
+ <string name="s_flip_the_direction_of_the_mouse_wheel_for_the_game">عكس اتجاه عجلة الفأرة في اللعبة.</string>
+ <string name="s_on_screen_controller">ذراع التحكم على الشاشة</string>
+ <string name="s_auto_shows_it_while_no_controller_is_connected_to_this_pho">«تلقائي» يعرضه ما دام لا يوجد ذراع تحكم متصل بهذا الهاتف. «مع ذراع التحكم» يُبقي عناصر التحكم على الشاشة ظاهرة عند توصيل ذراع. لوحة اللعبة تغيّره للعبة واحدة.</string>
+ <string name="s_with_controller">مع ذراع التحكم</string>
+ <string name="s_both">كلاهما</string>
+ <string name="s_where_the_game_s_rumble_plays_the_connected_controller_thi">أين يعمل اهتزاز اللعبة: ذراع التحكم المتصل أو هذا الهاتف أو كلاهما.</string>
+ <string name="s_vibration_strength">قوة الاهتزاز</string>
+ <string name="s_how_strongly_the_rumble_plays">مدى قوة الاهتزاز.</string>
+ <string name="s_test_vibration">اختبار الاهتزاز</string>
+ <string name="s_a_short_pulse_where_the_game_s_rumble_plays_at_this_streng">نبضة قصيرة حيث يعمل اهتزاز اللعبة، بهذه القوة.</string>
+ <string name="s_touch_mode">وضع اللمس</string>
+ <string name="s_trackpad_moves_the_pointer_direct_touch_points_where_you_t">«لوحة لمس» تحرّك المؤشر. «لمس مباشر» يشير حيث تلمس، على مضيف يدعمه. إصبعان للنقر الأيمن والتمرير، وثلاثة أصابع للكتابة.</string>
+ <string name="s_trackpad">لوحة لمس</string>
+ <string name="s_direct_touch">لمس مباشر</string>
+ <string name="s_touch_sensitivity">حساسية اللمس</string>
+ <string name="s_how_far_the_pointer_and_scroll_move_for_a_finger_s_movemen">مدى تحرك المؤشر والتمرير مقابل حركة الإصبع.</string>
+ <string name="s_50_to_300_percent" formatted="false">من 50 إلى 300%%</string>
+ <string name="s_stick_deadzone">المنطقة الميتة للعصا</string>
+ <string name="s_stick_movement_under_this_is_ignored_so_a_resting_stick_do">تُهمل حركة العصا دون هذا الحد، كي لا تنحرف العصا الساكنة.</string>
+ <string name="s_0_to_30_percent" formatted="false">من 0 إلى 30%%</string>
+ <string name="s_picture_in_picture">صورة داخل صورة</string>
+ <string name="s_on_home_keep_the_game_playing_in_a_small_window_the_contro">عند الضغط على الرئيسية، تبقى اللعبة تعمل في نافذة صغيرة. لا تستقبل عناصر التحكم إدخالًا هناك.</string>
+ <!-- the in-game panel and live changes -->
+ <string name="s_upscaling">رفع الدقة</string>
+ <string name="s_upscaler">أداة رفع الدقة</string>
+ <string name="s_render_quality">جودة التصيير</string>
+ <string name="s_ultra_performance">أداء فائق</string>
+ <string name="s_performance">أداء</string>
+ <string name="s_quality">جودة</string>
+ <string name="s_ultra_quality">جودة فائقة</string>
+ <string name="s_this_game_can_change_this_setting_at_the_next_start">يمكن لهذه اللعبة تغيير هذا الإعداد عند التشغيل التالي</string>
+ <string name="s_this_tv_cannot_play_that_picture_mode">لا يستطيع هذا التلفزيون تشغيل وضع الصورة هذا</string>
+ <string name="s_the_host_encoder_could_not_use_that_picture_mode">تعذّر على مرمّز المضيف استخدام وضع الصورة هذا</string>
+ <string name="s_the_game_refused_this_change">رفضت اللعبة هذا التغيير</string>
+ <string name="s_the_host_refused_this_change">رفض المضيف هذا التغيير</string>
+ <string name="s_the_game_did_not_respond_in_time">لم تستجب اللعبة في الوقت المناسب</string>
+ <string name="s_the_host_is_busy_try_again">المضيف مشغول. حاول مجددًا</string>
+ <string name="s_the_game_is_no_longer_streaming">اللعبة لم تعد تُبث</string>
+ <string name="s_this_host_does_not_support_live_changes">هذا المضيف لا يدعم التغييرات المباشرة</string>
+ <string name="s_the_host_could_not_apply_this_change">تعذّر على المضيف تطبيق هذا التغيير</string>
+ <string name="s_the_game_answered_but_the_change_could_not_be_confirmed">استجابت اللعبة، لكن تعذّر تأكيد التغيير</string>
+ <string name="s_game_on_host">اللعبة على المضيف</string>
+ <string name="s_capture">الالتقاط</string>
+ <string name="s_host_encode">الترميز</string>
+ <string name="s_network_round_trip">زمن الذهاب والعودة في الشبكة</string>
+ <string name="s_decode">فك الترميز</string>
+ <string name="s_receive_to_present">من الاستقبال إلى العرض</string>
+ <string name="s_dropped_frames">الإطارات المُسقطة</string>
+ <string name="s_stream_gaps">فجوات البث</string>
+ <!-- updates -->
+ <string name="s_installer_unavailable">المثبّت غير متاح</string>
+ <string name="s_update_installed">ثُبّت التحديث</string>
+ <string name="s_update_cancelled">أُلغي التحديث</string>
+ <string name="s_update_failed">فشل التحديث</string>
+ <string name="s_check_for_updates">التحقق من التحديثات</string>
+ <string name="s_check_online_and_on_paired_hosts_for_a_newer_version">التحقق من وجود إصدار أحدث من MyGS عبر الإنترنت ولدى المضيفين المقترنين.</string>
+ <string name="s_update_available_s" formatted="false">يتوفر تحديث (%s)</string>
+ <string name="s_download_the_new_version_android_asks_you_to_confirm">تنزيل الإصدار الجديد. يطلب أندرويد منك تأكيد التثبيت.</string>
+ <string name="s_allow_installs_to_update">اسمح بالتثبيت للتحديث</string>
+ <string name="s_allow_mygs_to_install_apps_then_return_to_continue">اسمح لـMyGS بتثبيت التطبيقات، ثم عُد للمتابعة.</string>
+ <string name="s_could_not_open_android_install_access_settings">تعذّر فتح إعدادات إذن التثبيت في أندرويد</string>
+ <string name="s_install_settings_unavailable">إعدادات التثبيت غير متاحة</string>
+ <string name="s_downloading_0_percent" formatted="false">جارٍ التنزيل 0%%</string>
+ <string name="s_downloading_d_percent" formatted="false">جارٍ التنزيل %d%%</string>
+ <string name="s_update_paused">التحديث متوقف مؤقتًا</string>
+ <string name="s_up_to_date">أحدث إصدار</string>
+ <string name="s_update_to_s" formatted="false">التحديث إلى %s</string>
+ <string name="s_could_not_check_for_updates">تعذّر التحقق من التحديثات</string>
+ <string name="s_confirm_installation">تأكيد التثبيت</string>
+ <string name="s_android_update_failed">فشل تحديث أندرويد</string>
+ <string name="s_could_not_open_package_installer">تعذّر فتح مثبّت الحزم</string>
+ <string name="s_sound">الصوت</string>
+ <string name="s_info">معلومات</string>
+ <string name="s_after_restart">بعد إعادة التشغيل</string>
+ <string name="s_restart_game">إعادة تشغيل اللعبة</string>
+ <string name="s_restart_game_to_apply">إعادة تشغيل اللعبة للتطبيق؟</string>
+ <string name="s_restart_the_game">إعادة تشغيل اللعبة؟</string>
+ <string name="s_unsaved_progress_may_be_lost">قد يضيع التقدم غير المحفوظ.</string>
+ <string name="s_later">لاحقًا</string>
+ <string name="s_restart">إعادة التشغيل</string>
+ <string name="s_restarting">جارٍ إعادة التشغيل</string>
+ <string name="s_link">الاتصال بالمضيف</string>
+ <string name="s_freezes">مرات التجمد</string>
+ <string name="s_play_time">مدة اللعب</string>
+ <string name="s_controller_battery">بطارية وحدة التحكم</string>
+ <string name="s_controller_d_battery" formatted="false">بطارية وحدة التحكم %d</string>
+ <string name="s_host_cpu">معالج المضيف</string>
+ <string name="s_host_gpu">بطاقة رسومات المضيف</string>
+ <string name="s_host_ram">ذاكرة المضيف</string>
+ <string name="s_d_min" formatted="false">%d دقيقة</string>
+ <string name="s_d_h_d_min" formatted="false">%d ساعة %d دقيقة</string>
+ <string name="s_auto_s" formatted="false">تلقائي (%s)</string>
+ <string name="s_match">مطابقة</string>
+ <string name="s_match_and_allow_lower">مطابقة مع السماح بمعدل أقل</string>
+ <string name="s_send_this_s_s_microphone_to_the_game" formatted="false">إرسال ميكروفون هذا %s إلى اللعبة.</string>
+ <string name="s_change_it_in_the_game_s_video_settings">غيّره من إعدادات الفيديو في اللعبة</string>
+ <string name="s_update_available">يتوفر تحديث</string>
+ <string name="s_needs_s" formatted="false">تحتاج %s</string>
+ <string name="s_not_built">غير مبنية</string>
+ <!-- MyGS Launcher home and notifications -->
+ <string name="s_no_controllers_connected">لا توجد أذرع تحكم موصولة</string>
+ <string name="s_app_info">معلومات التطبيق</string>
+ <string name="s_apps">التطبيقات</string>
+ <string name="s_games">الألعاب</string>
+ <string name="s_hide_hidden">إخفاء المخفية</string>
+ <string name="s_inputs">المداخل</string>
+ <string name="s_move">نقل</string>
+ <string name="s_no_signal">لا توجد إشارة</string>
+ <string name="s_reorder">إعادة الترتيب</string>
+ <string name="s_show_hidden">إظهار المخفية</string>
+ <string name="s_show_hidden_apps">إظهار التطبيقات المخفية</string>
+ <string name="s_switch_to_s" formatted="false">التبديل إلى %s</string>
+ <string name="s_unhide">إلغاء الإخفاء</string>
+ <string name="s_uninstall">إلغاء التثبيت</string>
+ <string name="s_compatibility_tool">أداة التوافق</string>
+ <string name="s_clear_filters">مسح عوامل التصفية</string>
+ <string name="s_hidden">مخفية</string>
+ <string name="s_never_played">لم تُلعب قط</string>
+ <string name="s_playable_first">القابلة للعب أولاً</string>
+ <string name="s_no_internet">لا يوجد اتصال بالإنترنت</string>
+ <string name="s_s_notifications" formatted="false">الإشعارات: %s</string>
+ <string name="s_s_more" formatted="false">+%s أخرى</string>
+ <string name="s_allow">سماح</string>
+ <string name="s_app_notifications">إشعارات التطبيقات</string>
+ <string name="s_clear_all">مسح الكل</string>
+ <string name="s_close">إغلاق</string>
+ <string name="s_dismiss">تجاهل</string>
+ <string name="s_no_notifications">لا توجد إشعارات</string>
+ <string name="s_notifications">الإشعارات</string>
+ <string name="s_show_all">عرض الكل</string>
+ <string name="s_show_less">عرض أقل</string>
+ <string name="s_show_other_apps_notifications_here">عرض إشعارات التطبيقات الأخرى هنا</string>
+ <string name="s_review">مراجعة</string>
+ <string name="s_turning_off_in_s" formatted="false">سيُطفأ خلال %s</string>
+ <string name="s_android_settings">إعدادات أندرويد</string>
+ <string name="s_how_home_opens_and_what_it_shows_on_this_tv">كيف تُفتح الشاشة الرئيسية وما تعرضه على هذا التلفزيون.</string>
+ <string name="s_start_rows_clock_and_hidden_apps">البدء والصفوف والساعة والتطبيقات المخفية</string>
+ <string name="s_lets_the_screensaver_turn_the_tv_off_after_the_time_you_choose">يتيح لشاشة التوقف إطفاء التلفزيون بعد المدة التي تختارها.</string>
+ <string name="s_apps_games_and_settings">التطبيقات والألعاب والإعدادات</string>
+ <string name="s_nothing_found">لم يُعثر على شيء</string>
+ <string name="s_search_apps">البحث في التطبيقات</string>
+ <string name="s_search_games">البحث في الألعاب</string>
+ <string name="s_shortcuts">الاختصارات</string>
+ <string name="s_apps_and_inputs">التطبيقات والمداخل</string>
+ <string name="s_games_row">صف الألعاب</string>
+ <string name="s_game_shelf">رف الألعاب</string>
+ <string name="s_game_page">صفحة اللعبة</string>
+ <string name="s_downloads_and_devices">التنزيلات والأجهزة</string>
+ <string name="s_while_streaming">أثناء البث</string>
+ <string name="s_move_focus">نقل التركيز</string>
+ <string name="s_switch_top_tabs">تبديل علامات التبويب العلوية</string>
+ <string name="s_open_or_close_shortcuts">فتح الاختصارات أو إغلاقها</string>
+ <string name="s_open_shortcuts">فتح الاختصارات</string>
+ <string name="s_scroll_shortcuts">تمرير الاختصارات</string>
+ <string name="s_search_outside_the_games_row">البحث خارج صف الألعاب</string>
+ <string name="s_open_notifications">فتح الإشعارات</string>
+ <string name="s_move_between_rows">التنقل بين الصفوف</string>
+ <string name="s_open_app_or_switch_input">فتح التطبيق أو تبديل المدخل</string>
+ <string name="s_open_tile_menu">فتح قائمة العنصر</string>
+ <string name="s_open_row_tools_from_first_app">فتح أدوات الصف من أول تطبيق</string>
+ <string name="s_move_app_in_reorder_mode">نقل التطبيق أثناء إعادة الترتيب</string>
+ <string name="s_keep_app_position">تثبيت موضع التطبيق</string>
+ <string name="s_cancel_reorder">إلغاء إعادة الترتيب</string>
+ <string name="s_play_resume_or_wake_from_cover">اللعب أو الاستئناف أو الإيقاظ من الغلاف</string>
+ <string name="s_open_game_details_from_cover">فتح تفاصيل اللعبة من الغلاف</string>
+ <string name="s_return_to_cover_from_details">العودة من التفاصيل إلى الغلاف</string>
+ <string name="s_open_row_tools_from_first_cover">فتح أدوات الصف من أول غلاف</string>
+ <string name="s_open_game_menu_from_cover">فتح قائمة اللعبة من الغلاف</string>
+ <string name="s_choose_game_action">اختيار إجراء للعبة</string>
+ <string name="s_switch_tabs_in_game_settings">تبديل علامات التبويب في إعدادات اللعبة</string>
+ <string name="s_move_player_in_roster">نقل اللاعب في القائمة</string>
+ <string name="s_switch_categories">تبديل الفئات</string>
+ <string name="s_choose_setting">اختيار إعداد</string>
+ <string name="s_choose_action_or_device">اختيار إجراء أو جهاز</string>
+ <string name="s_finish_controller_test">إنهاء اختبار وحدة التحكم</string>
+ <string name="s_open_expand_or_dismiss">فتح الإشعار أو توسيعه أو تجاهله</string>
+ <string name="s_switch_between_card_and_dismiss">التبديل بين البطاقة وزر التجاهل</string>
+ <string name="s_go_to_dismiss">الانتقال إلى زر التجاهل</string>
+ <string name="s_return_to_card">العودة إلى البطاقة</string>
+ <string name="s_close_notifications">إغلاق الإشعارات</string>
+ <string name="s_back_one_level">الرجوع مستوى واحدًا</string>
+ <string name="s_open_or_close_play_menu">فتح قائمة اللعب أو إغلاقها</string>
+ <string name="s_open_play_menu_on_remote">فتح قائمة اللعب بجهاز التحكم عن بُعد</string>
+ <string name="s_open_play_menu">فتح قائمة اللعب</string>
+ <string name="s_send_guide_to_game">إرسال ضغطة زر الدليل إلى اللعبة</string>
+ <string name="s_switch_play_menu_tabs">تبديل علامات تبويب قائمة اللعب</string>
+ <string name="s_choose_play_menu_action">اختيار إجراء من قائمة اللعب</string>
+ <string name="s_step_through_choices">التنقل بين الخيارات</string>
+ <string name="s_close_choice_or_play_menu">إغلاق قائمة الاختيار أو اللعب</string>
+ <string name="s_toggle_stream_stats_on_remote">تبديل إحصاءات البث بجهاز التحكم عن بُعد</string>
+ <string name="s_testing">جارٍ الاختبار</string>
+ <string name="s_left_right">يسار / يمين</string>
+ <string name="s_up_down">أعلى / أسفل</string>
+ <string name="s_red_button">الزر الأحمر</string>
+ <string name="s_cross">علامة الضرب</string>
+ <string name="s_circle">دائرة</string>
+ <string name="s_square">مربع</string>
+ <string name="s_triangle">مثلث</string>
+ <string name="s_plus">زائد</string>
+ <string name="s_minus">ناقص</string>
+ <string name="s_view">عرض</string>
+ <string name="s_hold">اضغط مطولاً</string>
+ <string name="s_ok">موافق</string>
+ <string name="s_guide">الدليل</string>
+ <string name="s_select">اختيار</string>
+ <string name="s_confirm">تأكيد</string>
+ <string name="s_open_details_for_uninstalled_game">فتح تفاصيل لعبة غير مثبتة</string>
+ <string name="s_start">بدء</string>
+ <string name="s_move_player">نقل اللاعب</string>
+ <string name="s_open_settings">فتح الإعدادات</string>
+ <string name="s_open_game_details">فتح تفاصيل اللعبة</string>
+ <string name="s_open_game_menu">فتح قائمة اللعبة</string>
+ <string name="s_play_or_open_game">تشغيل اللعبة أو فتحها</string>
+ <string name="s_reorder_app">إعادة ترتيب التطبيق</string>
+ <string name="s_search_outside_games">البحث خارج صف الألعاب</string>
+ <string name="s_switch_settings_tabs">تبديل علامات تبويب الإعدادات</string>
+ <string name="s_toggle_notifications">فتح الإشعارات أو إغلاقها</string>
+ <string name="s_toggle_shortcuts">فتح الاختصارات أو إغلاقها</string>
+ <string name="s_toggle_play_menu">فتح قائمة اللعب أو إغلاقها</string>
+ <string name="s_toggle_stream_stats">إظهار إحصاءات البث أو إخفاؤها</string>
+ <string name="s_update_and_play">حدّث والعب</string>
+ <string name="s_updating_d_percent" formatted="false">جارٍ التحديث %d%%</string>
+ <string name="s_s_in_the_group" formatted="false">%s في المجموعة</string>
+ <string name="s_s_devices" formatted="false">الأجهزة: %s</string>
+ <string name="s_s_group" formatted="false">مجموعة %s</string>
+ <string name="s_details">التفاصيل</string>
+ <string name="s_group_name">اسم المجموعة</string>
+ <string name="s_continue">متابعة</string>
+ <string name="s_name_the_group">تسمية المجموعة</string>
+ <string name="s_looking_nearby">البحث في الجوار</string>
+ <string name="s_kind">النوع</string>
+ <string name="s_leave_group">مغادرة المجموعة</string>
+ <string name="s_leave_the_s_group" formatted="false">مغادرة مجموعة %s؟</string>
+ <string name="s_no_devices_nearby">لا أجهزة قريبة</string>
+ <string name="s_not_in_a_group">ليس في مجموعة</string>
+ <string name="s_press_again_to_leave">اضغط مرة أخرى للمغادرة</string>
+ <string name="s_remove_s_from_the_s_group" formatted="false">إزالة %s من مجموعة %s؟</string>
+ <string name="s_remove_from_group">إزالة من المجموعة</string>
+ <string name="s_removed_from_the_group">أُزيل من المجموعة</string>
+ <string name="s_rename_group">إعادة تسمية المجموعة</string>
+ <string name="s_rename_this_device">إعادة تسمية هذا الجهاز</string>
+ <string name="s_this_device_is_no_longer_in_the_group">لم يعد هذا الجهاز في المجموعة</string>
+ <string name="s_s_wants_to_join_the_s_group" formatted="false">%s يريد الانضمام إلى مجموعة %s</string>
+ <string name="s_s_wants_to_pair" formatted="false">%s يريد الاقتران</string>
+ <string name="s_1_device">جهاز واحد</string>
+ <string name="s_from_s_2" formatted="false">من %s</string>
+ <string name="s_join_the_s_group" formatted="false">الانضمام إلى مجموعة %s؟</string>
+ <string name="s_pick_s_on_s" formatted="false">اختر %s على %s</string>
+ <string name="s_no_hosts_in_the_group">لا مضيفات في المجموعة</string>
+ <string name="s_do_this_on_s" formatted="false">افعل ذلك على %s</string>
+ <string name="s_continue_on_s" formatted="false">تابِع على %s</string>
+ <string name="s_open_on_s" formatted="false">افتحه على %s</string>
+ <string name="s_this_answer_is_not_available">هذه الإجابة غير متاحة</string>
+ <string name="s_hold_back">اضغط مطولاً على رجوع</string>
+ <string name="s_for_you">لك</string>
+ <string name="s_last_played">آخر لعب</string>
+ <string name="s_rating">التقييم</string>
+</resources>

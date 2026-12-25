@@ -1,0 +1,973 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ The catalogue of the screens' English text (app.mygs.ui.Catalogue): each string is the text the code holds, word for word.
+ %s is a changing part, %d a number, %% a percent sign. A new string goes here, in each translation under the same
+ name, and in catalogue.xml; the name itself is only a label.
+-->
+<resources>
+ <!-- words used inside other texts -->
+ <string name="s_tv">TV</string>
+ <string name="s_phone">phone</string>
+ <string name="s_phone_2">Phone</string>
+ <string name="s_tablet">Tablet</string>
+ <string name="s_device">Device</string>
+ <string name="s_the_host">The host</string>
+ <string name="s_another_device">another device</string>
+ <string name="s_a_game">a game</string>
+ <string name="s">←</string>
+ <!-- common actions and states -->
+ <string name="s_on">On</string>
+ <string name="s_off">Off</string>
+ <string name="s_auto">Auto</string>
+ <string name="s_automatic">Automatic</string>
+ <string name="s_default">Default</string>
+ <string name="s_save">Save</string>
+ <string name="s_cancel">Cancel</string>
+ <string name="s_done">Done</string>
+ <string name="s_clear">Clear</string>
+ <string name="s_remove">Remove</string>
+ <string name="s_delete">Delete</string>
+ <string name="s_rename">Rename</string>
+ <string name="s_duplicate">Duplicate</string>
+ <string name="s_edit">Edit</string>
+ <string name="s_edit_a_copy">Edit a copy</string>
+ <string name="s_add">Add</string>
+ <string name="s_new">New</string>
+ <string name="s_open">Open</string>
+ <string name="s_back">Back</string>
+ <string name="s_more">More</string>
+ <string name="s_retry">Retry</string>
+ <string name="s_try">Try</string>
+ <string name="s_pause">Pause</string>
+ <string name="s_resume">Resume</string>
+ <string name="s_play">Play</string>
+ <string name="s_play_here">Play here</string>
+ <string name="s_leave">Leave</string>
+ <string name="s_stay">Stay</string>
+ <string name="s_undo">Undo</string>
+ <string name="s_reset">Reset</string>
+ <string name="s_test">Test</string>
+ <string name="s_show">Show</string>
+ <string name="s_hide">Hide</string>
+ <string name="s_reject">Reject</string>
+ <string name="s_join">Join</string>
+ <string name="s_pair">Pair</string>
+ <string name="s_wake">Wake</string>
+ <string name="s_search">Search</string>
+ <string name="s_filter">Filter</string>
+ <string name="s_sort">Sort</string>
+ <string name="s_sort_by">Sort by</string>
+ <string name="s_filter_sort">Filter &amp; sort</string>
+ <string name="s_clear_search">Clear search</string>
+ <string name="s_not_now">Not now</string>
+ <string name="s_stop">Stop</string>
+ <string name="s_yes">Yes</string>
+ <string name="s_no">No</string>
+ <string name="s_nothing_changes">Nothing changes.</string>
+ <string name="s_now">Now</string>
+ <string name="s_none">None</string>
+ <string name="s_unknown">Unknown</string>
+ <string name="s_not_set">Not set</string>
+ <string name="s_online">Online</string>
+ <string name="s_offline">Offline</string>
+ <string name="s_checking">Checking</string>
+ <string name="s_removed">Removed</string>
+ <string name="s_removing">Removing</string>
+ <string name="s_connected">Connected</string>
+ <string name="s_connecting">Connecting</string>
+ <string name="s_reconnecting">Reconnecting</string>
+ <string name="s_applying">Applying</string>
+ <string name="s_preparing">Preparing</string>
+ <string name="s_starting">Starting</string>
+ <string name="s_signing_in">Signing in</string>
+ <string name="s_starting_steam">Starting Steam</string>
+ <string name="s_installing_requirements">Installing requirements</string>
+ <string name="s_syncing_saves">Syncing saves</string>
+ <string name="s_starting_game">Starting game</string>
+ <string name="s_slow_to_answer">Slow to answer</string>
+ <string name="s_checking_again">Checking again</string>
+ <string name="s_starting_steam_again">Starting Steam again</string>
+ <string name="s_signing_in_again">Signing in again</string>
+ <string name="s_installing_requirements_again">Installing requirements again</string>
+ <string name="s_syncing_saves_again">Syncing saves again</string>
+ <string name="s_starting_game_again">Starting game again</string>
+ <string name="s_resuming">Resuming</string>
+ <string name="s_waiting">Waiting</string>
+ <string name="s_playing">Playing</string>
+ <string name="s_live">Live</string>
+ <string name="s_locked">Locked</string>
+ <string name="s_hidden_card">Hidden card</string>
+ <string name="s_value">Value</string>
+ <string name="s_minimum">Minimum</string>
+ <string name="s_maximum">Maximum</string>
+ <string name="s_name">Name</string>
+ <string name="s_password">Password</string>
+ <string name="s_address">Address</string>
+ <string name="s_version">Version</string>
+ <string name="s_version_s" formatted="false">Version %s</string>
+ <string name="s_status">Status</string>
+ <string name="s_source">Source</string>
+ <string name="s_host">Host</string>
+ <string name="s_hosts">Hosts</string>
+ <string name="s_game">Game</string>
+ <string name="s_store">Store</string>
+ <string name="s_edition">Edition</string>
+ <string name="s_released">Released</string>
+ <string name="s_genres">Genres</string>
+ <string name="s_size">Size</string>
+ <string name="s_installed">Installed</string>
+ <string name="s_installation">Installation</string>
+ <string name="s_installing">Installing</string>
+ <string name="s_library">Library</string>
+ <string name="s_devices">Devices</string>
+ <string name="s_controllers">Controllers</string>
+ <string name="s_settings">Settings</string>
+ <string name="s_downloads">Downloads</string>
+ <string name="s_actions">Actions</string>
+ <string name="s_variants">Variants</string>
+ <string name="s_about">About</string>
+ <string name="s_advanced">Advanced</string>
+ <string name="s_maintenance">Maintenance</string>
+ <string name="s_display">Display</string>
+ <string name="s_mods">Mods</string>
+ <string name="s_stream">Stream</string>
+ <string name="s_stats">Stats</string>
+ <string name="s_picture">Picture</string>
+ <string name="s_streaming">Streaming</string>
+ <string name="s_input">Input</string>
+ <string name="s_add_ons">Add-ons</string>
+ <string name="s_app">App</string>
+ <string name="s_menu">Menu</string>
+ <string name="s_controls">Controls</string>
+ <string name="s_text">Text</string>
+ <string name="s_keyboard">Keyboard</string>
+ <string name="s_mouse">Mouse</string>
+ <string name="s_battery">Battery</string>
+ <string name="s_screen">Screen</string>
+ <string name="s_decoder">Decoder</string>
+ <string name="s_updates">Updates</string>
+ <string name="s_update">Update</string>
+ <!-- tabs of a game or extension page -->
+ <string name="s_not_while_the_game_is_running">Not while the game is running</string>
+ <!-- language row -->
+ <string name="s_language">Language</string>
+ <string name="s_the_language_of_this_app_s_screens_system_default_follows">The language of this app\'s screens. System default follows this device.</string>
+ <string name="s_system_default">System default</string>
+ <!-- about -->
+ <string name="s_one_library">One library</string>
+ <string name="s_stores_emulators_and_your_own_installs_side_by_side">Stores, emulators and your own installs, side by side.</string>
+ <string name="s_play_anywhere">Play anywhere</string>
+ <string name="s_on_the_host_itself_or_streamed_to_a_tv_laptop_or_phone">On the host itself, or streamed to a TV, laptop or phone.</string>
+ <string name="s_no_hassle">No hassle</string>
+ <string name="s_choose_a_game_and_play_mygs_prepares_everything_else">Choose a game and play. MyGS prepares everything else.</string>
+ <string name="s_one_set_of_settings">One set of settings</string>
+ <string name="s_picture_streaming_and_emulator_options_all_in_the_same_pla">Picture, streaming and emulator options, all in the same place.</string>
+ <string name="s_android_s" formatted="false">Android %s</string>
+ <string name="s_up_to_s_frames_a_second" formatted="false">Up to %s frames a second</string>
+ <string name="s_d_paired" formatted="false">%d paired</string>
+ <string name="s_d_online" formatted="false">%d online</string>
+ <string name="s_added_by_you">Added by you</string>
+ <string name="s_all_your_games_in_one_place_play_them_anywhere">All your games in one place. Play them anywhere.</string>
+ <string name="s_your_games_come_from">Your games come from</string>
+ <string name="s_built_with">Built with</string>
+ <string name="s_open_source_under_the_mit_license_made_by_mygs_contributors">Open source under the MIT license. Made by MyGS contributors.</string>
+ <string name="s_mygs_is_a_game_station_it_brings_every_game_you_own_into_on">MyGS is a game station. It brings every game you own into one library and lets you play any of them from any of your devices, without the usual hassle of launchers, stream setup and scattered settings.</string>
+ <string name="s_your_games_run_on_your_hosts_pick_up_a_controller_at_the_t">Your games run on your hosts. Pick up a controller at the TV, open a laptop or reach for your phone, choose a game and play. MyGS starts it, streams it and keeps your progress safe.</string>
+ <!-- covers and library -->
+ <string name="s_d_hosts" formatted="false">%d hosts</string>
+ <string name="s_all_hosts">All hosts</string>
+ <string name="s_no_host_paired">No host paired</string>
+ <string name="s_looking_for_games">Looking for games</string>
+ <string name="s_no_games_yet">No games yet</string>
+ <string name="s_no_games_on_your_hosts">No games on your hosts</string>
+ <string name="s_favorites">Favorites</string>
+ <string name="s_all_sources">All sources</string>
+ <string name="s_demos_and_test_versions">Demos and test versions</string>
+ <string name="s_show_hidden_games">Show hidden games</string>
+ <string name="s_1_game">1 game</string>
+ <string name="s_d_games" formatted="false">%d games</string>
+ <string name="s_no_games_named_s" formatted="false">No games named \"%s\"</string>
+ <string name="s_ready_to_play">Ready to play</string>
+ <string name="s_title_a_z">Title A–Z</string>
+ <string name="s_title_z_a">Title Z–A</string>
+ <string name="s_recently_played">Recently played</string>
+ <string name="s_no_games_to_show">No games to show</string>
+ <string name="s_no_hidden_games">No hidden games</string>
+ <string name="s_no_favorites_yet">No favorites yet</string>
+ <string name="s_no_matching_games">No matching games</string>
+ <string name="s_demo">Demo</string>
+ <string name="s_update_required">Update required</string>
+ <string name="s_failed">Failed</string>
+ <string name="s_needs_you">Needs you</string>
+ <string name="s_retrying">Retrying</string>
+ <string name="s_paused">Paused</string>
+ <string name="s_queued">Queued</string>
+ <string name="s_downloading">Downloading</string>
+ <string name="s_running">Running</string>
+ <string name="s_completed">Completed</string>
+ <string name="s_cancelled">Cancelled</string>
+ <string name="s_local_game">Local game</string>
+ <string name="s_emulator">Emulator</string>
+ <string name="s_playing_on_s" formatted="false">Playing on %s</string>
+ <string name="s_installed_on_s" formatted="false">Installed on %s</string>
+ <string name="s_not_installed">Not installed</string>
+ <string name="s_setup_needed">Setup needed</string>
+ <string name="s_installing_on_s" formatted="false">Installing on %s</string>
+ <string name="s_s_could_not_start_the_install" formatted="false">%s could not start the install</string>
+ <string name="s_playing_s" formatted="false">Playing %s</string>
+ <string name="s_d_games_ready" formatted="false">%d games ready</string>
+ <string name="s_s_did_not_wake_up" formatted="false">%s did not wake up</string>
+ <!-- game page -->
+ <string name="s_this_game_is_no_longer_on_your_hosts">This game is no longer on your hosts</string>
+ <string name="s_close_s" formatted="false">Close %s?</string>
+ <string name="s_close_game">Close game</string>
+ <string name="s_s_s_stream_ends_unsaved_progress_may_be_lost" formatted="false">%s\'s stream ends. Unsaved progress may be lost.</string>
+ <string name="s_closing_s" formatted="false">Closing %s</string>
+ <string name="s_s_closed" formatted="false">%s closed</string>
+ <string name="s_the_game_keeps_running">The game keeps running.</string>
+ <string name="s_install_on_s" formatted="false">Install on %s</string>
+ <string name="s_install">Install</string>
+ <string name="s_install_on_s_2" formatted="false">Install on %s?</string>
+ <string name="s_download">Download</string>
+ <string name="s_download_on_s" formatted="false">Download on %s?</string>
+ <string name="s_it_will_be_installed_on_s" formatted="false">It will be installed on %s.</string>
+ <string name="s_now_playing">Now playing</string>
+ <string name="s_s_is_offline" formatted="false">%s is offline</string>
+ <string name="s_remove_favorite">Remove favorite</string>
+ <string name="s_add_favorite">Add favorite</string>
+ <string name="s_s_could_not_save_it" formatted="false">%s could not save it</string>
+ <string name="s_game_copy">Game copy</string>
+ <string name="s_identifiers">Identifiers</string>
+ <string name="s_game_id">Game id</string>
+ <string name="s_store_id">Store id</string>
+ <string name="s_change_on_the_host">Change on the host</string>
+ <string name="s_this_game">This game</string>
+ <string name="s_use_defaults">Use defaults</string>
+ <string name="s_changed_for_this_game">Changed for this game</string>
+ <string name="s_keyboard_and_mouse_are_not_available_on_this_host">Keyboard and mouse are not available on this host</string>
+ <string name="s_reconnects_the_controller">Reconnects the controller</string>
+ <!-- take over and player -->
+ <string name="s_s_is_still_running" formatted="false">%s is still running</string>
+ <string name="s_close_it_to_start_s" formatted="false">Close it to start %s</string>
+ <string name="s_moves_from_s_to_this_tv" formatted="false">Moves from %s to this TV</string>
+ <string name="s_moves_from_s_to_this_phone" formatted="false">Moves from %s to this phone</string>
+ <string name="s_s_closes_unsaved_progress_may_be_lost" formatted="false">%s closes. Unsaved progress may be lost.</string>
+ <string name="s_keeps_playing_where_you_are_s_s_stream_stops" formatted="false">Keeps playing where you are. %s\'s stream stops.</string>
+ <string name="s_s_is_playing_on_s" formatted="false">%s is playing on %s</string>
+ <string name="s_s_is_testing_a_connection_try_again_soon" formatted="false">%s is testing a connection. Try again soon.</string>
+ <string name="s_s_is_still_running_close_it_and_start_s" formatted="false">%s is still running. Close it and start %s?</string>
+ <string name="s_s_is_playing_on_s_play_it_here" formatted="false">%s is playing on %s. Play it here?</string>
+ <string name="s_close_and_start">Close and start</string>
+ <string name="s_the_connection_to_s_was_lost" formatted="false">The connection to %s was lost</string>
+ <string name="s_could_not_reach_s_try_again" formatted="false">Could not reach %s. Try again.</string>
+ <string name="s_continued_on_s" formatted="false">Continued on %s</string>
+ <string name="s_the_game_could_not_start">The game could not start</string>
+ <string name="s_game_window_never_shown">The game window did not open.</string>
+ <string name="s_game_first_frame_missing">The game window opened but showed no picture.</string>
+ <string name="s_game_did_not_start">The game did not start.</string>
+ <string name="s_launch_update_required">Update this game on the host first.</string>
+ <string name="s_launch_update_still_running">Still updating. Play again when it finishes.</string>
+ <string name="s_launch_signin_required">Sign in to this game\'s store on the host first.</string>
+ <string name="s_launch_store_unreachable">The store could not be reached. Try again soon.</string>
+ <string name="s_launch_keyring_locked">Unlock the keyring on the host first.</string>
+ <string name="s_launch_environment_required">This game\'s setup needs attention on the host.</string>
+ <string name="s_launch_runtime_required">A runtime this game needs is not set up on the host.</string>
+ <string name="s_launch_close_required">Close the store\'s own app on the host first.</string>
+ <string name="s_launch_game_requirement">This game cannot start this way.</string>
+ <string name="s_launch_backup_space">There is no room on the host for the save backup.</string>
+ <string name="s_launch_busy">The host is busy with this game. Try again soon.</string>
+ <string name="s_install_add_on">Install add-on</string>
+ <string name="s_use_the_games_own_copy">Use the game\'s own copy</string>
+ <string name="s_cloud_and_the_host_have_different_progress_resolve_it_on">Cloud and the host have different progress. Resolve it on the host.</string>
+ <string name="s_mygs_cannot_check_cloud_with_this_steam_client_version">MyGS cannot check Cloud with this Steam client version. Start the game on the host.</string>
+ <string name="s_cloud_sync_is_unavailable_try_again_or_start_the_game">Cloud sync is unavailable. Try again, or start the game on the host.</string>
+ <string name="s_the_host_has_progress_from_another_account">The host has progress from another account</string>
+ <string name="s_cloud_and_the_host_have_different_progress">Cloud and the host have different progress</string>
+ <string name="s_mygs_cannot_check_cloud_with_this_steam_client_version_short">MyGS cannot check Cloud with this Steam client version</string>
+ <string name="s_cloud_sync_is_unavailable">Cloud sync is unavailable</string>
+ <string name="s_mygs_could_not_start_the_game">MyGS could not start the game</string>
+ <string name="s_cloud_s" formatted="false">Cloud: %s</string>
+ <string name="s_from_s" formatted="false">from %s</string>
+ <string name="s_steam_account_s" formatted="false">Steam account …%s</string>
+ <string name="s_use_cloud">Use Cloud</string>
+ <string name="s_use_s" formatted="false">Use %s</string>
+ <string name="s_use_this_host">Use this host</string>
+ <string name="s_play_without_cloud">Play without Cloud</string>
+ <string name="s_play_through_steam">Play through Steam</string>
+ <string name="s_play_with_mygs">Play with MyGS</string>
+ <string name="s_the_other_side_is_backed_up_first">The other side is backed up first</string>
+ <string name="s_the_backup_failed_so_nothing_was_changed">The backup failed, so nothing was changed.</string>
+ <string name="s_waiting_for_the_picture">Waiting for the picture</string>
+ <string name="s_the_host_could_not_stream_the_game">The host could not stream the game</string>
+ <string name="s_the_host_is_no_longer_paired">The host is no longer paired</string>
+ <string name="s_the_game_is_no_longer_running">The game is no longer running</string>
+ <string name="s_the_game_could_not_be_closed">The game could not be closed</string>
+ <string name="s_the_players_could_not_be_moved">The players could not be moved</string>
+ <string name="s_s_did_not_answer" formatted="false">%s did not answer</string>
+ <string name="s_controller_not_accepted_by_the_host">Controller not accepted by the host</string>
+ <string name="s_poor_connection">Poor connection</string>
+ <string name="s_weak_connection">Weak connection</string>
+ <string name="s_close_the_game">Close the game?</string>
+ <string name="s_leave_the_game">Leave the game?</string>
+ <string name="s_leave_mygs">Leave MyGS?</string>
+ <string name="s_no_figures_from_the_host_yet">No figures from the host yet</string>
+ <string name="s_paste_as_typing">Paste as typing</string>
+ <string name="s_aim_with_stick">Aim with stick</string>
+ <string name="s_edit_layout">Edit layout</string>
+ <string name="s_guide_button">Guide button</string>
+ <string name="s_gyro_sensitivity">Gyro sensitivity</string>
+ <string name="s_stream_stopped_turn_on_notifications_to_keep_it">Stream stopped. Turn on notifications to keep it.</string>
+ <string name="s_mygs_could_not_keep_the_stream_while_away">MyGS could not keep the stream while away</string>
+ <string name="s_notifications_are_off_so_leaving_mygs_left_the_game">Notifications are off, so leaving MyGS left the game</string>
+ <string name="s_mygs_could_not_keep_the_controller_while_away">MyGS could not keep the controller while away</string>
+ <string name="s_playing_s_as_a_controller_on_s" formatted="false">Playing %s as a controller on %s</string>
+ <string name="s_s_is_running" formatted="false">%s is running</string>
+ <string name="s_return_to_the_controller_or_leave_the_game">Return to the controller or leave the game.</string>
+ <string name="s_running_on_s" formatted="false">Running on %s</string>
+ <string name="s_return">Return</string>
+ <string name="s_running_game">Running game</string>
+ <string name="s_return_to_a_game_running_on_a_host_or_close_it">Return to a game running on a host, or close it</string>
+ <!-- join as a controller -->
+ <string name="s_no_game_is_running">No game is running</string>
+ <string name="s_no_controller_can_join">No controller can join</string>
+ <string name="s_hold_guide_to_leave">Hold Guide to leave</string>
+ <string name="s_joining_s" formatted="false">Joining %s</string>
+ <string name="s_playing_with_s" formatted="false">Playing with %s</string>
+ <string name="s_the_game_cannot_use_this_controller">The game cannot use this controller</string>
+ <string name="s_four_players_already_play">Four players already play</string>
+ <string name="s_the_host_did_not_accept_the_controller">The host did not accept the controller</string>
+ <string name="s_hosting_is_off_on_the_host">Hosting is off on the host</string>
+ <string name="s_this_phone_already_plays_in_this_game">This phone already plays in this game</string>
+ <string name="s_this_phone_shows_the_game_play_from_the_stream">This phone shows the game; play from the stream</string>
+ <string name="s_the_host_no_longer_trusts_this_phone">The host no longer trusts this phone</string>
+ <string name="s_the_host_cannot_take_controllers_from_this_phone">The host cannot take controllers from this phone</string>
+ <string name="s_the_connection_to_the_host_was_lost">The connection to the host was lost</string>
+ <string name="s_the_host_refused_the_controller">The host refused the controller</string>
+ <!-- direct links -->
+ <string name="s_this_host_is_not_paired_with_this_device">This host is not paired with this device</string>
+ <string name="s_s_no_longer_trusts_this_device" formatted="false">%s no longer trusts this device</string>
+ <string name="s_this_game_is_not_on_s" formatted="false">This game is not on %s</string>
+ <!-- downloads -->
+ <string name="s_no_downloads">No downloads</string>
+ <string name="s_job">Job</string>
+ <string name="s_uninstalling">Uninstalling</string>
+ <string name="s_uninstall_s_from_s" formatted="false">Uninstall %s from %s?</string>
+ <string name="s_uninstall_s" formatted="false">Uninstall %s?</string>
+ <string name="s_keep_game">Keep game</string>
+ <string name="s_uninstall_setup_lost">Setup changes are lost. Mods and other files you added stay.</string>
+ <string name="s_latest_progress_not_uploaded">Latest progress is not uploaded</string>
+ <string name="s_upload_first">Upload first</string>
+ <string name="s_delete_saves">Delete saves</string>
+ <string name="s_remove_saves_too">Remove saves too?</string>
+ <string name="s_saves_kept_on_s" formatted="false">Saves kept on %s</string>
+ <string name="s_answer">Answer</string>
+ <string name="s_cancel_s" formatted="false">Cancel %s?</string>
+ <string name="s_0_bytes">0 bytes</string>
+ <string name="s_downloading_now">Downloading now</string>
+ <string name="s_finished">Finished</string>
+ <string name="s_no_active_downloads">No active downloads</string>
+ <string name="s_d_active" formatted="false">%d active</string>
+ <string name="s_open_home">Open Home</string>
+ <string name="s_open_library">Open Library</string>
+ <string name="s_updated">Updated</string>
+ <string name="s_verified">Verified</string>
+ <string name="s_repaired">Repaired</string>
+ <string name="s_just_now">Just now</string>
+ <string name="s_d_min_ago" formatted="false">%d min ago</string>
+ <string name="s_d_h_ago" formatted="false">%d h ago</string>
+ <string name="s_yesterday">Yesterday</string>
+ <string name="s_d_s_left" formatted="false">%d s left</string>
+ <string name="s_d_min_left" formatted="false">%d min left</string>
+ <string name="s_d_h_d_min_left" formatted="false">%d h %d min left</string>
+ <string name="s_d_h_left" formatted="false">%d h left</string>
+ <!-- devices and pairing -->
+ <string name="s_this_tv">This TV</string>
+ <string name="s_this_phone">This phone</string>
+ <string name="s_this_device">This device</string>
+ <string name="s_add_device">Add device</string>
+ <string name="s_find_devices">Find devices</string>
+ <string name="s_looking_for_devices">Looking for devices</string>
+ <string name="s_network">Network</string>
+ <string name="s_rename_device">Rename device</string>
+ <string name="s_join_the_s_network" formatted="false">Join the %s network</string>
+ <string name="s_joining_the_s_network" formatted="false">Joining the %s network</string>
+ <string name="s_leave_the_s_network" formatted="false">Leave the %s network</string>
+ <string name="s_s_wants_to_join_the_s_network" formatted="false">%s wants to join the %s network</string>
+ <string name="s_the_request_expired">The request expired.</string>
+ <string name="s_nearby">Nearby</string>
+ <string name="s_d_on" formatted="false">%d on</string>
+ <string name="s_remove_s" formatted="false">Remove %s</string>
+ <string name="s_remove_s_2" formatted="false">Remove %s?</string>
+ <string name="s_quiet_mode_while_streaming">Quiet mode while streaming</string>
+ <string name="s_browse_games">Browse games</string>
+ <string name="s_d_ready" formatted="false">%d ready</string>
+ <string name="s_check_now">Check now</string>
+ <string name="s_press_again_to_remove_s" formatted="false">Press again to remove %s</string>
+ <string name="s_could_not_reach_s" formatted="false">Could not reach %s</string>
+ <string name="s_could_not_reach_s_2" formatted="false">Could not reach %s.</string>
+ <string name="s_this_tv_is_removed_from_every_device">This TV is removed from every device</string>
+ <string name="s_join_s" formatted="false">Join %s</string>
+ <string name="s_joined_the_s_network" formatted="false">Joined the %s network</string>
+ <string name="s_pair_with_s" formatted="false">Pair with %s</string>
+ <string name="s_pairing">Pairing</string>
+ <string name="s_ask_to_join">Ask to join</string>
+ <string name="s_waiting_for_approval">Waiting for approval</string>
+ <string name="s_space">Space</string>
+ <string name="s_s_removed_s" formatted="false">%s removed %s</string>
+ <string name="s_no_controllers">No controllers</string>
+ <string name="s_1_controller">1 controller</string>
+ <string name="s_d_controllers" formatted="false">%d controllers</string>
+ <string name="s_the_host_is_busy_with_a_game_try_again_after_the_game">The host is busy with a game. Try again after the game.</string>
+ <string name="s_too_many_requests_try_again_in_a_few_minutes">Too many requests. Try again in a few minutes.</string>
+ <string name="s_the_host_is_offline">The host is offline.</string>
+ <string name="s_the_host_is_offline_2">The host is offline</string>
+ <!-- controllers and the test page -->
+ <string name="s_controller">Controller</string>
+ <string name="s_on_screen_controllers">On-screen controllers</string>
+ <string name="s_d_copies" formatted="false">%d copies</string>
+ <string name="s_layout_language_sounds">Language, motion, sounds</string>
+ <string name="s_quality_sound_network">Quality, sound, network</string>
+ <string name="s_on_screen_controller_vibration">On-screen controller, vibration</string>
+ <string name="s_the_performance_bar">The performance bar</string>
+ <string name="s_each_emulators_own_settings">Each emulator\'s own settings</string>
+ <string name="s_version_and_licenses">Version and licenses</string>
+ <string name="s_on_screen">On screen</string>
+ <string name="s_new_controller">New controller</string>
+ <string name="s_could_not_save">Could not save</string>
+ <string name="s_could_not_delete">Could not delete</string>
+ <string name="s_delete_s" formatted="false">Delete %s?</string>
+ <string name="s_controller_not_found">Controller not found</string>
+ <string name="s_s_is_playing_a_game" formatted="false">%s is playing a game</string>
+ <string name="s_this_controller_cannot_be_tested_now">This controller cannot be tested now</string>
+ <string name="s_waiting_for_input">Waiting for input</string>
+ <string name="s_sticks">Sticks</string>
+ <string name="s_triggers">Triggers</string>
+ <string name="s_touchpad_and_motion">Touchpad and motion</string>
+ <string name="s_motion">Motion</string>
+ <string name="s_tested">Tested</string>
+ <string name="s_not_tested">Not tested</string>
+ <string name="s_rumble">Rumble</string>
+ <string name="s_light">Light</string>
+ <string name="s_medium">Medium</string>
+ <string name="s_strong">Strong</string>
+ <string name="s_player_lights">Player lights</string>
+ <string name="s_adaptive_triggers">Adaptive triggers</string>
+ <string name="s_start_test">Start test</string>
+ <string name="s_hold_s_to_finish">Hold %s to finish</string>
+ <string name="s_possible_drift">Possible drift</string>
+ <string name="s_stops_short_of_100_percent" formatted="false">Stops short of 100%%</string>
+ <string name="s_centred">Centred</string>
+ <string name="s_full_travel">Full travel</string>
+ <string name="s_buttons_pressed">Buttons pressed</string>
+ <string name="s_left">Left</string>
+ <string name="s_right">Right</string>
+ <string name="s_up">Up</string>
+ <string name="s_down">Down</string>
+ <string name="s_middle">Middle</string>
+ <string name="s_resistance">Resistance</string>
+ <string name="s_trigger">Trigger</string>
+ <string name="s_vibrate">Vibrate</string>
+ <string name="s_nothing_pressed">Nothing pressed</string>
+ <string name="s_left_click">Left click</string>
+ <string name="s_right_click">Right click</string>
+ <string name="s_middle_click">Middle click</string>
+ <string name="s_bluetooth_controller_or_remote_connected">Bluetooth controller or remote connected</string>
+ <string name="s_charging">Charging</string>
+ <string name="s_charging_d_percent" formatted="false">Charging %d%%</string>
+ <string name="s_battery_d_percent" formatted="false">Battery %d%%</string>
+ <string name="s_motion_only">Motion only</string>
+ <string name="s_gyro_mouse">Gyro mouse</string>
+ <string name="s_1_control">1 control</string>
+ <string name="s_d_controls" formatted="false">%d controls</string>
+ <string name="s_keyboard_mouse">Keyboard &amp; mouse</string>
+ <string name="s_s_copy" formatted="false">%s copy</string>
+ <!-- layout editor -->
+ <string name="s_always">Always</string>
+ <string name="s_while_touching">While touching</string>
+ <string name="s_while_holding_a_control">While holding a control</string>
+ <string name="s_width">Width</string>
+ <string name="s_height">Height</string>
+ <string name="s_opacity">Opacity</string>
+ <string name="s_sends">Sends</string>
+ <string name="s_auto_fire">Auto-fire</string>
+ <string name="s_arrows">Arrows</string>
+ <string name="s_four_keys">Four keys</string>
+ <string name="s_vibration_tick">Vibration tick</string>
+ <string name="s_gyro">Gyro</string>
+ <string name="s_sensitivity">Sensitivity</string>
+ <string name="s_active">Active</string>
+ <string name="s_held_control">Held control</string>
+ <string name="s_button">Button</string>
+ <string name="s_stick">Stick</string>
+ <string name="s_d_pad">D-pad</string>
+ <string name="s_touchpad">Touchpad</string>
+ <string name="s_key">Key</string>
+ <string name="s_stick_to_keys">Stick to keys</string>
+ <string name="s_mouse_area">Mouse area</string>
+ <string name="s_click">Click</string>
+ <string name="s_scroll">Scroll</string>
+ <string name="s_accelerometer">Accelerometer</string>
+ <string name="s_vibration">Vibration</string>
+ <string name="s_left_stick">Left stick</string>
+ <string name="s_right_stick">Right stick</string>
+ <string name="s_left_trigger">Left trigger</string>
+ <string name="s_right_trigger">Right trigger</string>
+ <string name="s_import">Import</string>
+ <string name="s_export">Export</string>
+ <string name="s_not_a_layout_file">Not a layout file</string>
+ <string name="s_save_changes">Save changes?</string>
+ <string name="s_keep_editing">Keep editing</string>
+ <string name="s_discard">Discard</string>
+ <string name="s_keys">Keys</string>
+ <!-- page controls -->
+ <string name="s_presets">presets</string>
+ <string name="s_choose_s" formatted="false">Choose %s</string>
+ <string name="s_choose_s_to_s" formatted="false">Choose %s to %s</string>
+ <string name="s_maximum_must_be_at_least_the_minimum">Maximum must be at least the minimum</string>
+ <string name="s_enter_a_whole_number_from_s_to_s" formatted="false">Enter a whole number from %s to %s</string>
+ <string name="s_enter_a_whole_number_of_at_least_s" formatted="false">Enter a whole number of at least %s</string>
+ <string name="s_enter_a_whole_number_no_greater_than_s" formatted="false">Enter a whole number no greater than %s</string>
+ <string name="s_enter_a_whole_number">Enter a whole number</string>
+ <string name="s_use_at_most_s_characters" formatted="false">Use at most %s characters</string>
+ <string name="s_use_control_input_on_one_line">Use Control=Input on one line</string>
+ <string name="s_use_rrggbb">Use #rrggbb</string>
+ <string name="s_next_start">Next start</string>
+ <string name="s_this_s_this_game" formatted="false">This %s, this game</string>
+ <string name="s_this_s" formatted="false">This %s</string>
+ <string name="s_all_devices">All devices</string>
+ <string name="s_applies_on_reconnect">Applies on reconnect</string>
+ <string name="s_applies_on_restart">Applies on restart</string>
+ <string name="s_settings_changed_try_again">Settings changed. Try again.</string>
+ <string name="s_this_change_is_unavailable">This change is unavailable</string>
+ <string name="s_this_is_no_longer_available">This is no longer available</string>
+ <string name="s_the_add_on_is_off">The add-on is off</string>
+ <string name="s_the_add_on_is_not_available">The add-on is not available</string>
+ <string name="s_the_action_did_not_finish">The action did not finish</string>
+ <string name="s_already_in_progress">Already in progress</string>
+ <string name="s_the_host_is_busy">The host is busy</string>
+ <string name="s_the_host_did_not_answer">The host did not answer</string>
+ <string name="s_not_saved">Not saved</string>
+ <string name="s_ready">Ready</string>
+ <string name="s_not_working">Not working</string>
+ <string name="s_read_only">Read only</string>
+ <string name="s_reading_the_settings">Reading the settings</string>
+ <string name="s_settings_not_available_now">Settings not available now</string>
+ <string name="s_no_settings_available">No settings available</string>
+ <string name="s_no_host_online">No host online</string>
+ <string name="s_no_add_ons_installed">No add-ons installed</string>
+ <string name="s_your_add_ons">Your add-ons</string>
+ <string name="s_this_s_s_own_settings_for_s_the_host_keeps_them_for_each_d" formatted="false">This %s\'s own settings for %s. The host keeps them for each device.</string>
+ <!-- connection test -->
+ <string name="s_testing_connection">Testing connection</string>
+ <string name="s_test_connection">Test connection</string>
+ <string name="s_end_your_stream_before_testing_the_connection">End your stream before testing the connection.</string>
+ <string name="s_this_host_is_already_testing_a_connection">This host is already testing a connection.</string>
+ <string name="s_could_not_test_the_connection">Could not test the connection.</string>
+ <string name="s_highest_clean_rate_s_mbps" formatted="false">Highest clean rate %s Mbps</string>
+ <string name="s_no_clean_rate">No clean rate</string>
+ <string name="s_jitter_s_ms" formatted="false">Jitter %s ms</string>
+ <string name="s_automatic_bitrate">Automatic bitrate</string>
+ <string name="s_settings_saved">Settings saved</string>
+ <string name="s_use_these_settings">Use these settings</string>
+ <string name="s_100_mbps_ethernet_can_limit_4k">100 Mbps Ethernet can limit 4K.</string>
+ <string name="s_link_speed_s_mbps" formatted="false">Link speed %s Mbps</string>
+ <string name="s_band_s" formatted="false">Band %s</string>
+ <string name="s_weak_wi_fi_signal_s_dbm_move_the_router_or_mesh_closer_or" formatted="false">Weak Wi-Fi signal (%s dBm). Move the router or mesh closer, or use Ethernet.</string>
+ <string name="s_drops_on_2_4_ghz_wi_fi_with_a_bluetooth_controller_or_remo">Drops on 2.4 GHz Wi-Fi with a Bluetooth controller or remote connected. Use 5 GHz Wi-Fi or Ethernet.</string>
+ <string name="s_drops_on_2_4_ghz_wi_fi_use_5_ghz_wi_fi_or_ethernet">Drops on 2.4 GHz Wi-Fi. Use 5 GHz Wi-Fi or Ethernet.</string>
+ <string name="s_screen_has_no_hdr">Screen has no HDR</string>
+ <string name="s_no_hdr_decoder">No HDR decoder</string>
+ <string name="s_no_hdr">No HDR</string>
+ <!-- settings home -->
+ <string name="s_look_feel_and_interface_sounds">Look, feel and interface sounds</string>
+ <string name="s_motion_and_interface_sounds_on_this_tv">Motion and interface sounds on this TV.</string>
+ <string name="s_resolution_frame_rate_and_hdr">Resolution, frame rate and HDR</string>
+ <string name="s_what_this_tv_asks_a_host_to_send">What this TV asks a host to send.</string>
+ <string name="s_capture_encoding_audio_and_delivery">Video, audio and delivery</string>
+ <string name="s_how_a_game_reaches_this_tv">How a game reaches this TV.</string>
+ <string name="s_each_host_s_add_ons_and_their_settings">Each host\'s add-ons and their settings</string>
+ <string name="s_choose_an_add_on_to_adjust_this_tv_s_settings">Choose an add-on to adjust this TV\'s settings.</string>
+ <string name="s_version_and_information">Version and information</string>
+ <string name="s_look_and_navigation_sounds_on_this_phone">Look and navigation sounds on this phone.</string>
+ <string name="s_what_this_phone_asks_a_host_to_send_and_how_it_fits_the_sc">What this phone asks a host to send, and how it fits the screen.</string>
+ <string name="s_how_a_game_reaches_this_phone">How a game reaches this phone.</string>
+ <string name="s_the_on_screen_controller_vibration_buttons_and_sticks">The on-screen controller, vibration, buttons and sticks.</string>
+ <string name="s_the_performance_bar_over_a_game">The performance bar over a game.</string>
+ <string name="s_choose_an_add_on_to_adjust_this_phone_s_own_settings">Choose an add-on to adjust this phone\'s own settings.</string>
+ <!-- added after the coverage check -->
+ <string name="s_keep_downloading">Keep downloading</string>
+ <string name="s_keep_going">Keep going</string>
+ <string name="s_cancel_download">Cancel download</string>
+ <string name="s_cancel_update">Cancel update</string>
+ <string name="s_cancel_verification">Cancel verification</string>
+ <string name="s_cancel_repair">Cancel repair</string>
+ <string name="s_cancel_import">Cancel import</string>
+ <string name="s_cancel_move">Cancel move</string>
+ <string name="s_cancel_upload">Cancel upload</string>
+ <string name="s_cancel_uninstall">Cancel uninstall</string>
+ <string name="s_cancel_install">Cancel install</string>
+ <string name="s_layout">Layout</string>
+ <string name="s_this_phone_is_removed_from_every_device">This phone is removed from every device.</string>
+ <string name="s_remove_from_this_phone">Remove from this phone</string>
+ <string name="s_remove_from_this_tv">Remove from this TV</string>
+ <string name="s_error">Error</string>
+ <string name="s_drift">Drift</string>
+ <string name="s_peak_s" formatted="false">Peak %s</string>
+ <string name="s_release_s" formatted="false">Release %s</string>
+ <string name="s_key_s" formatted="false">Key %s</string>
+ <string name="s_button_s" formatted="false">Button %s</string>
+ <string name="s_mouse_mode_hold_start_to_leave">Mouse mode (hold Start to leave)</string>
+ <!-- settings rows (core/settings/Pages.kt) -->
+ <string name="s_takes_effect">Takes effect</string>
+ <string name="s_next_launch">Next launch</string>
+ <string name="s_next_play_or_resume">Next play or resume</string>
+ <string name="s_next_game_start">Next game start</string>
+ <string name="s_applies_now">Applies now</string>
+ <string name="s_range">Range</string>
+ <string name="s_look_feel">Look &amp; feel</string>
+ <string name="s_reduce_motion">Reduce motion</string>
+ <string name="s_reduce_page_movement_and_focus_animations">Reduce page movement and focus animations.</string>
+ <string name="s_copy_device_report">Copy device report</string>
+ <string name="s_copies_what_this_device_decodes_codec_largest_size_and_rat">Copies what this device decodes (codec, largest size and rate, hardware or software) to the clipboard, to send with a bug report.</string>
+ <string name="s_interface_sounds">Interface sounds</string>
+ <string name="s_navigation_sounds">Navigation sounds</string>
+ <string name="s_play_feedback_for_navigation_confirmation_back_and_switche">Play feedback for navigation, confirmation, Back and switches.</string>
+ <string name="s_sound_volume">Sound volume</string>
+ <string name="s_interface_feedback_volume_this_does_not_change_the_game_s">Interface feedback volume. This does not change the game\'s sound.</string>
+ <string name="s_0_to_100_percent" formatted="false">0 to 100%%</string>
+ <string name="s_while_playing">While playing</string>
+ <string name="s_performance_bar">Performance bar</string>
+ <string name="s_show_the_stream_s_figures_over_the_game_while_it_plays">Show the stream\'s figures over the game while it plays.</string>
+ <string name="s_bar_position">Bar position</string>
+ <string name="s_where_the_performance_bar_sits_over_the_game">Where the performance bar sits over the game.</string>
+ <string name="s_top_centre">Top centre</string>
+ <string name="s_top_left">Top left</string>
+ <string name="s_top_right">Top right</string>
+ <string name="s_bottom_centre">Bottom centre</string>
+ <string name="s_bottom_left">Bottom left</string>
+ <string name="s_bottom_right">Bottom right</string>
+ <string name="s_capture_mouse">Capture mouse</string>
+ <string name="s_lock_an_attached_mouse_to_the_game_for_raw_unlimited_motio">Lock an attached mouse to the game for raw, unlimited motion. Off keeps the pointer free.</string>
+ <string name="s_resolution">Resolution</string>
+ <string name="s_the_largest_picture_this_s_asks_a_host_for_the_game_and_th" formatted="false">The largest picture this %s asks a host for. The game and the host may send less.</string>
+ <string name="s_this_s_s_screen" formatted="false">This %s\'s screen</string>
+ <string name="s_frame_rate">Frame rate</string>
+ <string name="s_the_most_frames_a_second_this_s_asks_for_display_refresh_f" formatted="false">The most frames a second this %s asks for. Display refresh follows the screen. The game and the host still need to reach it.</string>
+ <string name="s_display_refresh">Display refresh</string>
+ <string name="s_up_to_s" formatted="false">Up to %s</string>
+ <string name="s_use_hdr_when_the_game_the_host_and_this_s_support_it" formatted="false">Use HDR when the game, the host and this %s support it.</string>
+ <string name="s_video">Video</string>
+ <string name="s_video_codec">Video codec</string>
+ <string name="s_automatic_chooses_a_codec_this_s_and_the_host_both_handle" formatted="false">Auto chooses a codec this %s and the host both handle.</string>
+ <string name="s_start_from_recent_delivery_on_this_connection_and_adjust_t">Start from recent delivery on this connection and adjust the bitrate during play.</string>
+ <string name="s_bitrate">Bitrate</string>
+ <string name="s_a_fixed_bitrate_from_the_marked_points_more_keeps_more_det">A fixed bitrate from the marked points. More keeps more detail but needs a reliable connection.</string>
+ <string name="s_5_to_360_mbps">5 to 360 Mbps</string>
+ <string name="s_maximum_bitrate">Maximum bitrate</string>
+ <string name="s_the_most_automatic_bitrate_uses_on_this_s_lower_it_if_the_p" formatted="false">The most Automatic bitrate uses on this %s. Lower it if the picture pauses on this connection.</string>
+ <string name="s_audio">Audio</string>
+ <string name="s_audio_codec">Audio codec</string>
+ <string name="s_opus_compresses_the_game_s_sound_pcm_sends_it_uncompressed">Opus compresses the game\'s sound. PCM sends it uncompressed and needs more bandwidth.</string>
+ <string name="s_delivery">Delivery</string>
+ <string name="s_latency">Latency</string>
+ <string name="s_how_much_sound_this_s_keeps_ready_less_is_quicker_more_rid" formatted="false">How much sound this %s keeps ready and how long it waits for a late video packet. Less is quicker. More rides out an unsteady connection.</string>
+ <string name="s_lowest_latency">Lowest latency</string>
+ <string name="s_balanced">Balanced</string>
+ <string name="s_smoothest">Smoothest</string>
+ <string name="s_sound_held">Sound held</string>
+ <string name="s_frame_pacing">Frame pacing</string>
+ <string name="s_auto_follows_latency_balanced_and_smoothest_show_one_frame">Auto follows Latency: Balanced and Smoothest show one frame per screen refresh. Off shows the newest frame at once in every profile.</string>
+ <string name="s_forward_error_correction">Forward error correction</string>
+ <string name="s_send_recovery_data_for_lost_packets">Send recovery data for lost packets.</string>
+ <string name="s_adaptive">Adaptive</string>
+ <string name="s_chroma">Chroma</string>
+ <string name="s_444_keeps_small_text_and_coloured_edges_sharp">4:4:4 keeps small text and coloured edges sharp, mostly on a desktop. Needs a host that supports it.</string>
+ <string name="s_stream_audio">Stream audio</string>
+ <string name="s_off_keeps_the_games_sound_on_the_host">Off keeps the game\'s sound on the host and sends none.</string>
+ <string name="s_audio_packet_length">Audio packet length</string>
+ <string name="s_10_ms_halves_the_audio_packets_for_a_slow_s" formatted="false">10 ms halves the audio packets for a slow %s and adds 5 ms of sound delay.</string>
+ <string name="s_standard">Standard</string>
+ <string name="s_watch">Watch</string>
+ <string name="s_s_keeps_playing_no_controls_here" formatted="false">%s keeps playing. No controls here.</string>
+ <string name="s_s_keeps_playing_you_join_beside_it" formatted="false">%s keeps playing. You join beside it.</string>
+ <string name="s_stream_stats_overlay">Stream stats overlay</string>
+ <string name="s_show_stream_statistics_while_playing">Show stream statistics while playing.</string>
+ <string name="s_late_packet_window">Late packet window</string>
+ <string name="s_software">Software</string>
+ <string name="s_hardware">Hardware</string>
+ <string name="s_match_refresh_rate">Match refresh rate</string>
+ <string name="s_switch_this_s_s_screen_to_a_refresh_rate_that_fits_the_str" formatted="false">Switch this %s\'s screen to a refresh rate that fits the stream\'s frame rate, at the same resolution. Match never lowers the screen\'s rate. Off only hints the rate.</string>
+ <string name="s_library_layout">Library layout</string>
+ <string name="s_how_the_library_shows_your_games">How the library shows your games.</string>
+ <string name="s_grid">Grid</string>
+ <string name="s_shelf">Shelf</string>
+ <string name="s_avoid_cutout">Avoid cutout</string>
+ <string name="s_stream_the_screen_s_size_less_the_camera_cutout_so_no_part">Stream the screen\'s size less the camera cutout, so no part of the picture sits behind it.</string>
+ <string name="s_picture_fit">Picture fit</string>
+ <string name="s_fit_shows_the_whole_picture_fill_fills_the_screen_and_crop">Fit shows the whole picture, Fill fills the screen and crops the edges, Stretch fills it and changes the shape.</string>
+ <string name="s_fit">Fit</string>
+ <string name="s_fill">Fill</string>
+ <string name="s_stretch">Stretch</string>
+ <string name="s_swap_face_buttons">Swap face buttons</string>
+ <string name="s_swap_a_with_b_and_x_with_y_for_the_game">Swap A with B and X with Y for the game.</string>
+ <string name="s_swap_mouse_buttons">Swap mouse buttons</string>
+ <string name="s_swap_the_left_and_right_buttons_of_a_mouse_for_the_game">Swap the left and right buttons of a mouse for the game.</string>
+ <string name="s_reverse_scroll">Reverse scroll</string>
+ <string name="s_flip_the_direction_of_the_mouse_wheel_for_the_game">Flip the direction of the mouse wheel for the game.</string>
+ <string name="s_on_screen_controller">On-screen controller</string>
+ <string name="s_auto_shows_it_while_no_controller_is_connected_to_this_pho">Auto shows it while no controller is connected to this phone. With controller keeps the on-screen controls visible when a pad is connected. The in-game panel changes it for one game.</string>
+ <string name="s_with_controller">With controller</string>
+ <string name="s_both">Both</string>
+ <string name="s_where_the_game_s_rumble_plays_the_connected_controller_thi">Where the game\'s rumble plays: the connected controller, this phone, or both.</string>
+ <string name="s_vibration_strength">Vibration strength</string>
+ <string name="s_how_strongly_the_rumble_plays">How strongly the rumble plays.</string>
+ <string name="s_test_vibration">Test vibration</string>
+ <string name="s_a_short_pulse_where_the_game_s_rumble_plays_at_this_streng">A short pulse where the game\'s rumble plays, at this strength.</string>
+ <string name="s_touch_mode">Touch mode</string>
+ <string name="s_trackpad_moves_the_pointer_direct_touch_points_where_you_t">Trackpad moves the pointer. Direct touch points where you touch, on a host that supports it. Two fingers right-click and scroll, three fingers type.</string>
+ <string name="s_trackpad">Trackpad</string>
+ <string name="s_direct_touch">Direct touch</string>
+ <string name="s_touch_sensitivity">Touch sensitivity</string>
+ <string name="s_how_far_the_pointer_and_scroll_move_for_a_finger_s_movemen">How far the pointer and scroll move for a finger\'s movement.</string>
+ <string name="s_50_to_300_percent" formatted="false">50 to 300%%</string>
+ <string name="s_stick_deadzone">Stick deadzone</string>
+ <string name="s_stick_movement_under_this_is_ignored_so_a_resting_stick_do">Stick movement under this is ignored, so a resting stick does not drift.</string>
+ <string name="s_0_to_30_percent" formatted="false">0 to 30%%</string>
+ <string name="s_picture_in_picture">Picture in picture</string>
+ <string name="s_on_home_keep_the_game_playing_in_a_small_window_the_contro">On Home, keep the game playing in a small window. The controls take no input there.</string>
+ <!-- the in-game panel and live changes -->
+ <string name="s_upscaling">Upscaling</string>
+ <string name="s_upscaler">Upscaler</string>
+ <string name="s_render_quality">Render quality</string>
+ <string name="s_ultra_performance">Ultra performance</string>
+ <string name="s_performance">Performance</string>
+ <string name="s_quality">Quality</string>
+ <string name="s_ultra_quality">Ultra quality</string>
+ <string name="s_this_game_can_change_this_setting_at_the_next_start">This game can change this setting at the next start</string>
+ <string name="s_this_tv_cannot_play_that_picture_mode">This TV cannot play that picture mode</string>
+ <string name="s_the_host_encoder_could_not_use_that_picture_mode">The host encoder could not use that picture mode</string>
+ <string name="s_the_game_refused_this_change">The game refused this change</string>
+ <string name="s_the_host_refused_this_change">The host refused this change</string>
+ <string name="s_the_game_did_not_respond_in_time">The game did not respond in time</string>
+ <string name="s_the_host_is_busy_try_again">The host is busy. Try again</string>
+ <string name="s_the_game_is_no_longer_streaming">The game is no longer streaming</string>
+ <string name="s_this_host_does_not_support_live_changes">This host does not support live changes</string>
+ <string name="s_the_host_could_not_apply_this_change">The host could not apply this change</string>
+ <string name="s_the_game_answered_but_the_change_could_not_be_confirmed">The game answered, but the change could not be confirmed</string>
+ <string name="s_game_on_host">Game on host</string>
+ <string name="s_capture">Capture</string>
+ <string name="s_host_encode">Encode</string>
+ <string name="s_network_round_trip">Network round trip</string>
+ <string name="s_decode">Decode</string>
+ <string name="s_receive_to_present">Receive to present</string>
+ <string name="s_dropped_frames">Dropped frames</string>
+ <string name="s_stream_gaps">Stream gaps</string>
+ <!-- updates -->
+ <string name="s_installer_unavailable">Installer unavailable</string>
+ <string name="s_update_installed">Update installed</string>
+ <string name="s_update_cancelled">Update cancelled</string>
+ <string name="s_update_failed">Update failed</string>
+ <string name="s_check_for_updates">Check for updates</string>
+ <string name="s_check_online_and_on_paired_hosts_for_a_newer_version">Check online and on paired hosts for a newer version of MyGS.</string>
+ <string name="s_update_available_s" formatted="false">Update available (%s)</string>
+ <string name="s_download_the_new_version_android_asks_you_to_confirm">Download the new version. Android asks you to confirm installation.</string>
+ <string name="s_allow_installs_to_update">Allow installs to update</string>
+ <string name="s_allow_mygs_to_install_apps_then_return_to_continue">Allow MyGS to install apps, then return to continue.</string>
+ <string name="s_could_not_open_android_install_access_settings">Could not open Android install access settings</string>
+ <string name="s_install_settings_unavailable">Install settings unavailable</string>
+ <string name="s_downloading_0_percent" formatted="false">Downloading 0%%</string>
+ <string name="s_downloading_d_percent" formatted="false">Downloading %d%%</string>
+ <string name="s_update_paused">Update paused</string>
+ <string name="s_up_to_date">Up to date</string>
+ <string name="s_update_to_s" formatted="false">Update to %s</string>
+ <string name="s_could_not_check_for_updates">Could not check for updates</string>
+ <string name="s_confirm_installation">Confirm installation</string>
+ <string name="s_android_update_failed">Android update failed</string>
+ <string name="s_could_not_open_package_installer">Could not open package installer</string>
+ <string name="s_sound">Sound</string>
+ <string name="s_info">Info</string>
+ <string name="s_after_restart">After restart</string>
+ <string name="s_restart_game">Restart game</string>
+ <string name="s_restart_game_to_apply">Restart game to apply?</string>
+ <string name="s_restart_the_game">Restart the game?</string>
+ <string name="s_unsaved_progress_may_be_lost">Unsaved progress may be lost.</string>
+ <string name="s_later">Later</string>
+ <string name="s_restart">Restart</string>
+ <string name="s_restarting">Restarting</string>
+ <string name="s_link">Link</string>
+ <string name="s_freezes">Freezes</string>
+ <string name="s_play_time">Play time</string>
+ <string name="s_controller_battery">Controller battery</string>
+ <string name="s_controller_d_battery" formatted="false">Controller %d battery</string>
+ <string name="s_host_cpu">Host CPU</string>
+ <string name="s_host_gpu">Host GPU</string>
+ <string name="s_host_ram">Host RAM</string>
+ <string name="s_d_min" formatted="false">%d min</string>
+ <string name="s_d_h_d_min" formatted="false">%d h %d min</string>
+ <string name="s_auto_s" formatted="false">Auto (%s)</string>
+ <string name="s_match">Match</string>
+ <string name="s_match_and_allow_lower">Match and allow lower</string>
+ <string name="s_send_this_s_s_microphone_to_the_game" formatted="false">Send this %s\'s microphone to the game.</string>
+ <string name="s_change_it_in_the_game_s_video_settings">Change it in the game\'s video settings</string>
+ <string name="s_update_available">Update available</string>
+ <string name="s_needs_s" formatted="false">Needs %s</string>
+ <string name="s_not_built">Not built</string>
+ <!-- MyGS Launcher home and notifications -->
+ <string name="s_no_controllers_connected">No controllers connected</string>
+ <string name="s_app_info">App info</string>
+ <string name="s_apps">Apps</string>
+ <string name="s_games">Games</string>
+ <string name="s_hide_hidden">Hide hidden</string>
+ <string name="s_inputs">Inputs</string>
+ <string name="s_move">Move</string>
+ <string name="s_no_signal">No signal</string>
+ <string name="s_reorder">Reorder</string>
+ <string name="s_show_hidden">Show hidden</string>
+ <string name="s_show_hidden_apps">Show hidden apps</string>
+ <string name="s_switch_to_s" formatted="false">Switch to %s</string>
+ <string name="s_unhide">Unhide</string>
+ <string name="s_uninstall">Uninstall</string>
+ <string name="s_compatibility_tool">Compatibility tool</string>
+ <string name="s_clear_filters">Clear filters</string>
+ <string name="s_hidden">Hidden</string>
+ <string name="s_never_played">Never played</string>
+ <string name="s_playable_first">Playable first</string>
+ <string name="s_no_internet">No internet</string>
+ <string name="s_s_notifications" formatted="false">%s notifications</string>
+ <string name="s_s_more" formatted="false">+%s more</string>
+ <string name="s_allow">Allow</string>
+ <string name="s_app_notifications">App notifications</string>
+ <string name="s_clear_all">Clear all</string>
+ <string name="s_close">Close</string>
+ <string name="s_dismiss">Dismiss</string>
+ <string name="s_no_notifications">No notifications</string>
+ <string name="s_notifications">Notifications</string>
+ <string name="s_show_all">Show all</string>
+ <string name="s_show_less">Show less</string>
+ <string name="s_show_other_apps_notifications_here">Show other apps\' notifications here</string>
+ <string name="s_review">Review</string>
+ <string name="s_turning_off_in_s" formatted="false">Turning off in %s</string>
+ <string name="s_android_settings">Android Settings</string>
+ <string name="s_how_home_opens_and_what_it_shows_on_this_tv">How Home opens and what it shows on this TV.</string>
+ <string name="s_start_rows_clock_and_hidden_apps">Start, rows, clock and hidden apps</string>
+ <string name="s_lets_the_screensaver_turn_the_tv_off_after_the_time_you_choose">Lets the screensaver turn the TV off after the time you choose.</string>
+ <string name="s_apps_games_and_settings">Apps, games and settings</string>
+ <string name="s_nothing_found">Nothing found</string>
+ <string name="s_search_apps">Search apps</string>
+ <string name="s_search_games">Search games</string>
+ <string name="s_shortcuts">Shortcuts</string>
+ <string name="s_apps_and_inputs">Apps and inputs</string>
+ <string name="s_games_row">Games row</string>
+ <string name="s_game_shelf">Game shelf</string>
+ <string name="s_game_page">Game page</string>
+ <string name="s_downloads_and_devices">Downloads and Devices</string>
+ <string name="s_while_streaming">While streaming</string>
+ <string name="s_move_focus">Move focus</string>
+ <string name="s_switch_top_tabs">Switch top tabs</string>
+ <string name="s_open_or_close_shortcuts">Open or close Shortcuts</string>
+ <string name="s_open_shortcuts">Open Shortcuts</string>
+ <string name="s_scroll_shortcuts">Scroll Shortcuts</string>
+ <string name="s_search_outside_the_games_row">Search outside the Games row</string>
+ <string name="s_open_notifications">Open Notifications</string>
+ <string name="s_move_between_rows">Move between rows</string>
+ <string name="s_open_app_or_switch_input">Open app or switch input</string>
+ <string name="s_open_tile_menu">Open tile menu</string>
+ <string name="s_open_row_tools_from_first_app">Open row tools from first app</string>
+ <string name="s_move_app_in_reorder_mode">Move app in reorder mode</string>
+ <string name="s_keep_app_position">Keep app position</string>
+ <string name="s_cancel_reorder">Cancel reorder</string>
+ <string name="s_play_resume_or_wake_from_cover">Play, resume or wake from cover</string>
+ <string name="s_open_game_details_from_cover">Open game details from cover</string>
+ <string name="s_return_to_cover_from_details">Return to cover from details</string>
+ <string name="s_open_row_tools_from_first_cover">Open row tools from first cover</string>
+ <string name="s_open_game_menu_from_cover">Open game menu from cover</string>
+ <string name="s_choose_game_action">Choose game action</string>
+ <string name="s_switch_tabs_in_game_settings">Switch tabs in game settings</string>
+ <string name="s_move_player_in_roster">Move player in roster</string>
+ <string name="s_switch_categories">Switch categories</string>
+ <string name="s_choose_setting">Choose setting</string>
+ <string name="s_choose_action_or_device">Choose action or device</string>
+ <string name="s_finish_controller_test">Finish controller test</string>
+ <string name="s_open_expand_or_dismiss">Open, expand or dismiss</string>
+ <string name="s_switch_between_card_and_dismiss">Switch between card and Dismiss</string>
+ <string name="s_go_to_dismiss">Go to Dismiss</string>
+ <string name="s_return_to_card">Return to card</string>
+ <string name="s_close_notifications">Close Notifications</string>
+ <string name="s_back_one_level">Back one level</string>
+ <string name="s_open_or_close_play_menu">Open or close play menu</string>
+ <string name="s_open_play_menu_on_remote">Open play menu on remote</string>
+ <string name="s_open_play_menu">Open play menu</string>
+ <string name="s_send_guide_to_game">Send Guide to game</string>
+ <string name="s_switch_play_menu_tabs">Switch play menu tabs</string>
+ <string name="s_choose_play_menu_action">Choose play menu action</string>
+ <string name="s_step_through_choices">Step through choices</string>
+ <string name="s_close_choice_or_play_menu">Close choice or play menu</string>
+ <string name="s_toggle_stream_stats_on_remote">Toggle stream stats on remote</string>
+ <string name="s_testing">Testing</string>
+ <string name="s_left_right">Left / Right</string>
+ <string name="s_up_down">Up / Down</string>
+ <string name="s_red_button">Red button</string>
+ <string name="s_cross">Cross</string>
+ <string name="s_circle">Circle</string>
+ <string name="s_square">Square</string>
+ <string name="s_triangle">Triangle</string>
+ <string name="s_plus">Plus</string>
+ <string name="s_minus">Minus</string>
+ <string name="s_view">View</string>
+ <string name="s_hold">Hold</string>
+ <string name="s_ok">OK</string>
+ <string name="s_guide">Guide</string>
+ <string name="s_select">Select</string>
+ <string name="s_confirm">Confirm</string>
+ <string name="s_open_details_for_uninstalled_game">Open details for uninstalled game</string>
+ <string name="s_start">Start</string>
+ <string name="s_move_player">Move player</string>
+ <string name="s_open_settings">Open Settings</string>
+ <string name="s_open_game_details">Open game details</string>
+ <string name="s_open_game_menu">Open game menu</string>
+ <string name="s_play_or_open_game">Play or open game</string>
+ <string name="s_reorder_app">Reorder app</string>
+ <string name="s_search_outside_games">Search outside Games</string>
+ <string name="s_switch_settings_tabs">Switch settings tabs</string>
+ <string name="s_toggle_notifications">Toggle Notifications</string>
+ <string name="s_toggle_shortcuts">Toggle Shortcuts</string>
+ <string name="s_toggle_play_menu">Toggle play menu</string>
+ <string name="s_toggle_stream_stats">Toggle stream stats</string>
+ <string name="s_update_and_play">Update and play</string>
+ <string name="s_updating_d_percent" formatted="false">Updating %d%%</string>
+ <string name="s_s_in_the_group" formatted="false">%s in the group</string>
+ <string name="s_s_devices" formatted="false">%s devices</string>
+ <string name="s_s_group" formatted="false">%s group</string>
+ <string name="s_details">Details</string>
+ <string name="s_group_name">Group name</string>
+ <string name="s_continue">Continue</string>
+ <string name="s_name_the_group">Name the group</string>
+ <string name="s_looking_nearby">Looking nearby</string>
+ <string name="s_kind">Kind</string>
+ <string name="s_leave_group">Leave group</string>
+ <string name="s_leave_the_s_group" formatted="false">Leave the %s group?</string>
+ <string name="s_no_devices_nearby">No devices nearby</string>
+ <string name="s_not_in_a_group">Not in a group</string>
+ <string name="s_press_again_to_leave">Press again to leave</string>
+ <string name="s_remove_s_from_the_s_group" formatted="false">Remove %s from the %s group?</string>
+ <string name="s_remove_from_group">Remove from group</string>
+ <string name="s_removed_from_the_group">Removed from the group</string>
+ <string name="s_rename_group">Rename group</string>
+ <string name="s_rename_this_device">Rename this device</string>
+ <string name="s_this_device_is_no_longer_in_the_group">This device is no longer in the group</string>
+ <string name="s_s_wants_to_join_the_s_group" formatted="false">%s wants to join the %s group</string>
+ <string name="s_s_wants_to_pair" formatted="false">%s wants to pair</string>
+ <string name="s_1_device">1 device</string>
+ <string name="s_from_s_2" formatted="false">From %s</string>
+ <string name="s_join_the_s_group" formatted="false">Join the %s group?</string>
+ <string name="s_pick_s_on_s" formatted="false">Pick %s on %s</string>
+ <string name="s_no_hosts_in_the_group">No hosts in the group</string>
+ <string name="s_do_this_on_s" formatted="false">Do this on %s</string>
+ <string name="s_continue_on_s" formatted="false">Continue on %s</string>
+ <string name="s_open_on_s" formatted="false">Open on %s</string>
+ <string name="s_this_answer_is_not_available">This answer is not available</string>
+ <string name="s_hold_back">Hold Back</string>
+ <string name="s_for_you">For you</string>
+ <string name="s_last_played">Last played</string>
+ <string name="s_rating">Rating</string>
+</resources>

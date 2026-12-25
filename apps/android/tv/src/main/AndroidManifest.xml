@@ -1,0 +1,31 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+ <uses-permission android:name="android.permission.INTERNET"/>
+ <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES"/>
+ <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE"/>
+ <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+ <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+ <uses-permission android:name="android.permission.VIBRATE"/>
+ <!-- The home channel and Watch Next (HomeChannel). -->
+ <uses-permission android:name="com.android.providers.tv.permission.READ_EPG_DATA"/>
+ <uses-permission android:name="com.android.providers.tv.permission.WRITE_EPG_DATA"/>
+ <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+ <uses-feature android:name="android.hardware.microphone" android:required="false"/>
+ <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
+ <uses-feature android:name="android.software.leanback" android:required="false"/>
+ <!-- The landscape activity implies this feature; ChromeOS and some TV boxes do not declare it. -->
+ <uses-feature android:name="android.hardware.screen.landscape" android:required="false"/>
+ <queries>
+  <intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent>
+  <intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LEANBACK_LAUNCHER"/></intent>
+  <intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.HOME"/></intent>
+ </queries>
+ <application android:appCategory="game" android:banner="@drawable/tv_banner" android:icon="@mipmap/app_icon" android:label="MyGS" android:supportsRtl="true" android:allowBackup="false" android:dataExtractionRules="@xml/data_extraction_rules" android:theme="@android:style/Theme.Material.NoActionBar" android:usesCleartextTraffic="false">
+  <!-- Lets simpleperf sample a release build from adb shell; no debugger access. -->
+  <profileable android:shell="true"/>
+  <!-- The TV app: opened from the TV home screen. -->
+  <activity android:name=".tv.TvActivity" android:exported="true" android:launchMode="singleTask" android:screenOrientation="landscape" android:theme="@style/Theme.MygsTv" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LEANBACK_LAUNCHER"/></intent-filter>
+   <!-- mygs://play links come only as explicit intents from the home channel and Watch Next, signed with LinkKey: no VIEW filter. -->
+  </activity>
+ </application>
+</manifest>

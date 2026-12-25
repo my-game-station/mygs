@@ -1,0 +1,94 @@
+#!/bin/sh
+# Says which system packages MyGS lacks here and how to install them. Exits 1 when the app or its
+# host cannot start at all. share/packages/ holds what the RPM, deb and Arch package ask for.
+set -u
+export LC_ALL=C
+root=$(dirname "$(dirname "$(readlink -f "$0")")")
+lists="$root/share/packages"
+
+say() {
+	printf '%s\n' "$1" >&2
+	# Started from a file manager, nobody sees that.
+	if [ -t 2 ] || [ -z "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; then return; fi
+	if command -v kdialog; then
+		kdialog --title MyGS --msgbox "$1" &
+	elif command -v zenity; then
+		zenity --info --no-markup --title=MyGS --text="$1" &
+	elif command -v notify-send; then
+		notify-send -a MyGS MyGS "$1" &
+	fi </dev/null >/dev/null 2>&1
+}
+
+# What the loader says about these programs of the tree.
+loader() {
+	for program in "$@"; do
+		[ ! -f "$root/$program" ] || ldd "$root/$program" 2>&1
+	done
+}
+
+libraries() { sed -n 's/^[[:space:]]*\([^[:space:]]*\) => not found.*/\1/p' | sort -u; }
+
+if [ ! -e /lib64/ld-linux-x86-64.so.2 ]; then
+	say 'MyGS cannot start here: it needs a Linux system with glibc.'
+	exit 1
+fi
+command -v ldd >/dev/null || exit 0
+needed=$(loader mygs libexec/myhost)
+glibc=$(printf '%s\n' "$needed" | sed -n "s/.*version .GLIBC_\([0-9.]*\)' not found.*/\1/p" | sort -V | tail -n 1)
+if [ -n "$glibc" ]; then
+	say "MyGS cannot start here: it needs glibc $glibc or newer, and this system has $(getconf GNU_LIBC_VERSION | cut -d' ' -f2)."
+	exit 1
+fi
+fatal=$(printf '%s\n' "$needed" | libraries)
+missing=$({
+	printf '%s\n' "$needed"
+	loader mygs-sign-in libexec/capture-station libexec/myclient libexec/gamescope-pts/bin/streamscope
+} | libraries)
+
+# The missing packages, one per line, and the command that installs them.
+packages= install= first=
+if command -v pacman >/dev/null; then
+	packages=$(xargs pacman -T <"$lists/arch" 2>/dev/null)
+	install='sudo pacman -Syu --needed'
+	case $packages in *lib32-*) first='Turn on [multilib] in /etc/pacman.conf. ' ;; esac
+elif [ -e /etc/fedora-release ] && command -v rpm >/dev/null; then
+	# Fedora also finds a package by a library in it.
+	packages=$({
+		cat "$lists/fedora"
+		printf '%s\n' "$missing" | sed '/./s/$/()(64bit)/'
+	} | while read -r name; do
+		[ -z "$name" ] || rpm -q --whatprovides "$name" >/dev/null 2>&1 || printf "'%s'\n" "$name"
+	done)
+	install='sudo dnf install'
+	if command -v rpm-ostree >/dev/null; then install='rpm-ostree install'; fi
+elif command -v dpkg-query >/dev/null; then
+	# A renamed package still provides its old name.
+	have=$(dpkg-query -W -f='${db:Status-Status} ${Architecture} ${Package}, ${Provides}\n' | awk '
+		$1 == "installed" {
+			arch = $2; $1 = $2 = ""; gsub(/\([^)]*\)| /, ""); n = split($0, names, ",")
+			for (i = 1; i <= n; i++) print names[i] ":" arch
+		}')
+	packages=$(while read -r name; do
+		case $name in *:*) want=$name ;; *) want="$name:amd64" ;; esac
+		printf '%s\n' "$have" | grep -qxF -e "$want" -e "$name:all" || printf '%s\n' "$name"
+	done <"$lists/debian")
+	install='sudo dpkg --add-architecture i386 && sudo apt update && sudo apt install'
+fi
+
+[ -n "$missing$packages" ] || exit 0
+if [ -n "$fatal" ]; then
+	text='MyGS cannot start yet: this system lacks some of the software it uses.'
+else
+	text='MyGS can start, but this system lacks some of the software it uses.'
+fi
+if [ -n "$packages" ]; then
+	text="$text ${first}Install it with:
+
+$install $(printf '%s\n' "$packages" | tr '\n' ' ')"
+else
+	text="$text These libraries are missing:
+
+$(printf '%s\n' "$missing" | tr '\n' ' ')"
+fi
+say "$text"
+[ -z "$fatal" ]

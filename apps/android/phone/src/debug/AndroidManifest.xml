@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+ <application>
+  <!-- Debug only: the pairing screens with fixed data, for screenshots (am start ... -\-es state <name>). -->
+  <activity android:name="app.mygs.phone.debug.PairingLookActivity" android:exported="true" android:screenOrientation="sensorLandscape"/>
+ </application>
+</manifest>

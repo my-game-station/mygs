@@ -1,0 +1,376 @@
+{
+  "revision": "800d01a67b384110",
+  "sections": [
+    {
+      "id": "appearance.look",
+      "items": [
+        {
+          "default": "grid",
+          "from": "device",
+          "id": "appearance.library_layout",
+          "kind": "choice",
+          "label": "Library layout",
+          "options": [
+            {
+              "label": "Grid",
+              "reach": "anywhere",
+              "value": "grid"
+            },
+            {
+              "label": "Shelf",
+              "reach": "anywhere",
+              "value": "shelf"
+            }
+          ],
+          "presentation": "segmented",
+          "reach": "anywhere",
+          "restart": "live",
+          "scope": "device",
+          "value": "shelf"
+        },
+        {
+          "default": false,
+          "from": "default",
+          "id": "appearance.reduced_motion",
+          "kind": "switch",
+          "label": "Reduce motion",
+          "reach": "anywhere",
+          "restart": "live",
+          "scope": "device",
+          "value": false
+        },
+        {
+          "from": "device",
+          "id": "appearance.accent",
+          "kind": "colour",
+          "label": "Accent colour",
+          "null_label": "Theme colour",
+          "nullable": true,
+          "reach": "anywhere",
+          "restart": "live",
+          "scope": "device",
+          "value": "#3a7bd5"
+        }
+      ],
+      "revision": "5f555fb3a20d864a",
+      "surface": "panel",
+      "title": "Look"
+    },
+    {
+      "id": "appearance.updates",
+      "items": [
+        {
+          "default": true,
+          "from": "default",
+          "id": "app.update_check",
+          "kind": "switch",
+          "label": "Check for app updates",
+          "reach": "anywhere",
+          "scope": "device",
+          "value": true
+        },
+        {
+          "default": "stable",
+          "from": "default",
+          "id": "app.update_channel",
+          "kind": "choice",
+          "label": "Update channel",
+          "options": [
+            {
+              "label": "Stable",
+              "reach": "anywhere",
+              "value": "stable"
+            },
+            {
+              "label": "Testing",
+              "reach": "anywhere",
+              "value": "testing"
+            }
+          ],
+          "reach": "anywhere",
+          "scope": "device",
+          "value": "stable",
+          "visible_if": {
+            "equals": true,
+            "key": "app.update_check"
+          }
+        }
+      ],
+      "revision": "45209321f28c5be8",
+      "surface": "panel",
+      "title": "Updates"
+    },
+    {
+      "id": "streaming.video",
+      "items": [
+        {
+          "default": 0,
+          "from": "device",
+          "id": "streaming.bitrate",
+          "kind": "slider",
+          "label": "Bitrate",
+          "max": 360,
+          "min": 0,
+          "reach": "anywhere",
+          "restart": "reconnect",
+          "scope": "device",
+          "step": 1,
+          "stops": [
+            {
+              "label": "Automatic",
+              "value": 0
+            },
+            {
+              "value": 5
+            },
+            {
+              "value": 10
+            },
+            {
+              "value": 15
+            },
+            {
+              "value": 20
+            },
+            {
+              "value": 30
+            },
+            {
+              "value": 45
+            },
+            {
+              "value": 60
+            },
+            {
+              "value": 90
+            },
+            {
+              "value": 120
+            },
+            {
+              "value": 180
+            },
+            {
+              "value": 240
+            },
+            {
+              "value": 360
+            }
+          ],
+          "unit": "Mbps",
+          "value": 30
+        },
+        {
+          "default": "adaptive",
+          "from": "default",
+          "id": "streaming.fec",
+          "kind": "choice",
+          "label": "Forward error correction",
+          "options": [
+            {
+              "label": "Adaptive",
+              "reach": "anywhere",
+              "value": "adaptive"
+            },
+            {
+              "label": "On",
+              "reach": "anywhere",
+              "value": "on"
+            },
+            {
+              "label": "Off",
+              "locked": true,
+              "reach": "host",
+              "value": "off"
+            }
+          ],
+          "reach": "anywhere",
+          "restart": "reconnect",
+          "scope": "device",
+          "value": "adaptive"
+        },
+        {
+          "id": "display.colour_profile",
+          "kind": "future_kind",
+          "label": "Colour profile",
+          "profiles": [
+            "srgb",
+            "p3"
+          ],
+          "reach": "anywhere",
+          "scope": "device"
+        },
+        {
+          "default": "auto",
+          "facts": [
+            {
+              "label": "Host encoder",
+              "value": "HEVC"
+            },
+            {
+              "label": "This device",
+              "value": "H.264, HEVC"
+            }
+          ],
+          "from": "default",
+          "id": "streaming.video_codec",
+          "kind": "choice",
+          "label": "Video codec",
+          "options": [
+            {
+              "label": "Auto",
+              "reach": "anywhere",
+              "value": "auto"
+            },
+            {
+              "label": "H.264",
+              "reach": "anywhere",
+              "value": "h264"
+            },
+            {
+              "label": "HEVC",
+              "reach": "anywhere",
+              "value": "hevc"
+            },
+            {
+              "label": "AV1",
+              "reach": "anywhere",
+              "value": "av1"
+            }
+          ],
+          "reach": "anywhere",
+          "restart": "reconnect",
+          "scope": "device",
+          "value": "auto"
+        }
+      ],
+      "revision": "1824c6c6aa611756",
+      "surface": "panel",
+      "title": "Video"
+    },
+    {
+      "id": "hosting.connection",
+      "items": [
+        {
+          "default": "",
+          "from": "machine",
+          "id": "hosting.name",
+          "kind": "text",
+          "label": "Host name",
+          "max_len": 40,
+          "reach": "anywhere",
+          "scope": "machine",
+          "value": "Den"
+        },
+        {
+          "default": 48189,
+          "from": "default",
+          "id": "hosting.port",
+          "kind": "number",
+          "label": "Port",
+          "max": 65535,
+          "min": 1024,
+          "reach": "anywhere",
+          "restart": "restart",
+          "scope": "machine",
+          "step": 1,
+          "value": 48189
+        },
+        {
+          "copy": true,
+          "id": "hosting.address",
+          "kind": "info",
+          "label": "Address",
+          "reach": "anywhere",
+          "text": "192.168.1.20"
+        },
+        {
+          "advanced": true,
+          "default": false,
+          "from": "machine",
+          "id": "hosting.internet_play",
+          "kind": "switch",
+          "label": "Internet play",
+          "reach": "anywhere",
+          "restart": "restart",
+          "scope": "machine",
+          "value": true
+        },
+        {
+          "advanced": true,
+          "default": "",
+          "from": "default",
+          "id": "hosting.public_address",
+          "kind": "text",
+          "label": "Public address",
+          "max_len": 45,
+          "reach": "anywhere",
+          "restart": "restart",
+          "scope": "machine",
+          "value": "",
+          "visible_if": {
+            "equals": false,
+            "key": "hosting.internet_play",
+            "not": true
+          }
+        }
+      ],
+      "revision": "ab8e352ce6ea3b14",
+      "surface": "panel",
+      "title": "Connection"
+    },
+    {
+      "id": "downloads.downloads",
+      "items": [
+        {
+          "default": 3,
+          "from": "default",
+          "id": "downloads.parallel",
+          "kind": "number",
+          "label": "Parallel downloads",
+          "max": 32,
+          "min": 1,
+          "reach": "anywhere",
+          "scope": "machine",
+          "step": 1,
+          "value": 3
+        },
+        {
+          "id": "storage.default_location",
+          "kind": "path",
+          "label": "Game locations",
+          "locked": "Den",
+          "pick": "folder",
+          "reach": "host",
+          "scope": "machine"
+        }
+      ],
+      "revision": "5ba487f83a3581f2",
+      "surface": "panel",
+      "title": "Downloads"
+    },
+    {
+      "id": "compatibility.tools",
+      "items": [
+        {
+          "default": [],
+          "entry": "path",
+          "from": "machine",
+          "id": "compatibility.custom_runtimes",
+          "kind": "list",
+          "label": "Custom runtime executables",
+          "max_items": 64,
+          "pick": "file",
+          "reach": "host",
+          "scope": "machine",
+          "value": [
+            "/home/user/.local/share/proton/GE-Proton9-20/proton"
+          ]
+        }
+      ],
+      "revision": "0fd115a2c030e193",
+      "surface": "panel",
+      "title": "Compatibility tools"
+    }
+  ]
+}

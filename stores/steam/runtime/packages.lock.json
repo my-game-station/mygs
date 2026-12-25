@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0": {
+      "OpenSteamworks": {
+        "type": "Direct",
+        "requested": "[1.2.2, 1.2.2]",
+        "resolved": "1.2.2",
+        "contentHash": "LVwd8+E8h4zU23zs93udLHECWNx6adik/Bj9z2q33DW1CjPq7lIP0Eb0e4tVn0gKlhQ4vI/rays+dE4CfcWDpQ==",
+        "dependencies": {
+          "Microsoft.Extensions.FileProviders.Embedded": "7.0.8",
+          "OpenSteamClient.Logging": "1.0.3",
+          "OpenSteamworks.Data": "1.2.2",
+          "OpenSteamworks.KeyValue": "1.0.7",
+          "OpenSteamworks.Native": "1.1.9",
+          "OpenSteamworks.Protobuf": "1.2.2",
+          "OpenSteamworks.Utils": "1.0.3",
+          "System.IO.Hashing": "8.0.0"
+        }
+      },
+      "OpenSteamworks.Messaging.SharedConnection": {
+        "type": "Direct",
+        "requested": "[1.2.2, 1.2.2]",
+        "resolved": "1.2.2",
+        "contentHash": "mOyTRXc31HIg6oqyzgM0Fy25dc6+mR/FcQp6gJyChDQ3s8IXUFbbFEHLpNl7OkIVnx7pKanbZcJgpBdfT+RS+Q==",
+        "dependencies": {
+          "OpenSteamworks": "1.2.2",
+          "OpenSteamworks.Messaging": "1.2.2"
+        }
+      },
+      "OpenSteamworks.Native": {
+        "type": "Direct",
+        "requested": "[1.1.9, 1.1.9]",
+        "resolved": "1.1.9",
+        "contentHash": "CAOIdUNW3bKF+ruBdTLycCN95Rr5JwRKZxhLpBL7jJmS9ZDBVUuepZYtd2W9QCPlL0GQ5gEc6KyQPn/WDz+n+w=="
+      },
+      "Google.Protobuf": {
+        "type": "Transitive",
+        "resolved": "3.23.4",
+        "contentHash": "DF+mB+Fwan5Hm5dnbKbrIl7C5ypMr8tJJheutkYgFXCoM88HfBNo2qYO60CEf6fvEe/fhCGtvfEBCoCIhIn7dQ=="
+      },
+      "Microsoft.Extensions.FileProviders.Abstractions": {
+        "type": "Transitive",
+        "resolved": "7.0.0",
+        "contentHash": "NyawiW9ZT/liQb34k9YqBSNPLuuPkrjMgQZ24Y/xXX1RoiBkLUdPMaQTmxhZ5TYu8ZKZ9qayzil75JX95vGQUg==",
+        "dependencies": {
+          "Microsoft.Extensions.Primitives": "7.0.0"
+        }
+      },
+      "Microsoft.Extensions.FileProviders.Embedded": {
+        "type": "Transitive",
+        "resolved": "7.0.8",
+        "contentHash": "O6GaTAfSnh5EuzpAFYkNAVa55LNGVSVUbqUucqsnRc+Ok2m/MxzlLfanaUtLct1X9Qsq4fj32eBL6eKaaGZW2w==",
+        "dependencies": {
+          "Microsoft.Extensions.FileProviders.Abstractions": "7.0.0"
+        }
+      },
+      "Microsoft.Extensions.Primitives": {
+        "type": "Transitive",
+        "resolved": "7.0.0",
+        "contentHash": "um1KU5kxcRp3CNuI8o/GrZtD4AIOXDk+RLsytjZ9QPok3ttLUelLKpilVPuaFT3TFjOhSibUAso0odbOaCDj3Q=="
+      },
+      "OpenSteamClient.Logging": {
+        "type": "Transitive",
+        "resolved": "1.0.3",
+        "contentHash": "LV4DtSt7CYBriyMS5ZnTL03pz6DltIdwt8sdNauFalPlPsHpqT6OLLsGFGLAlYY3WT/Qmecj7ce4O9APsS3lSQ=="
+      },
+      "OpenSteamworks.Data": {
+        "type": "Transitive",
+        "resolved": "1.2.2",
+        "contentHash": "OMzVFVhpNj89dd4IJvK7GFnuY6lbNrRwJWX00gOTiTv+RxbW936bOC8fe2g5pl2Vos33hE1FRLztIqddoNYkkw==",
+        "dependencies": {
+          "OpenSteamClient.Logging": "1.0.3",
+          "OpenSteamworks.KeyValue": "1.0.7"
+        }
+      },
+      "OpenSteamworks.KeyValue": {
+        "type": "Transitive",
+        "resolved": "1.0.7",
+        "contentHash": "KUnKsHqkNbx6L484Vw6IfTtrIziAO/ypVTtvPRBVmUDvHT8DGRBi1NMCNQNl+oQx9xSq21iwjz+zPLxhMVB+5g==",
+        "dependencies": {
+          "OpenSteamworks.Utils": "1.0.3"
+        }
+      },
+      "OpenSteamworks.Messaging": {
+        "type": "Transitive",
+        "resolved": "1.2.2",
+        "contentHash": "a1+G9QmUgjwO72pP0D4IMxvWZ0RNNcUeAbxKxV2tqLPji+wQlHw4QL6B+2Kv0rs86vNDd+m95iyUYc2KNnpvTA==",
+        "dependencies": {
+          "OpenSteamworks.Data": "1.2.2",
+          "OpenSteamworks.Protobuf": "1.2.2",
+          "OpenSteamworks.Utils": "1.0.3"
+        }
+      },
+      "OpenSteamworks.Protobuf": {
+        "type": "Transitive",
+        "resolved": "1.2.2",
+        "contentHash": "ts051lTkJPTfeYLkJqKsz7N9wRt2NKOQHUMkNQle+N/hYKMqVn1vV5OklodE0k4+uRdn/xcN8lvutjvtDlVCpA==",
+        "dependencies": {
+          "Google.Protobuf": "3.23.4"
+        }
+      },
+      "OpenSteamworks.Utils": {
+        "type": "Transitive",
+        "resolved": "1.0.3",
+        "contentHash": "x2nCQriF2CRv61cXA9E0+ZmuDr1O03RluTlYUIZ9bgIXOe4+8LkTtDi1imuj4ir31aRYh8W6hlHkInj/ws14XQ=="
+      },
+      "System.IO.Hashing": {
+        "type": "Transitive",
+        "resolved": "8.0.0",
+        "contentHash": "ne1843evDugl0md7Fjzy6QjJrzsjh46ZKbhf8GwBXb5f/gw97J4bxMs0NQKifDuThh/f0bZ0e62NPl1jzTuRqA=="
+      }
+    },
+    "net10.0/linux-x64": {
+      "OpenSteamworks": {
+        "type": "Direct",
+        "requested": "[1.2.2, 1.2.2]",
+        "resolved": "1.2.2",
+        "contentHash": "LVwd8+E8h4zU23zs93udLHECWNx6adik/Bj9z2q33DW1CjPq7lIP0Eb0e4tVn0gKlhQ4vI/rays+dE4CfcWDpQ==",
+        "dependencies": {
+          "Microsoft.Extensions.FileProviders.Embedded": "7.0.8",
+          "OpenSteamClient.Logging": "1.0.3",
+          "OpenSteamworks.Data": "1.2.2",
+          "OpenSteamworks.KeyValue": "1.0.7",
+          "OpenSteamworks.Native": "1.1.9",
+          "OpenSteamworks.Protobuf": "1.2.2",
+          "OpenSteamworks.Utils": "1.0.3",
+          "System.IO.Hashing": "8.0.0"
+        }
+      },
+      "OpenSteamworks.Native": {
+        "type": "Direct",
+        "requested": "[1.1.9, 1.1.9]",
+        "resolved": "1.1.9",
+        "contentHash": "CAOIdUNW3bKF+ruBdTLycCN95Rr5JwRKZxhLpBL7jJmS9ZDBVUuepZYtd2W9QCPlL0GQ5gEc6KyQPn/WDz+n+w=="
+      }
+    }
+  }
+}

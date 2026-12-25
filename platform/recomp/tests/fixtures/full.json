@@ -1,0 +1,214 @@
+{
+  "format": 1,
+  "name": "Example Recomp",
+  "unknown_top_level": true,
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your game copy (.nup or folder)",
+      "help": "Pick the copy you own. The .nup and the extracted folder both work.",
+      "role": "game",
+      "formats": [
+        { "type": "file", "extensions": ["nup"] },
+        { "type": "folder" }
+      ],
+      "check": { "nup_build_id": "a1b2c3d4" },
+      "unknown_input_field": 1
+    },
+    {
+      "id": "extras",
+      "label": "Extra data folder",
+      "help": "Optional data folder.",
+      "role": "other",
+      "optional": true,
+      "formats": [
+        { "type": "folder" }
+      ],
+      "check": { "file": "data.bin" }
+    }
+  ],
+  "start": {
+    "program": ["Example.exe", "Example"],
+    "args": ["--profile", "{install}/profile", "--copy", "{input:game}"],
+    "env": { "EXAMPLE_GAME": "1", "EXAMPLE_DATA": "{data}" }
+  },
+  "prepare": {
+    "program": ["Example.exe", "Example"],
+    "args": ["--prepare", "--game", "{input:game}"],
+    "env": { "EXAMPLE_PREP": "{data}/cache" },
+    "label": "Build the game files",
+    "done": ["{install}/build/ready.json"],
+    "options": [
+      {
+        "id": "all_shaders",
+        "label": "Precompile all shaders",
+        "note": "Takes longer to build.",
+        "args": ["--all-shaders"],
+        "os": ["linux", "windows"],
+        "default": true
+      },
+      {
+        "id": "dlss",
+        "label": "NVIDIA DLSS",
+        "note": "Downloads the graphics SDK during the build.",
+        "args": ["--fetch-ngx-sdk", "--accept-ngx-licence"],
+        "os": ["linux", "windows"],
+        "gpu": "nvidia",
+        "license": {
+          "name": "Example graphics SDK licence",
+          "url": "https://example.org/sdk-licence"
+        }
+      },
+      {
+        "id": "xess",
+        "label": "Intel XeSS",
+        "note": "Windows only.",
+        "args": ["--fetch-xess", "--accept-xess-licence"],
+        "os": ["windows"],
+        "license": {
+          "name": "Example XeSS licence",
+          "url": "https://example.org/xess-licence"
+        }
+      },
+      {
+        "id": "build_tools",
+        "label": "Build tools",
+        "note": "Needed to build on Linux.",
+        "args": ["--accept-build-tools"],
+        "os": ["linux"],
+        "required": true
+      },
+      {
+        "id": "amd_extras",
+        "label": "AMD extras",
+        "args": ["--amd-extras"],
+        "gpu": "amd"
+      }
+    ]
+  },
+  "config": [
+    {
+      "id": "main",
+      "format": "ini",
+      "file": [
+        { "path": "{install}/portable.ini", "if": "{install}/portable.txt" },
+        { "path": "{config}/example/settings.ini" }
+      ],
+      "ensure": { "renderer": "1", "volume": "" },
+      "always": { "version": "1" },
+      "new": {
+        "resolution_scale": "1",
+        "width": "1280",
+        "fullscreen": "0",
+        "shader_quality": "fast",
+        "shader_cache": "on",
+        "vsync": "1",
+        "volume": "80"
+      },
+      "game_path": "game_path"
+    },
+    {
+      "id": "extra",
+      "format": "toml",
+      "file": [{ "path": "{data}/extra.toml" }],
+      "new": { "extra": "1" }
+    }
+  ],
+  "settings": [
+    {
+      "id": "resolution",
+      "label": "Resolution",
+      "help": "What the game draws at.",
+      "group": "Graphics",
+      "choices": [
+        { "label": "720p", "set": { "resolution_scale": "1", "width": "1280" } },
+        { "label": "1440p", "set": { "resolution_scale": "2", "width": "2560" } }
+      ],
+      "defaults": { "resolution_scale": "1", "width": "1280" },
+      "in": "main"
+    },
+    {
+      "id": "fullscreen",
+      "label": "Fullscreen",
+      "help": "Run without a window.",
+      "group": "Graphics",
+      "advanced": true,
+      "choices": [
+        { "label": "Off", "set": { "fullscreen": "0" } },
+        { "label": "On", "set": { "fullscreen": "1" } }
+      ],
+      "defaults": { "fullscreen": "0" }
+    },
+    {
+      "id": "shader_mode",
+      "label": "Shader mode",
+      "help": "Fast builds quickly. Accurate builds slowly.",
+      "group": "Graphics",
+      "choices": [
+        { "label": "Fast", "set": { "shader_quality": "fast", "shader_cache": "on" } },
+        { "label": "Accurate", "set": { "shader_quality": "accurate", "shader_cache": "on" } }
+      ],
+      "defaults": { "shader_quality": "fast", "shader_cache": "on" }
+    },
+    {
+      "id": "vsync",
+      "label": "V-Sync",
+      "help": "Matches the picture to the display.",
+      "group": "Display",
+      "choices": [
+        { "label": "Off", "set": { "vsync": "0" } },
+        { "label": "On", "set": { "vsync": "1" } }
+      ],
+      "defaults": { "vsync": "1" }
+    },
+    {
+      "id": "frame_limit",
+      "label": "Frame limit",
+      "help": "The highest frame rate.",
+      "group": "Display",
+      "in": "args",
+      "choices": [
+        { "label": "60", "args": [] },
+        { "label": "120", "args": ["--fps", "120"] }
+      ],
+      "defaults": {}
+    }
+  ],
+  "saves": [
+    "{install}/saves",
+    "{data}/saves",
+    "{config}/example/saves",
+    "{local}/example/saves",
+    "{data}/profiles/*.sav",
+    "{install}/settings.ini"
+  ],
+  "folders": {
+    "logs": [
+      { "path": "{install}/logs", "if": "{install}/portable.txt" },
+      { "path": "{data}/logs" }
+    ],
+    "config": [
+      { "path": "{config}/example" }
+    ]
+  },
+  "actions": [
+    {
+      "id": "open_logs",
+      "label": "Open logs",
+      "help": "Shows the log files.",
+      "open": "logs"
+    },
+    {
+      "id": "open_config",
+      "label": "Open settings folder",
+      "help": "Shows the settings file folder.",
+      "open": "config"
+    }
+  ],
+  "exit_codes": {
+    "0": "ok",
+    "120": "The game copy is missing.",
+    "121": "The game files are not built.",
+    "123": "The game could not write its data."
+  }
+}

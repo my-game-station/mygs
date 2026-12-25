@@ -1,0 +1,52 @@
+{
+  "page": {
+    "sections": [
+      {
+        "id": "test.general",
+        "items": [
+          {
+            "entry": "path",
+            "id": "folders",
+            "kind": "list",
+            "label": "Game folders",
+            "scope": "machine"
+          },
+          {
+            "default": 1,
+            "id": "speed",
+            "kind": "number",
+            "label": "Speed",
+            "max": 4,
+            "min": 1,
+            "scope": "device"
+          },
+          {
+            "default": 50,
+            "id": "volume",
+            "kind": "number",
+            "label": "Volume",
+            "max": 100,
+            "min": 0,
+            "scope": "device"
+          }
+        ],
+        "surface": "panel",
+        "title": "General"
+      },
+      {
+        "id": "test.jobs",
+        "items": [
+          {
+            "id": "tools.build",
+            "job": true,
+            "kind": "button",
+            "label": "Build tools"
+          }
+        ],
+        "surface": "panel",
+        "title": "Jobs"
+      }
+    ]
+  },
+  "warnings": []
+}

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "games": [
+    {
+      "store": "steam",
+      "store_id": "4084710",
+      "name": "Rayman Legends Retold",
+      "kinds": ["xbox"],
+      "reason": "Ignored the virtual DualSense and played at once on the Xbox pad (6 Dec 2026)."
+    },
+    {
+      "store": "steam",
+      "store_id": "646570",
+      "name": "Slay the Spire",
+      "kinds": ["xbox_360"],
+      "reason": "Numbers buttons by position (libGDX OIS): on the Xbox Series pad A cancelled; the Xbox 360 pad has its layout."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "parse": {
+    "pageid": 1,
+    "title": "Example Game",
+    "wikitext": "{{Input\n|controller support        = true\n|full controller           = true\n|xinput controllers        = true\n|playstation controllers   = limited\n|playstation controller models = dualshock 4, dualsense, dualsense edge\n|playstation prompts       = true\n|dualsense adaptive trigger support = false\n|dualsense haptics support  = false\n}}"
+  }
+}

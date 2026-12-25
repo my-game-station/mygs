@@ -1,0 +1,16 @@
+{
+ "_note": "Shape of GET /mygs/v1/host/metrics from the Qt daemon (hostMetrics.cpp Sampler::Build and hostApi.cpp Metrics), with every optional key present and placeholder values. ts is Unix seconds. cpu, ram, gpu and game are absent when unknown; inside them each key is absent when unknown. game appears only while a library game runs; fps and frame_time_ms only while fresh fps data exists. Values here are placeholders, not recordings.",
+ "body": {
+  "ts": 1760000000,
+  "cpu": {"name": "Sample CPU", "usage_pct": 12.5, "temp_c": 45.0},
+  "ram": {"used_mb": 8000, "total_mb": 16000},
+  "gpu": {"name": "Sample GPU", "usage_pct": 30.0, "temp_c": 55.0, "vram_used_mb": 2048, "vram_total_mb": 8192},
+  "game": {
+   "title_id": "SAMPLE00000",
+   "name": "Sample Game",
+   "running": true,
+   "fps": {"current": 60.0, "avg": 59.5, "min": 55.0, "max": 60.0, "window_s": 10},
+   "frame_time_ms": 16.6
+  }
+ }
+}

@@ -1,0 +1,93 @@
+#!/bin/sh
+# The host outlives the app and this AppImage's mount, so MyGS runs from a copy made once
+# per build in ~/.local/opt/mygs-appimage/<build>.
+# Copies of older builds are pruned when nothing can need them; the newest one stays for rollback.
+set -eu
+here=$(dirname "$(readlink -f "$0")")
+build=$(cat "$here/mygs/BUILD_ID")
+base="$HOME/.local/opt/mygs-appimage"
+dest="$base/$build"
+
+# True only when nothing names or uses the build $1. Any doubt means false.
+unused() {
+	for dir in "$base" "$HOME/.local/bin" "$HOME/.local/share/applications" \
+		"$config/autostart" "$config/systemd/user" \
+		"$config/systemd/user/mygs-host.service.d"; do
+		[ -e "$dir" ] || continue
+		[ -r "$dir" ] && [ -x "$dir" ] || return 1
+		for file in "$dir"/*; do
+			if [ -L "$file" ]; then
+				case "$(readlink "$file") $(readlink -f "$file")" in *"$1"*) return 1 ;; esac
+			fi
+			[ -f "$file" ] || continue
+			grep -qF -e "$1" "$file"
+			[ $? -eq 1 ] || return 1
+		done
+	done
+	# Only the first process namespace (a fixed number in Linux) shows every process.
+	[ "$(readlink /proc/self/ns/pid)" = 'pid:[4026531836]' ] || return 1
+	uid=$(id -u) || return 1
+	for process in /proc/[0-9]*; do
+		owner= state=
+		while read -r key value _; do
+			case $key in State:) state=$value ;; Uid:) owner=$value ;; esac
+		done 2>/dev/null <"$process/status"
+		[ -d "$process" ] || continue
+		[ -n "$owner" ] || return 1
+		[ "$owner" = "$uid" ] && [ "$state" != Z ] || continue
+		grep -qF -e "$1" "$process/cmdline"
+		case $? in
+			0) return 1 ;;
+			1) ;;
+			*) [ ! -d "$process" ] || return 1 ;;
+		esac
+		# Some programs hide these. The command line decides then: ours start by their full path.
+		case "$(readlink "$process/exe")" in *"$1"*) return 1 ;; esac
+		! grep -qF -e "$1" "$process/maps" "$process/environ" || return 1
+	done
+}
+
+prune() {
+	set +e
+	config="${XDG_CONFIG_HOME:-$HOME/.config}"
+	# /proc shows real paths, so a link anywhere in the path would hide a build in use.
+	cd "$base" && [ "$(pwd -P)" = "$base" ] && [ -x "$dest/bin/mygs-desktop" ] || return
+	set --
+	for name in *; do
+		case $name in "$build" | *[!A-Za-z0-9.-]*) continue ;; [0-9]*.[0-9]*.[0-9]*-*) ;; *) continue ;; esac
+		[ -d "$name" ] && [ ! -L "$name" ] && [ "$(cat "$name/BUILD_ID")" = "$name" ] || continue
+		set -- "$@" "$name"
+	done
+	[ $# -gt 1 ] || return
+	# Newest first by change time: when the copy was made, not when the build was.
+	ls -dtc "$@" | tail -n +2 | while read -r name; do
+		# Renamed first, so a stopped removal never leaves a broken build under its own name.
+		unused "$name" && mv -T "$name" ".stage.$name" || continue
+		# Again, because the build may have been started while the first look was going on.
+		if unused "$name"; then rm -rf ".stage.$name"; else mv -T ".stage.$name" "$name"; fi
+	done
+}
+
+# A killed first copy cannot clean up after itself. By change time, because cp -a sets old
+# modification times on a copy that is still being made.
+for old in "$base"/.stage.*; do
+	[ -d "$old" ] && [ ! -L "$old" ] && [ ! -L "$base" ] || continue
+	recent=$(find "$old" -cmin -60) && [ -z "$recent" ] || continue
+	rm -rf "$old" || :
+done
+if [ ! -x "$dest/bin/mygs-desktop" ]; then
+	# Only before a build's first start: the check takes a moment.
+	"$here/mygs/bin/check-system" || exit 1
+	mkdir -p "$base"
+	stage=$(mktemp -d "$base/.stage.XXXXXXXX")
+	trap 'rm -rf "$stage"' EXIT
+	trap 'exit 1' HUP INT TERM
+	test -f "$here/mygs"/libexec/mynav.exe
+	cp -a "$here/mygs/." "$stage/"
+	# Another first run that finished earlier wins; its copy is identical.
+	mv -T "$stage" "$dest" 2>/dev/null || rm -rf "$stage"
+	trap - EXIT HUP INT TERM
+fi
+# In the background and apart from the app: a failure or a slow /proc must not hold up the start.
+(prune &) </dev/null >/dev/null 2>&1
+exec "$dest/bin/mygs-desktop" "$@"

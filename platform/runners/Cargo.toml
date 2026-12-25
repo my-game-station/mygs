@@ -1,0 +1,21 @@
+[package]
+name = "mygs-runners"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+sha2 = "0.10"
+flate2 = "1"
+tar = "0.4"
+tempfile = "3"
+toml = "1"
+libc = "0.2"
+xz2 = "0.1"
+zstd = "0.13"
+mygs-downloads = { path = "../downloads" }
+mygs-library = { path = "../../core" }
+mygs-page = { path = "../../core/page" }

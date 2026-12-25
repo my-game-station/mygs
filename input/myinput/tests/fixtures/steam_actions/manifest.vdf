@@ -1,0 +1,77 @@
+// A minimal Steam Input action manifest, written for MyGS tests from Valve's public docs.
+"Action Manifest"
+{
+	"configurations"
+	{
+		"controller_xboxone"
+		{
+			"0"
+			{
+				"path"		"config.vdf"
+			}
+		}
+	}
+	"actions"
+	{
+		"Play"
+		{
+			"title"		"#Set_Play"
+			"StickPadGyro"
+			{
+				"Move"
+				{
+					"title"		"#Action_Move"
+					"input_mode"		"joystick_move"
+				}
+				"Look"
+				{
+					"title"		"#Action_Look"
+					"input_mode"		"absolute_mouse"
+				}
+			}
+			"AnalogTrigger"
+			{
+				"Throttle"		"#Action_Throttle"
+			}
+			"Button"
+			{
+				"Jump"		"#Action_Jump"
+				"Fire"		"#Action_Fire"
+				"Interact"		"#Action_Interact"
+				"Pause"		"#Action_Pause"
+				"Dodge"		"#Action_Dodge"
+			}
+		}
+		"Menu"
+		{
+			"title"		"#Set_Menu"
+			"Button"
+			{
+				"Select"		"#Action_Select"
+				"Pause"		"#Action_Pause"
+			}
+		}
+	}
+	"action_layers"
+	{
+		"Aim"
+		{
+			"title"		"#Layer_Aim"
+			"legacy_set"		"1"
+			"set_layer"		"1"
+			"parent_set_name"		"Play"
+			"Button"
+			{
+				"Steady"		"#Action_Steady"
+			}
+		}
+	}
+	"localization"
+	{
+		"english"
+		{
+			"Set_Play"		"Playing"
+			"Action_Jump"		"Jump"
+		}
+	}
+}

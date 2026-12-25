@@ -1,0 +1,43 @@
+[package]
+name = "mygs-bridge"
+version = "0.0.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "The desktop bridge to the MyGS host, used by the native desktop app"
+
+[features]
+default = ["web-sign-in"]
+web-sign-in = ["dep:url"]
+
+[dependencies]
+url = { version = "2", optional = true }
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+futures-util = { version = "0.3", default-features = false, features = ["alloc"] }
+tokio = { version = "1", features = ["full"] }
+mss-transport = { path = "../mss/transport" }
+mygs-discovery = { path = "../platform/discovery" }
+mygs-downloads = { path = "../platform/downloads" }
+mygs-store-steam = { path = "../stores/steam" }
+mygs-store-epic = { path = "../stores/epic" }
+mygs-runners = { path = "../platform/runners" }
+mygs-store-contract = { path = "../stores/contract" }
+mygs-library = { path = "../core" }
+base64 = "0.22"
+sha2 = "0.10"
+uuid = { version = "1", features = ["v4"] }
+libc = "0.2"
+tempfile = "3"
+gilrs = "0.11"
+# Desktop notifications (`desktop_notifications.rs`), moved from the Tauri app.
+zbus = "5.19"
+
+[lib]
+name = "mygs_bridge"
+path = "src/lib.rs"
+
+[dev-dependencies]
+mygs-page = { path = "../core/page" }
+tokio = { version = "1", features = ["test-util"] }

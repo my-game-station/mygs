@@ -1,0 +1,20 @@
+{
+  "cargoquery": [
+    {
+      "title": {
+        "Page": "Controller fixture",
+        "Controller support": "true",
+        "Full controller support": "true",
+        "XInput controller support": "true",
+        "DirectInput controller support": "false",
+        "Playstation controller support": "true",
+        "PlayStation controller models": "DualSense, DualShock 4",
+        "Playstation prompts": "true",
+        "Nintendo controllers": "true",
+        "Nintendo controller models": "Switch Pro Controller",
+        "DualSense adaptive trigger support": "limited",
+        "DualSense haptic feedback support": "true"
+      }
+    }
+  ]
+}

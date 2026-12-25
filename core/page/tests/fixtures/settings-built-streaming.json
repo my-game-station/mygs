@@ -1,0 +1,524 @@
+{
+  "revision": "28f5ed01e8405753",
+  "sections": [
+    {
+      "id": "streaming-video",
+      "surface": "panel",
+      "title": "Video",
+      "items": [
+        {
+          "id": "streaming.video_codec",
+          "label": "Video codec",
+          "help": "Auto chooses a codec both devices can use for this picture mode.",
+          "scope": "device",
+          "restart": "next_launch",
+          "default": "auto",
+          "value": "auto",
+          "from": "default",
+          "reach": "anywhere",
+          "kind": "choice",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Auto",
+              "reach": "anywhere"
+            },
+            {
+              "value": "h264",
+              "label": "H.264",
+              "reach": "anywhere"
+            },
+            {
+              "value": "hevc",
+              "label": "HEVC",
+              "reach": "anywhere"
+            },
+            {
+              "value": "av1",
+              "label": "AV1",
+              "reach": "anywhere"
+            }
+          ]
+        },
+        {
+          "id": "streaming.zero_copy",
+          "label": "Zero-copy video",
+          "help": "Auto shows hardware-decoded video straight from the graphics card when it can.",
+          "scope": "device",
+          "default": "off",
+          "value": "off",
+          "from": "default",
+          "reach": "anywhere",
+          "advanced": true,
+          "kind": "choice",
+          "options": [
+            {
+              "value": "off",
+              "label": "Off",
+              "reach": "anywhere"
+            },
+            {
+              "value": "auto",
+              "label": "Auto",
+              "reach": "anywhere"
+            }
+          ]
+        },
+        {
+          "id": "streaming.vsync",
+          "label": "V-Sync",
+          "help": "Auto waits for the screen only on Smoothest, and never when the screen refreshes slower than the stream.",
+          "scope": "device",
+          "default": "auto",
+          "value": "auto",
+          "from": "default",
+          "reach": "anywhere",
+          "advanced": true,
+          "kind": "choice",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Auto",
+              "reach": "anywhere"
+            },
+            {
+              "value": "on",
+              "label": "On",
+              "reach": "anywhere"
+            },
+            {
+              "value": "off",
+              "label": "Off",
+              "reach": "anywhere"
+            }
+          ]
+        },
+        {
+          "id": "streaming.vrr",
+          "label": "Variable refresh rate",
+          "help": "For a FreeSync or G-Sync screen: show each frame as it arrives.",
+          "scope": "device",
+          "default": false,
+          "value": false,
+          "from": "default",
+          "reach": "anywhere",
+          "advanced": true,
+          "kind": "switch"
+        },
+        {
+          "id": "streaming.bitrate",
+          "label": "Bitrate",
+          "help": "Choose a fixed bitrate from the marked points. Zero selects Automatic. Higher values can preserve detail but need a reliable connection.",
+          "visible_if": {
+            "key": "streaming.bitrate",
+            "equals": 0,
+            "not": true
+          },
+          "scope": "device",
+          "restart": "reconnect",
+          "default": 0,
+          "value": 0,
+          "from": "default",
+          "reach": "anywhere",
+          "kind": "slider",
+          "min": 0,
+          "max": 360,
+          "step": 1,
+          "unit": "Mbps",
+          "stops": [
+            {
+              "value": 0,
+              "label": "Automatic"
+            },
+            {
+              "value": 5
+            },
+            {
+              "value": 10
+            },
+            {
+              "value": 15
+            },
+            {
+              "value": 20
+            },
+            {
+              "value": 30
+            },
+            {
+              "value": 45
+            },
+            {
+              "value": 60
+            },
+            {
+              "value": 90
+            },
+            {
+              "value": 120
+            },
+            {
+              "value": 180
+            },
+            {
+              "value": 240
+            },
+            {
+              "value": 360
+            }
+          ]
+        },
+        {
+          "id": "streaming.max_bitrate",
+          "label": "Maximum bitrate",
+          "help": "The most Automatic bitrate uses on this device. A fixed bitrate is not limited by it.",
+          "visible_if": {
+            "key": "streaming.bitrate",
+            "equals": 0
+          },
+          "scope": "device",
+          "restart": "reconnect",
+          "default": "0",
+          "value": "0",
+          "from": "default",
+          "reach": "anywhere",
+          "kind": "choice",
+          "options": [
+            {
+              "value": "0",
+              "label": "Automatic",
+              "reach": "anywhere"
+            },
+            {
+              "value": "20",
+              "label": "20 Mbps",
+              "reach": "anywhere"
+            },
+            {
+              "value": "30",
+              "label": "30 Mbps",
+              "reach": "anywhere"
+            },
+            {
+              "value": "40",
+              "label": "40 Mbps",
+              "reach": "anywhere"
+            },
+            {
+              "value": "50",
+              "label": "50 Mbps",
+              "reach": "anywhere"
+            },
+            {
+              "value": "60",
+              "label": "60 Mbps",
+              "reach": "anywhere"
+            },
+            {
+              "value": "80",
+              "label": "80 Mbps",
+              "reach": "anywhere"
+            },
+            {
+              "value": "100",
+              "label": "100 Mbps",
+              "reach": "anywhere"
+            },
+            {
+              "value": "150",
+              "label": "150 Mbps",
+              "reach": "anywhere"
+            }
+          ]
+        },
+        {
+          "id": "streaming.chroma",
+          "label": "Chroma",
+          "help": "4:4:4 keeps full colour detail for sharp text and coloured edges. Used only where this device's decoder and the host's encoder support it.",
+          "scope": "device",
+          "restart": "next_launch",
+          "default": "420",
+          "value": "420",
+          "from": "default",
+          "reach": "anywhere",
+          "advanced": true,
+          "kind": "choice",
+          "options": [
+            {
+              "value": "420",
+              "label": "4:2:0",
+              "reach": "anywhere"
+            },
+            {
+              "value": "444",
+              "label": "4:4:4",
+              "reach": "anywhere"
+            }
+          ]
+        }
+      ],
+      "revision": "26599d81b3f78fd1"
+    },
+    {
+      "id": "streaming-audio",
+      "surface": "panel",
+      "title": "Audio",
+      "items": [
+        {
+          "id": "streaming.audio_codec",
+          "label": "Audio codec",
+          "help": "Opus compresses game audio. PCM sends uncompressed audio and requires more bandwidth. Dolby Digital is for an Android TV with an HDMI ARC sound bar and adds about 60 ms of sound delay; this device plays it as Opus.",
+          "scope": "device",
+          "restart": "reconnect",
+          "default": "opus",
+          "value": "opus",
+          "from": "default",
+          "reach": "anywhere",
+          "advanced": true,
+          "kind": "choice",
+          "options": [
+            {
+              "value": "opus",
+              "label": "Opus",
+              "reach": "anywhere"
+            },
+            {
+              "value": "pcm",
+              "label": "PCM",
+              "reach": "anywhere"
+            },
+            {
+              "value": "dolby",
+              "label": "Dolby Digital (Android TV)",
+              "reach": "anywhere"
+            }
+          ]
+        },
+        {
+          "id": "streaming.audio_channels",
+          "label": "Sound layout",
+          "help": "5.1 or 7.1 sends surround sound when this device has the speakers for it. Applies to the next launch.",
+          "scope": "device",
+          "restart": "next_launch",
+          "default": "stereo",
+          "value": "stereo",
+          "from": "default",
+          "reach": "anywhere",
+          "kind": "choice",
+          "options": [
+            {
+              "value": "stereo",
+              "label": "Stereo",
+              "reach": "anywhere"
+            },
+            {
+              "value": "5.1",
+              "label": "5.1 surround",
+              "reach": "anywhere"
+            },
+            {
+              "value": "7.1",
+              "label": "7.1 surround",
+              "reach": "anywhere"
+            }
+          ]
+        },
+        {
+          "id": "streaming.mute_unfocused",
+          "label": "Mute when not focused",
+          "help": "Game sound stops while another window has focus.",
+          "scope": "device",
+          "default": false,
+          "value": false,
+          "from": "default",
+          "reach": "anywhere",
+          "kind": "switch"
+        },
+        {
+          "id": "streaming.microphone",
+          "label": "Microphone",
+          "help": "Sends this device's microphone to the game. Applies to the next launch.",
+          "scope": "device",
+          "restart": "reconnect",
+          "default": false,
+          "value": false,
+          "from": "default",
+          "reach": "anywhere",
+          "kind": "switch"
+        },
+        {
+          "id": "streaming.audio",
+          "label": "Stream audio",
+          "help": "Off sends no game sound to this device. Applies to the next launch.",
+          "scope": "device",
+          "restart": "reconnect",
+          "default": true,
+          "value": true,
+          "from": "default",
+          "reach": "anywhere",
+          "kind": "switch"
+        },
+        {
+          "id": "streaming.audio_frame",
+          "label": "Audio packet length",
+          "help": "10 ms halves audio packets for a slow device or a weak link, with 5 ms more sound delay.",
+          "scope": "device",
+          "restart": "reconnect",
+          "default": "5",
+          "value": "5",
+          "from": "default",
+          "reach": "anywhere",
+          "advanced": true,
+          "kind": "choice",
+          "options": [
+            {
+              "value": "5",
+              "label": "5 ms",
+              "reach": "anywhere"
+            },
+            {
+              "value": "10",
+              "label": "10 ms",
+              "reach": "anywhere"
+            }
+          ]
+        }
+      ],
+      "revision": "275f2cf37c47a522"
+    },
+    {
+      "id": "streaming-delivery",
+      "surface": "panel",
+      "title": "Delivery",
+      "items": [
+        {
+          "id": "streaming.latency",
+          "label": "Picture & audio latency",
+          "help": "Choose the trade-off between quicker delivery and buffering for a smoother stream.",
+          "scope": "device",
+          "restart": "reconnect",
+          "default": "balanced",
+          "value": "low",
+          "from": "device",
+          "reach": "anywhere",
+          "kind": "choice",
+          "options": [
+            {
+              "value": "low",
+              "label": "Lowest latency",
+              "reach": "anywhere"
+            },
+            {
+              "value": "balanced",
+              "label": "Balanced",
+              "reach": "anywhere"
+            },
+            {
+              "value": "quality",
+              "label": "Smoothest",
+              "reach": "anywhere"
+            }
+          ]
+        },
+        {
+          "id": "streaming.fec",
+          "label": "Forward error correction",
+          "help": "Use extra bandwidth to send recovery data for lost packets.",
+          "scope": "device",
+          "restart": "reconnect",
+          "default": "adaptive",
+          "value": "adaptive",
+          "from": "default",
+          "reach": "anywhere",
+          "advanced": true,
+          "kind": "choice",
+          "options": [
+            {
+              "value": "adaptive",
+              "label": "Adaptive",
+              "reach": "anywhere"
+            },
+            {
+              "value": "on",
+              "label": "On",
+              "reach": "anywhere"
+            },
+            {
+              "value": "off",
+              "label": "Off",
+              "reach": "anywhere"
+            }
+          ]
+        },
+        {
+          "id": "streaming.stats_overlay",
+          "label": "Stream stats overlay",
+          "help": "Show receiver statistics while playing.",
+          "scope": "device",
+          "restart": "live",
+          "default": false,
+          "value": false,
+          "from": "default",
+          "reach": "anywhere",
+          "kind": "switch"
+        },
+        {
+          "id": "streaming.wifi_guard",
+          "label": "Wi-Fi tuning",
+          "help": "Turn off Wi-Fi power save and background scans while streaming to this device.",
+          "scope": "device",
+          "default": "auto",
+          "value": "auto",
+          "from": "default",
+          "reach": "anywhere",
+          "advanced": true,
+          "kind": "choice",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Auto",
+              "reach": "anywhere"
+            },
+            {
+              "value": "off",
+              "label": "Off",
+              "reach": "anywhere"
+            }
+          ]
+        }
+      ],
+      "revision": "502a9dcbff08d02c"
+    },
+    {
+      "id": "streaming-host-output",
+      "surface": "panel",
+      "title": "Host output",
+      "items": [
+        {
+          "id": "streaming.show_on_host",
+          "label": "Show game on host",
+          "help": "Show the game on the host as well as the receiving device. Applies to the next launch.",
+          "scope": "device",
+          "restart": "next_launch",
+          "default": false,
+          "value": false,
+          "from": "default",
+          "reach": "anywhere",
+          "kind": "switch"
+        },
+        {
+          "id": "streaming.host_audio",
+          "label": "Play sound on host",
+          "help": "Play game sound on the host too. The receiving device still gets stream audio.",
+          "scope": "device",
+          "default": false,
+          "value": false,
+          "from": "default",
+          "reach": "anywhere",
+          "kind": "switch"
+        }
+      ],
+      "revision": "129754079fa8b807"
+    }
+  ]
+}

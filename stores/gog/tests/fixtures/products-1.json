@@ -1,0 +1,3 @@
+{"page":1,"totalPages":2,"totalProducts":3,"productsPerPage":2,"products":[
+ {"id":1000000001,"title":"First Fixture","image":"//images-1.gog-statics.com/first","url":"/game/first_fixture","worksOn":{"Windows":true,"Mac":true,"Linux":true},"category":"Adventure","isGame":true},
+ {"id":1000000002,"title":"Second Fixture","image":"//images-2.gog-statics.com/second","url":"/game/second_fixture","worksOn":{"Windows":true,"Mac":true,"Linux":false},"category":"Adventure","isGame":true}]}

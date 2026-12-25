@@ -1,0 +1,4 @@
+{"success": true, "page": 0, "total": 2, "limit": 5, "data": [
+  {"id": 21, "score": 1, "style": "blurred", "width": 1920, "height": 620, "url": "https://cdn2.steamgriddb.com/hero/h21.png"},
+  {"id": 22, "score": 4, "style": "alternate", "width": 1920, "height": 620, "url": "https://cdn2.steamgriddb.com/hero/h22.png"}
+]}

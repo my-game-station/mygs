@@ -1,0 +1,14 @@
+[package]
+name = "mygs-discovery"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+tokio.workspace = true
+mdns-sd = "0.21"
+ring = "0.17"
+socket2 = { version = "0.6", features = ["all"] }
+if-addrs = "0.15"

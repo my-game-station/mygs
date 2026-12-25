@@ -1,0 +1,8 @@
+[
+  {"id": 250634, "name": "Astro Bot", "platforms": [167], "first_release_date": 1725580800},
+  {"id": 288214, "name": "Astro Bot", "platforms": [167], "first_release_date": 1725580800, "version_parent": 250634},
+  {"id": 26768, "name": "Astro Bot: Rescue Mission", "platforms": [48], "first_release_date": 1538438400},
+  {"id": 300001, "name": "Astro Bot", "platforms": [48], "first_release_date": 1300000000},
+  {"id": 400000, "name": "Astro Bot", "platforms": [167], "first_release_date": 1730000000, "game_type": {"id": 1, "type": "DLC"}},
+  {"id": 400001, "name": "Astro Bot", "platforms": [167], "first_release_date": 1730000000, "game_type": {"id": 3, "type": "Bundle"}}
+]

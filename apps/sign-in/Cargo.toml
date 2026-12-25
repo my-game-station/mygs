@@ -1,0 +1,24 @@
+[package]
+name = "mygs-sign-in"
+version.workspace = true
+edition.workspace = true
+license = "MIT"
+publish = false
+
+[[bin]]
+name = "mygs-sign-in"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+tokio.workspace = true
+mygs-bridge = { path = "../../bridge" }
+mygs-library = { path = "../../core" }
+tao = "0.37"
+wry = "0.57"
+webkit2gtk = "2"
+gtk = "0.18"
+
+[dev-dependencies]
+tempfile = "3"
+serde_json.workspace = true

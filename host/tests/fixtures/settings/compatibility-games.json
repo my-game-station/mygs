@@ -1,0 +1,22 @@
+{
+  "5f1c0d2e8a9b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d": {
+    "runtime": null,
+    "extraArgs": ["-dx11", "-skipintro"],
+    "play": {
+      "width": 2560,
+      "height": 1440,
+      "fps": 120,
+      "aspect": "fill",
+      "hideCursor": false
+    },
+    "environmentId": "env-1",
+    "components": null
+  },
+  "steam:620": {
+    "runtime": null,
+    "extraArgs": [],
+    "play": null,
+    "environmentId": null,
+    "components": null
+  }
+}

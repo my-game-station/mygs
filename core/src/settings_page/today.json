@@ -1,0 +1,1479 @@
+{
+ "desktop": {
+  "app.language": {
+   "help": null,
+   "label": "App language"
+  },
+  "app.update_channel": {
+   "help": null,
+   "label": "Update channel"
+  },
+  "app.update_check": {
+   "help": null,
+   "label": "Check for app updates"
+  },
+  "appearance.library_layout": {
+   "help": "Grid shows every cover. Shelf shows one row of covers under the focused game's details.",
+   "label": "Library layout"
+  },
+  "appearance.reduced_motion": {
+   "help": "Reduce panel movement and selection animations.",
+   "label": "Reduce motion"
+  },
+  "appearance.sound_volume": {
+   "help": "Adjust interface feedback volume. This does not change the streamed game audio.",
+   "label": "Sound volume"
+  },
+  "appearance.sounds": {
+   "help": "Play feedback for navigation, confirmation, Back and switches. ",
+   "label": "Navigation sounds"
+  },
+  "appearance.start_at_login": {
+   "help": "Open MyGS when you sign in, minimized to the tray. This is graphical-login startup, not hosting before login.",
+   "label": "Start at login"
+  },
+  "compatibility.components": {
+   "help": null,
+   "label": "Graphics components"
+  },
+  "compatibility.custom_runtimes": {
+   "help": null,
+   "label": "Custom runtime executables"
+  },
+  "compatibility.default_runtime": {
+   "help": "Proton runs Windows games on Linux. Automatic uses the newest version installed on this host. A game that already runs keeps its version, and one game can have its own in its More panel.",
+   "label": "Proton version"
+  },
+  "compatibility.environment": {
+   "help": null,
+   "label": "Windows environment"
+  },
+  "compatibility.environment_variables": {
+   "help": null,
+   "label": "Environment variables"
+  },
+  "compatibility.esync": {
+   "help": null,
+   "label": "Esync"
+  },
+  "compatibility.fsync": {
+   "help": null,
+   "label": "Fsync"
+  },
+  "compatibility.launch_arguments": {
+   "help": null,
+   "label": "Launch arguments"
+  },
+  "compatibility.runtime": {
+   "help": null,
+   "label": "Compatibility tool"
+  },
+  "compatibility.umu_executable": {
+   "help": null,
+   "label": "UMU executable"
+  },
+  "display.aspect": {
+   "help": "Fit keeps the whole picture with borders when needed. Fill crops the edges. Stretch fills the display by changing proportions.",
+   "label": "Aspect ratio"
+  },
+  "display.fps": {
+   "help": "Request a frame-rate limit for the next launch. The game and host still need to sustain it.",
+   "label": "Frame rate"
+  },
+  "display.frame_generation_multiplier": {
+   "help": null,
+   "label": "Frame generation in the game"
+  },
+  "display.game_fps_multiple": {
+   "help": null,
+   "label": "Game frame rate"
+  },
+  "display.hdr": {
+   "help": null,
+   "label": "HDR"
+  },
+  "display.hide_cursor": {
+   "help": "Controls cursor visibility for play on the host. Streamed sessions hide the host cursor under the current contract.",
+   "label": "Hide cursor"
+  },
+  "display.refresh_rate": {
+   "help": null,
+   "label": "Refresh rate"
+  },
+  "display.resolution": {
+   "help": "The current screen’s size is the default. Choose a size to override it.",
+   "label": "Resolution"
+  },
+  "display.vrr": {
+   "help": null,
+   "label": "Variable refresh rate"
+  },
+  "display.windowed": {
+   "help": null,
+   "label": "Window"
+  },
+  "downloads.automatic_updates": {
+   "help": "Optional updates for MyGS-managed games and compatibility tools. Discovered Steam content remains owned by Steam.",
+   "label": "Automatic updates"
+  },
+  "downloads.parallel": {
+   "help": "The shared queue applies to games and tools. Adding a download beyond this limit pauses the oldest active download.",
+   "label": "Parallel downloads"
+  },
+  "downloads.pause_while_gaming": {
+   "help": "Pause the shared download queue while a game is running.",
+   "label": "Pause while gaming"
+  },
+  "epic.legendary_executable": {
+   "help": null,
+   "label": "Legendary executable"
+  },
+  "game.channel": {
+   "help": null,
+   "label": "Update channel"
+  },
+  "host.quiet_while_streaming": {
+   "help": "Pause background library and artwork work during streams.",
+   "label": "Quiet mode while streaming"
+  },
+  "hosting.adapter": {
+   "help": null,
+   "label": "Graphics adapter"
+  },
+  "hosting.audio_codec": {
+   "help": null,
+   "label": "Host audio codec"
+  },
+  "hosting.bind": {
+   "help": null,
+   "label": "Listen on"
+  },
+  "hosting.bitrate": {
+   "help": null,
+   "label": "Host bitrate"
+  },
+  "hosting.capture_resolution": {
+   "help": null,
+   "label": "Capture resolution"
+  },
+  "hosting.codec": {
+   "help": null,
+   "label": "Host video codec"
+  },
+  "hosting.encoder": {
+   "help": null,
+   "label": "Encoder"
+  },
+  "hosting.encoder_probe": {
+   "help": null,
+   "label": "Encoder probe"
+  },
+  "hosting.fec": {
+   "help": null,
+   "label": "Host error correction"
+  },
+  "hosting.fps": {
+   "help": null,
+   "label": "Host frame rate"
+  },
+  "hosting.internet_play": {
+   "help": null,
+   "label": "Internet play"
+  },
+  "hosting.keep_awake": {
+   "help": null,
+   "label": "Keep host awake"
+  },
+  "hosting.local_audio": {
+   "help": null,
+   "label": "Host audio monitor"
+  },
+  "hosting.local_audio_sink": {
+   "help": null,
+   "label": "Host audio output"
+  },
+  "hosting.log_level": {
+   "help": null,
+   "label": "Host logs"
+  },
+  "hosting.max_bitrate": {
+   "help": null,
+   "label": "Maximum bitrate"
+  },
+  "hosting.max_resolution": {
+   "help": null,
+   "label": "Maximum stream resolution"
+  },
+  "hosting.media_port": {
+   "help": null,
+   "label": "Media port"
+  },
+  "hosting.min_frame_rate": {
+   "help": null,
+   "label": "Minimum frame rate on still screens"
+  },
+  "hosting.name": {
+   "help": "Give this host a name that is easy to recognize on your other devices.",
+   "label": "Host name"
+  },
+  "hosting.nvenc_backend": {
+   "help": null,
+   "label": "NVENC encoder"
+  },
+  "hosting.nvenc_multipass": {
+   "help": null,
+   "label": "NVENC two-pass"
+  },
+  "hosting.nvenc_spatial_aq": {
+   "help": null,
+   "label": "NVENC spatial AQ"
+  },
+  "hosting.nvenc_split_frame": {
+   "help": null,
+   "label": "NVENC split-frame encoding"
+  },
+  "hosting.port": {
+   "help": "The network port other devices use to reach this host. Keep the recommended value unless another service conflicts.",
+   "label": "Port"
+  },
+  "hosting.public_address": {
+   "help": null,
+   "label": "Public address"
+  },
+  "hosting.remote_install": {
+   "help": null,
+   "label": "Allow other devices to install games here"
+  },
+  "hosting.remote_uninstall": {
+   "help": null,
+   "label": "Allow other devices to remove games here"
+  },
+  "hosting.show_local": {
+   "help": null,
+   "label": "Host display"
+  },
+  "hosting.stream_notices": {
+   "help": "Show a notice on this host when a device starts or ends a stream.",
+   "label": "Stream notices"
+  },
+  "hosting.stream_priority": {
+   "help": null,
+   "label": "Stream priority"
+  },
+  "hosting.udp_batching": {
+   "help": null,
+   "label": "Batched sends"
+  },
+  "hosting.vbv_allowance": {
+   "help": null,
+   "label": "Rate buffer allowance"
+  },
+  "input.capture_mouse": {
+   "help": null,
+   "label": "Capture mouse"
+  },
+  "input.controller": {
+   "help": null,
+   "label": "Controller"
+  },
+  "input.deadzone": {
+   "help": null,
+   "label": "Stick deadzone"
+  },
+  "input.pad_mouse_hold": {
+   "help": null,
+   "label": "Hold Start for mouse mode"
+  },
+  "input.pad_substitutions": {
+   "help": null,
+   "label": "Combos for missing buttons"
+  },
+  "input.reserve_controllers": {
+   "help": null,
+   "label": "Controllers at start"
+  },
+  "input.swap_face_buttons": {
+   "help": null,
+   "label": "Swap face buttons"
+  },
+  "input.touch_mode": {
+   "help": null,
+   "label": "Touch mode"
+  },
+  "input.touch_sensitivity": {
+   "help": null,
+   "label": "Touch sensitivity"
+  },
+  "input.virtual_pad": {
+   "help": null,
+   "label": "Virtual controller"
+  },
+  "input.xbox_usb_driver": {
+   "help": null,
+   "label": "Xbox USB driver"
+  },
+  "language": {
+   "help": "The language new downloads use for every store. A game can choose its own in its game panel.",
+   "label": "Game language"
+  },
+  "perf.frame_generation": {
+   "help": null,
+   "label": "Frame generation"
+  },
+  "perf.low_latency": {
+   "help": null,
+   "label": "Low latency"
+  },
+  "perf.render_scale": {
+   "help": null,
+   "label": "Render quality"
+  },
+  "perf.upscaler": {
+   "help": null,
+   "label": "Upscaler"
+  },
+  "perf.upscaling": {
+   "help": null,
+   "label": "Upscaling"
+  },
+  "steam.launch_mode": {
+   "help": null,
+   "label": "Launch mode"
+  },
+  "storage.default_location": {
+   "help": "The folder new downloads go to. Existing installations are not moved.",
+   "label": "Game locations"
+  },
+  "streaming.audio": {
+   "help": "Off sends no game sound to this device. Applies to the next launch.",
+   "label": "Stream audio"
+  },
+  "streaming.audio_channels": {
+   "help": "5.1 or 7.1 sends surround sound when this device has the speakers for it. Applies to the next launch.",
+   "label": "Sound layout"
+  },
+  "streaming.audio_codec": {
+   "help": "Opus compresses game audio. PCM sends uncompressed audio and requires more bandwidth. Dolby Digital is for an Android TV with an HDMI ARC sound bar and adds about 60 ms of sound delay; this device plays it as Opus.",
+   "label": "Audio codec"
+  },
+  "streaming.audio_frame": {
+   "help": "10 ms halves audio packets for a slow device or a weak link, with 5 ms more sound delay.",
+   "label": "Audio packet length"
+  },
+  "streaming.bitrate": {
+   "help": "Choose a fixed bitrate from the marked points. Zero selects Automatic. Higher values can preserve detail but need a reliable connection.",
+   "label": "Bitrate"
+  },
+  "streaming.bitrate_meaning": {
+   "help": null,
+   "label": "Manual bitrate counts"
+  },
+  "streaming.capture_system_keys": {
+   "help": "Send Alt+Tab and the Super key to the game while it has the mouse.",
+   "label": "System shortcuts in the game"
+  },
+  "streaming.chroma": {
+   "help": "4:4:4 keeps full colour detail for sharp text and coloured edges. Used only where this device's decoder and the host's encoder support it.",
+   "label": "Chroma"
+  },
+  "streaming.fec": {
+   "help": "Use extra bandwidth to send recovery data for lost packets.",
+   "label": "Forward error correction"
+  },
+  "streaming.frame_pacing": {
+   "help": null,
+   "label": "Frame pacing"
+  },
+  "streaming.host_audio": {
+   "help": "Play game sound on the host too. The receiving device still gets stream audio.",
+   "label": "Play sound on host"
+  },
+  "streaming.keyframe_pacing": {
+   "help": null,
+   "label": "Large frame pacing"
+  },
+  "streaming.latency": {
+   "help": "Choose the trade-off between quicker delivery and buffering for a smoother stream.",
+   "label": "Picture & audio latency"
+  },
+  "streaming.match_refresh": {
+   "help": null,
+   "label": "Match refresh rate"
+  },
+  "streaming.max_bitrate": {
+   "help": "The most Automatic bitrate uses on this device. A fixed bitrate is not limited by it.",
+   "label": "Maximum bitrate"
+  },
+  "streaming.microphone": {
+   "help": "Sends this device's microphone to the game. Applies to the next launch.",
+   "label": "Microphone"
+  },
+  "streaming.monitor": {
+   "help": "The screen the stream opens on.",
+   "label": "Screen"
+  },
+  "streaming.mute_unfocused": {
+   "help": "Game sound stops while another window has focus.",
+   "label": "Mute when not focused"
+  },
+  "streaming.pad_leave": {
+   "help": "The buttons that leave the stream, pressed together on one controller.",
+   "label": "Leave stream"
+  },
+  "streaming.pad_stats": {
+   "help": "The buttons that show or hide the stream stats, pressed together on one controller.",
+   "label": "Stream stats"
+  },
+  "streaming.qos": {
+   "help": null,
+   "label": "Network priority marking"
+  },
+  "streaming.quit_shortcut": {
+   "help": "Ctrl+Alt+Shift with F toggles fullscreen, M minimizes, C frees the cursor and S shows stats.",
+   "label": "Quit shortcut"
+  },
+  "streaming.release_shortcut": {
+   "help": "Give the mouse and keyboard back to this desktop.",
+   "label": "Release input shortcut"
+  },
+  "streaming.reverse_scroll": {
+   "help": null,
+   "label": "Reverse scroll"
+  },
+  "streaming.show_on_host": {
+   "help": "Show the game on the host as well as the receiving device. Applies to the next launch.",
+   "label": "Show game on host"
+  },
+  "streaming.stats_bar": {
+   "help": null,
+   "label": "Performance bar"
+  },
+  "streaming.stats_overlay": {
+   "help": "Show receiver statistics while playing.",
+   "label": "Stream stats overlay"
+  },
+  "streaming.stats_position": {
+   "help": null,
+   "label": "Bar position"
+  },
+  "streaming.swap_mouse_buttons": {
+   "help": null,
+   "label": "Swap mouse buttons"
+  },
+  "streaming.system_audio_effects": {
+   "help": null,
+   "label": "System audio effects"
+  },
+  "streaming.video_codec": {
+   "help": "Auto chooses a codec both devices can use for this picture mode.",
+   "label": "Video codec"
+  },
+  "streaming.vrr": {
+   "help": "For a FreeSync or G-Sync screen: show each frame as it arrives.",
+   "label": "Variable refresh rate"
+  },
+  "streaming.vsync": {
+   "help": "Auto waits for the screen only on Smoothest, and never when the screen refreshes slower than the stream.",
+   "label": "V-Sync"
+  },
+  "streaming.wifi_guard": {
+   "help": "Turn off Wi-Fi power save and background scans while streaming to this device.",
+   "label": "Wi-Fi tuning"
+  },
+  "streaming.zero_copy": {
+   "help": "Auto shows hardware-decoded video straight from the graphics card when it can.",
+   "label": "Zero-copy video"
+  },
+  "updates.check_host": {
+   "help": null,
+   "label": "Check for updates"
+  }
+ },
+ "phone": {
+  "app.language": {
+   "default": "System default",
+   "help": "The language of this app's screens. System default follows this device.",
+   "label": "Language",
+   "options": [
+    [
+     "system",
+     "System default"
+    ],
+    [
+     "en",
+     "English"
+    ],
+    [
+     "ar",
+     "العربية"
+    ]
+   ]
+  },
+  "app.picture_in_picture": {
+   "default": "Off",
+   "help": "On Home, keep the game playing in a small window. The controls take no input there.",
+   "label": "Picture in picture"
+  },
+  "appearance.reduced_motion": {
+   "default": "Off",
+   "help": "Reduce page movement and focus animations.",
+   "label": "Reduce motion"
+  },
+  "appearance.sound_volume": {
+   "default": "80%",
+   "help": "Interface feedback volume. This does not change the game's sound.",
+   "label": "Sound volume"
+  },
+  "appearance.sounds": {
+   "default": "On",
+   "help": "Play feedback for navigation, confirmation, Back and switches.",
+   "label": "Navigation sounds"
+  },
+  "display.aspect": {
+   "default": "Fit",
+   "help": "Fit shows the whole picture, Fill fills the screen and crops the edges, Stretch fills it and changes the shape.",
+   "label": "Picture fit",
+   "options": [
+    [
+     "fit",
+     "Fit"
+    ],
+    [
+     "fill",
+     "Fill"
+    ],
+    [
+     "stretch",
+     "Stretch"
+    ]
+   ]
+  },
+  "display.avoid_cutout": {
+   "default": "Off",
+   "help": "Stream the screen's size less the camera cutout, so no part of the picture sits behind it.",
+   "label": "Avoid cutout"
+  },
+  "display.fps": {
+   "default": "60",
+   "help": "The most frames a second this phone asks for. Display refresh follows the screen. The game and the host still need to reach it.",
+   "label": "Frame rate",
+   "options": [
+    [
+     "-1",
+     "Display refresh"
+    ],
+    [
+     "30",
+     "30"
+    ],
+    [
+     "60",
+     "60"
+    ],
+    [
+     "120",
+     "120"
+    ]
+   ]
+  },
+  "display.hdr": {
+   "default": "On",
+   "help": "Use HDR when the game, the host and this phone support it.",
+   "label": "HDR"
+  },
+  "display.resolution": {
+   "default": "This $device's screen",
+   "help": "The largest picture this phone asks a host for. The game and the host may send less.",
+   "label": "Resolution",
+   "options": [
+    [
+     "1280x720",
+     "1280 × 720"
+    ],
+    [
+     "current",
+     "1920 × 1080 (current screen)"
+    ]
+   ]
+  },
+  "input.capture_mouse": {
+   "default": "On",
+   "help": "Lock an attached mouse to the game for raw, unlimited motion. Off keeps the pointer free.",
+   "label": "Capture mouse"
+  },
+  "input.deadzone": {
+   "default": "5%",
+   "help": "Stick movement under this is ignored, so a resting stick does not drift.",
+   "label": "Stick deadzone"
+  },
+  "input.haptic_strength": {
+   "default": "Medium",
+   "help": "How strongly the rumble plays.",
+   "label": "Vibration strength",
+   "options": [
+    [
+     "1",
+     "Light"
+    ],
+    [
+     "2",
+     "Medium"
+    ],
+    [
+     "3",
+     "Strong"
+    ]
+   ]
+  },
+  "input.haptics": {
+   "default": "Both",
+   "help": "Where the game's rumble plays: the connected controller, this phone, or both.",
+   "label": "Vibration",
+   "options": [
+    [
+     "off",
+     "Off"
+    ],
+    [
+     "controller",
+     "Controller"
+    ],
+    [
+     "phone",
+     "Phone"
+    ],
+    [
+     "both",
+     "Both"
+    ]
+   ]
+  },
+  "input.on_screen": {
+   "default": "Auto",
+   "help": "Auto shows it while no controller is connected to this phone. With controller keeps the on-screen controls visible when a pad is connected. The in-game panel changes it for one game.",
+   "label": "On-screen controller",
+   "options": [
+    [
+     "auto",
+     "Auto"
+    ],
+    [
+     "on",
+     "On"
+    ],
+    [
+     "off",
+     "Off"
+    ],
+    [
+     "both",
+     "With controller"
+    ]
+   ]
+  },
+  "input.swap_face_buttons": {
+   "default": "Off",
+   "help": "Swap A with B and X with Y for the game.",
+   "label": "Swap face buttons"
+  },
+  "input.touch_mode": {
+   "default": "Trackpad",
+   "help": "Trackpad moves the pointer. Direct touch points where you touch, on a host that supports it. Two fingers right-click and scroll, three fingers type.",
+   "label": "Touch mode",
+   "options": [
+    [
+     "trackpad",
+     "Trackpad"
+    ],
+    [
+     "direct",
+     "Direct touch"
+    ]
+   ]
+  },
+  "input.touch_sensitivity": {
+   "default": "100%",
+   "help": "How far the pointer and scroll move for a finger's movement.",
+   "label": "Touch sensitivity"
+  },
+  "streaming.audio": {
+   "default": "On",
+   "help": "Off keeps the game's sound on the host and sends none.",
+   "label": "Stream audio"
+  },
+  "streaming.audio_channels": {
+   "default": "Stereo",
+   "help": "5.1 or 7.1 sends surround sound when this phone's sound output plays it.",
+   "label": "Sound layout",
+   "options": [
+    [
+     "stereo",
+     "Stereo"
+    ],
+    [
+     "5.1",
+     "5.1 surround"
+    ],
+    [
+     "7.1",
+     "7.1 surround"
+    ]
+   ]
+  },
+  "streaming.audio_codec": {
+   "default": "Opus",
+   "help": "Opus compresses the game's sound. PCM sends it uncompressed and needs more bandwidth. Dolby Digital sends 5.1 to a sound bar or AV receiver on HDMI ARC and adds about 60 ms of sound delay; it applies from the next launch.",
+   "label": "Audio codec",
+   "options": [
+    [
+     "opus",
+     "Opus"
+    ],
+    [
+     "pcm",
+     "PCM"
+    ],
+    [
+     "dolby",
+     "Dolby Digital"
+    ]
+   ]
+  },
+  "streaming.audio_frame": {
+   "default": "5 ms",
+   "help": "10 ms halves the audio packets for a slow phone and adds 5 ms of sound delay.",
+   "label": "Audio packet length",
+   "options": [
+    [
+     "5",
+     "5 ms"
+    ],
+    [
+     "10",
+     "10 ms"
+    ]
+   ]
+  },
+  "streaming.bitrate": {
+   "default": null,
+   "help": "A fixed bitrate from the marked points. More keeps more detail but needs a reliable connection.",
+   "label": "Bitrate"
+  },
+  "streaming.chroma": {
+   "default": "4:2:0",
+   "help": "4:4:4 keeps small text and coloured edges sharp, mostly on a desktop. Needs a host that supports it.",
+   "label": "Chroma",
+   "options": [
+    [
+     "420",
+     "4:2:0"
+    ],
+    [
+     "444",
+     "4:4:4"
+    ]
+   ]
+  },
+  "streaming.fec": {
+   "default": "Adaptive",
+   "help": "Send recovery data for lost packets.",
+   "label": "Forward error correction",
+   "options": [
+    [
+     "adaptive",
+     "Adaptive"
+    ],
+    [
+     "on",
+     "On"
+    ],
+    [
+     "off",
+     "Off"
+    ]
+   ]
+  },
+  "streaming.frame_pacing": {
+   "default": "Auto",
+   "help": "Auto shows one frame per screen refresh and lets up to two wait for theirs. Off shows the newest frame at once: a little quicker, but frames are skipped when decoding is uneven.",
+   "label": "Frame pacing",
+   "options": [
+    [
+     "auto",
+     "Auto"
+    ],
+    [
+     "off",
+     "Off"
+    ]
+   ]
+  },
+  "streaming.latency": {
+   "default": "Lowest latency",
+   "help": "How much sound this phone keeps ready and how long it waits for a late video packet. Less is quicker. More rides out an unsteady connection.",
+   "label": "Latency",
+   "options": [
+    [
+     "low",
+     "Lowest latency"
+    ],
+    [
+     "balanced",
+     "Balanced"
+    ],
+    [
+     "quality",
+     "Smoothest"
+    ]
+   ]
+  },
+  "streaming.match_refresh": {
+   "default": "Match",
+   "help": "Switch this phone's screen to a refresh rate that fits the stream's frame rate, at the same resolution. Match never lowers the screen's rate. Off only hints the rate.",
+   "label": "Match refresh rate",
+   "options": [
+    [
+     "off",
+     "Off"
+    ],
+    [
+     "match",
+     "Match"
+    ],
+    [
+     "lower",
+     "Match and allow lower"
+    ]
+   ]
+  },
+  "streaming.max_bitrate": {
+   "default": "Automatic",
+   "help": "The most Automatic bitrate uses on this phone. Lower it if the picture pauses on this connection.",
+   "label": "Maximum bitrate",
+   "options": [
+    [
+     "0",
+     "Automatic"
+    ],
+    [
+     "20",
+     "20 Mbps"
+    ],
+    [
+     "30",
+     "30 Mbps"
+    ],
+    [
+     "40",
+     "40 Mbps"
+    ],
+    [
+     "50",
+     "50 Mbps"
+    ],
+    [
+     "60",
+     "60 Mbps"
+    ],
+    [
+     "80",
+     "80 Mbps"
+    ],
+    [
+     "100",
+     "100 Mbps"
+    ],
+    [
+     "150",
+     "150 Mbps"
+    ]
+   ]
+  },
+  "streaming.microphone": {
+   "default": "Off",
+   "help": "Send this phone's microphone to the game.",
+   "label": "Microphone"
+  },
+  "streaming.reverse_scroll": {
+   "default": "Off",
+   "help": "Flip the direction of the mouse wheel for the game.",
+   "label": "Reverse scroll"
+  },
+  "streaming.stats_bar": {
+   "default": "Off",
+   "help": "Show the stream's figures over the game while it plays.",
+   "label": "Performance bar"
+  },
+  "streaming.stats_overlay": {
+   "default": "Off",
+   "help": "Show stream statistics while playing.",
+   "label": "Stream stats overlay"
+  },
+  "streaming.stats_position": {
+   "default": "Top centre",
+   "help": "Where the performance bar sits over the game.",
+   "label": "Bar position",
+   "options": [
+    [
+     "top_centre",
+     "Top centre"
+    ],
+    [
+     "top_left",
+     "Top left"
+    ],
+    [
+     "top_right",
+     "Top right"
+    ],
+    [
+     "bottom_centre",
+     "Bottom centre"
+    ],
+    [
+     "bottom_left",
+     "Bottom left"
+    ],
+    [
+     "bottom_right",
+     "Bottom right"
+    ]
+   ]
+  },
+  "streaming.swap_mouse_buttons": {
+   "default": "Off",
+   "help": "Swap the left and right buttons of a mouse for the game.",
+   "label": "Swap mouse buttons"
+  },
+  "streaming.system_audio_effects": {
+   "default": "Off",
+   "help": "Let this phone's equalizer or Dolby processing change the game's sound. Adds audio latency.",
+   "label": "System audio effects"
+  },
+  "streaming.video_codec": {
+   "default": "Auto",
+   "help": "Auto chooses a codec this phone and the host both handle.",
+   "label": "Video codec",
+   "options": [
+    [
+     "auto",
+     "Auto (HEVC)"
+    ],
+    [
+     "h264",
+     "H.264"
+    ],
+    [
+     "hevc",
+     "HEVC"
+    ]
+   ]
+  },
+  "updates.check_host": {
+   "default": null,
+   "help": "Check online and on paired hosts for a newer version of MyGS.",
+   "label": "Check for updates"
+  }
+ },
+ "tv": {
+  "app.language": {
+   "default": "System default",
+   "help": "The language of this app's screens. System default follows this device.",
+   "label": "Language",
+   "options": [
+    [
+     "system",
+     "System default"
+    ],
+    [
+     "en",
+     "English"
+    ],
+    [
+     "ar",
+     "العربية"
+    ]
+   ]
+  },
+  "app.picture_in_picture": {
+   "default": "Off",
+   "help": "On Home, keep the game playing in a small window. The controls take no input there.",
+   "label": "Picture in picture"
+  },
+  "appearance.library_layout": {
+   "default": "Shelf",
+   "help": "How the library shows your games.",
+   "label": "Library layout",
+   "options": [
+    [
+     "shelf",
+     "Shelf"
+    ],
+    [
+     "grid",
+     "Grid"
+    ]
+   ]
+  },
+  "appearance.reduced_motion": {
+   "default": "Off",
+   "help": "Reduce page movement and focus animations.",
+   "label": "Reduce motion"
+  },
+  "appearance.sound_volume": {
+   "default": "80%",
+   "help": "Interface feedback volume. This does not change the game's sound.",
+   "label": "Sound volume"
+  },
+  "appearance.sounds": {
+   "default": "On",
+   "help": "Play feedback for navigation, confirmation, Back and switches.",
+   "label": "Navigation sounds"
+  },
+  "display.aspect": {
+   "default": "Fit",
+   "help": "Fit shows the whole picture, Fill fills the screen and crops the edges, Stretch fills it and changes the shape.",
+   "label": "Picture fit",
+   "options": [
+    [
+     "fit",
+     "Fit"
+    ],
+    [
+     "fill",
+     "Fill"
+    ],
+    [
+     "stretch",
+     "Stretch"
+    ]
+   ]
+  },
+  "display.avoid_cutout": {
+   "default": "Off",
+   "help": "Stream the screen's size less the camera cutout, so no part of the picture sits behind it.",
+   "label": "Avoid cutout"
+  },
+  "display.fps": {
+   "default": "60",
+   "help": "The most frames a second this TV asks for. Display refresh follows the screen. The game and the host still need to reach it.",
+   "label": "Frame rate",
+   "options": [
+    [
+     "-1",
+     "Display refresh"
+    ],
+    [
+     "30",
+     "30"
+    ],
+    [
+     "60",
+     "60"
+    ],
+    [
+     "120",
+     "120"
+    ]
+   ]
+  },
+  "display.hdr": {
+   "default": "On",
+   "help": "Use HDR when the game, the host and this TV support it.",
+   "label": "HDR"
+  },
+  "display.resolution": {
+   "default": "This $device's screen",
+   "help": "The largest picture this TV asks a host for. The game and the host may send less.",
+   "label": "Resolution",
+   "options": [
+    [
+     "1280x720",
+     "1280 × 720"
+    ],
+    [
+     "current",
+     "1920 × 1080 (current screen)"
+    ]
+   ]
+  },
+  "input.capture_mouse": {
+   "default": "On",
+   "help": "Lock an attached mouse to the game for raw, unlimited motion. Off keeps the pointer free.",
+   "label": "Capture mouse"
+  },
+  "input.deadzone": {
+   "default": "5%",
+   "help": "Stick movement under this is ignored, so a resting stick does not drift.",
+   "label": "Stick deadzone"
+  },
+  "input.haptic_strength": {
+   "default": "Medium",
+   "help": "How strongly the rumble plays.",
+   "label": "Vibration strength",
+   "options": [
+    [
+     "1",
+     "Light"
+    ],
+    [
+     "2",
+     "Medium"
+    ],
+    [
+     "3",
+     "Strong"
+    ]
+   ]
+  },
+  "input.haptics": {
+   "default": "Both",
+   "help": "Where the game's rumble plays: the connected controller, this phone, or both.",
+   "label": "Vibration",
+   "options": [
+    [
+     "off",
+     "Off"
+    ],
+    [
+     "controller",
+     "Controller"
+    ],
+    [
+     "phone",
+     "Phone"
+    ],
+    [
+     "both",
+     "Both"
+    ]
+   ]
+  },
+  "input.on_screen": {
+   "default": "Auto",
+   "help": "Auto shows it while no controller is connected to this phone. With controller keeps the on-screen controls visible when a pad is connected. The in-game panel changes it for one game.",
+   "label": "On-screen controller",
+   "options": [
+    [
+     "auto",
+     "Auto"
+    ],
+    [
+     "on",
+     "On"
+    ],
+    [
+     "off",
+     "Off"
+    ],
+    [
+     "both",
+     "With controller"
+    ]
+   ]
+  },
+  "input.swap_face_buttons": {
+   "default": "Off",
+   "help": "Swap A with B and X with Y for the game.",
+   "label": "Swap face buttons"
+  },
+  "input.touch_mode": {
+   "default": "Trackpad",
+   "help": "Trackpad moves the pointer. Direct touch points where you touch, on a host that supports it. Two fingers right-click and scroll, three fingers type.",
+   "label": "Touch mode",
+   "options": [
+    [
+     "trackpad",
+     "Trackpad"
+    ],
+    [
+     "direct",
+     "Direct touch"
+    ]
+   ]
+  },
+  "input.touch_sensitivity": {
+   "default": "100%",
+   "help": "How far the pointer and scroll move for a finger's movement.",
+   "label": "Touch sensitivity"
+  },
+  "streaming.audio": {
+   "default": "On",
+   "help": "Off keeps the game's sound on the host and sends none.",
+   "label": "Stream audio"
+  },
+  "streaming.audio_channels": {
+   "default": "Stereo",
+   "help": "5.1 or 7.1 sends surround sound when this TV's sound output plays it.",
+   "label": "Sound layout",
+   "options": [
+    [
+     "stereo",
+     "Stereo"
+    ],
+    [
+     "5.1",
+     "5.1 surround"
+    ],
+    [
+     "7.1",
+     "7.1 surround"
+    ]
+   ]
+  },
+  "streaming.audio_codec": {
+   "default": "Opus",
+   "help": "Opus compresses the game's sound. PCM sends it uncompressed and needs more bandwidth. Dolby Digital sends 5.1 to a sound bar or AV receiver on HDMI ARC and adds about 60 ms of sound delay; it applies from the next launch.",
+   "label": "Audio codec",
+   "options": [
+    [
+     "opus",
+     "Opus"
+    ],
+    [
+     "pcm",
+     "PCM"
+    ],
+    [
+     "dolby",
+     "Dolby Digital"
+    ]
+   ]
+  },
+  "streaming.audio_frame": {
+   "default": "5 ms",
+   "help": "10 ms halves the audio packets for a slow TV and adds 5 ms of sound delay.",
+   "label": "Audio packet length",
+   "options": [
+    [
+     "5",
+     "5 ms"
+    ],
+    [
+     "10",
+     "10 ms"
+    ]
+   ]
+  },
+  "streaming.bitrate": {
+   "default": null,
+   "help": "A fixed bitrate from the marked points. More keeps more detail but needs a reliable connection.",
+   "label": "Bitrate"
+  },
+  "streaming.chroma": {
+   "default": "4:2:0",
+   "help": "4:4:4 keeps small text and coloured edges sharp, mostly on a desktop. Needs a host that supports it.",
+   "label": "Chroma",
+   "options": [
+    [
+     "420",
+     "4:2:0"
+    ],
+    [
+     "444",
+     "4:4:4"
+    ]
+   ]
+  },
+  "streaming.fec": {
+   "default": "Adaptive",
+   "help": "Send recovery data for lost packets.",
+   "label": "Forward error correction",
+   "options": [
+    [
+     "adaptive",
+     "Adaptive"
+    ],
+    [
+     "on",
+     "On"
+    ],
+    [
+     "off",
+     "Off"
+    ]
+   ]
+  },
+  "streaming.frame_pacing": {
+   "default": "Auto",
+   "help": "Auto shows one frame per screen refresh and lets up to two wait for theirs. Off shows the newest frame at once: a little quicker, but frames are skipped when decoding is uneven.",
+   "label": "Frame pacing",
+   "options": [
+    [
+     "auto",
+     "Auto"
+    ],
+    [
+     "off",
+     "Off"
+    ]
+   ]
+  },
+  "streaming.latency": {
+   "default": "Lowest latency",
+   "help": "How much sound this TV keeps ready and how long it waits for a late video packet. Less is quicker. More rides out an unsteady connection.",
+   "label": "Latency",
+   "options": [
+    [
+     "low",
+     "Lowest latency"
+    ],
+    [
+     "balanced",
+     "Balanced"
+    ],
+    [
+     "quality",
+     "Smoothest"
+    ]
+   ]
+  },
+  "streaming.match_refresh": {
+   "default": "Match",
+   "help": "Switch this TV's screen to a refresh rate that fits the stream's frame rate, at the same resolution. Match never lowers the screen's rate. Off only hints the rate.",
+   "label": "Match refresh rate",
+   "options": [
+    [
+     "off",
+     "Off"
+    ],
+    [
+     "match",
+     "Match"
+    ],
+    [
+     "lower",
+     "Match and allow lower"
+    ]
+   ]
+  },
+  "streaming.max_bitrate": {
+   "default": "Automatic",
+   "help": "The most Automatic bitrate uses on this TV. Lower it if the picture pauses on this connection.",
+   "label": "Maximum bitrate",
+   "options": [
+    [
+     "0",
+     "Automatic"
+    ],
+    [
+     "20",
+     "20 Mbps"
+    ],
+    [
+     "30",
+     "30 Mbps"
+    ],
+    [
+     "40",
+     "40 Mbps"
+    ],
+    [
+     "50",
+     "50 Mbps"
+    ],
+    [
+     "60",
+     "60 Mbps"
+    ],
+    [
+     "80",
+     "80 Mbps"
+    ],
+    [
+     "100",
+     "100 Mbps"
+    ],
+    [
+     "150",
+     "150 Mbps"
+    ]
+   ]
+  },
+  "streaming.microphone": {
+   "default": "Off",
+   "help": "Send this TV's microphone to the game.",
+   "label": "Microphone"
+  },
+  "streaming.reverse_scroll": {
+   "default": "Off",
+   "help": "Flip the direction of the mouse wheel for the game.",
+   "label": "Reverse scroll"
+  },
+  "streaming.stats_bar": {
+   "default": "Off",
+   "help": "Show the stream's figures over the game while it plays.",
+   "label": "Performance bar"
+  },
+  "streaming.stats_overlay": {
+   "default": "Off",
+   "help": "Show stream statistics while playing.",
+   "label": "Stream stats overlay"
+  },
+  "streaming.stats_position": {
+   "default": "Top centre",
+   "help": "Where the performance bar sits over the game.",
+   "label": "Bar position",
+   "options": [
+    [
+     "top_centre",
+     "Top centre"
+    ],
+    [
+     "top_left",
+     "Top left"
+    ],
+    [
+     "top_right",
+     "Top right"
+    ],
+    [
+     "bottom_centre",
+     "Bottom centre"
+    ],
+    [
+     "bottom_left",
+     "Bottom left"
+    ],
+    [
+     "bottom_right",
+     "Bottom right"
+    ]
+   ]
+  },
+  "streaming.swap_mouse_buttons": {
+   "default": "Off",
+   "help": "Swap the left and right buttons of a mouse for the game.",
+   "label": "Swap mouse buttons"
+  },
+  "streaming.system_audio_effects": {
+   "default": "Off",
+   "help": "Let this TV's equalizer or Dolby processing change the game's sound. Adds audio latency.",
+   "label": "System audio effects"
+  },
+  "streaming.video_codec": {
+   "default": "Auto",
+   "help": "Auto chooses a codec this TV and the host both handle.",
+   "label": "Video codec",
+   "options": [
+    [
+     "auto",
+     "Auto (HEVC)"
+    ],
+    [
+     "h264",
+     "H.264"
+    ],
+    [
+     "hevc",
+     "HEVC"
+    ]
+   ]
+  },
+  "updates.check_host": {
+   "default": null,
+   "help": "Check online and on paired hosts for a newer version of MyGS.",
+   "label": "Check for updates"
+  }
+ }
+}

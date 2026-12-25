@@ -1,0 +1,83 @@
+{
+  "asks": [
+    {
+      "id": "0a1b2c3d-0000-4000-8000-000000000001",
+      "revision": 1,
+      "game": "0000000000000000000000000000000000000000000000000000000000000001",
+      "game_title": "Sample Game",
+      "created": 1766390400000,
+      "expires": 1766476800000,
+      "hold": false,
+      "mine": true,
+      "present": "window",
+      "question": {
+        "id": "extra-files",
+        "title": "Download extra files?",
+        "body": "59 MB from the publisher.",
+        "reach": "anywhere",
+        "choices": [
+          { "id": "no", "label": "No", "role": "safe", "default": true, "reach": "anywhere" },
+          { "id": "yes", "label": "Yes", "starts_job": true, "switch": "install", "reach": "remote_switch" }
+        ]
+      }
+    },
+    {
+      "id": "0a1b2c3d-0000-4000-8000-000000000002",
+      "revision": 3,
+      "game_title": "Another Game",
+      "created": 1766390400000,
+      "hold": true,
+      "mine": false,
+      "present": "toast_open",
+      "question": {
+        "id": "runtime-missing",
+        "title": "Proton 9 is not installed",
+        "reach": "anywhere",
+        "choices": [
+          { "id": "default", "label": "Use default (Proton-CachyOS 11.0-20261015)", "role": "safe", "default": true, "reach": "anywhere" },
+          { "id": "download", "label": "Download Proton 9", "starts_job": true, "switch": "install", "reach": "remote_switch", "locked": true },
+          { "id": "cancel", "label": "Cancel", "reach": "anywhere" }
+        ]
+      }
+    },
+    {
+      "id": "0a1b2c3d-0000-4000-8000-000000000003",
+      "revision": 1,
+      "created": 1766390400000,
+      "hold": false,
+      "mine": true,
+      "present": "window",
+      "question": {
+        "id": "pick",
+        "title": "Which one?",
+        "items": [
+          { "id": "name", "label": "Name", "default": "Home", "reach": "anywhere", "kind": "text", "max_len": 32 }
+        ],
+        "reach": "anywhere",
+        "choices": [
+          { "id": "reject", "label": "Reject", "role": "safe", "default": true, "reach": "anywhere" },
+          { "id": "one", "label": "17", "reach": "anywhere" },
+          { "id": "two", "label": "42", "reach": "anywhere" },
+          { "id": "erase", "label": "Erase", "role": "danger", "reach": "anywhere" }
+        ]
+      }
+    },
+    {
+      "id": "0a1b2c3d-0000-4000-8000-000000000004",
+      "revision": 1,
+      "created": 1766390400000,
+      "hold": false,
+      "mine": false,
+      "present": "toast",
+      "question": {
+        "id": "usb",
+        "title": "Tablet wants to use Sample Wheel",
+        "reach": "anywhere",
+        "choices": [
+          { "id": "deny", "label": "Deny", "role": "safe", "default": true, "reach": "anywhere" },
+          { "id": "allow", "label": "Allow", "reach": "anywhere" }
+        ]
+      }
+    }
+  ]
+}

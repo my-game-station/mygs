@@ -1,0 +1,44 @@
+# Binary package of a tree staged by tools/release.py, which fills in pkgver and runs
+# makepkg with MYGS_PAYLOAD set to that tree and the firewalld and install files beside this one.
+# The install layout matches mygs.spec (RPM) and release.py's deb.
+pkgname=mygs
+pkgver=@PKGVER@
+pkgrel=1
+pkgdesc='MyGS game launcher and game streaming host'
+arch=('x86_64')
+url='https://github.com/my-game-station/mygs'
+license=('MIT AND GPL-3.0-only AND BSD-2-Clause')
+# Legendary (Epic support) runs on Python 3; the Steam helper uses flock and cat.
+# Streaming needs the GStreamer plugins, pactl (libpulse) for the game's private audio sink,
+# and libseat (seatd), LuaJIT, libXRes and libXmu for the bundled Gamescope.
+# WebKitGTK is for mygs-sign-in. The desktop loads its graphics libraries at runtime.
+depends=('python' 'util-linux' 'coreutils' 'hicolor-icon-theme' 'webkit2gtk-4.1'
+         'vulkan-icd-loader' 'libglvnd' 'libxkbcommon' 'libxkbcommon-x11' 'wayland'
+         'libx11' 'libxcb' 'libxcursor' 'libxi' 'libxrandr' 'libxres' 'libxmu' 'gstreamer'
+         'gst-plugins-base-libs' 'gst-plugins-bad-libs' 'gst-plugins-base' 'gst-plugins-good'
+         'gst-plugins-bad' 'gst-libav' 'gst-plugin-pipewire' 'libpulse' 'seatd' 'luajit'
+         'sdl3' 'libei' 'systemd-libs' 'xz'
+         # 32-bit Windows games: Proton's 32-bit Wine loads these from the system. Without
+         # lib32-libxi a fullscreen game loops before its first frame.
+         'lib32-libx11' 'lib32-libxext' 'lib32-libxfixes' 'lib32-libxi' 'lib32-libxrandr' 'lib32-libxcursor' 'lib32-libxcomposite' 'lib32-libxrender'
+         'lib32-libxinerama' 'lib32-libxxf86vm' 'lib32-libpulse' 'lib32-freetype2' 'lib32-fontconfig' 'lib32-gnutls' 'lib32-libglvnd' 'lib32-vulkan-icd-loader'
+         'lib32-vulkan-driver' 'lib32-opengl-driver')
+# Reloads udev for the controller rule.
+install=mygs.install
+# The Steam helper and core are single-file bundles that stripping would break.
+options=('!strip' '!debug')
+
+package() {
+  local payload=${MYGS_PAYLOAD:-/payload}
+  install -d "$pkgdir/usr/lib/mygs" "$pkgdir/usr/bin"
+  test -f "$payload"/libexec/mynav.exe
+  cp -a "$payload/." "$pkgdir/usr/lib/mygs/"
+  ln -s ../lib/mygs/bin/mygs-desktop "$pkgdir/usr/bin/mygs"
+  install -Dm644 "$payload/share/app.mygs.desktop.desktop" "$pkgdir/usr/share/applications/app.mygs.desktop.desktop"
+  install -Dm644 "$payload/share/streamscope.desktop" "$pkgdir/usr/share/applications/streamscope.desktop"
+  install -Dm644 "$payload/icon.png" "$pkgdir/usr/share/icons/hicolor/256x256/apps/app.mygs.desktop.png"
+  # firewall-cmd --add-service=mygs allows the QUIC port and the UDP media port.
+  install -Dm644 "$startdir/mygs.firewalld.xml" "$pkgdir/usr/lib/firewalld/services/mygs.xml"
+  # Controller access for the person at the machine (DualSense raw lane, joined players).
+  install -Dm644 "$payload/share/70-mygs-controllers.rules" "$pkgdir/usr/lib/udev/rules.d/70-mygs-controllers.rules"
+}

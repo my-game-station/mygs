@@ -1,0 +1,178 @@
+#!/bin/sh
+# Fake gogdl for tests: plays back gogdl's output for the fixture games. Every call is logged
+# to calls.log beside it. It needs the auth file the store writes (--auth-config-path) for
+# every command that reaches GOG, and refuses a token on its command line. Marker files
+# beside it: `fail` makes download (after it made the game folder), update and repair fail;
+# `slow` makes download hang after its first progress line, with a worker child; `rotate`
+# makes gogdl refresh the token in its auth file. Like gogdl, download keeps a manifest per
+# game under $GOGDL_CONFIG_PATH/heroic_gogdl/manifests and finds "Nothing to do" (exit 0, no
+# folder) when one is there; a Linux build's record of its files goes into the game's folder.
+# `next/` makes update write a newer build (see there), all but files noted with checksum `new`.
+# Without GOGDL_CONFIG_PATH it refuses rather than use ~/.config.
+# Failures gogdl ends with status 0: `critical` (its writer failed; the notes of finished files
+# are deleted; with text in it no cause is given) and `noapi` (GOG gave no answer about the game: a Linux record with no file).
+# `norecord` ends a Windows download with status 0 before its record is written.
+# `cut` names a file that ends up shorter than listed after a download or update; a repair
+# compares with the files of `whole/` and writes those that differ, but like gogdl it takes one
+# that is only longer for whole. It must name --support: without it the real one never ends.
+# What the notes said at the start is copied to `notes.seen`.
+# `manifest` is the record a Windows download writes, when there is one.
+set -eu
+here=$(cd "$(dirname "$0")" && pwd)
+printf '%s\n' "$*" >> "$here/calls.log"
+config=${GOGDL_CONFIG_PATH:?fake gogdl: no GOGDL_CONFIG_PATH}
+printf '%s\n' "$config" >> "$here/config.log"
+manifest="$config/heroic_gogdl/manifests/${4:-none}"
+case "$*" in *fixture-*) echo "fake gogdl: a secret is on the command line" >&2; exit 99 ;; esac
+[ "$1" = --auth-config-path ] || { echo "fake gogdl: no --auth-config-path" >&2; exit 2; }
+auth=$2
+cmd=$3
+id=${4:-}
+shift 4 || true
+arg() { # the value after --$1
+    want=--$1; prev=
+    for a in "$@"; do [ "$prev" = "$want" ] && { printf '%s' "$a"; return; }; prev=$a; done
+}
+authed() {
+    grep -q '"access_token": *"fixture-access"' "$auth" 2>/dev/null || {
+        echo "[AUTH] ERROR: No credentials" >&2; exit 1; }
+    if [ -e "$here/rotate" ]; then
+        sed 's/"refresh_token": *"[^"]*"/"refresh_token":"fixture-refresh-2"/' "$auth" > "$auth.new"
+        mv "$auth.new" "$auth"
+    fi
+}
+folder() {
+    case $id in
+        1000000001) echo "First Fixture" ;;
+        1000000002) echo "Second Fixture" ;;
+        *) echo "[API] ERROR: unknown product $id" >&2; exit 1 ;;
+    esac
+}
+progress() {
+    echo "[PROGRESS] INFO: = Progress: 25.00 1/4, Running for 00:00:01, ETA: 00:00:03" >&2
+    echo "[PROGRESS] INFO: = Downloaded: 0.50 MiB, Written: 0.50 MiB" >&2
+    echo "[PROGRESS] INFO: = Progress: 100.00 4/4, Running for 00:00:02, ETA: 00:00:00" >&2
+}
+fail() { [ -e "$here/fail" ] && { echo "[DOWNLOAD] ERROR: Connection reset" >&2; exit 1; }; return 0; }
+start() { [ ! -s "$dir/.gogdl-resume" ] || cp "$dir/.gogdl-resume" "$here/notes.seen"; }
+critical() {
+    [ -e "$here/critical" ] || return 0
+    echo "ab::bin/done" >> "$dir/.gogdl-resume"
+    rm "$dir/.gogdl-resume"
+    [ -s "$here/critical" ] || echo "Writer exception [Errno 28] No space left on device"
+    echo "[TASK_EXEC] CRITICAL: Task writer failed" >&2
+    for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25; do
+        echo "[TASK_EXEC] ERROR: Adding to writer queue failed" >&2
+    done
+    exit 0
+}
+cut_off() { [ ! -e "$here/cut" ] || printf x > "$dir/$(cat "$here/cut")"; }
+case $cmd in
+    info)
+        authed
+        f=$(folder)
+        printf '{"size": {"*": {"download_size": 104857600, "disk_size": 209715200}, "en-US": {"download_size": 1048576, "disk_size": 2097152}}, "folder_name": "%s", "buildId": "56321497218372158", "versionName": "1.2", "languages": ["en-US", "fr-FR"], "dlcs": [], "dependencies": []}\n' "$f"
+        ;;
+    download)
+        authed
+        f=$(folder)
+        base=$(arg path "$@")
+        platform=$(arg platform "$@")
+        if [ -e "$manifest" ]; then
+            echo "[V2] INFO: Nothing to do" >&2
+            exit 0
+        fi
+        echo "[DOWNLOAD] INFO: Downloading $f" >&2
+        dir="$base/$f"
+        mkdir -p "$dir"
+        start
+        # `full/` beside this holds the build's files; gogdl writes over what is there.
+        [ -e "$here/nothing" ] && { echo "[V2] INFO: Nothing to do" >&2; exit 0; }
+        # `early` ends it before the first file, with the game's folders made.
+        [ -e "$here/early" ] && { mkdir -p "$dir/bin"; echo "[DOWNLOAD] ERROR: Connection reset" >&2; exit 1; }
+        [ -d "$here/full" ] && cp -r "$here/full/." "$dir/"
+        critical
+        if [ -e "$here/noapi" ]; then
+            echo "[LINUX] ERROR: Could not fetch game data. Check your connection or auth." >&2
+            printf '{"files": []}' > "$dir/.gogdl-linux-manifest"
+            exit 0
+        fi
+        fail
+        if [ -e "$here/slow" ]; then
+            echo "[PROGRESS] INFO: = Progress: 10.00 1/10, Running for 00:00:01, ETA: 00:00:09" >&2
+            sleep 60 &
+            echo $! > "$here/worker.pid"
+            sleep 60
+        fi
+        progress
+        printf '{"gameId": "%s", "buildId": "56321497218372158", "name": "%s", "playTasks": [{"category": "game", "isPrimary": true, "type": "FileTask", "path": "bin\\\\game.exe", "workingDir": "bin", "arguments": "-fullscreen -lang en"}]}\n' "$id" "$f" > "$dir/goggame-$id.info"
+        mkdir -p "$dir/bin"
+        [ -e "$dir/bin/game.exe" ] || : > "$dir/bin/game.exe"
+        rm -f "$dir/.gogdl-resume"
+        if [ "$platform" = linux ]; then
+            printf '#!/bin/sh\nexit 0\n' > "$dir/start.sh"
+            chmod 755 "$dir/start.sh"
+            ln -sfn "$dir/bin/game.exe" "$dir/bin/game"
+            entry() { # name, link
+                printf '%s{"file_name": "data/noarch/%s", "crc32": %s, "size": %s, "is_symlink": false}' "$1" "$2" \
+                    "$(gzip -c "$dir/$2" | tail -c8 | od -An -tu4 -N4 | tr -d ' ')" "$(stat -c %s "$dir/$2")"
+            }
+            { printf '{"files": ['
+              entry '' "goggame-$id.info"; entry , bin/game.exe; entry , start.sh
+              # A link's checksum is of its target as GOG wrote it: "game.exe".
+              printf ',{"file_name": "data/noarch/bin/game", "crc32": 2746901196, "size": 8, "is_symlink": true}'
+              printf ']}'; } > "$dir/.gogdl-linux-manifest"
+            cut_off
+            exit 0
+        fi
+        cut_off
+        [ -e "$here/norecord" ] && exit 0
+        mkdir -p "$(dirname "$manifest")"
+        [ -e "$here/manifest" ] && { cp "$here/manifest" "$manifest"; exit 0; }
+        printf '{"version": 2, "baseProductId": "%s", "buildId": "56321497218372158", "HGLInstallLanguage": "en-US", "HGLdlcs": [], "depots": [{"productId": "%s", "languages": ["*"], "manifest": "f1f1%s"}]}' "$id" "$id" "$id" > "$manifest"
+        ;;
+    update|repair)
+        authed
+        dir=$(arg path "$@")
+        [ -d "$dir" ] || { echo "[$cmd] ERROR: no install at $dir" >&2; exit 1; }
+        case "$cmd $(arg support "$@")" in
+            update*|"repair /"*) ;;
+            *) echo "fake gogdl: a repair without --support never ends" >&2; exit 98 ;;
+        esac
+        start
+        # `next/files` beside this is a newer build and `next/manifest` its manifest; with
+        # `next/stop` only the files are written before the run hangs.
+        [ "$cmd" = update ] && [ -d "$here/next" ] && (cd "$here/next/files" && find . -type f) |
+            while read -r file; do
+                file=${file#./}
+                [ -e "$dir/$file" ] && grep -qsxF "new::$file" "$dir/.gogdl-resume" && continue
+                mkdir -p "$(dirname "$dir/$file")"
+                cp "$here/next/files/$file" "$dir/$file"
+            done
+        [ -e "$here/next/stop" ] && { echo $$ > "$here/worker.pid"; sleep 60; }
+        critical
+        fail
+        [ "$cmd" = repair ] && [ -d "$here/whole" ] && (cd "$here/whole" && find . -type f) |
+            while read -r file; do
+                size=$(stat -c %s "$here/whole/$file")
+                [ -e "$dir/$file" ] && head -c "$size" "$dir/$file" | cmp -s - "$here/whole/$file" && continue
+                mkdir -p "$(dirname "$dir/$file")"
+                cp "$here/whole/$file" "$dir/$file"
+            done
+        rm -f "$dir/.gogdl-resume"
+        progress
+        [ "$cmd" = repair ] || cut_off
+        [ "$cmd" = update ] && [ -d "$here/next" ] && mkdir -p "$(dirname "$manifest")" && cp "$here/next/manifest" "$manifest"
+        exit 0
+        ;;
+    import)
+        dir=$id
+        info=$(ls "$dir"/goggame-*.info 2>/dev/null | head -n 1)
+        [ -n "$info" ] || { echo '{"error": true}'; exit 1; }
+        app=$(sed -n 's/.*"gameId": *"\([0-9]*\)".*/\1/p' "$info")
+        platform=windows
+        [ -e "$dir/start.sh" ] && platform=linux
+        printf '{"appName": "%s", "buildId": "56321497218372158", "title": "", "tasks": [], "installedLanguage": "en-US", "platform": "%s", "versionName": "1.2"}\n' "$app" "$platform"
+        ;;
+    *) echo "fake gogdl: unknown command $cmd" >&2; exit 2 ;;
+esac

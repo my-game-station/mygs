@@ -1,0 +1,46 @@
+[package]
+name = "mygs-host"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+[dependencies]
+mss-usbip-relay = { path = "../mss/usbip-relay" }
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+mss-session = { path = "../mss/session" }
+mss-transport = { path = "../mss/transport" }
+subtle = "2"
+mygs-discovery = { path = "../platform/discovery" }
+mss-capture = { path = "../mss/capture" }
+mss-vulkan-layer = { path = "../mss/vulkan-layer" }
+mss-player = { path = "../mss/player" }
+mss-window = { path = "../mss/window" }
+mss-audio = { path = "../mss/audio" }
+mss-media = { path = "../mss/media" }
+myinput = { path = "../input/myinput" }
+mygs-library = { path = "../core" }
+mygs-store-steam = { path = "../stores/steam" }
+mygs-store-epic = { path = "../stores/epic" }
+mygs-store-gog = { path = "../stores/gog" }
+mygs-store-amazon = { path = "../stores/amazon" }
+mygs-store-contract = { path = "../stores/contract" }
+mygs-runners = { path = "../platform/runners" }
+mygs-downloads = { path = "../platform/downloads" }
+mygs-extension = { path = "../platform/extension" }
+mygs-recomp = { path = "../platform/recomp" }
+mygs-page = { path = "../core/page" }
+sha2 = "0.10"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+tempfile = "3"
+uuid = { version = "=1.29.0", features = ["v4"] }
+
+libc = "0.2"
+libloading = "0.8.9"
+sdl3 = { version = "0.20", default-features = false, features = ["use-pkg-config", "hidapi"] }
+
+[dev-dependencies]
+mss-mynav = { path = "../mss/mynav" }
+mss-media = { path = "../mss/media", features = ["test-fixtures"] }
+ring = "0.17"

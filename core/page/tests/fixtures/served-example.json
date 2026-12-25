@@ -1,0 +1,100 @@
+{
+  "revision": "4be2c7f09a1d33e5",
+  "source": {"kind": "extension", "id": "kytyps5", "name": "KytyPS5", "roles": ["emulator"]},
+  "game": "9f3c0d1e2a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f9a0b1c2d3e4f",
+  "sections": [
+    {
+      "id": "kytyps5.graphics",
+      "surface": "panel",
+      "tab": "source",
+      "title": "Graphics",
+      "icon": "1a2b3c4d5e6f7081",
+      "revision": "77c1e0a2b9d40f13",
+      "items": [
+        {"id": "vsync", "kind": "switch", "label": "Vertical sync",
+         "scope": "game_on_device", "restart": "restart", "default": true,
+         "value": false, "from": "game_on_device"},
+        {"id": "gpu.precision", "kind": "choice", "label": "Shader precision",
+         "options": [{"value": "fast", "label": "Fast"}, {"value": "exact", "label": "Exact"}],
+         "presentation": "segmented",
+         "scope": "game_on_device", "default": "fast", "value": "fast", "from": "default"},
+        {"id": "gpu.scale", "kind": "slider", "label": "Texture scale",
+         "min": 50, "max": 200, "step": 25, "unit": "%",
+         "stops": [{"value": 100, "label": "Native"}],
+         "scope": "device", "default": 100, "value": 125, "from": "device"},
+        {"id": "gpu.async", "kind": "switch", "label": "Async shaders",
+         "help": "Fewer stalls, rare glitches",
+         "visible_if": {"key": "vsync", "equals": false},
+         "scope": "game_on_device", "default": false, "value": false, "from": "default"}
+      ]
+    },
+    {
+      "id": "kytyps5.cheats",
+      "surface": "panel",
+      "tab": "source",
+      "title": "Cheats",
+      "revision": "0d9e8f7a6b5c4d3e",
+      "items": [
+        {"id": "cheats", "kind": "toggle_list", "label": "Cheats",
+         "entries": [
+           {"id": "inf_health", "label": "Infinite health"},
+           {"id": "max_coins", "label": "Max coins", "description": "Sets coins to 9999"}
+         ],
+         "scope": "game", "default": [], "value": ["inf_health"], "from": "game"},
+        {"id": "cheats.fetch", "kind": "button", "label": "Fetch cheats",
+         "confirm": "Download the cheat file for this game?"}
+      ]
+    },
+    {
+      "id": "kytyps5.content",
+      "surface": "panel",
+      "tab": "about",
+      "title": "Additional content",
+      "revision": "5a4b3c2d1e0f9a8b",
+      "items": [
+        {"id": "content", "kind": "rows", "label": "Additional content",
+         "rows": [
+           {"id": "EP9000-PPSA01234_00-ADDON0000000001", "label": "Bonus suit", "value": "Add-on"},
+           {"id": "EP9000-PPSA01234_00-PATCH000000000", "label": "Update 1.02", "value": "Update"}
+         ],
+         "folder": "/home/user/.local/share/mygs/extensions/kytyps5/data/addons/PPSA01234"}
+      ]
+    },
+    {
+      "id": "kytyps5.trophies",
+      "surface": "banner",
+      "title": "Trophies",
+      "revision": "e1f2a3b4c5d6e7f8",
+      "items": [
+        {"id": "trophies", "kind": "cards", "label": "Trophies",
+         "cards": [
+           {"id": "0-7", "label": "One Bot Down", "description": "Rescued your first Bot.",
+            "image": "c0ffee00deadbeef", "unlocked": true, "tier": "bronze",
+            "unlocked_at": "2026-10-14T16:55:10Z"},
+           {"id": "0-14", "label": "The Golden Bot", "description": "Hidden detail",
+            "unlocked": false, "tier": "gold", "hidden": true}
+         ]}
+      ]
+    },
+    {
+      "id": "kytyps5.variants",
+      "surface": "menu",
+      "revision": "9988776655443322",
+      "items": [
+        {"id": "launch.cheats", "kind": "button", "label": "Launch with cheats",
+         "icon": "1a2b3c4d5e6f7081", "launch": true}
+      ]
+    },
+    {
+      "id": "kytyps5.live",
+      "surface": "overlay",
+      "title": "KytyPS5",
+      "revision": "aabbccddeeff0011",
+      "items": [
+        {"id": "speed", "kind": "number", "label": "Speed", "min": 1, "max": 4,
+         "scope": "game_on_device", "restart": "live", "default": 1, "value": 1,
+         "from": "default"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+<resources>
+ <color name="tv_start_ground">#060818</color>
+ <style name="Theme.MygsTv.Base" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">
+  <item name="android:windowBackground">@drawable/tv_start</item>
+ </style>
+ <style name="Theme.MygsTv" parent="Theme.MygsTv.Base"/>
+ <style name="Theme.MygsLauncher.Base" parent="Theme.MygsTv.Base">
+  <item name="android:windowBackground">@drawable/launcher_start</item>
+ </style>
+ <style name="Theme.MygsLauncher" parent="Theme.MygsLauncher.Base"/>
+</resources>

@@ -1,0 +1,9 @@
+[
+  {"id": 1, "name": "Steam"},
+  {"id": 5, "name": "GOG"},
+  {"id": 10, "name": "Youtube"},
+  {"id": 23, "name": "Amazon ADG", "note": "id from IGDB's docs (amazon_adg); the live name is not verified"},
+  {"id": 26, "name": "Epic Games Store"},
+  {"id": 30, "name": "Itch.io", "note": "id from IGDB's docs (itch_io); the live name is not verified"},
+  {"id": 36, "name": "Playstation Store US"}
+]

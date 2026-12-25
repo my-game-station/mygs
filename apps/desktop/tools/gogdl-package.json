@@ -1,0 +1,19 @@
+{
+  "version": "1.4.0",
+  "source_commit": "6c6ef53fd4965d8d9b943c73d9400fe55eadc6ba",
+  "source_url": "https://github.com/Heroic-Games-Launcher/heroic-gogdl/tree/6c6ef53fd4965d8d9b943c73d9400fe55eadc6ba",
+  "license_url": "https://raw.githubusercontent.com/Heroic-Games-Launcher/heroic-gogdl/6c6ef53fd4965d8d9b943c73d9400fe55eadc6ba/LICENSE",
+  "license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+  "assets": {
+    "x86_64": {
+      "name": "gogdl_linux_x86_64",
+      "url": "https://github.com/Heroic-Games-Launcher/heroic-gogdl/releases/download/v1.4.0/gogdl_linux_x86_64",
+      "sha256": "2aa2b59c83d3bfbe7b60ead91c6297b263b5d1e6c233a04b7409bafe26738f02"
+    },
+    "aarch64": {
+      "name": "gogdl_linux_arm64",
+      "url": "https://github.com/Heroic-Games-Launcher/heroic-gogdl/releases/download/v1.4.0/gogdl_linux_arm64",
+      "sha256": "3df71cb07603b5d17fd914c96d17e4b381fad5a5705dc7dd3e3ff7a3856c6cc3"
+    }
+  }
+}

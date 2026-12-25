@@ -1,0 +1,10 @@
+{"sections": [
+  {"id": "test.general", "surface": "panel", "title": "General", "items": [
+    {"id": "folders", "kind": "list", "entry": "path", "label": "Game folders", "scope": "machine"},
+    {"id": "speed", "kind": "number", "min": 1, "max": 4, "label": "Speed", "scope": "device", "default": 1},
+    {"id": "volume", "kind": "number", "min": 0, "max": 100, "label": "Volume", "scope": "device", "default": 50}
+  ]},
+  {"id": "test.jobs", "surface": "panel", "title": "Jobs", "items": [
+    {"id": "tools.build", "kind": "button", "label": "Build tools", "job": true}
+  ]}
+]}

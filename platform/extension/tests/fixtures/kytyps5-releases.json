@@ -1,0 +1,186 @@
+[
+ {
+  "tag_name": "v0.8.0-nightly.20261117",
+  "name": "KytyPS5 0.8.0-nightly.20261117",
+  "draft": false,
+  "prerelease": true,
+  "published_at": "2026-11-17T03:00:00Z",
+  "html_url": "https://github.com/my-game-station/kytyps5-gs/releases/tag/v0.8.0-nightly.20261117",
+  "target_commitish": "main",
+  "assets": [
+   {
+    "name": "kytyps5-0.8.0-nightly.20261117-linux-x86_64.tar.zst",
+    "size": 37553363,
+    "browser_download_url": "https://github.com/my-game-station/kytyps5-gs/releases/download/v0.8.0-nightly.20261117/kytyps5-0.8.0-nightly.20261117-linux-x86_64.tar.zst"
+   },
+   {
+    "name": "kytyps5-0.8.0-nightly.20261117-linux-x86_64.tar.zst.sha256",
+    "size": 105,
+    "browser_download_url": "https://github.com/my-game-station/kytyps5-gs/releases/download/v0.8.0-nightly.20261117/kytyps5-0.8.0-nightly.20261117-linux-x86_64.tar.zst.sha256"
+   }
+  ]
+ },
+ {
+  "tag_name": "v0.9.0-testing.1",
+  "name": "KytyPS5 0.9.0-testing.1",
+  "draft": true,
+  "prerelease": true,
+  "published_at": "2026-11-16T20:00:00Z",
+  "html_url": "https://github.com/my-game-station/kytyps5-gs/releases/tag/v0.9.0-testing.1",
+  "target_commitish": "main",
+  "assets": [
+   {
+    "name": "kytyps5-0.9.0-testing.1-linux-x86_64.tar.zst",
+    "size": 37553363,
+    "browser_download_url": "https://github.com/my-game-station/kytyps5-gs/releases/download/v0.9.0-testing.1/kytyps5-0.9.0-testing.1-linux-x86_64.tar.zst"
+   },
+   {
+    "name": "kytyps5-0.9.0-testing.1-linux-x86_64.tar.zst.sha256",
+    "size": 105,
+    "browser_download_url": "https://github.com/my-game-station/kytyps5-gs/releases/download/v0.9.0-testing.1/kytyps5-0.9.0-testing.1-linux-x86_64.tar.zst.sha256"
+   }
+  ]
+ },
+ {
+  "tag_name": "v0.8.0-testing.2",
+  "name": "KytyPS5 0.8.0-testing.2",
+  "draft": false,
+  "prerelease": true,
+  "published_at": "2026-11-16T12:00:00Z",
+  "html_url": "https://github.com/my-game-station/kytyps5-gs/releases/tag/v0.8.0-testing.2",
+  "target_commitish": "main",
+  "assets": [
+   {
+    "name": "kytyps5-0.8.0-testing.2-linux-x86_64.tar.zst",
+    "size": 37553363,
+    "browser_download_url": "https://github.com/my-game-station/kytyps5-gs/releases/download/v0.8.0-testing.2/kytyps5-0.8.0-testing.2-linux-x86_64.tar.zst"
+   }
+  ]
+ },
+ {
+  "tag_name": "v0.8.0-testing.1",
+  "name": "KytyPS5 0.8.0-testing.1",
+  "draft": false,
+  "prerelease": true,
+  "published_at": "2026-11-16T09:00:00Z",
+  "html_url": "https://github.com/my-game-station/kytyps5-gs/releases/tag/v0.8.0-testing.1",
+  "target_commitish": "main",
+  "assets": [
+   {
+    "name": "kytyps5-0.8.0-testing.1-linux-x86_64.tar.zst",
+    "size": 37553363,
+    "browser_download_url": "https://github.com/my-game-station/kytyps5-gs/releases/download/v0.8.0-testing.1/kytyps5-0.8.0-testing.1-linux-x86_64.tar.zst"
+   },
+   {
+    "name": "kytyps5-0.8.0-testing.1-linux-x86_64.tar.zst.sha256",
+    "size": 105,
+    "browser_download_url": "https://github.com/my-game-station/kytyps5-gs/releases/download/v0.8.0-testing.1/kytyps5-0.8.0-testing.1-linux-x86_64.tar.zst.sha256"
+   }
+  ]
+ },
+ {
+  "tag_name": "v0.7.0",
+  "name": "KytyPS5 0.7.0",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-11-15T11:41:00Z",
+  "html_url": "https://github.com/my-game-station/kytyps5-gs/releases/tag/v0.7.0",
+  "target_commitish": "main",
+  "assets": [
+   {
+    "name": "kytyps5-0.7.0-linux-x86_64.tar.zst",
+    "size": 37553363,
+    "browser_download_url": "https://github.com/my-game-station/kytyps5-gs/releases/download/v0.7.0/kytyps5-0.7.0-linux-x86_64.tar.zst"
+   },
+   {
+    "name": "kytyps5-0.7.0-linux-x86_64.tar.zst.sha256",
+    "size": 105,
+    "browser_download_url": "https://github.com/my-game-station/kytyps5-gs/releases/download/v0.7.0/kytyps5-0.7.0-linux-x86_64.tar.zst.sha256"
+   }
+  ]
+ },
+ {
+  "tag_name": "v0.5.1",
+  "name": "KytyPS5 0.5.1",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-11-06T11:38:15Z",
+  "html_url": "https://github.com/my-game-station/kytyps5-gs/releases/tag/v0.5.1",
+  "target_commitish": "main",
+  "assets": [
+   {
+    "name": "kytyps5-0.5.1-linux-x86_64.tar.zst",
+    "size": 37553363,
+    "browser_download_url": "https://github.com/my-game-station/kytyps5-gs/releases/download/v0.5.1/kytyps5-0.5.1-linux-x86_64.tar.zst"
+   },
+   {
+    "name": "kytyps5-0.5.1-linux-x86_64.tar.zst.sha256",
+    "size": 105,
+    "browser_download_url": "https://github.com/my-game-station/kytyps5-gs/releases/download/v0.5.1/kytyps5-0.5.1-linux-x86_64.tar.zst.sha256"
+   }
+  ]
+ },
+ {
+  "tag_name": "v0.5.0",
+  "name": "KytyPS5 0.5.0",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-11-06T10:54:50Z",
+  "html_url": "https://github.com/my-game-station/kytyps5-gs/releases/tag/v0.5.0",
+  "target_commitish": "main",
+  "assets": [
+   {
+    "name": "kytyps5-0.5.0-linux-x86_64.tar.zst",
+    "size": 37553363,
+    "browser_download_url": "https://github.com/my-game-station/kytyps5-gs/releases/download/v0.5.0/kytyps5-0.5.0-linux-x86_64.tar.zst"
+   },
+   {
+    "name": "kytyps5-0.5.0-linux-x86_64.tar.zst.sha256",
+    "size": 105,
+    "browser_download_url": "https://github.com/my-game-station/kytyps5-gs/releases/download/v0.5.0/kytyps5-0.5.0-linux-x86_64.tar.zst.sha256"
+   }
+  ]
+ },
+ {
+  "tag_name": "v0.4.1",
+  "name": "KytyPS5 0.4.1",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-11-06T04:24:59Z",
+  "html_url": "https://github.com/my-game-station/kytyps5-gs/releases/tag/v0.4.1",
+  "target_commitish": "main",
+  "assets": [
+   {
+    "name": "kytyps5-0.4.1-linux-x86_64.tar.zst",
+    "size": 37553363,
+    "browser_download_url": "https://github.com/my-game-station/kytyps5-gs/releases/download/v0.4.1/kytyps5-0.4.1-linux-x86_64.tar.zst"
+   },
+   {
+    "name": "kytyps5-0.4.1-linux-x86_64.tar.zst.sha256",
+    "size": 105,
+    "browser_download_url": "https://github.com/my-game-station/kytyps5-gs/releases/download/v0.4.1/kytyps5-0.4.1-linux-x86_64.tar.zst.sha256"
+   }
+  ]
+ },
+ {
+  "tag_name": "v0.4.0",
+  "name": "KytyPS5 0.4.0",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-11-06T02:39:43Z",
+  "html_url": "https://github.com/my-game-station/kytyps5-gs/releases/tag/v0.4.0",
+  "target_commitish": "main",
+  "assets": [
+   {
+    "name": "kytyps5-0.4.0-linux-x86_64.tar.zst",
+    "size": 37553363,
+    "browser_download_url": "https://github.com/my-game-station/kytyps5-gs/releases/download/v0.4.0/kytyps5-0.4.0-linux-x86_64.tar.zst"
+   },
+   {
+    "name": "kytyps5-0.4.0-linux-x86_64.tar.zst.sha256",
+    "size": 105,
+    "browser_download_url": "https://github.com/my-game-station/kytyps5-gs/releases/download/v0.4.0/kytyps5-0.4.0-linux-x86_64.tar.zst.sha256"
+   }
+  ]
+ }
+]

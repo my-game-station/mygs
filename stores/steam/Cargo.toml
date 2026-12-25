@@ -1,0 +1,27 @@
+[package]
+name = "mygs-store-steam"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+mygs-page = { path = "../../core/page" }
+mygs-downloads = { path = "../../platform/downloads" }
+mygs-store-contract = { path = "../contract" }
+libc = "0.2"
+mygs-runners = { path = "../../platform/runners" }
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+shell-words = "1"
+tokio.workspace = true
+tempfile = "3"
+mygs-library = { path = "../../core" }
+mygs-extension = { path = "../../platform/extension" }
+mss-session = { path = "../../mss/session" }
+sha2 = "0.10"
+sha1 = "0.10"
+zip = { version = "9", default-features = false, features = ["deflate"] }
+
+[dev-dependencies]
+tempfile = "3"

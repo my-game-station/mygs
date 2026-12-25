@@ -1,0 +1,41 @@
+plugins { id 'com.android.application'; id 'org.jetbrains.kotlin.plugin.compose' }
+android {
+ namespace 'app.mygs.receiver'
+ compileSdk 37
+ defaultConfig { applicationId 'app.mygs.tv'; minSdk 26; targetSdk 36; versionCode rootProject.ext.mygsVersionCode; versionName rootProject.ext.mygsVersionName; buildConfigField 'boolean', 'TEST_HOOKS', "${rootProject.ext.mygsTestHooks}"; ndk { abiFilters.addAll((project.findProperty('mygsTestAbi') ?: 'arm64-v8a,armeabi-v7a').split(',').toList()) } }
+ rootProject.ext.updater(project)
+ compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+ kotlin { compilerOptions { jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17 } }
+ buildFeatures { compose true; buildConfig true }
+ // MyGS TV and MyGS Launcher (the TV's home screen) from one code base; BuildConfig.LAUNCHER switches the launcher's screens.
+ flavorDimensions 'app'
+ productFlavors {
+  tv { dimension 'app'; buildConfigField 'boolean', 'LAUNCHER', 'false' }
+  launcher { dimension 'app'; applicationId 'app.mygs.launcher'; buildConfigField 'boolean', 'LAUNCHER', 'true' }
+ }
+ // Release is what a TV should be measured with: R8 shrinks and optimizes Compose, which debug builds do not.
+ buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'; signingConfig rootProject.ext.signRelease(project) } }
+ testOptions {
+  unitTests.returnDefaultValues = true
+  // The pairing cards' review PNGs (Robolectric): built only with -PmygsTestHooks=true, run with -PjoinShots=<dir>.
+  unitTests.includeAndroidResources = project.hasProperty('joinShots')
+  unitTests.all { if (project.hasProperty('joinShots')) systemProperty 'joinShots', project.property('joinShots') else exclude '**/*Shots*' }
+ }
+ sourceSets { test { if (rootProject.ext.mygsTestHooks) kotlin.srcDir 'src/testHooks/java' } }
+}
+dependencies {
+ implementation project(':core')
+ implementation project(':ui-common')
+ // The TV screens (Compose). QR scanning lives in :phone: a TV has no camera.
+ implementation 'androidx.activity:activity-compose:1.12.4'
+ implementation 'androidx.compose.ui:ui:1.12.1'
+ implementation 'androidx.compose.foundation:foundation:1.12.1'
+ // Used directly by the TV code; pinned at the versions Compose resolves to.
+ implementation 'androidx.core:core:1.16.0'
+ implementation 'androidx.lifecycle:lifecycle-runtime:2.9.4'
+ implementation 'androidx.lifecycle:lifecycle-viewmodel:2.9.4'
+ implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0'
+ testImplementation 'junit:junit:4.13.2'
+ testImplementation 'org.json:json:20240303'
+ if (rootProject.ext.mygsTestHooks) testImplementation 'org.robolectric:robolectric:4.18.1'
+}

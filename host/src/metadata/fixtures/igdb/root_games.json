@@ -1,0 +1,135 @@
+{
+  "games": {
+    "1009": {
+      "id": 1009,
+      "game_type": {
+        "id": 0,
+        "type": "Main Game"
+      }
+    },
+    "6036": {
+      "id": 6036,
+      "game_type": {
+        "id": 9,
+        "type": "Remaster"
+      }
+    },
+    "190000": {
+      "id": 190000,
+      "game_type": {
+        "id": 8,
+        "type": "Remake"
+      }
+    },
+    "7001": {
+      "id": 7001,
+      "version_parent": 1009,
+      "game_type": {
+        "id": 0,
+        "type": "Main Game"
+      }
+    },
+    "7002": {
+      "id": 7002,
+      "parent_game": 1009,
+      "game_type": {
+        "id": 11,
+        "type": "Port"
+      }
+    },
+    "7003": {
+      "id": 7003,
+      "version_parent": 6036,
+      "game_type": {
+        "id": 9,
+        "type": "Remaster"
+      }
+    },
+    "26192": {
+      "id": 26192,
+      "game_type": {
+        "id": 0,
+        "type": "Main Game"
+      }
+    },
+    "8001": {
+      "id": 8001,
+      "parent_game": 1009,
+      "game_type": {
+        "id": 1,
+        "type": "DLC"
+      }
+    },
+    "9001": {
+      "id": 9001,
+      "version_parent": 9002
+    },
+    "9002": {
+      "id": 9002,
+      "version_parent": 9001
+    },
+    "9101": {
+      "id": 9101,
+      "version_parent": 9102
+    },
+    "9102": {
+      "id": 9102,
+      "version_parent": 9103
+    },
+    "9103": {
+      "id": 9103,
+      "version_parent": 9104
+    },
+    "9104": {
+      "id": 9104,
+      "version_parent": 9105
+    },
+    "9105": {
+      "id": 9105,
+      "version_parent": 9106
+    },
+    "9106": {
+      "id": 9106
+    },
+    "6037": {
+      "id": 6037,
+      "game_type": {
+        "id": 9,
+        "type": "Remaster"
+      }
+    },
+    "6100": {
+      "id": 6100,
+      "game_type": {
+        "id": 9,
+        "type": "Remaster"
+      }
+    },
+    "1010": {
+      "id": 1010,
+      "game_type": {
+        "id": 0,
+        "type": "Main Game"
+      }
+    }
+  },
+  "originals": {
+    "6036": {
+      "id": 1009
+    },
+    "190000": {
+      "id": 1009
+    },
+    "6037": {
+      "id": 1009
+    },
+    "6100": [
+      {
+        "id": 1009
+      },
+      {
+        "id": 1010
+      }
+    ]
+  }
+}

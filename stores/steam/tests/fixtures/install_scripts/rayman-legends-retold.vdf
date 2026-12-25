@@ -1,0 +1,16 @@
+"InstallScript"
+{
+	"Registry"
+	{
+		"HKEY_CURRENT_USER\\SOFTWARE\\Ubisoft\\Launcher\\Installs\\99999"
+		{
+			"string"
+			{
+			}
+		}
+	}
+}
+"kvsignatures"
+{
+	"InstallScript"		"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+}

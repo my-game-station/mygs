@@ -1,0 +1,49 @@
+[
+  {
+    "tag_name": "v2.0.0-rc1",
+    "name": "App 2.0.0 rc1",
+    "description": "",
+    "upcoming_release": true,
+    "created_at": "2026-12-10T08:00:00Z",
+    "released_at": "2026-12-10T08:00:00Z",
+    "_links": {
+      "self": "https://gitlab.com/g/sub/app/-/releases/v2.0.0-rc1"
+    },
+    "assets": {
+      "links": [
+        {
+          "id": 1,
+          "name": "app-v2.0.0-rc1-linux-x64.tar.gz",
+          "url": "https://gitlab.com/g/sub/app/-/releases/v2.0.0-rc1/downloads/app-v2.0.0-rc1-linux-x64.tar.gz",
+          "direct_asset_url": "https://gitlab.com/g/sub/app/-/releases/v2.0.0-rc1/downloads/app-v2.0.0-rc1-linux-x64.tar.gz"
+        }
+      ]
+    }
+  },
+  {
+    "tag_name": "v1.0.0",
+    "name": "App 1.0.0",
+    "description": "",
+    "upcoming_release": false,
+    "created_at": "2026-11-02T09:00:00Z",
+    "released_at": "2026-11-02T09:00:00Z",
+    "_links": {
+      "self": "https://gitlab.com/g/sub/app/-/releases/v1.0.0"
+    },
+    "assets": {
+      "links": [
+        {
+          "id": 2,
+          "name": "app-v1.0.0-linux-x64.tar.gz",
+          "url": "https://gitlab.com/g/sub/app/uploads/abc/app.tar.gz",
+          "direct_asset_url": "https://gitlab.com/g/sub/app/-/releases/v1.0.0/downloads/app.tar.gz"
+        },
+        {
+          "id": 3,
+          "name": "app-v1.0.0-linux-x64.tar.gz.sha256",
+          "url": "https://gitlab.com/g/sub/app/uploads/abc/app.tar.gz.sha256"
+        }
+      ]
+    }
+  }
+]

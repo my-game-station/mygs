@@ -1,0 +1,20 @@
+{
+  "page": {
+    "sections": [
+      {
+        "id": "store",
+        "items": [
+          {
+            "id": "open",
+            "kind": "button",
+            "label": "Open Test Store",
+            "launch": true
+          }
+        ],
+        "surface": "panel",
+        "title": "Store"
+      }
+    ]
+  },
+  "warnings": []
+}

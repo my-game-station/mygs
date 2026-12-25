@@ -1,0 +1,23 @@
+[package]
+name = "mygs-steam-shim"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "A steamclient.so stand-in that forwards Valve's library and answers Steam Input from MyInput"
+build = "build.rs"
+
+[lib]
+name = "steamclient"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+libc = "0.2"
+myinput = { path = "../myinput" }
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tempfile = "3"
+
+[build-dependencies]
+cc = "1"

@@ -1,0 +1,142 @@
+{
+  "page": {
+    "sections": [
+      {
+        "id": "test.settings",
+        "items": [
+          {
+            "default": 1,
+            "id": "speed",
+            "kind": "number",
+            "label": "Speed",
+            "max": 4,
+            "min": 1,
+            "scope": "game_on_device"
+          },
+          {
+            "default": "eu",
+            "id": "region",
+            "kind": "choice",
+            "label": "Region",
+            "options": [
+              {
+                "label": "Europe",
+                "value": "eu"
+              },
+              {
+                "label": "United States",
+                "value": "us"
+              }
+            ],
+            "scope": "game"
+          },
+          {
+            "id": "roms",
+            "kind": "path",
+            "label": "ROM folder",
+            "nullable": true,
+            "pick": "folder",
+            "scope": "game_on_device"
+          }
+        ],
+        "surface": "panel",
+        "tab": "source",
+        "title": "Settings"
+      },
+      {
+        "id": "test.cheats",
+        "items": [
+          {
+            "default": [],
+            "entries": [
+              {
+                "id": "inf_health",
+                "label": "Infinite health"
+              }
+            ],
+            "id": "cheats",
+            "kind": "toggle_list",
+            "label": "Cheats",
+            "scope": "game"
+          },
+          {
+            "confirm": "Download the cheat file for this game?",
+            "id": "cheats.fetch",
+            "kind": "button",
+            "label": "Fetch cheats",
+            "remote": true
+          },
+          {
+            "id": "cheats.build",
+            "job": true,
+            "kind": "button",
+            "label": "Build cheats"
+          },
+          {
+            "id": "cheats.progress",
+            "job": "cheats.build",
+            "kind": "progress",
+            "label": "Build cheats"
+          }
+        ],
+        "surface": "panel",
+        "tab": "source",
+        "title": "Cheats"
+      },
+      {
+        "id": "test.content",
+        "items": [
+          {
+            "folder": "/home/user/adapter/addons",
+            "id": "content",
+            "kind": "rows",
+            "label": "Additional content",
+            "rows": [
+              {
+                "id": "ADDON1",
+                "label": "Bonus suit",
+                "value": "Add-on"
+              }
+            ]
+          }
+        ],
+        "surface": "panel",
+        "tab": "about",
+        "title": "Additional content"
+      },
+      {
+        "id": "test.trophies",
+        "items": [
+          {
+            "cards": [
+              {
+                "id": "0-1",
+                "label": "First",
+                "unlocked": true
+              }
+            ],
+            "id": "trophies",
+            "kind": "cards",
+            "label": "Trophies"
+          }
+        ],
+        "surface": "banner",
+        "title": "Trophies"
+      },
+      {
+        "id": "test.variants",
+        "items": [
+          {
+            "icon": "icons/cheats.svg",
+            "id": "launch.cheats",
+            "kind": "button",
+            "label": "Launch with cheats",
+            "launch": true
+          }
+        ],
+        "surface": "menu"
+      }
+    ]
+  },
+  "warnings": []
+}

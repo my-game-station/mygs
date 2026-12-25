@@ -1,0 +1,5 @@
+{"success": true, "data": [
+  {"id": 1001, "name": "DOOM", "types": ["steam"], "verified": true, "release_date": 755222400},
+  {"id": 1002, "name": "Doom", "types": ["steam"], "verified": true, "release_date": 1463097600},
+  {"id": 1003, "name": "DOOM II", "types": ["steam"], "verified": true}
+]}

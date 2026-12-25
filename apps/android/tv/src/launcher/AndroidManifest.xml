@@ -1,0 +1,23 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+ <!-- Uninstall from the app menu, through Android's own confirm dialog. -->
+ <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES"/>
+ <application android:label="MyGS Launcher" tools:replace="android:label">
+  <!-- The TV's home screen: the Home button and start-up land here once it is the default home app. -->
+  <activity android:name=".tv.TvActivity" android:theme="@style/Theme.MygsLauncher" tools:replace="android:theme">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.HOME"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
+  </activity>
+  <!-- Android's notifications from other apps for the bell, once the owner grants notification access. Not an accessibility service. -->
+  <service android:name=".tv.NoticeListener" android:exported="true" android:label="MyGS Launcher" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+   <intent-filter><action android:name="android.service.notification.NotificationListenerService"/></intent-filter>
+  </service>
+  <!-- MyGS Launcher's screensaver, chosen in Android's screensaver settings. -->
+  <service android:name=".tv.MygsDream" android:exported="true" android:label="MyGS Launcher" android:permission="android.permission.BIND_DREAM_SERVICE">
+   <intent-filter><action android:name="android.service.dreams.DreamService"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
+  </service>
+  <!-- Turn off after: a device admin with only the force-lock policy, granted once by the owner and removed by Off. -->
+  <receiver android:name=".tv.StandbyAdmin" android:exported="true" android:label="MyGS Launcher" android:permission="android.permission.BIND_DEVICE_ADMIN">
+   <meta-data android:name="android.app.device_admin" android:resource="@xml/standby_admin"/>
+   <intent-filter><action android:name="android.app.action.DEVICE_ADMIN_ENABLED"/></intent-filter>
+  </receiver>
+ </application>
+</manifest>

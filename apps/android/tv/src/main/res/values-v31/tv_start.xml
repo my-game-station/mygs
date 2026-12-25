@@ -1,0 +1,10 @@
+<resources>
+ <style name="Theme.MygsTv" parent="Theme.MygsTv.Base">
+  <item name="android:windowSplashScreenBackground">@color/tv_start_ground</item>
+  <item name="android:windowSplashScreenAnimatedIcon">@drawable/launcher_start_mark</item>
+ </style>
+ <style name="Theme.MygsLauncher" parent="Theme.MygsLauncher.Base">
+  <item name="android:windowSplashScreenBackground">@color/tv_start_ground</item>
+  <item name="android:windowSplashScreenAnimatedIcon">@drawable/launcher_start_mark</item>
+ </style>
+</resources>

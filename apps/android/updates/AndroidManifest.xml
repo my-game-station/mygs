@@ -1,0 +1,4 @@
+<!-- Added to the apps only while they update themselves (-PmygsUpdates, on by default). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+ <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+</manifest>

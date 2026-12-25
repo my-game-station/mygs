@@ -1,0 +1,18 @@
+[package]
+name = "mygs-recomp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+libc = "0.2"
+mygs-extension = { path = "../extension" }
+mygs-library = { path = "../../core" }
+mygs-page = { path = "../../core/page" }
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tempfile = "3"
+tokio.workspace = true

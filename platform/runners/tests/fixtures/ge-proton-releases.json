@@ -1,0 +1,122 @@
+[
+ {
+  "tag_name": "GE-Proton11-16",
+  "name": "GE-Proton11-16 Released",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-01T01:15:25Z",
+  "assets": [
+   {
+    "name": "GE-Proton11-16-aarch64.sha512sum",
+    "size": 160,
+    "digest": "sha256:42f1abe7d7ec773088f6acf9e4a21f5b566addce124f8edaeec44ef04f0acffe",
+    "browser_download_url": "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-16/GE-Proton11-16-aarch64.sha512sum"
+   },
+   {
+    "name": "GE-Proton11-16-aarch64.tar.gz",
+    "size": 682489250,
+    "digest": "sha256:1e775fa903e002382917c9a05ca6d396b6d32770a5c2bb5b4457883063f3b032",
+    "browser_download_url": "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-16/GE-Proton11-16-aarch64.tar.gz"
+   },
+   {
+    "name": "GE-Proton11-16-x86_64.sha512sum",
+    "size": 159,
+    "digest": "sha256:ec7c76551162d75ad08be0fee2c2a78cc711e0ee861fa1f0ea4003546291581d",
+    "browser_download_url": "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-16/GE-Proton11-16-x86_64.sha512sum"
+   },
+   {
+    "name": "GE-Proton11-16-x86_64.tar.gz",
+    "size": 598727793,
+    "digest": "sha256:dc417e33fe61216e69bae03bea13cc0dba6296909c4ebfd8b165ce62f01cdf6d",
+    "browser_download_url": "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-16/GE-Proton11-16-x86_64.tar.gz"
+   }
+  ]
+ },
+ {
+  "tag_name": "GE-Proton11-15",
+  "name": "GE-Proton11-15 Released",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-11-29T05:11:58Z",
+  "assets": [
+   {
+    "name": "GE-Proton11-15-aarch64.sha512sum",
+    "size": 160,
+    "digest": "sha256:e3d10cb7de00f6e0aa7185c0c3f9282f920528c53284074ff9a671f0385ef2ac",
+    "browser_download_url": "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-15/GE-Proton11-15-aarch64.sha512sum"
+   },
+   {
+    "name": "GE-Proton11-15-aarch64.tar.gz",
+    "size": 682432048,
+    "digest": "sha256:c8aa74e4e6e5d374f3af60123b72eeadf981b5a4216b2d21a1c5b44b507a313f",
+    "browser_download_url": "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-15/GE-Proton11-15-aarch64.tar.gz"
+   },
+   {
+    "name": "GE-Proton11-15-x86_64.sha512sum",
+    "size": 159,
+    "digest": "sha256:4d65745cfd35f742462642d1491edbe52652eb443d861a854d7c629b36341265",
+    "browser_download_url": "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-15/GE-Proton11-15-x86_64.sha512sum"
+   },
+   {
+    "name": "GE-Proton11-15-x86_64.tar.gz",
+    "size": 598704504,
+    "digest": "sha256:d02ff775a640943edbdea1d9b65b0f112e9e590eb317909ab7f0388a166cdeb2",
+    "browser_download_url": "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-15/GE-Proton11-15-x86_64.tar.gz"
+   }
+  ]
+ },
+ {
+  "tag_name": "GE-Proton11-3",
+  "name": "GE-Proton11-3 Released",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-07-25T07:18:07Z",
+  "assets": [
+   {
+    "name": "GE-Proton11-3-aarch64.sha512sum",
+    "size": 159,
+    "digest": "sha256:71859631a17fc9da1406de9d9cc30a360aabb42cf15af81ccd9ac6689ab35381",
+    "browser_download_url": "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-3/GE-Proton11-3-aarch64.sha512sum"
+   },
+   {
+    "name": "GE-Proton11-3-aarch64.tar.gz",
+    "size": 607893491,
+    "digest": "sha256:143a5e8593bd07600674da65cfaa0a64a50beeba116c14b2df21585a94877c37",
+    "browser_download_url": "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-3/GE-Proton11-3-aarch64.tar.gz"
+   },
+   {
+    "name": "GE-Proton11-3.sha512sum",
+    "size": 151,
+    "digest": "sha256:0ee13be1102850ce5985c41aafcf03af653fbc306bcd2229f5ef6a418e914ac7",
+    "browser_download_url": "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-3/GE-Proton11-3.sha512sum"
+   },
+   {
+    "name": "GE-Proton11-3.tar.gz",
+    "size": 532524366,
+    "digest": "sha256:861c2edc8d40d051fb1e7a692deb953be52bd339c46d90f2b7dde50ddad91266",
+    "browser_download_url": "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-3/GE-Proton11-3.tar.gz"
+   }
+  ]
+ },
+ {
+  "tag_name": "GE-Proton10-34",
+  "name": "GE-Proton10-34 Released",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-03-23T04:27:46Z",
+  "assets": [
+   {
+    "name": "GE-Proton10-34.sha512sum",
+    "size": 152,
+    "digest": "sha256:b77d04c806f463c100a1479a3007ebfc1df4fce002998e78d467393e247cc051",
+    "browser_download_url": "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton10-34/GE-Proton10-34.sha512sum"
+   },
+   {
+    "name": "GE-Proton10-34.tar.gz",
+    "size": 516611656,
+    "digest": "sha256:51c580b66a833c73998fe00f0717eeac57197654040a2f2ed5189e3ee68d773d",
+    "browser_download_url": "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton10-34/GE-Proton10-34.tar.gz"
+   }
+  ]
+ }
+]

@@ -1,0 +1,22 @@
+// Shared non-UI code for the TV and phone apps. Compose runtime state only, no Compose UI.
+plugins { id 'com.android.library'; id 'org.jetbrains.kotlin.plugin.compose' }
+android {
+ namespace 'app.mygs.core'
+ compileSdk 37
+ defaultConfig { minSdk 26 }
+ compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+ kotlin { compilerOptions { jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17 } }
+ testOptions { unitTests.returnDefaultValues = true }
+}
+dependencies {
+ api project(':receiver')
+ api 'androidx.compose.runtime:runtime:1.12.1'
+ api 'androidx.lifecycle:lifecycle-viewmodel:2.9.4'
+ api 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0'
+ testImplementation 'junit:junit:4.13.2'
+ testImplementation 'org.json:json:20240303'
+}
+
+tasks.withType(Test).configureEach {
+ inputs.file(rootProject.file('../../core/download-rule.json'))
+}

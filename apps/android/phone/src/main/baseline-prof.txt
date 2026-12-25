@@ -1,0 +1,2 @@
+HSPLapp/mygs/**->**(**)**
+Lapp/mygs/**;

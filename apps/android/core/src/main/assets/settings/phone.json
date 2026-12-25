@@ -1,0 +1,1013 @@
+{
+  "pages": [
+    {
+      "id": "app",
+      "page": {
+        "revision": "bd8f0b48985627b2",
+        "sections": [
+          {
+            "id": "app-look",
+            "items": [
+              {
+                "default": false,
+                "from": "default",
+                "help": "Reduce page movement and focus animations.",
+                "id": "appearance.reduced_motion",
+                "kind": "switch",
+                "label": "Reduce motion",
+                "reach": "anywhere",
+                "restart": "live",
+                "scope": "device",
+                "value": false
+              },
+              {
+                "default": "system",
+                "from": "default",
+                "help": "The language of this app's screens. System default follows this device.",
+                "id": "app.language",
+                "kind": "choice",
+                "label": "Language",
+                "options": [
+                  {
+                    "label": "System default",
+                    "reach": "anywhere",
+                    "value": "system"
+                  },
+                  {
+                    "label": "English",
+                    "reach": "anywhere",
+                    "value": "en"
+                  },
+                  {
+                    "label": "العربية",
+                    "reach": "anywhere",
+                    "value": "ar"
+                  }
+                ],
+                "reach": "anywhere",
+                "restart": "live",
+                "scope": "device",
+                "value": "system"
+              }
+            ],
+            "revision": "8e179987eb5e38e1",
+            "surface": "panel",
+            "title": "Look & feel"
+          },
+          {
+            "id": "app-sounds",
+            "items": [
+              {
+                "default": true,
+                "from": "default",
+                "help": "Play feedback for navigation, confirmation, Back and switches.",
+                "id": "appearance.sounds",
+                "kind": "switch",
+                "label": "Navigation sounds",
+                "reach": "anywhere",
+                "restart": "live",
+                "scope": "device",
+                "value": true
+              },
+              {
+                "default": 80,
+                "from": "default",
+                "help": "Interface feedback volume. This does not change the game's sound.",
+                "id": "appearance.sound_volume",
+                "kind": "slider",
+                "label": "Sound volume",
+                "max": 100,
+                "min": 0,
+                "reach": "anywhere",
+                "restart": "live",
+                "scope": "device",
+                "step": 5,
+                "unit": "%",
+                "value": 80
+              }
+            ],
+            "revision": "093ec7dd34134d71",
+            "surface": "panel",
+            "title": "Interface sounds"
+          },
+          {
+            "id": "app-updates",
+            "items": [
+              {
+                "default": true,
+                "from": "default",
+                "help": "Check online and on paired hosts for a newer version of MyGS.",
+                "id": "updates.check_host",
+                "kind": "switch",
+                "label": "Check for updates",
+                "reach": "anywhere",
+                "restart": "live",
+                "scope": "device",
+                "value": true
+              }
+            ],
+            "revision": "35ec73774e4c811f",
+            "surface": "panel",
+            "title": "Updates"
+          }
+        ]
+      },
+      "title": "App"
+    },
+    {
+      "id": "picture",
+      "page": {
+        "revision": "346cbf2d64a263cd",
+        "sections": [
+          {
+            "id": "picture-display",
+            "items": [
+              {
+                "default": "current",
+                "from": "default",
+                "help": "The largest picture this phone asks a host for. The game and the host may send less.",
+                "id": "display.resolution",
+                "kind": "choice",
+                "label": "Resolution",
+                "options": [
+                  {
+                    "label": "1280 × 720",
+                    "reach": "anywhere",
+                    "value": "1280x720"
+                  },
+                  {
+                    "label": "1920 × 1080",
+                    "reach": "anywhere",
+                    "value": "1920x1080"
+                  },
+                  {
+                    "label": "2560 × 1440",
+                    "reach": "anywhere",
+                    "value": "2560x1440"
+                  },
+                  {
+                    "label": "3840 × 2160",
+                    "reach": "anywhere",
+                    "value": "3840x2160"
+                  },
+                  {
+                    "label": "Current screen",
+                    "reach": "anywhere",
+                    "value": "current"
+                  }
+                ],
+                "reach": "anywhere",
+                "restart": "next_launch",
+                "scope": "device",
+                "value": "current"
+              },
+              {
+                "default": "-1",
+                "from": "default",
+                "help": "The most frames a second this phone asks for. Display refresh follows the screen. The game and the host still need to reach it.",
+                "id": "display.fps",
+                "kind": "choice",
+                "label": "Frame rate",
+                "options": [
+                  {
+                    "label": "Display refresh",
+                    "reach": "anywhere",
+                    "value": "-1"
+                  },
+                  {
+                    "label": "30",
+                    "reach": "anywhere",
+                    "value": "30"
+                  },
+                  {
+                    "label": "60",
+                    "reach": "anywhere",
+                    "value": "60"
+                  }
+                ],
+                "reach": "anywhere",
+                "restart": "next_launch",
+                "scope": "device",
+                "value": "-1"
+              },
+              {
+                "default": true,
+                "from": "default",
+                "help": "Use HDR when the game, the host and this phone support it.",
+                "id": "display.hdr",
+                "kind": "switch",
+                "label": "HDR",
+                "reach": "anywhere",
+                "restart": "next_launch",
+                "scope": "device",
+                "value": true
+              },
+              {
+                "default": "auto",
+                "from": "default",
+                "help": "Auto shows one frame per screen refresh and lets up to two wait for theirs. Off shows the newest frame at once: a little quicker, but frames are skipped when decoding is uneven.",
+                "id": "streaming.frame_pacing",
+                "kind": "choice",
+                "label": "Frame pacing",
+                "options": [
+                  {
+                    "label": "Auto",
+                    "reach": "anywhere",
+                    "value": "auto"
+                  },
+                  {
+                    "label": "Off",
+                    "reach": "anywhere",
+                    "value": "off"
+                  }
+                ],
+                "reach": "anywhere",
+                "restart": "reconnect",
+                "scope": "device",
+                "value": "auto"
+              },
+              {
+                "default": "match",
+                "from": "default",
+                "help": "Switch this phone's screen to a refresh rate that fits the stream's frame rate, at the same resolution. Match never lowers the screen's rate. Off only hints the rate.",
+                "id": "streaming.match_refresh",
+                "kind": "choice",
+                "label": "Match refresh rate",
+                "options": [
+                  {
+                    "label": "Off",
+                    "reach": "anywhere",
+                    "value": "off"
+                  },
+                  {
+                    "label": "Match",
+                    "reach": "anywhere",
+                    "value": "match"
+                  },
+                  {
+                    "label": "Match and allow lower",
+                    "reach": "anywhere",
+                    "value": "lower"
+                  }
+                ],
+                "reach": "anywhere",
+                "restart": "reconnect",
+                "scope": "device",
+                "value": "match"
+              },
+              {
+                "default": false,
+                "from": "default",
+                "help": "Stream the screen's size less the camera cutout, so no part of the picture sits behind it.",
+                "id": "display.avoid_cutout",
+                "kind": "switch",
+                "label": "Avoid cutout",
+                "reach": "anywhere",
+                "restart": "next_launch",
+                "scope": "device",
+                "value": false
+              },
+              {
+                "default": "fit",
+                "from": "default",
+                "help": "Fit shows the whole picture, Fill fills the screen and crops the edges, Stretch fills it and changes the shape.",
+                "id": "display.aspect",
+                "kind": "choice",
+                "label": "Picture fit",
+                "options": [
+                  {
+                    "label": "Fit",
+                    "reach": "anywhere",
+                    "value": "fit"
+                  },
+                  {
+                    "label": "Fill",
+                    "reach": "anywhere",
+                    "value": "fill"
+                  },
+                  {
+                    "label": "Stretch",
+                    "reach": "anywhere",
+                    "value": "stretch"
+                  }
+                ],
+                "reach": "anywhere",
+                "restart": "reconnect",
+                "scope": "device",
+                "value": "fit"
+              }
+            ],
+            "revision": "b9aa282975e40f4e",
+            "surface": "panel",
+            "title": "Display"
+          }
+        ]
+      },
+      "title": "Picture"
+    },
+    {
+      "id": "streaming",
+      "page": {
+        "revision": "d2cae780c8c6e6cb",
+        "sections": [
+          {
+            "id": "streaming-video",
+            "items": [
+              {
+                "default": "auto",
+                "from": "default",
+                "help": "Auto chooses a codec this phone and the host both handle.",
+                "id": "streaming.video_codec",
+                "kind": "choice",
+                "label": "Video codec",
+                "options": [
+                  {
+                    "label": "Auto",
+                    "reach": "anywhere",
+                    "value": "auto"
+                  },
+                  {
+                    "label": "H.264",
+                    "reach": "anywhere",
+                    "value": "h264"
+                  },
+                  {
+                    "label": "HEVC",
+                    "reach": "anywhere",
+                    "value": "hevc"
+                  },
+                  {
+                    "label": "AV1",
+                    "reach": "anywhere",
+                    "value": "av1"
+                  }
+                ],
+                "reach": "anywhere",
+                "restart": "next_launch",
+                "scope": "device",
+                "value": "auto"
+              },
+              {
+                "default": 0,
+                "from": "default",
+                "help": "A fixed bitrate from the marked points. More keeps more detail but needs a reliable connection.",
+                "id": "streaming.bitrate",
+                "kind": "slider",
+                "label": "Bitrate",
+                "max": 360,
+                "min": 5,
+                "reach": "anywhere",
+                "restart": "reconnect",
+                "scope": "device",
+                "step": 1,
+                "stops": [
+                  {
+                    "value": 5
+                  },
+                  {
+                    "value": 10
+                  },
+                  {
+                    "value": 15
+                  },
+                  {
+                    "value": 20
+                  },
+                  {
+                    "value": 30
+                  },
+                  {
+                    "value": 45
+                  },
+                  {
+                    "value": 60
+                  },
+                  {
+                    "value": 90
+                  },
+                  {
+                    "value": 120
+                  },
+                  {
+                    "value": 180
+                  },
+                  {
+                    "value": 240
+                  },
+                  {
+                    "value": 360
+                  }
+                ],
+                "unit": "Mbps",
+                "value": 0,
+                "visible_if": {
+                  "equals": 0,
+                  "key": "streaming.bitrate",
+                  "not": true
+                }
+              },
+              {
+                "default": "0",
+                "from": "default",
+                "help": "The most Automatic bitrate uses on this phone. Lower it if the picture pauses on this connection.",
+                "id": "streaming.max_bitrate",
+                "kind": "choice",
+                "label": "Maximum bitrate",
+                "options": [
+                  {
+                    "label": "Automatic",
+                    "reach": "anywhere",
+                    "value": "0"
+                  },
+                  {
+                    "label": "20 Mbps",
+                    "reach": "anywhere",
+                    "value": "20"
+                  },
+                  {
+                    "label": "30 Mbps",
+                    "reach": "anywhere",
+                    "value": "30"
+                  },
+                  {
+                    "label": "40 Mbps",
+                    "reach": "anywhere",
+                    "value": "40"
+                  },
+                  {
+                    "label": "50 Mbps",
+                    "reach": "anywhere",
+                    "value": "50"
+                  },
+                  {
+                    "label": "60 Mbps",
+                    "reach": "anywhere",
+                    "value": "60"
+                  },
+                  {
+                    "label": "80 Mbps",
+                    "reach": "anywhere",
+                    "value": "80"
+                  },
+                  {
+                    "label": "100 Mbps",
+                    "reach": "anywhere",
+                    "value": "100"
+                  },
+                  {
+                    "label": "150 Mbps",
+                    "reach": "anywhere",
+                    "value": "150"
+                  }
+                ],
+                "reach": "anywhere",
+                "restart": "reconnect",
+                "scope": "device",
+                "value": "0",
+                "visible_if": {
+                  "equals": 0,
+                  "key": "streaming.bitrate"
+                }
+              }
+            ],
+            "revision": "aaaf79491b1e767e",
+            "surface": "panel",
+            "title": "Video"
+          },
+          {
+            "id": "streaming-audio",
+            "items": [
+              {
+                "default": true,
+                "from": "default",
+                "help": "Off keeps the game's sound on the host and sends none.",
+                "id": "streaming.audio",
+                "kind": "switch",
+                "label": "Stream audio",
+                "reach": "anywhere",
+                "restart": "reconnect",
+                "scope": "device",
+                "value": true
+              },
+              {
+                "default": "stereo",
+                "from": "default",
+                "help": "5.1 or 7.1 sends surround sound when this phone's sound output plays it.",
+                "id": "streaming.audio_channels",
+                "kind": "choice",
+                "label": "Sound layout",
+                "options": [
+                  {
+                    "label": "Stereo",
+                    "reach": "anywhere",
+                    "value": "stereo"
+                  },
+                  {
+                    "label": "5.1 surround",
+                    "reach": "anywhere",
+                    "value": "5.1"
+                  },
+                  {
+                    "label": "7.1 surround",
+                    "reach": "anywhere",
+                    "value": "7.1"
+                  }
+                ],
+                "reach": "anywhere",
+                "restart": "next_launch",
+                "scope": "device",
+                "value": "stereo"
+              },
+              {
+                "default": false,
+                "from": "default",
+                "help": "Send this phone's microphone to the game.",
+                "id": "streaming.microphone",
+                "kind": "switch",
+                "label": "Microphone",
+                "reach": "anywhere",
+                "restart": "reconnect",
+                "scope": "device",
+                "value": false
+              },
+              {
+                "advanced": true,
+                "default": "opus",
+                "from": "default",
+                "help": "Opus compresses the game's sound. PCM sends it uncompressed and needs more bandwidth. Dolby Digital sends 5.1 to a sound bar or AV receiver on HDMI ARC and adds about 60 ms of sound delay; it applies from the next launch.",
+                "id": "streaming.audio_codec",
+                "kind": "choice",
+                "label": "Audio codec",
+                "options": [
+                  {
+                    "label": "Opus",
+                    "reach": "anywhere",
+                    "value": "opus"
+                  },
+                  {
+                    "label": "PCM",
+                    "reach": "anywhere",
+                    "value": "pcm"
+                  },
+                  {
+                    "label": "Dolby Digital",
+                    "reach": "anywhere",
+                    "value": "dolby"
+                  }
+                ],
+                "reach": "anywhere",
+                "restart": "reconnect",
+                "scope": "device",
+                "value": "opus"
+              },
+              {
+                "advanced": true,
+                "default": false,
+                "from": "default",
+                "help": "Let this phone's equalizer or Dolby processing change the game's sound. Adds audio latency.",
+                "id": "streaming.system_audio_effects",
+                "kind": "switch",
+                "label": "System audio effects",
+                "reach": "anywhere",
+                "restart": "reconnect",
+                "scope": "device",
+                "value": false
+              },
+              {
+                "advanced": true,
+                "default": "5",
+                "from": "default",
+                "help": "10 ms halves the audio packets for a slow phone and adds 5 ms of sound delay.",
+                "id": "streaming.audio_frame",
+                "kind": "choice",
+                "label": "Audio packet length",
+                "options": [
+                  {
+                    "label": "5 ms",
+                    "reach": "anywhere",
+                    "value": "5"
+                  },
+                  {
+                    "label": "10 ms",
+                    "reach": "anywhere",
+                    "value": "10"
+                  }
+                ],
+                "reach": "anywhere",
+                "restart": "reconnect",
+                "scope": "device",
+                "value": "5"
+              }
+            ],
+            "revision": "3f82bad0bac11929",
+            "surface": "panel",
+            "title": "Audio"
+          },
+          {
+            "id": "streaming-delivery",
+            "items": [
+              {
+                "default": "low",
+                "facts": [
+                  {
+                    "label": "Sound held",
+                    "value": "15 to 50 ms"
+                  },
+                  {
+                    "label": "Late packet window",
+                    "value": "40 ms"
+                  }
+                ],
+                "from": "default",
+                "help": "How much sound this phone keeps ready and how long it waits for a late video packet. Less is quicker. More rides out an unsteady connection.",
+                "id": "streaming.latency",
+                "kind": "choice",
+                "label": "Latency",
+                "options": [
+                  {
+                    "label": "Lowest latency",
+                    "reach": "anywhere",
+                    "value": "low"
+                  },
+                  {
+                    "label": "Balanced",
+                    "reach": "anywhere",
+                    "value": "balanced"
+                  },
+                  {
+                    "label": "Smoothest",
+                    "reach": "anywhere",
+                    "value": "quality"
+                  }
+                ],
+                "reach": "anywhere",
+                "restart": "reconnect",
+                "scope": "device",
+                "value": "low"
+              },
+              {
+                "advanced": true,
+                "default": "adaptive",
+                "from": "default",
+                "help": "Send recovery data for lost packets.",
+                "id": "streaming.fec",
+                "kind": "choice",
+                "label": "Forward error correction",
+                "options": [
+                  {
+                    "label": "Adaptive",
+                    "reach": "anywhere",
+                    "value": "adaptive"
+                  },
+                  {
+                    "label": "On",
+                    "reach": "anywhere",
+                    "value": "on"
+                  },
+                  {
+                    "label": "Off",
+                    "reach": "anywhere",
+                    "value": "off"
+                  }
+                ],
+                "reach": "anywhere",
+                "restart": "reconnect",
+                "scope": "device",
+                "value": "adaptive"
+              }
+            ],
+            "revision": "2844a3577c65e6d9",
+            "surface": "panel",
+            "title": "Delivery"
+          }
+        ]
+      },
+      "title": "Streaming"
+    },
+    {
+      "id": "input",
+      "page": {
+        "revision": "729433e6371fb3c3",
+        "sections": [
+          {
+            "id": "input-controller",
+            "items": [
+              {
+                "default": "auto",
+                "from": "default",
+                "help": "Auto shows it while no controller is connected to this phone. With controller keeps the on-screen controls visible when a pad is connected. The in-game panel changes it for one game.",
+                "id": "input.on_screen",
+                "kind": "choice",
+                "label": "On-screen controller",
+                "options": [
+                  {
+                    "label": "Auto",
+                    "reach": "anywhere",
+                    "value": "auto"
+                  },
+                  {
+                    "label": "On",
+                    "reach": "anywhere",
+                    "value": "on"
+                  },
+                  {
+                    "label": "Off",
+                    "reach": "anywhere",
+                    "value": "off"
+                  },
+                  {
+                    "label": "With controller",
+                    "reach": "anywhere",
+                    "value": "both"
+                  }
+                ],
+                "reach": "anywhere",
+                "restart": "reconnect",
+                "scope": "device",
+                "value": "auto"
+              },
+              {
+                "default": "both",
+                "from": "default",
+                "help": "Where the game's rumble plays: the connected controller, this phone, or both.",
+                "id": "input.haptics",
+                "kind": "choice",
+                "label": "Vibration",
+                "options": [
+                  {
+                    "label": "Off",
+                    "reach": "anywhere",
+                    "value": "off"
+                  },
+                  {
+                    "label": "Controller",
+                    "reach": "anywhere",
+                    "value": "controller"
+                  },
+                  {
+                    "label": "Phone",
+                    "reach": "anywhere",
+                    "value": "phone"
+                  },
+                  {
+                    "label": "Both",
+                    "reach": "anywhere",
+                    "value": "both"
+                  }
+                ],
+                "reach": "anywhere",
+                "restart": "reconnect",
+                "scope": "device",
+                "value": "both"
+              },
+              {
+                "default": "2",
+                "from": "default",
+                "help": "How strongly the rumble plays.",
+                "id": "input.haptic_strength",
+                "kind": "choice",
+                "label": "Vibration strength",
+                "options": [
+                  {
+                    "label": "Light",
+                    "reach": "anywhere",
+                    "value": "1"
+                  },
+                  {
+                    "label": "Medium",
+                    "reach": "anywhere",
+                    "value": "2"
+                  },
+                  {
+                    "label": "Strong",
+                    "reach": "anywhere",
+                    "value": "3"
+                  }
+                ],
+                "reach": "anywhere",
+                "restart": "reconnect",
+                "scope": "device",
+                "value": "2",
+                "visible_if": {
+                  "equals": "off",
+                  "key": "input.haptics",
+                  "not": true
+                }
+              },
+              {
+                "default": false,
+                "from": "default",
+                "help": "Swap A with B and X with Y for the game.",
+                "id": "input.swap_face_buttons",
+                "kind": "switch",
+                "label": "Swap face buttons",
+                "reach": "anywhere",
+                "restart": "reconnect",
+                "scope": "device",
+                "value": false
+              },
+              {
+                "default": false,
+                "from": "default",
+                "help": "Swap the left and right buttons of a mouse for the game.",
+                "id": "streaming.swap_mouse_buttons",
+                "kind": "switch",
+                "label": "Swap mouse buttons",
+                "reach": "anywhere",
+                "restart": "reconnect",
+                "scope": "device",
+                "value": false
+              },
+              {
+                "default": false,
+                "from": "default",
+                "help": "Flip the direction of the mouse wheel for the game.",
+                "id": "streaming.reverse_scroll",
+                "kind": "switch",
+                "label": "Reverse scroll",
+                "reach": "anywhere",
+                "restart": "reconnect",
+                "scope": "device",
+                "value": false
+              },
+              {
+                "default": true,
+                "from": "default",
+                "help": "Lock an attached mouse to the game for raw, unlimited motion. Off keeps the pointer free.",
+                "id": "input.capture_mouse",
+                "kind": "switch",
+                "label": "Capture mouse",
+                "reach": "anywhere",
+                "restart": "reconnect",
+                "scope": "device",
+                "value": true
+              },
+              {
+                "default": "trackpad",
+                "from": "default",
+                "help": "Trackpad moves the pointer. Direct touch points where you touch, on a host that supports it. Two fingers right-click and scroll, three fingers type.",
+                "id": "input.touch_mode",
+                "kind": "choice",
+                "label": "Touch mode",
+                "options": [
+                  {
+                    "label": "Trackpad",
+                    "reach": "anywhere",
+                    "value": "trackpad"
+                  },
+                  {
+                    "label": "Direct touch",
+                    "reach": "anywhere",
+                    "value": "direct"
+                  }
+                ],
+                "reach": "anywhere",
+                "restart": "reconnect",
+                "scope": "device",
+                "value": "trackpad"
+              },
+              {
+                "default": 100,
+                "from": "default",
+                "help": "How far the pointer and scroll move for a finger's movement.",
+                "id": "input.touch_sensitivity",
+                "kind": "slider",
+                "label": "Touch sensitivity",
+                "max": 300,
+                "min": 50,
+                "reach": "anywhere",
+                "restart": "reconnect",
+                "scope": "device",
+                "step": 25,
+                "unit": "%",
+                "value": 100
+              },
+              {
+                "default": 5,
+                "from": "default",
+                "help": "Stick movement under this is ignored, so a resting stick does not drift.",
+                "id": "input.deadzone",
+                "kind": "slider",
+                "label": "Stick deadzone",
+                "max": 30,
+                "min": 0,
+                "reach": "anywhere",
+                "restart": "reconnect",
+                "scope": "device",
+                "step": 5,
+                "unit": "%",
+                "value": 5
+              }
+            ],
+            "revision": "78358bec45d7d801",
+            "surface": "panel",
+            "title": "Controller"
+          }
+        ]
+      },
+      "title": "Input"
+    },
+    {
+      "id": "stats",
+      "page": {
+        "revision": "99c0da300dcb8a8b",
+        "sections": [
+          {
+            "id": "stats-playing",
+            "items": [
+              {
+                "default": false,
+                "from": "default",
+                "help": "Show the stream's figures over the game while it plays.",
+                "id": "streaming.stats_bar",
+                "kind": "switch",
+                "label": "Performance bar",
+                "reach": "anywhere",
+                "restart": "live",
+                "scope": "device",
+                "value": false
+              },
+              {
+                "default": "top_centre",
+                "from": "default",
+                "help": "Where the performance bar sits over the game.",
+                "id": "streaming.stats_position",
+                "kind": "choice",
+                "label": "Bar position",
+                "options": [
+                  {
+                    "label": "Top centre",
+                    "reach": "anywhere",
+                    "value": "top_centre"
+                  },
+                  {
+                    "label": "Top left",
+                    "reach": "anywhere",
+                    "value": "top_left"
+                  },
+                  {
+                    "label": "Top right",
+                    "reach": "anywhere",
+                    "value": "top_right"
+                  },
+                  {
+                    "label": "Bottom centre",
+                    "reach": "anywhere",
+                    "value": "bottom_centre"
+                  },
+                  {
+                    "label": "Bottom left",
+                    "reach": "anywhere",
+                    "value": "bottom_left"
+                  },
+                  {
+                    "label": "Bottom right",
+                    "reach": "anywhere",
+                    "value": "bottom_right"
+                  }
+                ],
+                "reach": "anywhere",
+                "restart": "live",
+                "scope": "device",
+                "value": "top_centre",
+                "visible_if": {
+                  "equals": true,
+                  "key": "streaming.stats_bar"
+                }
+              },
+              {
+                "default": false,
+                "from": "default",
+                "help": "Show stream statistics while playing.",
+                "id": "streaming.stats_overlay",
+                "kind": "switch",
+                "label": "Stream stats overlay",
+                "reach": "anywhere",
+                "restart": "live",
+                "scope": "device",
+                "value": false
+              },
+              {
+                "default": false,
+                "from": "default",
+                "help": "On Home, keep the game playing in a small window. The controls take no input there.",
+                "id": "app.picture_in_picture",
+                "kind": "switch",
+                "label": "Picture in picture",
+                "reach": "anywhere",
+                "restart": "live",
+                "scope": "device",
+                "value": false
+              }
+            ],
+            "revision": "3b861cb080d66560",
+            "surface": "panel",
+            "title": "While playing"
+          }
+        ]
+      },
+      "title": "Stats"
+    }
+  ],
+  "vocabulary": 3
+}

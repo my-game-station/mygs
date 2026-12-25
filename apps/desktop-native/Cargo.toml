@@ -1,0 +1,46 @@
+[package]
+name = "mygs"
+version = "0.53.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "The native MyGS desktop app on iced"
+
+# Its own workspace: iced and wgpu stay out of the root lock.
+# Tests: `cargo test --manifest-path apps/desktop-native/Cargo.toml`.
+[workspace]
+[features]
+frame-benchmark = []
+
+[dependencies]
+mygs-bridge = { path = "../../bridge", default-features = false }
+mygs-library = { path = "../../core" }
+mygs-page = { path = "../../core/page" }
+anyhow = "1"
+accesskit = "=0.25.2"
+accesskit_unix = "=0.24.2"
+# `advanced`: the right-to-left mirror (`ui/mirror.rs`) is a widget of its own.
+iced = { version = "=0.14.0", features = ["svg", "tokio", "image-without-codecs", "advanced", "qr_code"] }
+# Covers and backdrops: PNG, JPEG and WebP only (no AVIF encoder tree); decoded by iced's image widget.
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+base64 = "0.22"
+log = "0.4"
+iced_wgpu = "=0.14.0"
+iced_runtime = "=0.14.0"
+iced_tiny_skia = "=0.14.1"
+qrcode = { version = "=0.13.0", default-features = false }
+ksni = "=0.3.8"
+# Already linked by winit. EWMH taskbar hint and RandR monitor selection.
+x11rb = { version = "=0.13.2", features = ["randr"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+
+[[bin]]
+name = "mygs"
+path = "src/main.rs"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["test-util"] }
+tempfile = "3"
+# `advanced` lets the input tests lay views out headless on tiny-skia (no GPU, no window).
+iced = { version = "=0.14.0", features = ["svg", "tokio", "image-without-codecs", "advanced", "qr_code"] }

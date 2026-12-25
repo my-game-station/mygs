@@ -1,0 +1,58 @@
+{
+  "version": 2,
+  "rule": "Download acts on the selected copy only (the one the game page and Variants have selected); other copies of the title never matter. A copy is downloadable when it is not installed, its host is online, its library row lists \"install\" in install_capabilities and it names a store. Not downloadable: none (no Download). Its host is the viewer's own host: start at once, no dialog. Otherwise (another device, or a viewer with no host, the phone): confirm \"Download on <host>?\" with Download and Not now.",
+  "cases": [
+    {
+      "name": "this device's copy selected: starts at once",
+      "viewer": "local",
+      "selected": { "host": "local", "downloadable": true },
+      "expect": { "result": "start" }
+    },
+    {
+      "name": "another device's copy selected: confirms on that device",
+      "viewer": "local",
+      "selected": { "host": "studybook", "downloadable": true },
+      "expect": { "result": "confirm", "host": "studybook" }
+    },
+    {
+      "name": "this device's copy selected while another device also has one: still starts",
+      "viewer": "local",
+      "selected": { "host": "local", "downloadable": true },
+      "others": [{ "host": "studybook", "downloadable": true }],
+      "expect": { "result": "start" }
+    },
+    {
+      "name": "another device's copy selected while this device also has one: still confirms",
+      "viewer": "local",
+      "selected": { "host": "studybook", "downloadable": true },
+      "others": [{ "host": "local", "downloadable": true }],
+      "expect": { "result": "confirm", "host": "studybook" }
+    },
+    {
+      "name": "a phone (no host of its own) always confirms",
+      "viewer": null,
+      "selected": { "host": "local", "downloadable": true },
+      "expect": { "result": "confirm", "host": "local" }
+    },
+    {
+      "name": "a phone confirms on any host",
+      "viewer": null,
+      "selected": { "host": "studybook", "downloadable": true },
+      "others": [{ "host": "local", "downloadable": true }],
+      "expect": { "result": "confirm", "host": "studybook" }
+    },
+    {
+      "name": "viewed from a paired device, its own copy starts at once",
+      "viewer": "studybook",
+      "selected": { "host": "studybook", "downloadable": true },
+      "expect": { "result": "start" }
+    },
+    {
+      "name": "the selected copy is offline, installed or has no store: no Download, even when another copy could",
+      "viewer": "local",
+      "selected": { "host": "studybook", "downloadable": false },
+      "others": [{ "host": "local", "downloadable": true }],
+      "expect": { "result": "none" }
+    }
+  ]
+}

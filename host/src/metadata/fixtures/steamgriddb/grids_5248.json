@@ -1,0 +1,7 @@
+{"success": true, "page": 0, "total": 5, "limit": 5, "data": [
+  {"id": 11, "score": 3, "style": "alternate", "width": 600, "height": 900, "nsfw": false, "humor": false, "epilepsy": false, "mime": "image/png", "url": "https://cdn2.steamgriddb.com/grid/aa11.png", "thumb": "https://cdn2.steamgriddb.com/thumb/aa11.jpg", "tags": [], "author": {"name": "one", "steam64": "1", "avatar": "https://avatars.example/1.jpg"}},
+  {"id": 12, "score": 9, "style": "alternate", "width": 600, "height": 900, "nsfw": true, "humor": false, "epilepsy": false, "url": "https://cdn2.steamgriddb.com/grid/bb12.png", "thumb": "https://cdn2.steamgriddb.com/thumb/bb12.jpg"},
+  {"id": 13, "score": 8, "width": 920, "height": 430, "url": "https://cdn2.steamgriddb.com/grid/cc13.png", "thumb": "https://cdn2.steamgriddb.com/thumb/cc13.jpg"},
+  {"id": 14, "score": 7, "style": "material", "url": "https://cdn2.steamgriddb.com/grid/dd14.png", "thumb": "https://cdn2.steamgriddb.com/thumb/dd14.jpg"},
+  {"id": 15, "url": "https://cdn.steamgriddb.com/grid/ee15.png"}
+]}

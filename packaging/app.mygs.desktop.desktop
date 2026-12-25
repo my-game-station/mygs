@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=MyGS
+Comment=Your games. Every screen.
+Exec=mygs
+Icon=app.mygs.desktop
+Categories=Game;
+Terminal=false
+StartupWMClass=app.mygs.desktop

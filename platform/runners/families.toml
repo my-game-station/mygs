@@ -1,0 +1,86 @@
+# The Proton families MyGS installs, recognises and keeps current. This file is the only place
+# a family is described: the engine (src/families.rs) reads it and has no family-specific code.
+# A Proton folder that matches no family here is "unknown": selectable, never updated or swept.
+#
+# kind              runtime kind: installed folders are "<kind>-<tag>", jobs and releases use it
+# id                family id kept in settings and game records (never change an existing one)
+# name              what the owner reads
+# repo              GitHub repository the releases come from
+# tag_prefix        every release tag starts with it; the version numbers follow it
+# series_numbers    numbers after tag_prefix that form (series, build): 2 = major-build,
+#                   3 = major.minor-build. Automatic moves stay within one series.
+# archive           "tar.gz" or "tar.xz"; "<asset without it>.sha512sum" is its checksum file
+# checksum          "sha512sum": the GitHub digest, else the checksum file; "digest": digest only
+# assets            asset name patterns (one "*") per CPU level, first match wins. An
+#                   x86_64 CPU with every x86-64-v3 feature tries "x86_64_v3" first. When
+#                   patterns of two levels match one asset, the longer pattern's level owns it.
+# folder_markers    lower-case starts of a tool's folder name (or a version name) that mark
+#                   this family, nearest folder first; the folder above counts only as an
+#                   installed "<kind>-<tag>" folder. "<kind>-<tag_prefix>" must match its own
+# skip_prereleases  pre-releases are never offered
+# automatic         the family an old plain "latest" (Automatic, in older versions) meant (exactly one)
+# default           the family a fresh install's default follows: Latest <name> (exactly one)
+# outside_links     optional: "refuse" (default) refuses an archive with a symbolic link that
+#                   points outside the tool's folder; "skip" leaves such links out and logs them
+# version_label     how a version reads: "{tag}" as published, or "{name} {rest}" where rest
+#                   is the tag after tag_prefix without label_drop_suffix
+version = 1
+
+[[family]]
+kind = "proton"
+id = "ge-proton"
+name = "GE-Proton"
+repo = "GloriousEggroll/proton-ge-custom"
+tag_prefix = "GE-Proton"
+series_numbers = 2
+archive = "tar.gz"
+checksum = "sha512sum"
+folder_markers = ["ge-proton", "proton-ge"]
+skip_prereleases = true
+automatic = true
+version_label = "{tag}"
+[family.assets]
+# Before GE-Proton11-4 the x86_64 build has no suffix.
+x86_64 = ["GE-Proton*-x86_64.tar.gz", "GE-Proton*.tar.gz"]
+aarch64 = ["GE-Proton*-aarch64.tar.gz"]
+
+[[family]]
+kind = "proton-cachyos"
+id = "proton-cachyos"
+name = "Proton-CachyOS"
+repo = "CachyOS/proton-cachyos"
+tag_prefix = "cachyos-"
+series_numbers = 3
+archive = "tar.xz"
+checksum = "sha512sum"
+folder_markers = ["proton-cachyos", "cachyos-"]
+skip_prereleases = true
+automatic = false
+version_label = "{name} {rest}"
+label_drop_suffix = "-slr"
+[family.assets]
+x86_64_v3 = ["proton-cachyos-*-x86_64_v3.tar.xz"]
+x86_64 = ["proton-cachyos-*-x86_64.tar.xz"]
+aarch64 = ["proton-cachyos-*-arm64.tar.xz"]
+
+[[family]]
+kind = "proton-wineland"
+id = "proton-wineland"
+name = "Proton-Wineland"
+# Renamed upstream from nanomatters/proton-cachyos; release URLs use the new name.
+repo = "nanomatters/proton-salkim"
+tag_prefix = "wineland-"
+series_numbers = 3
+archive = "tar.xz"
+checksum = "sha512sum"
+folder_markers = ["proton-wineland", "wineland-"]
+skip_prereleases = true
+automatic = false
+default = true
+version_label = "{name} {rest}"
+# The x86_64_wow64 build is not offered: no pattern matches it.
+# Its archives link files/share/mesa/drirc.d/99-system.conf to /etc/drirc.
+outside_links = "skip"
+[family.assets]
+x86_64_v3 = ["proton-wineland-*-x86_64_v3.tar.xz"]
+x86_64 = ["proton-wineland-*-x86_64.tar.xz"]

@@ -1,0 +1,19 @@
+{
+  "version": "0.21.1",
+  "source_commit": "42f6bdeadde3a9526dc8eb713763476999ac217b",
+  "source_url": "https://github.com/legendary-gl/legendary/tree/42f6bdeadde3a9526dc8eb713763476999ac217b",
+  "license_url": "https://raw.githubusercontent.com/legendary-gl/legendary/42f6bdeadde3a9526dc8eb713763476999ac217b/LICENSE",
+  "license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+  "assets": {
+    "x86_64": {
+      "name": "legendary_linux_x64",
+      "url": "https://github.com/legendary-gl/legendary/releases/download/0.21.1/legendary_linux_x64",
+      "sha256": "dbed33bbe96031e65858233e4badf0a1d401bb6cb0cc995d1237cf3a0c826a45"
+    },
+    "aarch64": {
+      "name": "legendary_linux_arm64",
+      "url": "https://github.com/legendary-gl/legendary/releases/download/0.21.1/legendary_linux_arm64",
+      "sha256": "e901cb52ada10d5cef6ffb2a0985099958124457bfb455a571023d1e042143d9"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+ <uses-permission android:name="android.permission.INTERNET"/>
+ <uses-permission android:name="android.permission.VIBRATE"/>
+ <!-- StreamWifiLock: a Wi-Fi lock is refused without it. -->
+ <uses-permission android:name="android.permission.WAKE_LOCK"/>
+ <!-- StreamConditions: Wi-Fi link readings, the network callback and, up to Android 11, whether a Bluetooth input device is connected. All normal-level. -->
+ <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+ <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+ <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30"/>
+ <!-- XboxUsbDriver: reads a wired Xbox pad the device itself does not recognise. Never required. -->
+ <uses-feature android:name="android.hardware.usb.host" android:required="false"/>
+ <!-- The Wi-Fi and Bluetooth permissions above imply these features; a wired TV box or a stick without them must still install. -->
+ <uses-feature android:name="android.hardware.wifi" android:required="false"/>
+ <uses-feature android:name="android.hardware.bluetooth" android:required="false"/>
+</manifest>

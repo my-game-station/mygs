@@ -1,0 +1,112 @@
+{
+  "schema_version": 2,
+  "manifest": "steam_client_ubuntu12",
+  "cdn_base": "https://client-update.akamai.steamstatic.com/",
+  "licensing": {
+    "valve_core": "Valve proprietary Steam components. Not licensed under MyGS MIT. https://store.steampowered.com/subscriber_agreement/",
+    "scout": "Individual third-party licenses preserved in the extracted steam-runtime/COPYING and usr/share/doc. https://github.com/ValveSoftware/steam-runtime",
+    "reference": "Manifest and environment layout studied from MIT OpenSteamworks at commit d0abbe85f4b8314607836e1c588bb48813f642a4. No Valve binaries are committed to MyGS."
+  },
+  "note": "Layout only: the build is Valve's latest. Each archive is checked against the SHA-256 in Valve's live manifest; the core's interface probe decides whether a build may run. An optional package is skipped when a build's manifest lacks it; 64-bit steamclient loads steamrt64/libvideo.so (and its codecs) at start and aborts without it.",
+  "scout_tar": {
+    "path": "ubuntu12_32/steam-runtime.tar.xz"
+  },
+  "packages": [
+    {
+      "name": "bins_ubuntu12",
+      "members": [
+        "ubuntu12_32/steamclient.so",
+        "ubuntu12_32/steamservice.so",
+        "ubuntu12_32/crashhandler.so",
+        "ubuntu12_32/libtier0_s.so",
+        "ubuntu12_32/libvstdlib_s.so",
+        "ubuntu12_32/libsteam.so",
+        "ubuntu12_32/filesystem_stdio.so",
+        "ubuntu12_32/libSDL3.so.0",
+        "ubuntu12_64/libSDL3.so.0"
+      ]
+    },
+    {
+      "name": "bins_sdk_ubuntu12",
+      "members": [
+        "linux32/steamclient.so",
+        "linux32/crashhandler.so",
+        "linux64/steamclient.so",
+        "linux64/crashhandler.so"
+      ]
+    },
+    {
+      "name": "bins_misc_ubuntu12",
+      "members": [
+        "ubuntu12_32/libsteamwebrtc.so",
+        "ubuntu12_32/libopenvr_api.so",
+        "ubuntu12_32/gldriverquery",
+        "ubuntu12_32/vulkandriverquery",
+        "ubuntu12_64/libsteamwebrtc.so",
+        "ubuntu12_64/libopenvr_api.so",
+        "ubuntu12_64/gldriverquery",
+        "ubuntu12_64/vulkandriverquery",
+        "steamclient.dll",
+        "steamclient64.dll",
+        "GameOverlayRenderer64.dll",
+        "legacycompat/Steam.dll",
+        "legacycompat/SteamService.exe",
+        "legacycompat/iscriptevaluator.exe"
+      ],
+      "executables": [
+        "ubuntu12_32/gldriverquery",
+        "ubuntu12_32/vulkandriverquery",
+        "ubuntu12_64/gldriverquery",
+        "ubuntu12_64/vulkandriverquery"
+      ],
+      "aliases": [
+        {
+          "member": "legacycompat\\steamclient.dll",
+          "destination": "legacycompat/steamclient.dll",
+          "link_target": "../steamclient.dll",
+          "source": "steamclient.dll"
+        },
+        {
+          "member": "legacycompat\\steamclient64.dll",
+          "destination": "legacycompat/steamclient64.dll",
+          "link_target": "../steamclient64.dll",
+          "source": "steamclient64.dll"
+        },
+        {
+          "member": "legacycompat\\GameOverlayRenderer64.dll",
+          "destination": "legacycompat/GameOverlayRenderer64.dll",
+          "link_target": "../GameOverlayRenderer64.dll",
+          "source": "GameOverlayRenderer64.dll"
+        }
+      ]
+    },
+    {
+      "name": "bins_steamrt_ubuntu12",
+      "optional": true,
+      "members": [
+        "steamrt64/libvideo.so"
+      ]
+    },
+    {
+      "name": "bins_codecs_steamrt_ubuntu12",
+      "optional": true,
+      "members": [
+        "steamrt64/libavcodec.so.62",
+        "steamrt64/libavfilter.so.11",
+        "steamrt64/libavformat.so.62",
+        "steamrt64/libavutil.so.60",
+        "steamrt64/libswresample.so.6",
+        "steamrt64/libswscale.so.9",
+        "steamrt64/libvpx.so.6"
+      ]
+    },
+    {
+      "name": "runtime_scout_ubuntu12",
+      "members": [
+        "ubuntu12_32/steam-runtime-scout.version.txt",
+        "ubuntu12_32/steam-runtime.tar.xz",
+        "ubuntu12_32/steam-runtime.tar.xz.checksum"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RuntimeIdentifier>linux-x64</RuntimeIdentifier>
+    <AssemblyName>mygs-steam-runtime</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <!-- No folder of the build machine in the program or its symbols. -->
+    <PathMap>$(MSBuildProjectDirectory)=/build/mygs</PathMap>
+    <EnableSourceLink>false</EnableSourceLink>
+    <RuntimeFrameworkVersion>10.0.15</RuntimeFrameworkVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="tests/**/*.cs" />
+    <Compile Remove="tools/**/*.cs" />
+    <PackageReference Include="OpenSteamworks" Version="[1.2.2]" />
+    <PackageReference Include="OpenSteamworks.Messaging.SharedConnection" Version="[1.2.2]" />
+    <!-- Build only our bootstrap and upstream's real service host. Do not ship its unused stubs. -->
+    <PackageReference Include="OpenSteamworks.Native" Version="[1.1.9]" ExcludeAssets="all" />
+  </ItemGroup>
+</Project>

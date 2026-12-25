@@ -1,0 +1,137 @@
+[
+ {
+  "tag_name": "wineland-11.0-20261127",
+  "name": "wineland-11.0-20261127",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-11-27T16:45:35Z",
+  "assets": [
+   {
+    "name": "proton-wineland-11.0-20261127-x86_64.sha512sum",
+    "size": 174,
+    "digest": "sha256:94781f472e24560975441a4f531bd79eed24c15bc16f95bd26e402f6a4a57799",
+    "browser_download_url": "https://github.com/nanomatters/proton-salkim/releases/download/wineland-11.0-20261127/proton-wineland-11.0-20261127-x86_64.sha512sum"
+   },
+   {
+    "name": "proton-wineland-11.0-20261127-x86_64.tar.xz",
+    "size": 351943368,
+    "digest": "sha256:f280865d72c9ae29655c6564ba9fc1d81035e5909c8114a84971d9c6179293a6",
+    "browser_download_url": "https://github.com/nanomatters/proton-salkim/releases/download/wineland-11.0-20261127/proton-wineland-11.0-20261127-x86_64.tar.xz"
+   },
+   {
+    "name": "proton-wineland-11.0-20261127-x86_64_v3.sha512sum",
+    "size": 177,
+    "digest": "sha256:fbaffb47ef9f44322e839957340d44c025908867260bfbab21a096c0f2396a4c",
+    "browser_download_url": "https://github.com/nanomatters/proton-salkim/releases/download/wineland-11.0-20261127/proton-wineland-11.0-20261127-x86_64_v3.sha512sum"
+   },
+   {
+    "name": "proton-wineland-11.0-20261127-x86_64_v3.tar.xz",
+    "size": 355245552,
+    "digest": "sha256:951e12ff6a64c43d616b91c955ec6197ede50591de801a0b254207920726cd19",
+    "browser_download_url": "https://github.com/nanomatters/proton-salkim/releases/download/wineland-11.0-20261127/proton-wineland-11.0-20261127-x86_64_v3.tar.xz"
+   },
+   {
+    "name": "proton-wineland-11.0-20261127-x86_64_wow64.sha512sum",
+    "size": 180,
+    "digest": "sha256:4544be51e6c3f95535d81f70d2c1108c2d1a857ab708eb8d7e378cae2e0a80b2",
+    "browser_download_url": "https://github.com/nanomatters/proton-salkim/releases/download/wineland-11.0-20261127/proton-wineland-11.0-20261127-x86_64_wow64.sha512sum"
+   },
+   {
+    "name": "proton-wineland-11.0-20261127-x86_64_wow64.tar.xz",
+    "size": 332800488,
+    "digest": "sha256:d9cb81d7a6f9274d2c67bb5e7a9361d515c33f9087a120e6c81fc149d1409772",
+    "browser_download_url": "https://github.com/nanomatters/proton-salkim/releases/download/wineland-11.0-20261127/proton-wineland-11.0-20261127-x86_64_wow64.tar.xz"
+   }
+  ]
+ },
+ {
+  "tag_name": "wineland-11.0-20261124",
+  "name": "wineland-11.0-20261124",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-11-24T13:18:15Z",
+  "assets": [
+   {
+    "name": "proton-wineland-11.0-20261124-x86_64.sha512sum",
+    "size": 174,
+    "digest": "sha256:9554364e94ef8f6018531bd5e6a8341dd9d29ab04a1de5d7b801286ceca1d030",
+    "browser_download_url": "https://github.com/nanomatters/proton-salkim/releases/download/wineland-11.0-20261124/proton-wineland-11.0-20261124-x86_64.sha512sum"
+   },
+   {
+    "name": "proton-wineland-11.0-20261124-x86_64.tar.xz",
+    "size": 366165612,
+    "digest": "sha256:b3648ef9d0e64ed7d8730bdf912a6008c0da164178ca313ef635ab9e9be40428",
+    "browser_download_url": "https://github.com/nanomatters/proton-salkim/releases/download/wineland-11.0-20261124/proton-wineland-11.0-20261124-x86_64.tar.xz"
+   },
+   {
+    "name": "proton-wineland-11.0-20261124-x86_64_v3.sha512sum",
+    "size": 177,
+    "digest": "sha256:a9e56f97c528c488e5167bd4401b9bffc8be9aa1814985fae6dfbe4ba9c4ea0a",
+    "browser_download_url": "https://github.com/nanomatters/proton-salkim/releases/download/wineland-11.0-20261124/proton-wineland-11.0-20261124-x86_64_v3.sha512sum"
+   },
+   {
+    "name": "proton-wineland-11.0-20261124-x86_64_v3.tar.xz",
+    "size": 359914728,
+    "digest": "sha256:c8ff0afa96b89e69a3315de1798040a5d3a259dbcb5e003e1ef09c541ed926e0",
+    "browser_download_url": "https://github.com/nanomatters/proton-salkim/releases/download/wineland-11.0-20261124/proton-wineland-11.0-20261124-x86_64_v3.tar.xz"
+   },
+   {
+    "name": "proton-wineland-11.0-20261124-x86_64_wow64.sha512sum",
+    "size": 180,
+    "digest": "sha256:ae4a806644fd4714f8d3d1e37e13639116e50ad249d7725ab72eae5d30ef090c",
+    "browser_download_url": "https://github.com/nanomatters/proton-salkim/releases/download/wineland-11.0-20261124/proton-wineland-11.0-20261124-x86_64_wow64.sha512sum"
+   },
+   {
+    "name": "proton-wineland-11.0-20261124-x86_64_wow64.tar.xz",
+    "size": 332734276,
+    "digest": "sha256:5acc30ec5364c2c95ef30fa5a49b428634831dcbc7259d8b031896466c3eea5d",
+    "browser_download_url": "https://github.com/nanomatters/proton-salkim/releases/download/wineland-11.0-20261124/proton-wineland-11.0-20261124-x86_64_wow64.tar.xz"
+   }
+  ]
+ },
+ {
+  "tag_name": "wineland-11.0-20261119",
+  "name": "wineland-11.0-20261119",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-11-19T20:51:39Z",
+  "assets": [
+   {
+    "name": "proton-wineland-11.0-20261119-x86_64.sha512sum",
+    "size": 174,
+    "digest": "sha256:f2375aaa170c2b5ab6d0e5cb5eba83cdb93c8335634acec24a50ea6a920030fa",
+    "browser_download_url": "https://github.com/nanomatters/proton-salkim/releases/download/wineland-11.0-20261119/proton-wineland-11.0-20261119-x86_64.sha512sum"
+   },
+   {
+    "name": "proton-wineland-11.0-20261119-x86_64.tar.xz",
+    "size": 358447404,
+    "digest": "sha256:b2445f1706fb93b7b0ac29715584fc1d67d8b59e352a6e20b2658d4d5d6c2ad1",
+    "browser_download_url": "https://github.com/nanomatters/proton-salkim/releases/download/wineland-11.0-20261119/proton-wineland-11.0-20261119-x86_64.tar.xz"
+   },
+   {
+    "name": "proton-wineland-11.0-20261119-x86_64_v3.sha512sum",
+    "size": 177,
+    "digest": "sha256:4fc91781b348ef0716432eb3f547a2971ed37024ef816bd973c8ce28fc3cebdd",
+    "browser_download_url": "https://github.com/nanomatters/proton-salkim/releases/download/wineland-11.0-20261119/proton-wineland-11.0-20261119-x86_64_v3.sha512sum"
+   },
+   {
+    "name": "proton-wineland-11.0-20261119-x86_64_v3.tar.xz",
+    "size": 358629488,
+    "digest": "sha256:dfec653a7f167ba412b74d2d52de274d467f1bf8b0dfbd07c52a12d6f08e49b8",
+    "browser_download_url": "https://github.com/nanomatters/proton-salkim/releases/download/wineland-11.0-20261119/proton-wineland-11.0-20261119-x86_64_v3.tar.xz"
+   },
+   {
+    "name": "proton-wineland-11.0-20261119-x86_64_wow64.sha512sum",
+    "size": 180,
+    "digest": "sha256:b0e400a434dfb340dca30c90c319a6f21c1db45e61a69dfe6e24e1729c5dc912",
+    "browser_download_url": "https://github.com/nanomatters/proton-salkim/releases/download/wineland-11.0-20261119/proton-wineland-11.0-20261119-x86_64_wow64.sha512sum"
+   },
+   {
+    "name": "proton-wineland-11.0-20261119-x86_64_wow64.tar.xz",
+    "size": 332078896,
+    "digest": "sha256:91cd55571f373b7f180e35abbf4d7587e104a08096a89eacf16ad47487ed63fc",
+    "browser_download_url": "https://github.com/nanomatters/proton-salkim/releases/download/wineland-11.0-20261119/proton-wineland-11.0-20261119-x86_64_wow64.tar.xz"
+   }
+  ]
+ }
+]

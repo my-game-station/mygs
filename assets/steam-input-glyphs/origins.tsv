@@ -1,0 +1,210 @@
+50	dualshock4	Cross	color
+51	dualshock4	Circle	color
+52	dualshock4	Triangle	color
+53	dualshock4	Square	color
+54	dualshock4	L1	-
+55	dualshock4	R1	-
+56	dualshock4	Options	-
+57	dualshock4	Share	-
+58	dualshock4	Left Touchpad Touch	-
+59	dualshock4	Left Touchpad Swipe	-
+60	dualshock4	Left Touchpad Click	-
+61	dualshock4	Left Touchpad Up	-
+62	dualshock4	Left Touchpad Down	-
+63	dualshock4	Left Touchpad Left	-
+64	dualshock4	Left Touchpad Right	-
+65	dualshock4	Right Touchpad Touch	-
+66	dualshock4	Right Touchpad Swipe	-
+67	dualshock4	Right Touchpad Click	-
+68	dualshock4	Right Touchpad Up	-
+69	dualshock4	Right Touchpad Down	-
+70	dualshock4	Right Touchpad Left	-
+71	dualshock4	Right Touchpad Right	-
+72	dualshock4	Touchpad Touch	-
+73	dualshock4	Touchpad Swipe	-
+74	dualshock4	Touchpad Click	-
+75	dualshock4	Touchpad Up	-
+76	dualshock4	Touchpad Down	-
+77	dualshock4	Touchpad Left	-
+78	dualshock4	Touchpad Right	-
+79	dualshock4	L2	-
+80	dualshock4	L2 Click	-
+81	dualshock4	R2	-
+82	dualshock4	R2 Click	-
+83	dualshock4	Left Stick	-
+84	dualshock4	L3	-
+85	dualshock4	Left Stick Up	-
+86	dualshock4	Left Stick Down	-
+87	dualshock4	Left Stick Left	-
+88	dualshock4	Left Stick Right	-
+89	dualshock4	Right Stick	-
+90	dualshock4	R3	-
+91	dualshock4	Right Stick Up	-
+92	dualshock4	Right Stick Down	-
+93	dualshock4	Right Stick Left	-
+94	dualshock4	Right Stick Right	-
+95	dualshock4	D-pad Up	-
+96	dualshock4	D-pad Down	-
+97	dualshock4	D-pad Left	-
+98	dualshock4	D-pad Right	-
+99	dualshock4	Gyro	-
+100	dualshock4	Gyro Pitch	-
+101	dualshock4	Gyro Yaw	-
+102	dualshock4	Gyro Roll	-
+103	dualshock4	D-pad	-
+114	xbox_series	A	color
+115	xbox_series	B	color
+116	xbox_series	X	color
+117	xbox_series	Y	color
+118	xbox_series	LB	-
+119	xbox_series	RB	-
+120	xbox_series	Menu	-
+121	xbox_series	View	-
+122	xbox_series	LT	-
+123	xbox_series	LT Click	-
+124	xbox_series	RT	-
+125	xbox_series	RT Click	-
+126	xbox_series	Left Stick	-
+127	xbox_series	Left Stick Click	-
+128	xbox_series	Left Stick Up	-
+129	xbox_series	Left Stick Down	-
+130	xbox_series	Left Stick Left	-
+131	xbox_series	Left Stick Right	-
+132	xbox_series	Right Stick	-
+133	xbox_series	Right Stick Click	-
+134	xbox_series	Right Stick Up	-
+135	xbox_series	Right Stick Down	-
+136	xbox_series	Right Stick Left	-
+137	xbox_series	Right Stick Right	-
+138	xbox_series	D-pad Up	-
+139	xbox_series	D-pad Down	-
+140	xbox_series	D-pad Left	-
+141	xbox_series	D-pad Right	-
+142	xbox_series	D-pad	-
+143	xbox_series	P4	-
+144	xbox_series	P3	-
+145	xbox_series	P2	-
+146	xbox_series	P1	-
+147	xbox_series	Share	-
+153	xbox_360	A	color
+154	xbox_360	B	color
+155	xbox_360	X	color
+156	xbox_360	Y	color
+157	xbox_360	LB	-
+158	xbox_360	RB	-
+159	xbox_360	Start	-
+160	xbox_360	Back	-
+161	xbox_360	LT	-
+162	xbox_360	LT Click	-
+163	xbox_360	RT	-
+164	xbox_360	RT Click	-
+165	xbox_360	Left Stick	-
+166	xbox_360	Left Stick Click	-
+167	xbox_360	Left Stick Up	-
+168	xbox_360	Left Stick Down	-
+169	xbox_360	Left Stick Left	-
+170	xbox_360	Left Stick Right	-
+171	xbox_360	Right Stick	-
+172	xbox_360	Right Stick Click	-
+173	xbox_360	Right Stick Up	-
+174	xbox_360	Right Stick Down	-
+175	xbox_360	Right Stick Left	-
+176	xbox_360	Right Stick Right	-
+177	xbox_360	D-pad Up	-
+178	xbox_360	D-pad Down	-
+179	xbox_360	D-pad Left	-
+180	xbox_360	D-pad Right	-
+181	xbox_360	D-pad	-
+192	switch_pro	A	-
+193	switch_pro	B	-
+194	switch_pro	X	-
+195	switch_pro	Y	-
+196	switch_pro	L	-
+197	switch_pro	R	-
+198	switch_pro	Plus	-
+199	switch_pro	Minus	-
+200	switch_pro	Capture	-
+201	switch_pro	ZL	-
+202	switch_pro	ZL Click	-
+203	switch_pro	ZR	-
+204	switch_pro	ZR Click	-
+205	switch_pro	Left Stick	-
+206	switch_pro	Left Stick Click	-
+207	switch_pro	Left Stick Up	-
+208	switch_pro	Left Stick Down	-
+209	switch_pro	Left Stick Left	-
+210	switch_pro	Left Stick Right	-
+211	switch_pro	Right Stick	-
+212	switch_pro	Right Stick Click	-
+213	switch_pro	Right Stick Up	-
+214	switch_pro	Right Stick Down	-
+215	switch_pro	Right Stick Left	-
+216	switch_pro	Right Stick Right	-
+217	switch_pro	D-pad Up	-
+218	switch_pro	D-pad Down	-
+219	switch_pro	D-pad Left	-
+220	switch_pro	D-pad Right	-
+221	switch_pro	Gyro	-
+222	switch_pro	Gyro Pitch	-
+223	switch_pro	Gyro Yaw	-
+224	switch_pro	Gyro Roll	-
+225	switch_pro	D-pad	-
+258	dualsense	Cross	color
+259	dualsense	Circle	color
+260	dualsense	Triangle	color
+261	dualsense	Square	color
+262	dualsense	L1	-
+263	dualsense	R1	-
+264	dualsense	Options	-
+265	dualsense	Create	-
+266	dualsense	Mute	-
+267	dualsense	Left Touchpad Touch	-
+268	dualsense	Left Touchpad Swipe	-
+269	dualsense	Left Touchpad Click	-
+270	dualsense	Left Touchpad Up	-
+271	dualsense	Left Touchpad Down	-
+272	dualsense	Left Touchpad Left	-
+273	dualsense	Left Touchpad Right	-
+274	dualsense	Right Touchpad Touch	-
+275	dualsense	Right Touchpad Swipe	-
+276	dualsense	Right Touchpad Click	-
+277	dualsense	Right Touchpad Up	-
+278	dualsense	Right Touchpad Down	-
+279	dualsense	Right Touchpad Left	-
+280	dualsense	Right Touchpad Right	-
+281	dualsense	Touchpad Touch	-
+282	dualsense	Touchpad Swipe	-
+283	dualsense	Touchpad Click	-
+284	dualsense	Touchpad Up	-
+285	dualsense	Touchpad Down	-
+286	dualsense	Touchpad Left	-
+287	dualsense	Touchpad Right	-
+288	dualsense	L2	-
+289	dualsense	L2 Click	-
+290	dualsense	R2	-
+291	dualsense	R2 Click	-
+292	dualsense	Left Stick	-
+293	dualsense	L3	-
+294	dualsense	Left Stick Up	-
+295	dualsense	Left Stick Down	-
+296	dualsense	Left Stick Left	-
+297	dualsense	Left Stick Right	-
+298	dualsense	Right Stick	-
+299	dualsense	R3	-
+300	dualsense	Right Stick Up	-
+301	dualsense	Right Stick Down	-
+302	dualsense	Right Stick Left	-
+303	dualsense	Right Stick Right	-
+304	dualsense	D-pad Up	-
+305	dualsense	D-pad Down	-
+306	dualsense	D-pad Left	-
+307	dualsense	D-pad Right	-
+308	dualsense	Gyro	-
+309	dualsense	Gyro Pitch	-
+310	dualsense	Gyro Yaw	-
+311	dualsense	Gyro Roll	-
+312	dualsense	D-pad	-
+313	dualsense	Left Back	-
+314	dualsense	Right Back	-
+315	dualsense	Left Fn	-
+316	dualsense	Right Fn	-

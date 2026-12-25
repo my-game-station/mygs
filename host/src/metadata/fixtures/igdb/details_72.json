@@ -1,0 +1,12 @@
+[
+  {
+    "id": 72,
+    "name": "Portal 2",
+    "summary": "Sequel to the acclaimed Portal (2007), Portal 2 pits the protagonist of the original game, Chell, and her new robot friend, Wheatley, against more puzzles.",
+    "first_release_date": 1303171200,
+    "genres": [{"id": 8, "name": "Platform"}, {"id": 9, "name": "Puzzle"}, {"id": 5, "name": "Shooter"}],
+    "platforms": [{"id": 3, "name": "Linux"}, {"id": 6, "name": "PC (Microsoft Windows)"}, {"id": 14, "name": "Mac"}],
+    "cover": {"id": 82660, "image_id": "co1rs4"},
+    "artworks": [{"id": 6620, "image_id": "ar5l8"}, {"id": 6621, "image_id": "ar5l9"}]
+  }
+]

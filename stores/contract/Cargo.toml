@@ -1,0 +1,19 @@
+[package]
+name = "mygs-store-contract"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+mygs-page = { path = "../../core/page" }
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+mygs-extension = { path = "../../platform/extension" }
+mygs-library = { path = "../../core" }
+libc = "0.2"
+sha1 = "0.10"
+sha2 = "0.10"
+md-5 = "0.10"
+crc32fast = "1"
+tempfile = "3"

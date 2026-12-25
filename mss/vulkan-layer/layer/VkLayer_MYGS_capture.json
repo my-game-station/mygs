@@ -1,0 +1,22 @@
+{
+    "file_format_version": "1.2.0",
+    "layer": {
+        "name": "VK_LAYER_MYGS_capture",
+        "type": "GLOBAL",
+        "library_path": "./libVkLayer_MYGS_capture.so",
+        "api_version": "1.3.0",
+        "implementation_version": "1",
+        "description": "MyGS game size reports",
+        "functions": {
+            "vkGetInstanceProcAddr": "mygs_vkGetInstanceProcAddr",
+            "vkGetDeviceProcAddr": "mygs_vkGetDeviceProcAddr",
+            "vkNegotiateLoaderLayerInterfaceVersion": "vkNegotiateLoaderLayerInterfaceVersion"
+        },
+        "enable_environment": {
+            "MYGS_VK_SIZE_REPORT": "1"
+        },
+        "disable_environment": {
+            "MYGS_VK_SIZE_REPORT_DISABLE": "1"
+        }
+    }
+}

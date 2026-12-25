@@ -1,0 +1,16 @@
+[package]
+name = "mygs-testgame"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[dependencies]
+bytemuck = { version = "1", features = ["derive"] }
+libc = "0.2"
+pollster = "0.3"
+wgpu = "0.20"
+winit = "0.30"
+
+[dev-dependencies]
+naga = { version = "0.20", features = ["wgsl-in"] }

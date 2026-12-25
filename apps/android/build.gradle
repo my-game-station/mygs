@@ -1,0 +1,58 @@
+buildscript {
+ repositories { google(); mavenCentral() }
+ dependencies {
+  classpath 'com.android.tools.build:gradle:9.4.0'
+  // AGP 9.4 bundles Kotlin 2.2.10; the Compose compiler plugin must match it.
+  classpath 'org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.2.10'
+ }
+}
+// One version for all APKs (TV, Launcher and phone); raised with the rest of MyGS.
+ext { mygsVersionName = '0.53.0'; mygsVersionCode = 94 }
+// Test and debug hooks: off by default; builds for the owner's devices pass -PmygsTestHooks=true.
+ext { mygsTestHooks = (findProperty('mygsTestHooks') ?: 'false').toBoolean() }
+// Android updates an app only with the same key, so a release build never falls back to another one. tools/release.py sets these.
+ext.signRelease = { project ->
+ def store = System.getenv('MYGS_ANDROID_KEYSTORE')
+ project.android.signingConfigs { release {
+  if (store) { storeFile new File(store); storeType 'PKCS12'; storePassword System.getenv('MYGS_ANDROID_KEYSTORE_PASSWORD'); keyAlias System.getenv('MYGS_ANDROID_KEY_ALIAS'); keyPassword System.getenv('MYGS_ANDROID_KEYSTORE_PASSWORD') }
+ } }
+ if (!store) project.tasks.configureEach { task ->
+  if (task.name ==~ /(validateSigning|package).*Release/) task.doFirst { throw new GradleException('Release builds need the MyGS signing key; use a debug build') }
+ }
+ project.android.signingConfigs.release
+}
+
+// The apps update themselves from a paired host and from the public releases. -PmygsUpdates=false leaves the updater and its
+// permission out, for a store that updates apps itself; a release build then fails if any of it is still in the APK.
+ext { mygsUpdates = (findProperty('mygsUpdates') ?: 'true').toBoolean() }
+// With test hooks only: a server on this PC in place of every public host, such as http://10.0.2.2:8099.
+ext { mygsUpdateTest = mygsTestHooks ? (findProperty('mygsUpdateTest') ?: '') : '' }
+ext.updater = { project ->
+ project.android.defaultConfig {
+  buildConfigField 'boolean', 'UPDATES', "${mygsUpdates}"
+  buildConfigField 'String', 'UPDATE_TEST', "\"${mygsUpdateTest}\""
+ }
+ def parts = project.androidComponents
+ parts.onVariants(parts.selector().all()) { variant ->
+  if (mygsUpdates) variant.sources.manifests.addStaticManifestFile(rootProject.file('updates/AndroidManifest.xml').path)
+  if (mygsUpdateTest) variant.sources.manifests.addStaticManifestFile(rootProject.file('updates/test/AndroidManifest.xml').path)
+ }
+ project.tasks.configureEach { task ->
+  if (task.name ==~ /package.*Release/) task.doLast {
+   task.outputs.files.asFileTree.matching { include '**/*.apk' }.each { checkUpdater(it, mygsUpdates) }
+  }
+ }
+}
+// The updater's own texts and the install permission are all in a release APK, or none of them.
+ext.checkUpdater = { File apk, boolean wanted ->
+ def marks = ['updates/releases.json', '/mygs/v1/client-updates/', 'mygs-update-', 'REQUEST_INSTALL_PACKAGES']
+ def found = new HashSet<String>()
+ new java.util.zip.ZipFile(apk).withCloseable { zip ->
+  zip.entries().findAll { it.name ==~ /classes\d*\.dex|AndroidManifest\.xml/ }.each { entry ->
+   def bytes = zip.getInputStream(entry).bytes
+   // The manifest keeps its texts in UTF-8 or UTF-16.
+   ['ISO-8859-1', 'UTF-16LE'].each { set -> def text = new String(bytes, set); found.addAll(marks.findAll { text.contains(it) }) }
+  }
+ }
+ if (found.size() != (wanted ? marks.size() : 0)) throw new GradleException("${apk.name}: updater ${wanted ? 'expected' : 'not expected'}, found ${found}")
+}

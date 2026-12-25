@@ -1,0 +1,6 @@
+[
+  {"id": 673, "name": "Doom", "platforms": [6, 13, 18, 19, 29], "first_release_date": 755222400},
+  {"id": 7351, "name": "Doom", "platforms": [6, 48, 49, 130], "first_release_date": 1463097600},
+  {"id": 674, "name": "Doom II", "platforms": [6, 13], "first_release_date": 781056000},
+  {"id": 103281, "name": "DOOM Eternal", "platforms": [6, 48, 49, 167, 169], "first_release_date": 1584662400}
+]

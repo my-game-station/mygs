@@ -1,0 +1,22 @@
+[package]
+name = "mygs-android"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+[lib]
+# The library the Android apps load: libmygs_android.so.
+name = "mygs_android"
+crate-type = ["cdylib", "rlib"]
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+mss-transport = { path = "../../../mss/transport" }
+jni = "0.21"
+libc = "0.2"
+mygs-discovery = { path = "../../../platform/discovery" }
+mss-audio = { path = "../../../mss/audio" }
+
+[dev-dependencies]
+tempfile = "3"

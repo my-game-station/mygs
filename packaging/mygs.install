@@ -1,0 +1,9 @@
+# Applies the controller rule (/usr/lib/udev/rules.d/70-mygs-controllers.rules) without a reboot.
+post_install() {
+  udevadm control --reload-rules >/dev/null 2>&1 || :
+  udevadm trigger --subsystem-match=hidraw --subsystem-match=misc >/dev/null 2>&1 || :
+}
+
+post_upgrade() {
+  post_install
+}

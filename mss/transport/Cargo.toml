@@ -1,0 +1,30 @@
+[package]
+name = "mss-transport"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+mygs-discovery = { path = "../../platform/discovery" }
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+bytes = "1"
+quinn = { version = "0.11", default-features = false, features = ["runtime-tokio", "rustls-ring"] }
+# Already in the graph through rustls; used directly for the UDP media AEAD.
+ring = "0.17"
+# Already in the graph through rustls; verifies group entry signatures against a device certificate.
+rustls-webpki = { version = "0.103", default-features = false, features = ["ring"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+rcgen = { version = "0.14", default-features = false, features = ["ring", "crypto"] }
+sha2 = "0.10"
+tempfile = "3"
+socket2 = { version = "0.6", features = ["all"] }
+rustc-hash = "2"
+reed-solomon-simd = "3"
+
+rand = { version = "0.8", default-features = false, features = ["getrandom"] }
+
+[target.'cfg(any(target_os = "linux", target_os = "android"))'.dependencies]
+libc = "0.2"

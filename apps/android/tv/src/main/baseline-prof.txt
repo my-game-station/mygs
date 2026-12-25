@@ -1,0 +1,37 @@
+# Launcher cold start. The home source directory uses the same Kotlin package as TvActivity.
+HSLapp/mygs/receiver/tv/TvActivity**;->**(**)**
+HSLapp/mygs/receiver/tv/TvApp**;->**(**)**
+HSLapp/mygs/receiver/tv/TvStartupKt**;->**(**)**
+HSLapp/mygs/receiver/tv/LauncherStartOverlay**;->**(**)**
+HSLapp/mygs/receiver/tv/LauncherReveal**;->**(**)**
+HSLapp/mygs/receiver/tv/HeldStartKeys;->**(**)**
+HSLapp/mygs/receiver/tv/HomeLists**;->**(**)**
+HSLapp/mygs/receiver/tv/HomeRowsKt**;->**(**)**
+HSLapp/mygs/receiver/tv/HomePageKt**;->**(**)**
+HSLapp/mygs/receiver/tv/HomeGradient**;->**(**)**
+HSLapp/mygs/receiver/tv/GradientCacheKt**;->**(**)**
+HSLapp/mygs/receiver/tv/InstalledApps**;->**(**)**
+HSLapp/mygs/receiver/tv/AppsKt**;->**(**)**
+HSLapp/mygs/receiver/tv/InputsKt**;->**(**)**
+HSLapp/mygs/receiver/tv/TvInputs**;->**(**)**
+HSLapp/mygs/core/library/LibraryModel**;->**(**)**
+HSLapp/mygs/core/library/LibrarySnapshot**;->**(**)**
+
+# Resolve start-path classes during startup as well.
+Lapp/mygs/receiver/tv/TvActivity**;
+Lapp/mygs/receiver/tv/TvApp**;
+Lapp/mygs/receiver/tv/TvStartupKt**;
+Lapp/mygs/receiver/tv/LauncherStartOverlay**;
+Lapp/mygs/receiver/tv/LauncherReveal**;
+Lapp/mygs/receiver/tv/HeldStartKeys;
+Lapp/mygs/receiver/tv/HomeLists**;
+Lapp/mygs/receiver/tv/HomeRowsKt**;
+Lapp/mygs/receiver/tv/HomePageKt**;
+Lapp/mygs/receiver/tv/HomeGradient**;
+Lapp/mygs/receiver/tv/GradientCacheKt**;
+Lapp/mygs/receiver/tv/InstalledApps**;
+Lapp/mygs/receiver/tv/AppsKt**;
+Lapp/mygs/receiver/tv/InputsKt**;
+Lapp/mygs/receiver/tv/TvInputs**;
+Lapp/mygs/core/library/LibraryModel**;
+Lapp/mygs/core/library/LibrarySnapshot**;

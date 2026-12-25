@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <style name="Phone" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">
+  <item name="android:dialogTheme">@style/PhoneWindow</item>
+ </style>
+ <!-- The page behind a window: black, as strong as in the launcher (assets/theme.json, window.dim). -->
+ <style name="PhoneWindow" parent="@android:style/Theme.Material.Dialog">
+  <item name="android:backgroundDimAmount">0.72</item>
+ </style>
+</resources>

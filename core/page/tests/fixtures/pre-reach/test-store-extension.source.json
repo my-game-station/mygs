@@ -1,0 +1,3 @@
+{"sections": [{
+  "id": "store", "surface": "panel", "title": "Store", "items": [{
+    "id": "open", "kind": "button", "label": "Open Test Store", "launch": true, "remote": true}]}]}

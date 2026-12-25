@@ -1,0 +1,29 @@
+[package]
+name = "mss-capture"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+libc = "0.2"
+serde_json.workspace = true
+serde.workspace = true
+tokio.workspace = true
+mss-media = { path = "../media" }
+mygs-library = { path = "../../core" }
+mss-audio = { path = "../audio" }
+mygs-page = { path = "../../core/page" }
+gst = { package = "gstreamer", version = "0.25", features = ["v1_20"] }
+gst-app = { package = "gstreamer-app", version = "0.25", features = ["v1_20"] }
+
+gst-video = { package = "gstreamer-video", version = "0.25", features = ["v1_20"] }
+# ScreenCast portal calls for the Desktop source; its C library is already linked through glib.
+gio = "0.22"
+
+[dev-dependencies]
+tempfile = "3"
+
+[build-dependencies]
+cc = "1"
+pkg-config = "0.3"

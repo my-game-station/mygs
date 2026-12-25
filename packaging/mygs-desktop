@@ -1,0 +1,8 @@
+#!/bin/sh
+# Starts the packaged MyGS app from wherever the package put it (RPM or AppImage copy).
+set -eu
+root=$(dirname "$(dirname "$(readlink -f "$0")")")
+# A long TMPDIR makes myhost exit at startup.
+export TMPDIR=/tmp
+export MYGS_LAUNCHER_WRAPPER="$root/bin/mygs-desktop"
+exec "$root/mygs" "$@"

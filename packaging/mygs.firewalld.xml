@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<service>
+  <short>MyGS game streaming</short>
+  <description>MyGS host: QUIC control and media (hosting.port, UDP 48189) and UDP media (hosting.media_port, UDP 48190). Change both here if you change them in MyGS.</description>
+  <port protocol="udp" port="48189"/>
+  <port protocol="udp" port="48190"/>
+</service>

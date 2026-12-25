@@ -1,0 +1,13 @@
+[package]
+name = "mss-vulkan-layer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Vulkan layer that exports a game's presented frames to the MyGS host (Native capture for games that export no frames)"
+build = "build.rs"
+
+[dependencies]
+anyhow.workspace = true
+
+[build-dependencies]
+cc = "1"

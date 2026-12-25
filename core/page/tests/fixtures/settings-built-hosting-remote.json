@@ -1,0 +1,260 @@
+{
+  "revision": "b1f0d690b3d0aed5",
+  "sections": [
+    {
+      "id": "hosting-connection",
+      "surface": "panel",
+      "title": "Connection",
+      "items": [
+        {
+          "id": "hosting.name",
+          "label": "Host name",
+          "reach": "host",
+          "locked": "Den",
+          "kind": "text"
+        },
+        {
+          "id": "hosting.port",
+          "label": "Port",
+          "reach": "host",
+          "locked": "Den",
+          "advanced": true,
+          "kind": "number"
+        },
+        {
+          "id": "hosting.media_port",
+          "label": "Media port",
+          "reach": "host",
+          "locked": "Den",
+          "advanced": true,
+          "kind": "number"
+        },
+        {
+          "id": "hosting.bind",
+          "label": "Listen on",
+          "reach": "host",
+          "locked": "Den",
+          "advanced": true,
+          "kind": "text"
+        },
+        {
+          "id": "streaming.qos",
+          "label": "Network priority marking",
+          "reach": "host",
+          "locked": "Den",
+          "advanced": true,
+          "kind": "choice",
+          "options": []
+        },
+        {
+          "id": "streaming.keyframe_pacing",
+          "label": "Large frame pacing",
+          "reach": "host",
+          "locked": "Den",
+          "advanced": true,
+          "kind": "choice",
+          "options": []
+        },
+        {
+          "id": "hosting.udp_batching",
+          "label": "Batched sends",
+          "reach": "host",
+          "locked": "Den",
+          "advanced": true,
+          "kind": "choice",
+          "options": []
+        },
+        {
+          "id": "hosting.internet_play",
+          "label": "Internet play",
+          "reach": "host",
+          "locked": "Den",
+          "advanced": true,
+          "kind": "switch"
+        },
+        {
+          "id": "hosting.public_address",
+          "label": "Public address",
+          "reach": "host",
+          "locked": "Den",
+          "advanced": true,
+          "kind": "text"
+        }
+      ],
+      "revision": "58743b155e34ae2f"
+    },
+    {
+      "id": "hosting-session",
+      "surface": "panel",
+      "title": "Session",
+      "items": [
+        {
+          "id": "host.quiet_while_streaming",
+          "label": "Quiet mode while streaming",
+          "reach": "host",
+          "locked": "Den",
+          "kind": "switch"
+        },
+        {
+          "id": "hosting.remote_install",
+          "label": "Allow other devices to install games here",
+          "reach": "host",
+          "locked": "Den",
+          "kind": "switch"
+        },
+        {
+          "id": "hosting.remote_uninstall",
+          "label": "Allow other devices to remove games here",
+          "reach": "host",
+          "locked": "Den",
+          "kind": "switch"
+        },
+        {
+          "id": "hosting.keep_awake",
+          "label": "Keep host awake",
+          "reach": "host",
+          "locked": "Den",
+          "kind": "switch"
+        },
+        {
+          "id": "hosting.stream_notices",
+          "label": "Stream notices",
+          "reach": "host",
+          "locked": "Den",
+          "kind": "switch"
+        },
+        {
+          "id": "hosting.log_level",
+          "label": "Host logs",
+          "reach": "host",
+          "locked": "Den",
+          "advanced": true,
+          "kind": "choice",
+          "options": []
+        }
+      ],
+      "revision": "16f8063fec4e7ed2"
+    },
+    {
+      "id": "hosting-host-hardware",
+      "surface": "panel",
+      "title": "Host hardware",
+      "items": [
+        {
+          "id": "hosting.adapter",
+          "label": "Graphics adapter",
+          "reach": "host",
+          "locked": "Den",
+          "advanced": true,
+          "kind": "choice",
+          "options": []
+        },
+        {
+          "id": "hosting.local_audio_sink",
+          "label": "Host audio output",
+          "reach": "host",
+          "locked": "Den",
+          "kind": "choice",
+          "options": []
+        },
+        {
+          "id": "hosting.stream_priority",
+          "label": "Stream priority",
+          "reach": "host",
+          "locked": "Den",
+          "advanced": true,
+          "kind": "choice",
+          "options": []
+        },
+        {
+          "id": "hosting.encoder_probe",
+          "label": "Encoder probe",
+          "reach": "host",
+          "locked": "Den",
+          "advanced": true,
+          "kind": "choice",
+          "options": []
+        },
+        {
+          "id": "hosting.vbv_allowance",
+          "label": "Rate buffer allowance",
+          "reach": "host",
+          "locked": "Den",
+          "advanced": true,
+          "kind": "choice",
+          "options": []
+        },
+        {
+          "id": "hosting.nvenc_spatial_aq",
+          "label": "NVENC spatial AQ",
+          "reach": "host",
+          "locked": "Den",
+          "advanced": true,
+          "kind": "switch"
+        },
+        {
+          "id": "hosting.nvenc_multipass",
+          "label": "NVENC two-pass",
+          "reach": "host",
+          "locked": "Den",
+          "advanced": true,
+          "kind": "switch"
+        },
+        {
+          "id": "hosting.nvenc_backend",
+          "label": "NVENC encoder",
+          "reach": "host",
+          "locked": "Den",
+          "advanced": true,
+          "kind": "choice",
+          "options": []
+        },
+        {
+          "id": "hosting.nvenc_split_frame",
+          "label": "NVENC split-frame encoding",
+          "reach": "host",
+          "locked": "Den",
+          "advanced": true,
+          "kind": "choice",
+          "options": []
+        },
+        {
+          "id": "hosting.max_bitrate",
+          "label": "Maximum bitrate",
+          "reach": "host",
+          "locked": "Den",
+          "advanced": true,
+          "kind": "choice",
+          "options": []
+        },
+        {
+          "id": "streaming.bitrate_meaning",
+          "label": "Manual bitrate counts",
+          "reach": "host",
+          "locked": "Den",
+          "advanced": true,
+          "kind": "choice",
+          "options": []
+        },
+        {
+          "id": "hosting.max_resolution",
+          "label": "Maximum stream resolution",
+          "reach": "host",
+          "locked": "Den",
+          "advanced": true,
+          "kind": "choice",
+          "options": []
+        },
+        {
+          "id": "hosting.min_frame_rate",
+          "label": "Minimum frame rate on still screens",
+          "reach": "host",
+          "locked": "Den",
+          "advanced": true,
+          "kind": "switch"
+        }
+      ],
+      "revision": "b9dca22c763b009c"
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+// A minimal In-Game Actions configuration, written for MyGS tests from Valve's public docs.
+"controller_mappings"
+{
+	"version"		"3"
+	"title"		"MyGS fixture"
+	"controller_type"		"controller_xboxone"
+	"group"
+	{
+		"id"		"0"
+		"mode"		"four_buttons"
+		"inputs"
+		{
+			"button_a"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+						"bindings"
+						{
+							"binding"		"game_action Play Jump, Jump, "
+						}
+					}
+				}
+			}
+			"button_x"
+			{
+				"activators"
+				{
+					"Long_Press"
+					{
+						"bindings"
+						{
+							"binding"		"game_action Play Interact, , "
+						}
+						"settings"
+						{
+							"long_press_time"		"600"
+						}
+					}
+				}
+			}
+			"button_b"
+			{
+				"activators"
+				{
+					"chord"
+					{
+						"bindings"
+						{
+							"binding"		"game_action Play Dodge, , "
+						}
+						"settings"
+						{
+							"chord_button"		"left_bumper"
+						}
+					}
+				}
+			}
+			"button_y"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+						"bindings"
+						{
+							"binding"		"key_press SPACE, , "
+						}
+					}
+				}
+			}
+		}
+	}
+	"group"
+	{
+		"id"		"1"
+		"mode"		"joystick_move"
+		"gameactions"
+		{
+			"Play"		"Move"
+		}
+	}
+	"group"
+	{
+		"id"		"2"
+		"mode"		"trigger"
+		"gameactions"
+		{
+			"Play"		"Throttle"
+		}
+		"inputs"
+		{
+			"click"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+						"bindings"
+						{
+							"binding"		"game_action Play Fire, , "
+						}
+					}
+				}
+			}
+		}
+	}
+	"group"
+	{
+		"id"		"3"
+		"mode"		"radial_menu"
+	}
+	"group"
+	{
+		"id"		"4"
+		"mode"		"switches"
+		"inputs"
+		{
+			"button_escape"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+						"bindings"
+						{
+							"binding"		"game_action Play Pause, , "
+						}
+					}
+				}
+			}
+		}
+	}
+	"group"
+	{
+		"id"		"5"
+		"mode"		"four_buttons"
+		"inputs"
+		{
+			"button_a"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+						"bindings"
+						{
+							"binding"		"game_action Menu Select, , "
+						}
+					}
+				}
+			}
+		}
+	}
+	"group"
+	{
+		"id"		"6"
+		"mode"		"four_buttons"
+		"inputs"
+		{
+			"button_a"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+						"bindings"
+						{
+							"binding"		"game_action Aim Steady, , "
+						}
+					}
+				}
+			}
+		}
+	}
+	"group"
+	{
+		"id"		"7"
+		"mode"		"something_new"
+	}
+	"group"
+	{
+		"id"		"8"
+		"mode"		"absolute_mouse"
+		"gameactions"
+		{
+			"Play"		"Look"
+		}
+		"settings"
+		{
+			"gyro_button"		"right_bumper"
+		}
+	}
+	"preset"
+	{
+		"id"		"0"
+		"name"		"Play"
+		"group_source_bindings"
+		{
+			"0"		"button_diamond active"
+			"1"		"joystick active"
+			"2"		"right_trigger active"
+			"3"		"right_joystick active"
+			"4"		"switch active"
+			"7"		"left_trigger active"
+			"8"		"gyro active"
+		}
+	}
+	"preset"
+	{
+		"id"		"1"
+		"name"		"Menu"
+		"group_source_bindings"
+		{
+			"5"		"button_diamond active"
+		}
+	}
+	"preset"
+	{
+		"id"		"2"
+		"name"		"Aim"
+		"group_source_bindings"
+		{
+			"6"		"button_diamond active"
+		}
+	}
+}

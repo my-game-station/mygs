@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="mygs-c2-app-icon-color-title">
+  <title id="mygs-c2-app-icon-color-title">MyGS C2 Flow app icon color</title>
+  <rect width="256" height="256" rx="56" fill="#151A21" />
+  <g transform="translate(16 16) scale(0.622222) translate(0 22)">
+    <g transform="rotate(-45 180 158)">
+      <defs>
+        <linearGradient id="mygs-c2-app-icon-color-icon-front" x1="186" y1="217.396969620" x2="249" y2="53" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#4386F5" />
+          <stop offset="1" stop-color="#5495FF" />
+        </linearGradient>
+        <linearGradient id="mygs-c2-app-icon-color-icon-back" x1="186" y1="158" x2="249" y2="263" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#3978DB" />
+          <stop offset="1" stop-color="#4388F8" />
+        </linearGradient>
+        <linearGradient id="mygs-c2-app-icon-color-icon-shadow" x1="215.698484810" y1="187.698484810" x2="227.698484810" y2="199.698484810" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#122D5F" stop-opacity=".32" />
+          <stop offset="1" stop-color="#122D5F" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <g id="mygs-c2-app-icon-color-icon-right">
+        <path d="M186 98.603030380 L278.698484810 191.301515190 A42 42 0 0 1 219.301515190 250.698484810 L186 217.396969620 Z" fill="url(#mygs-c2-app-icon-color-icon-back)" />
+        <path d="M186 98.603030380 L278.698484810 191.301515190 A42 42 0 0 1 219.301515190 250.698484810 L186 217.396969620 Z" fill="url(#mygs-c2-app-icon-color-icon-shadow)" />
+        <path d="M186 98.603030380 L219.301515190 65.301515190 A42 42 0 0 1 278.698484810 124.698484810 L186 217.396969620 Z" fill="url(#mygs-c2-app-icon-color-icon-front)" />
+      </g>
+      <g id="mygs-c2-app-icon-color-icon-left" transform="translate(360 0) scale(-1 1)">
+        <path d="M186 98.603030380 L278.698484810 191.301515190 A42 42 0 0 1 219.301515190 250.698484810 L186 217.396969620 Z" fill="url(#mygs-c2-app-icon-color-icon-back)" />
+        <path d="M186 98.603030380 L278.698484810 191.301515190 A42 42 0 0 1 219.301515190 250.698484810 L186 217.396969620 Z" fill="url(#mygs-c2-app-icon-color-icon-shadow)" />
+        <path d="M186 98.603030380 L219.301515190 65.301515190 A42 42 0 0 1 278.698484810 124.698484810 L186 217.396969620 Z" fill="url(#mygs-c2-app-icon-color-icon-front)" />
+      </g>
+    </g>
+  </g>
+</svg>

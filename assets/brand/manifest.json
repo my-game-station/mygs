@@ -1,0 +1,533 @@
+{
+  "option": "Flow",
+  "selected_symbol": "midpoint rotated -45 degrees counterclockwise",
+  "styles": {
+    "color": {
+      "text": "#F3F6FA",
+      "background": "#151A21",
+      "symbol": "color"
+    },
+    "color-on-light": {
+      "text": "#151A21",
+      "background": "#F3F6FA",
+      "symbol": "color"
+    },
+    "grayscale": {
+      "text": "#F5F5F5",
+      "background": "#1B1B1B",
+      "symbol": "gray"
+    },
+    "grayscale-on-light": {
+      "text": "#1B1B1B",
+      "background": "#F5F5F5",
+      "symbol": "gray"
+    },
+    "white": {
+      "text": "#FFFFFF",
+      "background": "#151A21",
+      "symbol": "#FFFFFF"
+    },
+    "dark": {
+      "text": "#151A21",
+      "background": "#F3F6FA",
+      "symbol": "#151A21"
+    },
+    "flat-blue": {
+      "text": "#4C8DFF",
+      "background": "#151A21",
+      "symbol": "#4C8DFF"
+    }
+  },
+  "assets": [
+    {
+      "name": "icon-color",
+      "layout": "icon",
+      "style": "color",
+      "viewBox": [
+        360,
+        360
+      ],
+      "background": false
+    },
+    {
+      "name": "wordmark-color",
+      "layout": "wordmark",
+      "style": "color",
+      "viewBox": [
+        232,
+        94
+      ],
+      "background": false
+    },
+    {
+      "name": "horizontal-color",
+      "layout": "horizontal",
+      "style": "color",
+      "viewBox": [
+        356,
+        144
+      ],
+      "background": false
+    },
+    {
+      "name": "horizontal-reversed-color",
+      "layout": "horizontal-reversed",
+      "style": "color",
+      "viewBox": [
+        356,
+        144
+      ],
+      "background": false
+    },
+    {
+      "name": "stacked-color",
+      "layout": "stacked",
+      "style": "color",
+      "viewBox": [
+        220,
+        260
+      ],
+      "background": false
+    },
+    {
+      "name": "stacked-reversed-color",
+      "layout": "stacked-reversed",
+      "style": "color",
+      "viewBox": [
+        220,
+        260
+      ],
+      "background": false
+    },
+    {
+      "name": "app-icon-color",
+      "layout": "app-icon",
+      "style": "color",
+      "viewBox": [
+        256,
+        256
+      ],
+      "background": true
+    },
+    {
+      "name": "icon-color-on-light",
+      "layout": "icon",
+      "style": "color-on-light",
+      "viewBox": [
+        360,
+        360
+      ],
+      "background": false
+    },
+    {
+      "name": "wordmark-color-on-light",
+      "layout": "wordmark",
+      "style": "color-on-light",
+      "viewBox": [
+        232,
+        94
+      ],
+      "background": false
+    },
+    {
+      "name": "horizontal-color-on-light",
+      "layout": "horizontal",
+      "style": "color-on-light",
+      "viewBox": [
+        356,
+        144
+      ],
+      "background": false
+    },
+    {
+      "name": "horizontal-reversed-color-on-light",
+      "layout": "horizontal-reversed",
+      "style": "color-on-light",
+      "viewBox": [
+        356,
+        144
+      ],
+      "background": false
+    },
+    {
+      "name": "stacked-color-on-light",
+      "layout": "stacked",
+      "style": "color-on-light",
+      "viewBox": [
+        220,
+        260
+      ],
+      "background": false
+    },
+    {
+      "name": "stacked-reversed-color-on-light",
+      "layout": "stacked-reversed",
+      "style": "color-on-light",
+      "viewBox": [
+        220,
+        260
+      ],
+      "background": false
+    },
+    {
+      "name": "app-icon-color-on-light",
+      "layout": "app-icon",
+      "style": "color-on-light",
+      "viewBox": [
+        256,
+        256
+      ],
+      "background": true
+    },
+    {
+      "name": "icon-grayscale",
+      "layout": "icon",
+      "style": "grayscale",
+      "viewBox": [
+        360,
+        360
+      ],
+      "background": false
+    },
+    {
+      "name": "wordmark-grayscale",
+      "layout": "wordmark",
+      "style": "grayscale",
+      "viewBox": [
+        232,
+        94
+      ],
+      "background": false
+    },
+    {
+      "name": "horizontal-grayscale",
+      "layout": "horizontal",
+      "style": "grayscale",
+      "viewBox": [
+        356,
+        144
+      ],
+      "background": false
+    },
+    {
+      "name": "horizontal-reversed-grayscale",
+      "layout": "horizontal-reversed",
+      "style": "grayscale",
+      "viewBox": [
+        356,
+        144
+      ],
+      "background": false
+    },
+    {
+      "name": "stacked-grayscale",
+      "layout": "stacked",
+      "style": "grayscale",
+      "viewBox": [
+        220,
+        260
+      ],
+      "background": false
+    },
+    {
+      "name": "stacked-reversed-grayscale",
+      "layout": "stacked-reversed",
+      "style": "grayscale",
+      "viewBox": [
+        220,
+        260
+      ],
+      "background": false
+    },
+    {
+      "name": "app-icon-grayscale",
+      "layout": "app-icon",
+      "style": "grayscale",
+      "viewBox": [
+        256,
+        256
+      ],
+      "background": true
+    },
+    {
+      "name": "icon-grayscale-on-light",
+      "layout": "icon",
+      "style": "grayscale-on-light",
+      "viewBox": [
+        360,
+        360
+      ],
+      "background": false
+    },
+    {
+      "name": "wordmark-grayscale-on-light",
+      "layout": "wordmark",
+      "style": "grayscale-on-light",
+      "viewBox": [
+        232,
+        94
+      ],
+      "background": false
+    },
+    {
+      "name": "horizontal-grayscale-on-light",
+      "layout": "horizontal",
+      "style": "grayscale-on-light",
+      "viewBox": [
+        356,
+        144
+      ],
+      "background": false
+    },
+    {
+      "name": "horizontal-reversed-grayscale-on-light",
+      "layout": "horizontal-reversed",
+      "style": "grayscale-on-light",
+      "viewBox": [
+        356,
+        144
+      ],
+      "background": false
+    },
+    {
+      "name": "stacked-grayscale-on-light",
+      "layout": "stacked",
+      "style": "grayscale-on-light",
+      "viewBox": [
+        220,
+        260
+      ],
+      "background": false
+    },
+    {
+      "name": "stacked-reversed-grayscale-on-light",
+      "layout": "stacked-reversed",
+      "style": "grayscale-on-light",
+      "viewBox": [
+        220,
+        260
+      ],
+      "background": false
+    },
+    {
+      "name": "app-icon-grayscale-on-light",
+      "layout": "app-icon",
+      "style": "grayscale-on-light",
+      "viewBox": [
+        256,
+        256
+      ],
+      "background": true
+    },
+    {
+      "name": "icon-white",
+      "layout": "icon",
+      "style": "white",
+      "viewBox": [
+        360,
+        360
+      ],
+      "background": false
+    },
+    {
+      "name": "wordmark-white",
+      "layout": "wordmark",
+      "style": "white",
+      "viewBox": [
+        232,
+        94
+      ],
+      "background": false
+    },
+    {
+      "name": "horizontal-white",
+      "layout": "horizontal",
+      "style": "white",
+      "viewBox": [
+        356,
+        144
+      ],
+      "background": false
+    },
+    {
+      "name": "horizontal-reversed-white",
+      "layout": "horizontal-reversed",
+      "style": "white",
+      "viewBox": [
+        356,
+        144
+      ],
+      "background": false
+    },
+    {
+      "name": "stacked-white",
+      "layout": "stacked",
+      "style": "white",
+      "viewBox": [
+        220,
+        260
+      ],
+      "background": false
+    },
+    {
+      "name": "stacked-reversed-white",
+      "layout": "stacked-reversed",
+      "style": "white",
+      "viewBox": [
+        220,
+        260
+      ],
+      "background": false
+    },
+    {
+      "name": "app-icon-white",
+      "layout": "app-icon",
+      "style": "white",
+      "viewBox": [
+        256,
+        256
+      ],
+      "background": true
+    },
+    {
+      "name": "icon-dark",
+      "layout": "icon",
+      "style": "dark",
+      "viewBox": [
+        360,
+        360
+      ],
+      "background": false
+    },
+    {
+      "name": "wordmark-dark",
+      "layout": "wordmark",
+      "style": "dark",
+      "viewBox": [
+        232,
+        94
+      ],
+      "background": false
+    },
+    {
+      "name": "horizontal-dark",
+      "layout": "horizontal",
+      "style": "dark",
+      "viewBox": [
+        356,
+        144
+      ],
+      "background": false
+    },
+    {
+      "name": "horizontal-reversed-dark",
+      "layout": "horizontal-reversed",
+      "style": "dark",
+      "viewBox": [
+        356,
+        144
+      ],
+      "background": false
+    },
+    {
+      "name": "stacked-dark",
+      "layout": "stacked",
+      "style": "dark",
+      "viewBox": [
+        220,
+        260
+      ],
+      "background": false
+    },
+    {
+      "name": "stacked-reversed-dark",
+      "layout": "stacked-reversed",
+      "style": "dark",
+      "viewBox": [
+        220,
+        260
+      ],
+      "background": false
+    },
+    {
+      "name": "app-icon-dark",
+      "layout": "app-icon",
+      "style": "dark",
+      "viewBox": [
+        256,
+        256
+      ],
+      "background": true
+    },
+    {
+      "name": "icon-flat-blue",
+      "layout": "icon",
+      "style": "flat-blue",
+      "viewBox": [
+        360,
+        360
+      ],
+      "background": false
+    },
+    {
+      "name": "wordmark-flat-blue",
+      "layout": "wordmark",
+      "style": "flat-blue",
+      "viewBox": [
+        232,
+        94
+      ],
+      "background": false
+    },
+    {
+      "name": "horizontal-flat-blue",
+      "layout": "horizontal",
+      "style": "flat-blue",
+      "viewBox": [
+        356,
+        144
+      ],
+      "background": false
+    },
+    {
+      "name": "horizontal-reversed-flat-blue",
+      "layout": "horizontal-reversed",
+      "style": "flat-blue",
+      "viewBox": [
+        356,
+        144
+      ],
+      "background": false
+    },
+    {
+      "name": "stacked-flat-blue",
+      "layout": "stacked",
+      "style": "flat-blue",
+      "viewBox": [
+        220,
+        260
+      ],
+      "background": false
+    },
+    {
+      "name": "stacked-reversed-flat-blue",
+      "layout": "stacked-reversed",
+      "style": "flat-blue",
+      "viewBox": [
+        220,
+        260
+      ],
+      "background": false
+    },
+    {
+      "name": "app-icon-flat-blue",
+      "layout": "app-icon",
+      "style": "flat-blue",
+      "viewBox": [
+        256,
+        256
+      ],
+      "background": true
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+[package]
+name = "mss-player"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+[dependencies]
+anyhow.workspace = true
+serde_json.workspace = true
+sha2 = "0.10"
+libc = "0.2"
+sdl3 = { version = "0.20", default-features = false, features = ["use-pkg-config"] }
+mss-media = { path = "../media" }
+gstreamer = { version = "0.25", features = ["v1_20"] }
+gstreamer-app = { version = "0.25", features = ["v1_20"] }
+
+mss-window = { path = "../window" }
+gstreamer-video = { version = "0.25", features = ["v1_20"] }
+
+
+
+[dev-dependencies]
+tokio.workspace = true
+tempfile = "3"
+mss-transport = { path = "../transport" }
+
+[build-dependencies]
+cc = "1"
+pkg-config = "0.3"

@@ -1,0 +1,42 @@
+# MyGS extension manifest (protocol 2). Rendered by CMake from myextension.toml.in; edit the .in file.
+# The copy at the repository root is what MyGS reads at the tagged commit (ctest -R mygs_manifest checks it).
+id = "kytyps5"
+name = "KytyPS5"
+version = "0.7.0"
+license = "GPL-2.0"
+protocol = 2
+roles = ["emulator"]
+adapter = "kytyps5-adapter"
+
+[assets]
+icon = "assets/mygs/icon.png"
+logo = "assets/mygs/logo.png"
+badge = "assets/mygs/badge.svg"
+
+[[channels]]
+id = "stable"
+name = "Stable"
+tag = '^v\d+\.\d+\.\d+$'
+prerelease = false
+default = true
+
+[[channels]]
+id = "testing"
+name = "Testing"
+tag = '^v\d+\.\d+\.\d+-testing\.\d+$'
+prerelease = true
+
+[install.release]
+asset = "kytyps5-{version}-linux-{arch}.tar.zst"
+sha256_asset = "{asset}.sha256"
+
+[install.source]
+depends = ["cmake", "ninja", "clang", "clang++", "ld.lld", "glslangValidator", "git", "pkg-config", "qmake6"]
+submodules = true
+build = [
+  ["cmake", "-S", ".", "-B", "_Build/mygs", "-G", "Ninja", "-DCMAKE_BUILD_TYPE=Release", "-DKYTY_EMULATOR_IPO=ON", "-DKYTY_BUILD_ORIGIN=Fork", "-DKYTY_BUILD_REPOSITORY=my-game-station/kytyps5-gs", "-DBUILD_TESTING=OFF", "-DCMAKE_C_COMPILER=clang", "-DCMAKE_CXX_COMPILER=clang++"],
+  ["cmake", "--build", "_Build/mygs", "--target", "launcher", "kyty_emulator", "kytyps5-adapter", "--parallel"],
+]
+stage = [
+  ["cmake", "--install", "_Build/mygs", "--prefix", "{stage}"],
+]

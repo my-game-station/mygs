@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 356 144" role="img" aria-labelledby="mygs-c2-horizontal-grayscale-title">
+  <title id="mygs-c2-horizontal-grayscale-title">MyGS C2 Flow horizontal grayscale</title>
+  <g transform="translate(16 16) scale(0.311111) translate(0 22)">
+    <g transform="rotate(-45 180 158)">
+      <defs>
+        <linearGradient id="mygs-c2-horizontal-grayscale-icon-front" x1="186" y1="217.396969620" x2="249" y2="53" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#808080" />
+          <stop offset="1" stop-color="#8F8F8F" />
+        </linearGradient>
+        <linearGradient id="mygs-c2-horizontal-grayscale-icon-back" x1="186" y1="158" x2="249" y2="263" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#727272" />
+          <stop offset="1" stop-color="#818181" />
+        </linearGradient>
+        <linearGradient id="mygs-c2-horizontal-grayscale-icon-shadow" x1="215.698484810" y1="187.698484810" x2="227.698484810" y2="199.698484810" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#2B2B2B" stop-opacity=".32" />
+          <stop offset="1" stop-color="#2B2B2B" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <g id="mygs-c2-horizontal-grayscale-icon-right">
+        <path d="M186 98.603030380 L278.698484810 191.301515190 A42 42 0 0 1 219.301515190 250.698484810 L186 217.396969620 Z" fill="url(#mygs-c2-horizontal-grayscale-icon-back)" />
+        <path d="M186 98.603030380 L278.698484810 191.301515190 A42 42 0 0 1 219.301515190 250.698484810 L186 217.396969620 Z" fill="url(#mygs-c2-horizontal-grayscale-icon-shadow)" />
+        <path d="M186 98.603030380 L219.301515190 65.301515190 A42 42 0 0 1 278.698484810 124.698484810 L186 217.396969620 Z" fill="url(#mygs-c2-horizontal-grayscale-icon-front)" />
+      </g>
+      <g id="mygs-c2-horizontal-grayscale-icon-left" transform="translate(360 0) scale(-1 1)">
+        <path d="M186 98.603030380 L278.698484810 191.301515190 A42 42 0 0 1 219.301515190 250.698484810 L186 217.396969620 Z" fill="url(#mygs-c2-horizontal-grayscale-icon-back)" />
+        <path d="M186 98.603030380 L278.698484810 191.301515190 A42 42 0 0 1 219.301515190 250.698484810 L186 217.396969620 Z" fill="url(#mygs-c2-horizontal-grayscale-icon-shadow)" />
+        <path d="M186 98.603030380 L219.301515190 65.301515190 A42 42 0 0 1 278.698484810 124.698484810 L186 217.396969620 Z" fill="url(#mygs-c2-horizontal-grayscale-icon-front)" />
+      </g>
+    </g>
+  </g>
+  <g transform="translate(140 47.5) scale(1)">
+    <g fill="none" stroke="#F5F5F5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 43 V7 L27 28 L48 7 V43" />
+      <g stroke="none" fill="#F5F5F5">
+        <path d="M57 17 A4.75 4.75 0 0 1 66.5 17 V24 Q66.5 31.5 71 31.5 H74 Q81.5 31.5 81.5 24 V17 A4.75 4.75 0 0 1 91 17 V40 Q91 65 63 60 A4.75 4.75 0 0 1 64.6 50.64 Q81.5 53.5 81.5 43 V39 Q78 41 73 41 Q57 41 57 25 Z" />
+      </g>
+      <path d="M142 7 H119 Q105 7 105 21 V29 Q105 43 119 43 H135 Q145 43 145 33 V26 H128" />
+      <path d="M192 7 H168 Q158 7 158 16 Q158 25 168 25 H183 Q193 25 193 34 Q193 43 183 43 H159" />
+    </g>
+  </g>
+</svg>

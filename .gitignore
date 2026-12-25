@@ -1,0 +1,17 @@
+.kiro/settings/
+.claude/
+/target/
+/local/
+# Instructions of one's own for coding agents.
+/CLAUDE.md
+/CLAUDE.local.md
+/AGENTS.md
+# Native store bundles are staged under local/desktop-resources/.
+**/__pycache__/
+.vscode/
+.playwright-mcp
+.superpowers/
+
+/shots/
+# Written by tools/release.py for the Android apps.
+/apps/android/receiver/src/main/assets/licenses/rust.txt

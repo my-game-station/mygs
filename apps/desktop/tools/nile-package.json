@@ -1,0 +1,19 @@
+{
+  "version": "1.2.0",
+  "source_commit": "1ed408ab51709e294034be7b1662288da840ff7f",
+  "source_url": "https://github.com/imLinguin/nile/tree/1ed408ab51709e294034be7b1662288da840ff7f",
+  "license_url": "https://raw.githubusercontent.com/imLinguin/nile/1ed408ab51709e294034be7b1662288da840ff7f/LICENSE.md",
+  "license_sha256": "33bc26d4498c183b703d1760ee45b8774d21d6e0178ca393dc715271840c7a21",
+  "assets": {
+    "x86_64": {
+      "name": "nile_linux_x86_64",
+      "url": "https://github.com/imLinguin/nile/releases/download/v1.2.0/nile_linux_x86_64",
+      "sha256": "d73519514df9d52c50c6feec629373cc3a0d9504e087b6c7372a8ca8a95e7bfe"
+    },
+    "aarch64": {
+      "name": "nile_linux_arm64",
+      "url": "https://github.com/imLinguin/nile/releases/download/v1.2.0/nile_linux_arm64",
+      "sha256": "197859c629c47e4e4d7ed1d2a290b7bef1e778f891ff8ca42ba65dbb020ba751"
+    }
+  }
+}

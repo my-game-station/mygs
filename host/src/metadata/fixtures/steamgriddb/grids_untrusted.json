@@ -1,0 +1,6 @@
+{"success": true, "data": [
+  {"id": 31, "score": 50, "url": "https://evil.example.com/grid/x.png"},
+  {"id": 32, "score": 40, "url": "http://cdn2.steamgriddb.com/grid/plain.png"},
+  {"id": 33, "score": 30, "url": "https://cdn2.steamgriddb.com.evil.com/grid/y.png"},
+  {"id": 34, "score": 1, "url": "https://cdn2.steamgriddb.com/grid/ok34.png"}
+]}
