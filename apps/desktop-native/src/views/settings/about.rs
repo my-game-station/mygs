@@ -160,7 +160,7 @@ pub fn view(app: &App, p: Palette) -> Element<'_, Message> {
         container(crate::accessibility::mark(
             iced::widget::stack![
                 Element::new(shadow::Shadow),
-                svg(crate::icons::logo())
+                svg(crate::icons::box_logo())
                     .width(LOGO * LOGO_ASPECT)
                     .height(LOGO)
             ]

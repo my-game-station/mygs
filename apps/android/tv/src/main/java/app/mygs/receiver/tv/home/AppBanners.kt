@@ -12,13 +12,21 @@ import app.mygs.ui.glowInk
 internal class BannerArt(val image:ImageBitmap,val banner:Boolean,val tint:Int?,val glow:Int?)
 
 private fun bannerStamp(app:HomeApp)="${app.pkg}@${app.version}@${app.updated}@${app.bannerRevision}"
-internal fun bannerKey(app:HomeApp,density:Int,px:Int)="${bannerStamp(app)}@${density}@${px}.png"
+internal fun bannerKey(app:HomeApp,density:Int,px:Int)="${bannerStamp(app)}@${density}@${px}$KIND"
+/** Changes with the way tiles are drawn, so older files are drawn again. */
+private const val KIND="-2.png"
 private fun String.bannerStamp()=substringBeforeLast('@').substringBeforeLast('@')
 
 internal fun pruneBannerFiles(dir:File,apps:List<HomeApp>){
  val kept=apps.mapTo(HashSet(),::bannerStamp)
- dir.listFiles()?.forEach{if(it.name.bannerStamp() !in kept)it.delete()}
+ dir.listFiles()?.forEach{if(!it.name.endsWith(KIND)||it.name.bannerStamp() !in kept)it.delete()}
 }
+
+/**
+ * How many times larger than its tile a picture of [own] pixels is drawn first. Shrinking to less than half in one step skips
+ * pixels, which leaves jagged edges; from here it is halved until it fits.
+ */
+internal fun drawnTimes(own:Int,tile:Int):Int{var k=1;while(k<8&&own>=tile*k*2)k*=2;return k}
 
 /** Tile-sized art stays in private cache storage; only a small window of decoded images stays in memory. */
 internal class AppBanners(directory:()->File,private val installed:InstalledApps){
@@ -57,7 +65,10 @@ internal class AppBanners(directory:()->File,private val installed:InstalledApps
   val wide=drawable.intrinsicWidth>drawable.intrinsicHeight*1.3f
   val w=if(wide)px else (px/3).coerceAtLeast(1)
   val h=if(wide)(px*9/16).coerceAtLeast(1) else w
-  drawable.toBitmap(w,h,Bitmap.Config.ARGB_8888)
+  var k=drawnTimes(drawable.intrinsicWidth,w)
+  var bitmap=drawable.toBitmap(w*k,h*k,Bitmap.Config.ARGB_8888)
+  while(k>1){k/=2;bitmap=Bitmap.createScaledBitmap(bitmap,w*k,h*k,true)}
+  bitmap
  }.getOrNull()
 
  private fun write(file:File,bitmap:Bitmap){

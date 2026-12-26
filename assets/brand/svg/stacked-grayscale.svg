@@ -29,13 +29,19 @@
     </g>
   </g>
   <g transform="translate(26 192) scale(0.84)">
+    <defs>
+      <linearGradient id="mygs-c2-stacked-grayscale-gs" gradientUnits="userSpaceOnUse" x1="100" y1="0" x2="196" y2="50">
+        <stop offset="0" stop-color="#B4B4B4" />
+        <stop offset="1" stop-color="#7C7C7C" />
+      </linearGradient>
+    </defs>
     <g fill="none" stroke="#F5F5F5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round">
       <path d="M6 43 V7 L27 28 L48 7 V43" />
       <g stroke="none" fill="#F5F5F5">
         <path d="M57 17 A4.75 4.75 0 0 1 66.5 17 V24 Q66.5 31.5 71 31.5 H74 Q81.5 31.5 81.5 24 V17 A4.75 4.75 0 0 1 91 17 V40 Q91 65 63 60 A4.75 4.75 0 0 1 64.6 50.64 Q81.5 53.5 81.5 43 V39 Q78 41 73 41 Q57 41 57 25 Z" />
       </g>
-      <path d="M142 7 H119 Q105 7 105 21 V29 Q105 43 119 43 H135 Q145 43 145 33 V26 H128" />
-      <path d="M192 7 H168 Q158 7 158 16 Q158 25 168 25 H183 Q193 25 193 34 Q193 43 183 43 H159" />
+      <path d="M142 7 H119 Q105 7 105 21 V29 Q105 43 119 43 H135 Q145 43 145 33 V26 H128" stroke="url(#mygs-c2-stacked-grayscale-gs)" />
+      <path d="M192 7 H168 Q158 7 158 16 Q158 25 168 25 H183 Q193 25 193 34 Q193 43 183 43 H159" stroke="url(#mygs-c2-stacked-grayscale-gs)" />
     </g>
   </g>
 </svg>

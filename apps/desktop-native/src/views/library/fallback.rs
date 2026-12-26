@@ -42,7 +42,7 @@ pub(crate) fn caption<'a>(name: String, width: f32, dimmed: bool) -> Element<'a,
     let mark = svg(crate::icons::cross())
         .width(tokens::AVATAR)
         .height(tokens::AVATAR)
-        .opacity(tokens::FALLBACK_MARK[usize::from(dimmed)]);
+        .opacity(if dimmed { 0.35_f32 } else { 0.7 });
     let label = text(name)
         .size(tokens::TYPE_20)
         .font(tokens::face(850))

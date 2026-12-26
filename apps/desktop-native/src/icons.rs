@@ -115,10 +115,12 @@ registry![
 
 /// The app's own icon: the white cross on its blue box.
 const APP_ICON: &[u8] = include_bytes!("../../../assets/brand/app-icon/app-icon.svg");
-/// The icon with the name beside it.
-const LOGO: &str = include_str!("../../../assets/brand/app-icon/logo.svg");
-/// The cross alone, white.
-const CROSS: &[u8] = include_bytes!("../../../assets/brand/app-icon/cross-white.svg");
+/// The icon with the name beside it, for About.
+const BOX_LOGO: &str = include_str!("../../../assets/brand/app-icon/logo.svg");
+/// MyGS's logo: the blue cross with the name.
+const LOGO: &str = include_str!("../../../assets/brand/svg/horizontal-color.svg");
+/// The blue cross alone.
+const CROSS: &[u8] = include_bytes!("../../../assets/brand/svg/icon-color.svg");
 
 /// An icon by registry name; `None` for a name outside the registry.
 pub fn handle(name: &str) -> Option<svg::Handle> {
@@ -230,8 +232,8 @@ pub fn cross() -> svg::Handle {
     svg::Handle::from_memory(CROSS)
 }
 
-pub fn logo() -> svg::Handle {
-    svg::Handle::from_memory(LOGO.as_bytes())
+pub fn box_logo() -> svg::Handle {
+    svg::Handle::from_memory(BOX_LOGO.as_bytes())
 }
 
 // The fixed-size masks are built from the registry SVG files with
@@ -362,6 +364,6 @@ mod tests {
         }
         assert!(handle("no-such-icon").is_none());
         assert!(std::panic::catch_unwind(|| known("no-such-icon")).is_err());
-        assert!(LOGO.contains("<svg"));
+        assert!(LOGO.contains("<svg") && BOX_LOGO.contains("<svg"));
     }
 }

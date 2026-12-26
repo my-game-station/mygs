@@ -57,20 +57,29 @@ fn playing(app: &App) -> bool {
     app.playing || app.library.games.iter().any(here)
 }
 
-/// Tells of a find once, and looks for one when that is due.
-fn look(app: &mut App) -> Task<Message> {
+/// Tells of a find, and looks for one when that is due; `opened` is a start or a return.
+fn look(app: &mut App, opened: bool) -> Task<Message> {
     if app.load != Load::Ready {
         return Task::none();
     }
     app.update_looked = true;
     let playing = playing(app);
-    if let Some((words, found)) = app.update.notice(app.language, playing) {
-        app.notify(&words, Severity::Info, Some(Action::AppUpdate(found)));
-    }
     let now = super::downloads::now_secs();
+    if let Some((words, found)) = app.update.notice(app.language, now, playing) {
+        app.notify(&words, Severity::Info, Some(Action::AppUpdate(found)));
+        keep(app);
+    }
     let enabled = app.settings["updateCheck"].as_bool().unwrap_or(true);
-    let due = app.update.due(now, enabled, &channel(app), playing);
+    let due = app.update.due(now, opened, enabled, &channel(app), playing);
     call(due, Msg::Checked)
+}
+
+fn keep(app: &App) {
+    if app.update_kept
+        && let Some(kept) = app.update.kept()
+    {
+        mygs_bridge::update::keep(&kept);
+    }
 }
 
 fn channel(app: &App) -> String {
@@ -80,15 +89,15 @@ fn channel(app: &App) -> String {
 
 pub fn update(app: &mut App, msg: Msg) -> Task<Message> {
     let task = match msg {
-        Msg::Due => look(app),
+        Msg::Due => {
+            let first = !app.update_looked;
+            look(app, first)
+        }
         Msg::Checked(reply) => {
-            if app.update.checked(super::downloads::now_secs(), reply)
-                && app.update_kept
-                && let Some(kept) = app.update.kept()
-            {
-                mygs_bridge::update::keep(&kept);
+            if app.update.checked(super::downloads::now_secs(), reply) {
+                keep(app);
             }
-            look(app)
+            look(app, false)
         }
         Msg::Installed(result) => {
             app.update.installed(result.map(|_| ()).map_err(code));
@@ -112,7 +121,7 @@ pub fn update(app: &mut App, msg: Msg) -> Task<Message> {
 /// The window came to the front again.
 pub fn returned(app: &mut App) -> Task<Message> {
     if app.update_looked {
-        look(app)
+        look(app, true)
     } else {
         Task::none()
     }

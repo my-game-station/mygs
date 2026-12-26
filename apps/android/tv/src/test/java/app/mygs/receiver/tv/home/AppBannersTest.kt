@@ -7,6 +7,14 @@ import org.junit.Test
 import org.junit.rules.TemporaryFolder
 
 class AppBannersTest{
+ @Test fun aPictureIsNeverShrunkToLessThanHalfInOneStep(){
+  assertEquals(1,drawnTimes(320,352))
+  assertEquals(1,drawnTimes(703,352))
+  assertEquals(2,drawnTimes(1280,352))
+  assertEquals(4,drawnTimes(1920,352))
+  assertEquals(8,drawnTimes(100_000,352))
+ }
+
  @get:Rule val temp=TemporaryFolder()
  private val a=HomeApp("first.app","First",version=12,updated=100)
  private val b=HomeApp("second.app","Second",version=4,updated=200)
