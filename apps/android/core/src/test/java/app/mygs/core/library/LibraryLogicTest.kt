@@ -374,7 +374,7 @@ class LibraryLogicTest {
   val b=game("b",'2',"Beta",installed=true).copy(lastPlayed=300)
   fun host(id:String)=PairedHost(id,"Host $id","",byteArrayOf())
   val views=listOf(HostView(host("a")),HostView(host("b"),HostStatus.OFFLINE))
-  val input=ShelfSnapshot(titles(a,b),views,Filters(host="removed"),"")
+  val input=ShelfSnapshot(titles(a,b),views,Filters(host="removed"))
   val first=input.build(emptyList())
   assertEquals("",first.filters.host)
   assertEquals(listOf("Alpha","Beta"),first.tiles.map{it.title.name})

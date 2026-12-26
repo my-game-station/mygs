@@ -117,7 +117,6 @@ class ClientSettings(private val prefs:SharedPreferences,private val tv:Boolean=
  /** Library layout, the TV's: "shelf" (default) or "grid". The phone has none: Grid upright, Shelf sideways. */
  /** MyGS Launcher's Home choices. */
  val launcher=LauncherSettings(prefs)
- var libraryLayout by mutableStateOf(prefs.getString("library_layout",null)?.takeIf{v->TV_LIBRARY_LAYOUTS.any{it.value==v}}?:"shelf");private set
  // The phone's own choices; the TV never reads or writes them. A stored value this build does not know reads as the default.
  /** The on-screen controller: Auto shows it while no physical controller is connected. */
  var onScreen by mutableStateOf(prefs.getString("on_screen",null)?.let{v->OnScreen.entries.firstOrNull{it.name.lowercase()==v}}?:OnScreen.AUTO);private set
@@ -203,7 +202,6 @@ class ClientSettings(private val prefs:SharedPreferences,private val tv:Boolean=
  fun changeStreamAudio(v:Boolean){streamAudio=v;prefs.edit().putBoolean("stream_audio",v).apply()}
  fun changeAudioFrame(v:String){if(AUDIO_FRAMES.none{it.value==v})return;audioFrame=v;prefs.edit().putString("audio_frame",v).apply()}
  /** An id this device does not offer is ignored. */
- fun changeLibraryLayout(v:String){if(TV_LIBRARY_LAYOUTS.none{it.value==v})return;libraryLayout=v;prefs.edit().putString("library_layout",v).apply()}
 
  fun changeOnScreen(v:OnScreen){onScreen=v;prefs.edit().putString("on_screen",v.name.lowercase()).apply()}
  fun changeHaptics(v:HapticMode){haptics=v;prefs.edit().putString("haptics",v.name.lowercase()).apply()}
@@ -299,7 +297,6 @@ class ClientSettings(private val prefs:SharedPreferences,private val tv:Boolean=
   val MAX_BITRATES=listOf(0,20,30,40,50,60,80,100,150).map{Choice(it,bitrateLabel(it))}
   val AUDIO_CODECS=listOf(Choice("opus","Opus"),Choice("pcm","PCM"),Choice("dolby","Dolby Digital"))
   val AUDIO_LAYOUTS=listOf(Choice("stereo","Stereo"),Choice("5.1","5.1 surround"),Choice("7.1","7.1 surround"))
-  val TV_LIBRARY_LAYOUTS=listOf(Choice("shelf","Shelf"),Choice("grid","Grid"))
   val FEC_MODES=listOf(Choice("adaptive","Adaptive"),Choice("on","On"),Choice("off","Off"))
   val CHROMAS=listOf(Choice("420","4:2:0"),Choice("444","4:4:4"))
   val AUDIO_FRAMES=listOf(Choice("5","5 ms"),Choice("10","10 ms"))

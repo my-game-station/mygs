@@ -28,7 +28,7 @@ class ServedParityTest {
  private fun options(item:JSONObject)=item.optJSONArray("options")?.let{a->(0 until a.length()).map{a.getJSONObject(it)}}.orEmpty()
 
  /** Today's rows (frozen 21 December 2026): old row key to registry key. Rows a fresh device hides (bitrate, bar position, chroma) are checked by their switch. */
- private val app=mapOf("app:library_layout" to "appearance.library_layout","app:motion" to "appearance.reduced_motion","app:language" to "app.language",
+ private val app=mapOf("app:motion" to "appearance.reduced_motion","app:language" to "app.language",
   "app:sounds" to "appearance.sounds","app:volume" to "appearance.sound_volume")
  private val picture=mapOf("picture:resolution" to "display.resolution","picture:fps" to "display.fps","picture:hdr" to "display.hdr",
   "streaming:frame_pacing" to "streaming.frame_pacing","streaming:match_refresh" to "streaming.match_refresh")
@@ -72,9 +72,7 @@ class ServedParityTest {
  }
 
  /** App's rows as the phone and TV builders drew them before they were removed (frozen 21 December 2026). */
- private fun oldApp(s:ClientSettings,tv:Boolean)=listOf(RowGroup("app","",GroupIcon.Section("look"),listOfNotNull(
-  // The phone has no layout to choose.
-  if(!tv)null else RowSpec.Pick("app:library_layout",SettingInfo("",""),ClientSettings.TV_LIBRARY_LAYOUTS,s.libraryLayout){},
+ private fun oldApp(s:ClientSettings)=listOf(RowGroup("app","",GroupIcon.Section("look"),listOf(
   RowSpec.Toggle("app:motion",SettingInfo("",""),s.reducedMotion){},
   RowSpec.Pick("app:language",SettingInfo("",""),AppLanguage.CHOICES,s.language){},
   RowSpec.Toggle("app:sounds",SettingInfo("",""),s.sounds){},
@@ -84,10 +82,10 @@ class ServedParityTest {
 
  @Test fun every_old_row_is_served_with_the_same_default_choices_and_scope(){
   val s=ClientSettings(FakePrefs())
-  check("phone",oldApp(s,false)+phonePictureRows(s,null,ClientSettings.frameRates(null,emptyList()),ClientSettings.frameRate(s.fps,null,emptyList()),null)+
-   streamingRows(s,null,"phone")+phoneInputRows(s){}+oldStats(s),app-"app:library_layout"+picture+phonePicture+streaming+phoneInput+playing+mapOf("app:picture_in_picture" to "app.picture_in_picture"))
+  check("phone",oldApp(s)+phonePictureRows(s,null,ClientSettings.frameRates(null,emptyList()),ClientSettings.frameRate(s.fps,null,emptyList()),null)+
+   streamingRows(s,null,"phone")+phoneInputRows(s){}+oldStats(s),app+picture+phonePicture+streaming+phoneInput+playing+mapOf("app:picture_in_picture" to "app.picture_in_picture"))
   val tv=ClientSettings(FakePrefs(),tv=true)
-  check("tv",oldApp(tv,true)+pictureRows(tv,null,"TV")+streamingRows(tv,null,"TV")+playingRows(tv),app+picture+streaming+playing)
+  check("tv",oldApp(tv)+pictureRows(tv,null,"TV")+streamingRows(tv,null,"TV")+playingRows(tv),app+picture+streaming+playing)
   // What a fresh device hides is served, behind its switch.
   for(form in listOf("phone","tv"))items(form).let{served->
    assertEquals(form,"streaming.stats_bar",served.getValue("streaming.stats_position").getJSONObject("visible_if").getString("key"))

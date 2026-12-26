@@ -38,7 +38,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import app.mygs.receiver.DecodeSupport
-import app.mygs.receiver.LatencyProfile
 import app.mygs.ui.R
 import app.mygs.core.emulator.*
 import app.mygs.core.library.*
@@ -107,7 +106,7 @@ fun tvDescribed(app:TvApp,context:android.content.Context):DescribedSettings{
  return DescribedSettings("tv",app.model::pageFeature,
   {app.model.views.filter{it.status==HostStatus.ONLINE}.map{it.host.id to it.host.name}},
   DescribedCache(context.getSharedPreferences("settings_pages",android.content.Context.MODE_PRIVATE)),s,
-  {deviceFacts(app.support,emptyList(),BuildConfig.LAUNCHER,s.lastCodec)},{id->bundledPage(bundle,id)},app.model::submit,app.ui.post){key,_->
+  {deviceFacts(app.support,emptyList(),s.lastCodec)},{id->bundledPage(bundle,id)},app.model::submit,app.ui.post){key,_->
   when(key){
    "appearance.sounds"->{app.ui.sounds.enabled=s.sounds;if(s.sounds)app.ui.cue(Cue.CONFIRM)}
    "appearance.sound_volume"->app.ui.sounds.volume=s.volume/100f
@@ -120,8 +119,9 @@ fun tvDescribed(app:TvApp,context:android.content.Context):DescribedSettings{
 fun servedPage(app:TvApp,described:DescribedSettings,id:String)=withChrome(described.groups(id).orEmpty(),app.ui.settings,
  {v->app.ui.settings.changeAutoBitrate(v);described.changed(id,"streaming.bitrate")},updates=if(BuildConfig.UPDATES)app.updates?.group()?.rows.orEmpty() else null)
 
-/** App: the served page, then the device report. */
-fun appPage(app:TvApp,described:DescribedSettings,copyReport:()->Unit)=servedPage(app,described,"app")+deviceReportRows(copyReport)
+/** App: the served page, with the clock's date where MyGS Launcher has it on Home, then the device report. */
+fun appPage(app:TvApp,described:DescribedSettings,copyReport:()->Unit)=servedPage(app,described,"app").map{g->
+ if(HOME_APP||g.id!="app-look")g else RowGroup(g.id,g.title,g.icon,g.rows+showDateRow(app.ui.settings.launcher),g.advanced)}+deviceReportRows(copyReport)
 
 @Composable
 fun EmulatorLogo(id:String,size:androidx.compose.ui.unit.Dp=26.dp){

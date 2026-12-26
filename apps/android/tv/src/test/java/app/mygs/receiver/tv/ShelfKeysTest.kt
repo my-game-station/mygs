@@ -29,7 +29,7 @@ class ShelfKeysTest {
 
  private fun assertFacePress(zone:ShelfZone,code:Int,first:ShelfMove){
   val moves=listOf(KeyEvent.ACTION_DOWN to 0,KeyEvent.ACTION_DOWN to 1,KeyEvent.ACTION_UP to 0)
-   .map{(action,repeat)->shelfFaceKey(zone,code,action,repeat,launcher=true)}
+   .map{(action,repeat)->shelfFaceKey(zone,code,action,repeat)}
   assertEquals(listOf(first,ShelfMove.Consume,ShelfMove.Consume),moves)
  }
  @Test fun bOnCoverPasses()=assertEquals(ShelfMove.Pass,key(COVER,B))
@@ -45,14 +45,6 @@ class ShelfKeysTest {
   assertEquals(CoverA.RUN,coverA(MainAction.INSTALL,wake=true))
   assertEquals(CoverA.NONE,coverA(MainAction.BACK,wake=false))
  }
- /** MyGS Launcher never draws Play armed beside the focused cover: only one thing looks focused. */
- @Test fun onlyMygsTvArmsTheMainButton(){
-  assertEquals(true,shelfArmed(COVER,launcher=false))
-  assertEquals(false,shelfArmed(DETAILS,launcher=false))
-  assertEquals(false,shelfArmed(COVER,launcher=true))
-  assertEquals(false,shelfArmed(DETAILS,launcher=true))
- }
-
  /** Moving along the covers opens no game; its buttons and details do. */
  @Test fun a_selected_cover_is_not_an_opened_game(){assertFalse(opensGame(ShelfZone.COVER));assertTrue(opensGame(ShelfZone.DETAILS))}
 }

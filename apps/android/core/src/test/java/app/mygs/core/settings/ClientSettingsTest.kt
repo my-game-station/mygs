@@ -171,28 +171,6 @@ class ClientSettingsTest {
   assertEquals("Auto (AV1)",row.choices.first().label)
  }
 
- @Test fun tvDefaultsToShelf(){
-  assertEquals("shelf",ClientSettings(FakePrefs(),tv=true).libraryLayout)
-  val prefs=FakePrefs();ClientSettings(prefs,tv=true).changeLibraryLayout("grid")
-  assertEquals("grid",ClientSettings(prefs,tv=true).libraryLayout)
- }
-
- @Test fun tvReadsDetailsAsShelf(){
-  val prefs=FakePrefs().apply{map["library_layout"]="details"}
-  assertEquals("shelf",ClientSettings(prefs,tv=true).libraryLayout)
- }
-
- @Test fun tvRejectsDetails(){
-  val prefs=FakePrefs();val s=ClientSettings(prefs,tv=true)
-  // Nor any other id this build does not know.
-  s.changeLibraryLayout("details");s.changeLibraryLayout("carousel")
-  assertEquals("shelf",s.libraryLayout);assertFalse(prefs.contains("library_layout"))
- }
-
- @Test fun theTvsLayouts(){
-  assertEquals(listOf("shelf","grid"),ClientSettings.TV_LIBRARY_LAYOUTS.map{it.value})
- }
-
  @Test fun the_phones_flip_a_b_becomes_swap_face_buttons_once(){
   val prefs=FakePrefs();prefs.map["flip_ab"]=true
   assertEquals(true,ClientSettings(prefs).swapFaceButtons)

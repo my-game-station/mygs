@@ -19,10 +19,9 @@ class SeenGamesTest {
   assertFalse(old.isNew)
  }
 
- @Test fun the_seen_route_is_only_for_a_marked_game_in_the_launcher(){
-  assertEquals("/mygs/v1/games/$id/seen",seenPath(game("h",true),launcher=true))
-  assertNull(seenPath(game("h",true),launcher=false))
-  assertNull(seenPath(game("h",false),launcher=true))
+ @Test fun the_seen_route_is_only_for_a_marked_game(){
+  assertEquals("/mygs/v1/games/$id/seen",seenPath(game("h",true)))
+  assertNull(seenPath(game("h",false)))
  }
 
  @Test fun the_local_hide_wins_until_the_host_drops_the_mark(){

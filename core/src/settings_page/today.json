@@ -1000,21 +1000,6 @@
    "help": "On Home, keep the game playing in a small window. The controls take no input there.",
    "label": "Picture in picture"
   },
-  "appearance.library_layout": {
-   "default": "Shelf",
-   "help": "How the library shows your games.",
-   "label": "Library layout",
-   "options": [
-    [
-     "shelf",
-     "Shelf"
-    ],
-    [
-     "grid",
-     "Grid"
-    ]
-   ]
-  },
   "appearance.reduced_motion": {
    "default": "Off",
    "help": "Reduce page movement and focus animations.",

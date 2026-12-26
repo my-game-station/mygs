@@ -64,13 +64,6 @@ class ShelfSelectionTest {
   assertEquals(SHELF_LANDING,nav.focus["shelf"])
  }
 
- @Test fun gridLandingOpensTheGamePage(){
-  val nav=TvNav()
-  nav.landAfterGame("c",shelfKeys=null)
-  assertEquals(listOf(Route.Home(Tab.LIBRARY),Route.Game("c")),nav.stack)
-  assertEquals(null,nav.shelfKey)
- }
-
  @Test fun emptyShelfLandingStaysOnTheShelf(){
   val nav=TvNav()
   nav.landAfterGame("gone",shelfKeys=emptyList())

@@ -9,7 +9,7 @@ class ShelfRefreshTest {
   val home=Route.Home(Tab.LIBRARY)
   assertSame(home,shoulderHome(home,false))
   assertNull(shoulderHome(home,true))
-  assertNull(shoulderHome(Route.Game("a"),false))
+  assertNull(shoulderHome(Route.Device("a"),false))
  }
 
  /** LB and RB on a seat move the player, on the Shelf too, where the top page is Home. */

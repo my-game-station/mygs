@@ -38,7 +38,6 @@ import kotlin.coroutines.resume
 import app.mygs.core.library.*
 import app.mygs.core.updates.UpdateRow
 import app.mygs.ui.*
-import app.mygs.receiver.BuildConfig
 
 /**
  * The Downloads tab, laid out as the desktop's Downloads page (DownloadsPage.svelte): a status line, then Downloading
@@ -81,7 +80,7 @@ fun JobsScreen(app: TvApp) {
     val elsewhere = remember(libraries) { libraries.associate { (id, _) -> id to libraries.filter { it.first != id }.flatMap { it.second } } }
 
     val visible = views.filter { it.status != HostStatus.REMOVED }
-    val rows = jobRows(visible.map { it.host.id to model.downloadJobs[it.host.id].orEmpty() }, tidy = BuildConfig.LAUNCHER)
+    val rows = jobRows(visible.map { it.host.id to model.downloadJobs[it.host.id].orEmpty() })
     val update = app.updates?.row()
     if (rows.isEmpty()) {
         Column(Modifier.fillMaxSize()) {
@@ -153,7 +152,7 @@ fun JobsScreen(app: TvApp) {
     }
 
     LazyColumn(
-        Modifier.fillMaxSize().then(if (BuildConfig.LAUNCHER) Modifier.edgeFade(24.dp) else Modifier).focusGroup(),
+        Modifier.fillMaxSize().edgeFade(24.dp).focusGroup(),
         state = app.nav.downloadsList,
         contentPadding = PaddingValues(start = TAB_START, end = TAB_START, top = 18.dp, bottom = 40.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -180,12 +179,11 @@ private fun Update(row: UpdateRow, modifier: Modifier = Modifier) {
 /** The desktop's empty page: the icon, one line and the way to the games. */
 @Composable
 private fun EmptyDownloads(app: TvApp, first: Boolean, modifier: Modifier) {
-    val launcher = BuildConfig.LAUNCHER
     Column(modifier.fillMaxWidth().padding(bottom = 48.dp), Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
         Alignment.CenterHorizontally) {
         GlyphIcon(Glyph.DOWNLOAD, 40.dp, Tv.Muted)
         Txt("No downloads", Tv.ItemTitle)
-        TvButton(if (launcher) "Open Home" else "Open Library", { app.nav.home(Tab.LIBRARY) },
+        TvButton(if (HOME_APP) "Open Home" else "Open Library", { app.nav.home(Tab.LIBRARY) },
             Modifier.remembered("downloads", "empty", first = first), glyph = Tab.LIBRARY.glyph())
     }
 }

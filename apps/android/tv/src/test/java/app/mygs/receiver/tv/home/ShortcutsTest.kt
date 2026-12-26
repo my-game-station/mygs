@@ -6,7 +6,7 @@ import org.junit.Test
 
 class ShortcutsTest {
  @Test fun launcherListsContextSpecificKeys(){
-  val places=shortcuts(launcher=true).associate{it.title to it.shortcuts}
+  val places=shortcuts(home=true).associate{it.title to it.shortcuts}
   assertEquals(listOf("Home","Apps and inputs","Games row","Game page","Settings","Downloads and Devices","Notifications","While streaming"),places.keys.toList())
   fun expect(place:String,action:String,vararg keys:PadKey,hold:Boolean=false,chord:Boolean=false){
    assertTrue("$place: $action",Shortcut(action,keys.toList(),hold,chord) in places.getValue(place))
@@ -32,7 +32,7 @@ class ShortcutsTest {
  }
 
  @Test fun remoteListsItsOwnPlayControls(){
-  val places=shortcuts(launcher=true,controller=false).associate{it.title to it.shortcuts}
+  val places=shortcuts(home=true,controller=false).associate{it.title to it.shortcuts}
   assertTrue(Shortcut("Open tile menu",listOf(A),hold=true) in places.getValue("Apps and inputs"))
   val play=places.getValue("While streaming")
   assertTrue(Shortcut("Open play menu",listOf(REMOTE_BACK)) in play)
@@ -42,17 +42,15 @@ class ShortcutsTest {
 
  @Test fun rowToolsUseTheDirectionOfTheStartEdge(){
   for((rtl,key) in listOf(false to LEFT,true to RIGHT)){
-   val tools=shortcuts(launcher=true,rtl=rtl).flatMap{it.shortcuts}.filter{it.action.startsWith("Open row tools")}
+   val tools=shortcuts(home=true,rtl=rtl).flatMap{it.shortcuts}.filter{it.action.startsWith("Open row tools")}
    assertEquals(2,tools.size)
    assertTrue(tools.all{it.keys==listOf(key)})
   }
  }
 
- @Test fun tvListsItsShelfAndSharedActions(){
-  val places=shortcuts(launcher=false).associate{it.title to it.shortcuts}
-  assertEquals(listOf("Library","Game shelf","Game page","Settings","Downloads and Devices","While streaming"),places.keys.toList())
-  assertFalse(places.getValue("Game shelf").any{Y in it.keys||LEFT in it.keys})
-  assertFalse(places.getValue("Library").any{it.action.contains("Notifications")||X in it.keys||START in it.keys})
-  assertTrue(places.getValue("Library").any{it.hold&&it.keys==listOf(SELECT)})
+ /** MyGS TV has the same shortcuts without the apps and inputs. */
+ @Test fun mygsTvDropsOnlyTheAppsAndInputs(){
+  fun keys(home:Boolean)=shortcuts(home).associate{it.title to it.shortcuts}
+  assertEquals(keys(true)-"Apps and inputs"-"Home"+("Library" to keys(true).getValue("Home")),keys(false))
  }
 }

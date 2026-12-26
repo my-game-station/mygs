@@ -107,14 +107,14 @@ fun keepSame(next:List<Shown>,previous:List<Shown>):List<Shown> {
  return if(kept==previous)previous else kept
 }
 
-/** A shelf build reads only the titles, hosts, filters and query captured together on Main. */
-data class ShelfSnapshot(val titles:List<Title>,val views:List<HostView>,val filters:Filters,val query:String,val playFirst:List<String> = emptyList()){
+/** A shelf build reads only the titles, hosts and filters captured together on Main. */
+data class ShelfSnapshot(val titles:List<Title>,val views:List<HostView>,val filters:Filters,val playFirst:List<String> = emptyList()){
  fun build(previous:List<Shown>):ShelfResult {
   android.os.Trace.beginSection("MygsLibrary.shelf")
   try{
    val hosts=views.associateBy{it.host.id}
    val effective=filters.inEffect(titles,hosts::containsKey)
-   val next=shelf(search(titles,query),effective,{hosts[it]?.status!=HostStatus.OFFLINE},
+   val next=shelf(titles,effective,{hosts[it]?.status!=HostStatus.OFFLINE},
     {hosts[it]?.jobs.orEmpty()},{hosts[it]?.host?.name},playFirst,{hosts[it]?.status==HostStatus.ONLINE})
    return ShelfResult(this,effective,keepSame(next,previous))
   }finally{android.os.Trace.endSection()}

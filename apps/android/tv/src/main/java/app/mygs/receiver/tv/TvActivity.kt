@@ -25,9 +25,10 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import app.mygs.core.start.StartLog
@@ -51,7 +52,6 @@ import app.mygs.core.settings.*
 import app.mygs.core.stream.*
 import app.mygs.ui.*
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.async
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
@@ -63,7 +63,6 @@ import app.mygs.receiver.StreamWifiLock
 import app.mygs.receiver.usb.XboxUsbDriver
 import app.mygs.receiver.BuildConfig
 import app.mygs.ui.LanguageRoot
-import app.mygs.receiver.R
 import app.mygs.core.art.ArtKind
 import app.mygs.core.updates.ClientUpdates
 import app.mygs.ui.R as MygsR
@@ -85,7 +84,6 @@ class TvActivity:ComponentActivity(),InputManager.InputDeviceListener {
  private lateinit var app:TvApp
  private var inputManager:InputManager?=null
  private var servicesStarted=false
- private var skipSplash by mutableStateOf(false)
  private val startKeys=HeldStartKeys<()->Unit>(false)
  private val contentShown=CompletableDeferred<Unit>()
  private val servicesReady=CompletableDeferred<Unit>()
@@ -104,10 +102,7 @@ class TvActivity:ComponentActivity(),InputManager.InputDeviceListener {
   super.onCreate(state)
   val cold=!createdActivity&&state==null
   createdActivity=true
-  val launcher=BuildConfig.LAUNCHER
   volumeControlStream=AudioManager.STREAM_MUSIC
-  // MyGS Launcher holds the screen on only while a game plays.
-  if(!launcher)window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
   WindowCompat.setDecorFitsSystemWindows(window,false)
   WindowInsetsControllerCompat(window,window.decorView).apply{hide(WindowInsetsCompat.Type.systemBars());systemBarsBehavior=WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE}
   val settings=startTrace("MygsStart.settings-ready"){readSettings.get()}
@@ -120,12 +115,11 @@ class TvActivity:ComponentActivity(),InputManager.InputDeviceListener {
   val model=LibraryModel({group.current()?.hosts().orEmpty()},::withMulticast,ui.post,LibrarySnapshot(java.io.File(filesDir,"library.json")),
    deferKept=true,deferHosts=true,mergeScope=lifecycleScope,pollUi={block->
     // Cache-first rows keep their contents while the live requests are already in flight.
-    if(!launcher)ui.post(block)
-    else lifecycleScope.launch{servicesReady.await();block()}
+    lifecycleScope.launch{servicesReady.await();block()}
    },clientSettings=settings)
   // A finished uninstall is told once under the bell.
   model.notify={hostId,key,text->TvNotices.post("tv:$key",model.host(hostId)?.name.orEmpty(),text)}
-  val makeArt={ArtCache(this,model,ArtCache.TV_MEMORY_BYTES,if(launcher)ArtCache.LAUNCHER_WIDE_BYTES else ArtCache.WIDE_BYTES)}
+  val makeArt={ArtCache(this,model,ArtCache.TV_MEMORY_BYTES,ArtCache.LAUNCHER_WIDE_BYTES)}
   val makePlayer={startTrace("MygsStart.player"){
    val haptics=HapticRouter(AndroidHaptics(getSystemService(Vibrator::class.java))){SystemClock.elapsedRealtime()}
    TvPlayer(haptics,{matrix?.display?:StreamSetup.attach(app.playSettings)},{app.playSettings.takeIf{matrix?.display==null}})
@@ -134,9 +128,9 @@ class TvActivity:ComponentActivity(),InputManager.InputDeviceListener {
   val games={GameStreamSettings(getSharedPreferences("game_settings",MODE_PRIVATE),getSharedPreferences("tv_settings",MODE_PRIVATE),tv=true)}
   @Suppress("DEPRECATION")
   val hostValues={values:GameStreamSettings->HostGameValues(values,{h,m,p,b->model.feature(h,m,p,b)},model::submit,{ClientSettings.displayRate(windowManager.defaultDisplay.refreshRate,null)},ui.post)}
-  val lists=if(launcher)HomeLists(this) else null
-  val reveal=if(launcher)LauncherReveal(cold) else null
-  startKeys.holding=reveal?.cold==true
+  val lists=if(HOME_APP)HomeLists(this) else null
+  val reveal=LauncherReveal(cold)
+  startKeys.holding=cold
   // The library follows the group's hosts.
   group.onStatus={if(!model.frozen)model.reload()}
   group.start()
@@ -144,14 +138,16 @@ class TvActivity:ComponentActivity(),InputManager.InputDeviceListener {
   app=TvApp(ui,TvNav(),model,makeArt,makePlayer,group,
    startGame=::play,exit={finish()},localPads={localPads().map{PadRef.Local(it.deviceId,it.name)}},
    padMonitor=LocalPadMonitor(),
-   homeLists=lists,launcherReveal=reveal,startOn=if(launcher)settings.launcher.startOn else "apps",makeGames=games,makeHostValues=hostValues,
+   homeLists=lists,launcherReveal=reveal,startOn=settings.launcher.startOn,makeGames=games,makeHostValues=hostValues,
    seenAsks=asked.getString("seen",null)?.split('\n').orEmpty(),keepAsks={asked.edit().putString("seen",it.joinToString("\n")).apply()})
   app.askMicrophone=::askMicrophone
   MenuKeys.bit={app.player.input.menuBit(it)}
   if(lists!=null)lifecycleScope.launch{lists.loadApps{contentShown.await()}}
-  if(reveal!=null)lifecycleScope.launch{
+  lifecycleScope.launch{
    reveal.gradient=withContext(Dispatchers.IO){HomeGradient.get(this@TvActivity)}
   }
+  val reduced=settings.reducedMotion||!android.animation.ValueAnimator.areAnimatorsEnabled()
+  val overlay=if(cold)LauncherStartOverlay(this,reduced) else null
   var firstDraw=true
   val frame=Modifier.drawWithContent{
    drawContent()
@@ -159,65 +155,72 @@ class TvActivity:ComponentActivity(),InputManager.InputDeviceListener {
     firstDraw=false
     StartLog.once("splash")
     StartLog.once("first-frame")
-    window.decorView.post{if(!isDestroyed)startAfterFrame()}
+    window.decorView.post{if(overlay==null)contentShown.complete(Unit);if(!isDestroyed)startAfterFrame()}
    }
   }
-  val since=SystemClock.uptimeMillis()
-  val reduced=settings.reducedMotion||!android.animation.ValueAnimator.areAnimatorsEnabled()
-  val overlay=if(launcher&&cold)LauncherStartOverlay(this,reduced) else null
   setContent{
-   TvStartup(!launcher&&cold&&!skipSplash,since,{if(lists!=null)lists.apps!=null else app.snapshotReady},
-    settings.reducedMotion||!android.animation.ValueAnimator.areAnimatorsEnabled(),frame,shown={if(overlay==null)contentShown.complete(Unit)}){
+   Box(frame.fillMaxSize()){
     val player=app.existingPlayer()
     if(player!=null){
      val phase=player.phase
      LaunchedEffect(phase::class,(phase as? Phase.Playing)?.let{player.facts?.hdr}){onPhase()}
      LaunchedEffect(player.menu){if(!player.menu)regainAudio()}
-     if(launcher)LaunchedEffect(player.active){
+     // The screen stays on only while a game plays.
+     LaunchedEffect(player.active){
       if(player.active)window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
      }
     }
     LanguageRoot(settings.language){TvRoot(app)}
    }
   }
-  if(launcher)window.setBackgroundDrawableResource(MygsR.color.start_ground)
+  window.setBackgroundDrawableResource(MygsR.color.start_ground)
   if(overlay!=null){
    addContentView(overlay,android.view.ViewGroup.LayoutParams(-1,-1))
    lifecycleScope.launch{
-    val start=checkNotNull(reveal)
-    snapshotFlow{start.ready(lists?.apps!=null,lists?.inputs!=null,settings.launcher.showInputs)}.first{it}
+    snapshotFlow{if(lists==null)reveal.gradient!=null&&app.snapshotReady else reveal.ready(lists.apps!=null,lists.inputs!=null,settings.launcher.showInputs)}.first{it}
     StartLog.once("ready")
     StartLog.once("reveal-start")
     val logoGone=CompletableDeferred<Unit>()
     overlay.fadeOut(reduced){logoGone.complete(Unit)}
     logoGone.await()
-    start.showHome(reduced)
+    reveal.showHome(reduced)
     app.homePresented=true
     StartLog.once("reveal-end")
     startKeys.release{it()}
     contentShown.complete(Unit)
-    start.banners=emptyMap()
+    reveal.banners=emptyMap()
    }
   }
-  if(lists!=null&&reveal!=null){
-   lifecycleScope.launch{stageRows(lists,reveal,reduced)}
-   if(reveal.cold)lifecycleScope.launch{settleLauncher(lists,reveal,reduced)}
-  }
+  lifecycleScope.launch{stageRows(lists,reveal,reduced)}
+  if(cold)lifecycleScope.launch{settleLauncher(lists,reveal,reduced)}
   if(state==null)openLink(intent)
  }
 
- private suspend fun settleLauncher(lists:HomeLists,start:LauncherReveal,reduced:Boolean){
+ private suspend fun settleLauncher(lists:HomeLists?,start:LauncherReveal,reduced:Boolean){
   servicesReady.await()
   awaitQuietStart(snapshotFlow{
    val views=app.model.views
    val noGamesYet=!app.gamesKnown()&&views.none{it.status==HostStatus.CHECKING}
-   start.rowsIn(noGamesYet) to listOf(lists.apps,lists.inputs,app.model.titles,
+   start.rowsIn(noGamesYet) to listOf(lists?.apps,lists?.inputs,app.model.titles,
     views.map{it.status},start.artRevision,app.support)
   },rowsIn={it.first})
   start.showEffects(reduced)
  }
 
- private suspend fun stageRows(lists:HomeLists,start:LauncherReveal,reduced:Boolean){
+ private suspend fun stageRows(lists:HomeLists?,start:LauncherReveal,reduced:Boolean){
+  if(lists!=null)showInputs(lists,start,reduced)
+  else{contentShown.await();start.inputsShown=true;start.inputs.snapTo(1f)}
+  snapshotFlow{app.snapshotReady}.first{it}
+  // Alone on the page, the games also show their waiting line.
+  if(lists==null||app.gamesKnown()||gamesSettled(false,false,app.model.views.map{it.status}))showGames(start,reduced)
+  start.keptRowsShown.complete(Unit)
+  if(!start.gamesShown){
+   snapshotFlow{gamesSettled(app.gamesKnown(),app.shelfReady(),app.model.views.map{it.status})}.first{it}
+   showGames(start,reduced)
+  }
+ }
+
+ private suspend fun showInputs(lists:HomeLists,start:LauncherReveal,reduced:Boolean){
   val showAtStart=app.ui.settings.launcher.showInputs
   if(showAtStart)lists.readKeptInputs()
   // An empty kept scan is enough to reveal; the resumed watcher picks up the current inputs afterward.
@@ -227,13 +230,6 @@ class TvActivity:ComponentActivity(),InputManager.InputDeviceListener {
   start.inputsShown=true
   lifecycleScope.launch{repeatOnLifecycle(Lifecycle.State.RESUMED){lists.watchInputs()}}
   if(showInputs)start.inputs.revealTo(Motion.startReveal(reduced)) else start.inputs.snapTo(1f)
-  snapshotFlow{app.snapshotReady}.first{it}
-  if(app.gamesKnown()||gamesSettled(false,false,app.model.views.map{it.status}))showGames(start,reduced)
-  start.keptRowsShown.complete(Unit)
-  if(!start.gamesShown){
-   snapshotFlow{gamesSettled(app.gamesKnown(),app.shelfReady(),app.model.views.map{it.status})}.first{it}
-   showGames(start,reduced)
-  }
  }
 
  private suspend fun showGames(start:LauncherReveal,reduced:Boolean){
@@ -243,7 +239,6 @@ class TvActivity:ComponentActivity(),InputManager.InputDeviceListener {
 
  private fun startAfterFrame(){
   val model=app.model
-  val settings=app.ui.settings
   val start=app.launcherReveal
   val hostsReady=CompletableDeferred<Unit>()
   lifecycleScope.launch{
@@ -253,23 +248,15 @@ class TvActivity:ComponentActivity(),InputManager.InputDeviceListener {
    StartLog.once("model","titles=${model.titles.size}")
    hostsReady.complete(Unit)
    lifecycleScope.launch{app.watchShelf()}
-   val shelf=snapshotFlow{app.libraryShelf}.filterNotNull().first()
-   if(start==null){
-    val first=firstLibraryCovers(shelf.tiles,settings.libraryLayout=="shelf")
-    app.art.preload(first,ArtKind.COVER,coverPx(androidx.compose.ui.unit.Density(this@TvActivity)),app.ui.post)
-   }
+   snapshotFlow{app.libraryShelf}.filterNotNull().first()
    app.snapshotReady=true
   }
-  if(start!=null)lifecycleScope.launch{
+  lifecycleScope.launch{
    snapshotFlow{app.homePresented}.first{it}
    hostsReady.await()
    if(lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED))resumeLibrary()
    start.keptRowsShown.await()
    startServices()
-  }else lifecycleScope.launch{
-   startServices()
-   snapshotFlow{app.snapshotReady}.first{it}
-   if(lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED))resumeLibrary()
   }
   // Construct the player after the first draw, before input services need it.
   app.player
@@ -278,7 +265,7 @@ class TvActivity:ComponentActivity(),InputManager.InputDeviceListener {
  private fun startServices(){
   val model=app.model
   val settings=app.ui.settings
-  if(BuildConfig.LAUNCHER)Standby.giveBackUnused(this,settings.launcher.turnOffAfter)
+  if(HOME_APP)Standby.giveBackUnused(this,settings.launcher.turnOffAfter)
   lifecycleScope.launch{
    app.support=withContext(Dispatchers.IO){
     val t=SystemClock.uptimeMillis()
@@ -286,7 +273,7 @@ class TvActivity:ComponentActivity(),InputManager.InputDeviceListener {
    }
   }
   if(BuildConfig.UPDATES)app.updates=ClientUpdates(this,lifecycleScope,model,settings,
-   ReleaseSource(if(BuildConfig.LAUNCHER)"tv-launcher" else "tv",BuildConfig.UPDATE_TEST).takeIf{!BuildConfig.DEBUG||BuildConfig.UPDATE_TEST.isNotEmpty()},TvNotices::update){app.existingPlayer()?.active==true}
+   ReleaseSource(if(HOME_APP)"tv-launcher" else "tv",BuildConfig.UPDATE_TEST).takeIf{!BuildConfig.DEBUG||BuildConfig.UPDATE_TEST.isNotEmpty()},TvNotices::update){app.existingPlayer()?.active==true}
   // The stream test hook exists only in builds with test hooks.
   matrix=if(BuildConfig.TEST_HOOKS)StreamMatrix(this,app) else null
   inputManager=getSystemService(InputManager::class.java).also{it.registerInputDeviceListener(this,null)}
@@ -311,9 +298,8 @@ class TvActivity:ComponentActivity(),InputManager.InputDeviceListener {
  override fun onNewIntent(intent:android.content.Intent){super.onNewIntent(intent);if(homePressed(intent))return;setIntent(intent);app.player.relaunched();openLink(intent)}
  /** MyGS Launcher is the home app: the Home button brings Home back on its start row (not during play, where it keeps today's behaviour). */
  private fun homePressed(intent:android.content.Intent):Boolean{
-  if(!BuildConfig.LAUNCHER||!intent.hasCategory(android.content.Intent.CATEGORY_HOME)||app.existingPlayer()?.active==true)return false
+  if(!HOME_APP||!intent.hasCategory(android.content.Intent.CATEGORY_HOME)||app.existingPlayer()?.active==true)return false
   if(startKeys.offer{homePressed(intent)})return true
-  skipSplash=true
   linkLookup?.cancel()
   cancelShortcutHold();closeOverlays(app.nav);app.asks.leave()
   val row=startRow(app.ui.settings.launcher.startOn)
@@ -370,22 +356,18 @@ class TvActivity:ComponentActivity(),InputManager.InputDeviceListener {
  }
 
  /**
-  * After a game, the kept art of the screen it returns to is decoded before that screen is composed: the game page's cover,
-  * background and logo, then the Library's page at its place. A cover still drawn without its picture logs an `MygsArt` late line.
+  * After a game, the kept art of the screen it returns to is decoded before that screen is composed: the game's
+  * background and logo, then the row of covers from its place. A cover still drawn without its picture logs an `MygsArt` late line.
   */
  private fun restoreArt(game:Game){
   val post:(()->Unit)->Unit={block->runOnUiThread(block)}
   val density=androidx.compose.ui.unit.Density(this)
-  val shelf=app.ui.settings.libraryLayout=="shelf"
-  // The Shelf draws no game page cover; its row starts at the played game, in the slot.
-  if(app.nav.top is Route.Game)app.art.preload(listOf(game),ArtKind.COVER,with(density){GAME_COVER.roundToPx()},post)
   app.art.preload(listOf(game),ArtKind.BACKGROUND,BACKDROP_PX,post)
   if(game.hasLogo)app.art.preload(listOf(game),ArtKind.TITLE,ArtKind.TITLE_WIDTH,post)
-  val page=if(shelf)shelfPage(app.model,app.nav.shelfKey,app.nav.libraryShelf.firstVisibleItemIndex) else libraryPage(app.model,app.nav.libraryGrid.firstVisibleItemIndex)
-  app.art.preload(page,ArtKind.COVER,coverPx(density),post)
+  app.art.preload(shelfPage(app.model,app.nav.shelfKey,app.nav.libraryShelf.firstVisibleItemIndex),ArtKind.COVER,coverPx(density),post)
  }
- /** The covers the Shelf shows now, or null in Grid. */
- private fun shelfKeys()=if(app.ui.settings.libraryLayout=="shelf")libraryShown(app.model).map{it.title.key} else null
+ /** The covers the Shelf shows now. */
+ private fun shelfKeys()=libraryShown(app.model).map{it.title.key}
  /** Frees what the launcher holds while a game plays, and restores it after. */
  private fun onPhase(){
   val phase=app.player.phase
@@ -482,7 +464,6 @@ class TvActivity:ComponentActivity(),InputManager.InputDeviceListener {
  override fun onResume(){super.onResume();app.updates?.resume()}
  override fun onPause(){app.updates?.pause();app.ui.keysLost();cancelShortcutHold();super.onPause()}
  override fun onStop(){
-  skipSplash=true
   app.nav.startInteracted=true
   network?.close();network=null
   if(servicesStarted)matrix?.unregister()
@@ -497,8 +478,8 @@ class TvActivity:ComponentActivity(),InputManager.InputDeviceListener {
   // The app in front gets the wired pad; here it would drive a screen nobody sees.
   xboxUsb?.stop()
   app.model.pause();app.ui.sounds.release()
-  // MyGS Launcher, behind another app (Jellyfin, SmartTube): drop its queued art and decoded pictures too (stage 2, speed budget).
-  if(BuildConfig.LAUNCHER)app.existingArt()?.pause()
+  // Behind another app (Jellyfin, SmartTube): drop its queued art and decoded pictures too (stage 2, speed budget).
+  app.existingArt()?.pause()
   super.onStop()
  }
  @Deprecated("ComponentActivity still delivers it")
@@ -610,10 +591,10 @@ class TvActivity:ComponentActivity(),InputManager.InputDeviceListener {
   // The screens read the key by the controller's own layout (MenuKeys); the stream and the test above read it raw.
   val menuEvent=t?:if(app.player.active)MenuKeys.of(e) else null
   if(triggers.key(e.deviceId,(menuEvent?:e).keyCode){app.player.input.menuAnalogTriggers(e)})return true
-  // Give the Launcher screen first refusal on the real press. Unclaimed face buttons must not
+  // Give the screen first refusal on the real press. Unclaimed face buttons must not
   // come back as another key (for example BUTTON_Y as Space, which Compose clickable accepts).
   if(menuEvent==null)return super.dispatchKeyEvent(e)||
-   (!app.player.active&&BuildConfig.LAUNCHER&&MenuKeys.isFaceButton(e.keyCode))
+   (!app.player.active&&MenuKeys.isFaceButton(e.keyCode))
   MenuKeys.send(menuEvent){super.dispatchKeyEvent(it)}
   return true
  }

@@ -527,15 +527,15 @@ class LibraryModel(
 
  private val seenGames=SeenGames()
  /**
-  * The owner looked at [title] (MyGS Launcher only, [launcher]): its New mark goes at once, and each host with a marked copy
+  * The owner looked at [title]: its New mark goes at once, and each host with a marked copy
   * is told (`POST /mygs/v1/games/<id>/seen`). No ETag is kept meanwhile, so the next answer is a full list that settles it.
   */
- fun seen(title:Title,launcher:Boolean){
-  val marked=title.copies.filter{seenPath(it,launcher)!=null}
+ fun seen(title:Title){
+  val marked=title.copies.filter{seenPath(it)!=null}
   if(marked.isEmpty())return
   marked.forEach{c->seenGames.seen(c.hostId,c.id);update(c.hostId){v->v.copy(games=seenGames.shown(c.hostId,v.games),etag=null)}}
   // Not taken (host offline): the mark comes back instead of hiding here while every poll fetches the full list.
-  if(!frozen)submit{marked.forEach{c->if(feature(c.hostId,"POST",seenPath(c,launcher)!!)?.status!=204){seenGames.failed(c.hostId,c.id);update(c.hostId){it.copy(etag=null)}}}}
+  if(!frozen)submit{marked.forEach{c->if(feature(c.hostId,"POST",seenPath(c)!!)?.status!=204){seenGames.failed(c.hostId,c.id);update(c.hostId){it.copy(etag=null)}}}}
  }
 
  /** The typed code of the last refused install (403), read by the caller's [install] `done(false)`; null otherwise. */

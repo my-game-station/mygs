@@ -858,13 +858,13 @@
  <string name="s_start_rows_clock_and_hidden_apps">Start, rows, clock and hidden apps</string>
  <string name="s_lets_the_screensaver_turn_the_tv_off_after_the_time_you_choose">Lets the screensaver turn the TV off after the time you choose.</string>
  <string name="s_apps_games_and_settings">Apps, games and settings</string>
+ <string name="s_games_and_settings">Games and settings</string>
  <string name="s_nothing_found">Nothing found</string>
  <string name="s_search_apps">Search apps</string>
  <string name="s_search_games">Search games</string>
  <string name="s_shortcuts">Shortcuts</string>
  <string name="s_apps_and_inputs">Apps and inputs</string>
  <string name="s_games_row">Games row</string>
- <string name="s_game_shelf">Game shelf</string>
  <string name="s_game_page">Game page</string>
  <string name="s_downloads_and_devices">Downloads and Devices</string>
  <string name="s_while_streaming">While streaming</string>

@@ -2,7 +2,6 @@ package app.mygs.receiver.tv
 
 import android.view.KeyEvent
 import app.mygs.core.library.MainAction
-import app.mygs.receiver.BuildConfig
 
 /** Where focus is on the TV Shelf: a cover in the row, or the game view (its buttons and the details below them). */
 enum class ShelfZone{COVER,DETAILS}
@@ -44,13 +43,10 @@ fun shelfKey(zone:ShelfZone,key:ShelfInput,hasMain:Boolean,onButtons:Boolean):Sh
 }
 
 /** Consume Y and X before they can reach a focused clickable or Android's fallback. */
-internal fun shelfFaceKey(zone:ShelfZone,code:Int,action:Int,repeat:Int,launcher:Boolean,menuAllowed:Boolean=true):ShelfMove {
- if(!launcher)return ShelfMove.Pass
- return when(code){
+internal fun shelfFaceKey(zone:ShelfZone,code:Int,action:Int,repeat:Int,menuAllowed:Boolean=true):ShelfMove=when(code){
   KeyEvent.KEYCODE_BUTTON_Y->if(menuAllowed&&action==KeyEvent.ACTION_DOWN&&repeat==0)shelfKey(zone,ShelfInput.Y,true,false) else ShelfMove.Consume
   KeyEvent.KEYCODE_BUTTON_X->ShelfMove.Consume
   else->ShelfMove.Pass
- }
 }
 
 enum class CoverA{RUN,OPEN,NONE}
@@ -61,9 +57,3 @@ fun coverA(main:MainAction,wake:Boolean):CoverA=when{
  main==MainAction.INSTALL->CoverA.OPEN
  else->CoverA.NONE
 }
-
-/**
- * Whether the main button is drawn armed (grown and tinted) while a cover has focus. MyGS TV only: in MyGS Launcher it
- * read as focused beside the lifted cover, and a wrong guess there launches a game, so Play rests like its neighbours.
- */
-fun shelfArmed(zone:ShelfZone,launcher:Boolean=BuildConfig.LAUNCHER)=!launcher&&zone==ShelfZone.COVER

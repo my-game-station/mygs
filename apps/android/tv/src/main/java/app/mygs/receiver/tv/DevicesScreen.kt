@@ -47,7 +47,6 @@ import app.mygs.core.library.*
 import app.mygs.core.pads.*
 import app.mygs.ui.*
 import app.mygs.ui.group.*
-import app.mygs.receiver.BuildConfig
 import app.mygs.ui.R
 import app.mygs.core.group.GroupController
 
@@ -97,7 +96,7 @@ fun DevicesScreen(app:TvApp){
  LaunchedEffect(Unit){lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED){while(true){group.nearby();delay(30_000)}}}
  var now by remember{mutableStateOf(System.currentTimeMillis())}
  LaunchedEffect(Unit){lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED){while(true){now=System.currentTimeMillis();delay(3000)}}}
- val start=if(BuildConfig.LAUNCHER)TAB_START else 0.dp
+ val start=TAB_START
  edit?.let{prompt->return EditPrompt(prompt,start){edit=null}}
  when(screen){
   is Screen.Asking->return AskingCard(pickLine(screen.digits,screen.to),screen.digits,screen.secondsLeft,start){group.cancel()}
@@ -110,25 +109,19 @@ fun DevicesScreen(app:TvApp){
  if(refused!=null&&refused!=closedRefusal)return NoticeCard(refusalLine(refused),"Close",start){closedRefusal=refused}
  if(leaving&&view!=null)return ConfirmCard("Leave the ${view.name} group?",null,"Leave",danger=true,start,{leaving=false}){leaving=false;group.leave()}
  if(adding&&view!=null)return AddDeviceCard(nearbyItems(nearby,member=true),start,{adding=false}){adding=false;group.ask(it)}
- // MyGS Launcher shows no pads here: no polling for them. A build constant, so the call stays stable.
- val (local,remote)=if(padsOnDevices())rememberPads(app) else emptyList<PadRef.Local>() to emptyMap()
  val me=group.status?.me
  val name=friendlyDeviceName(me?.name)
  val renameSelf={edit=TvEdit("Rename this device",me?.name.orEmpty(),"Save"){group.renameDevice(it)}}
  // Down from the tab bar lands on the first action, not the tile under the active tab.
  val firstAction=remember{FocusRequester()}
- val launcher=BuildConfig.LAUNCHER
  Column(Modifier.fillMaxSize().padding(top=TAB_TOP)){
   LazyVerticalGrid(GridCells.Fixed(4),Modifier.weight(1f)
-   .then(if(launcher)Modifier.edgeFade(24.dp) else Modifier)
+   .edgeFade(24.dp)
    .focusProperties{onEnter={if(requestedFocusDirection==androidx.compose.ui.focus.FocusDirection.Down)runCatching{firstAction.requestFocus()}}}.focusGroup(),
    contentPadding=tabGridPadding(),horizontalArrangement=Arrangement.spacedBy(18.dp),verticalArrangement=Arrangement.spacedBy(18.dp)){
    if(view==null){
     item(key="tv",span={GridItemSpan(maxLineSpan)}){SectionTitle("This device")}
     item(key="self"){Tile(Glyph.DEVICES,name,"Not in a group",Modifier.remembered("devices","self",first=true).focusRequester(firstAction),onClick=renameSelf)}
-    if(padsOnDevices())items(local,key={"l${it.deviceId}"}){p->
-     Tile(Glyph.PAD,p.name,"Test",Modifier.remembered("devices","l${p.deviceId}"),pad=remember(p.deviceId){localPadFamily(p.deviceId)}){app.nav.go(Route.PadTest(p))}
-    }
     val items=nearbyItems(nearby,member=false)
     // Nearby always shows, with a rescan, so an alone device can always look for a group.
     item(key="nearby",span={GridItemSpan(maxLineSpan)}){SectionTitle("Nearby")}
@@ -148,15 +141,9 @@ fun DevicesScreen(app:TvApp){
    view.members.forEach{m->
     val host=app.model.views.firstOrNull{it.host.id==m.id}
     item(key="m${m.id}"){
-     if(m.self)Tile(Glyph.DEVICES,"$name (this device)",if(padsOnDevices())controllersLine(local.size) else "",Modifier.remembered("devices","self"),color=m.color,onClick=renameSelf)
+     if(m.self)Tile(Glyph.DEVICES,"$name (this device)","",Modifier.remembered("devices","self"),color=m.color,onClick=renameSelf)
      else if(host!=null)Tile(Glyph.DEVICES,m.name,hostLine(host),Modifier.remembered("devices",m.id),status=trustState(host,app.model.lastContact[m.id]?:0,now),color=m.color){app.nav.go(Route.Device(m.id))}
      else Tile(Glyph.DEVICES,m.name,kindWord(m.kind),Modifier.remembered("devices",m.id),status=memberState(m),color=m.color){app.nav.go(Route.Device(m.id))}
-    }
-    if(m.self&&padsOnDevices())items(local,key={"l${it.deviceId}"}){p->
-     Tile(Glyph.PAD,p.name,"Test",Modifier.remembered("devices","l${p.deviceId}"),pad=remember(p.deviceId){localPadFamily(p.deviceId)}){app.nav.go(Route.PadTest(p))}
-    }
-    if(host!=null&&padsOnDevices())items(remote[m.id].orEmpty(),key={"r${m.id}${it.id}"}){p->
-     Tile(Glyph.PAD,p.name,p.line,Modifier.remembered("devices","r${m.id}${p.id}"),pad=p.family){app.nav.go(Route.PadTest(PadRef.Remote(m.id,p.id,p.name,m.name,p.family)))}
     }
    }
   }
@@ -262,22 +249,19 @@ internal fun memberActions(host:Boolean,online:Boolean,canWake:Boolean)=buildLis
  add("Remove from group")
 }
 
-/** Where a tab's content starts inside the screen's safe margin: MyGS Launcher's shared content start, MyGS TV's own 8 dp. */
-internal val TAB_START get()=if(BuildConfig.LAUNCHER)Tv.ContentStart-Tv.SafeX else 8.dp
-internal val TAB_TOP get()=if(BuildConfig.LAUNCHER)6.dp else 18.dp
+/** Where a tab's content starts inside the screen's safe margin: the shared content start. */
+internal val TAB_START get()=Tv.ContentStart-Tv.SafeX
+internal val TAB_TOP get()=6.dp
 /**
- * A tile grid's padding: tiles start on [TAB_START], and in MyGS Launcher a lifted tile and its shadow have room at the
+ * A tile grid's padding: tiles start on [TAB_START], and a lifted tile and its shadow have room at the
  * top and bottom (the grid clips vertically).
  */
-internal fun tabGridPadding()=if(BuildConfig.LAUNCHER)PaddingValues(start=TAB_START,end=TAB_START,top=24.dp,bottom=40.dp) else PaddingValues(8.dp)
+internal fun tabGridPadding()=PaddingValues(start=TAB_START,end=TAB_START,top=24.dp,bottom=40.dp)
 
 /** The name to show for this device: a raw model id ("sdk_google_atv64_amati_x86_64") reads as "This TV". */
-internal fun friendlyDeviceName(name:String?,launcher:Boolean=BuildConfig.LAUNCHER)=
- if(!launcher)name?:"This TV" else name?.trim()?.takeUnless{it.isEmpty()||RAW_ID.matches(it)}?:"This TV"
+internal fun friendlyDeviceName(name:String?)=
+ name?.trim()?.takeUnless{it.isEmpty()||RAW_ID.matches(it)}?:"This TV"
 private val RAW_ID=Regex("[a-z0-9]+(_[a-z0-9]+)+")
-
-/** MyGS Launcher has a Controllers tab: Devices then shows devices only. */
-fun padsOnDevices(launcher:Boolean=BuildConfig.LAUNCHER)=!launcher
 
 /** A device's icon in its group's colour for it, the same on every device; [plain] when it is the only one of its kind. */
 private fun deviceInk(color:Int?,plain:androidx.compose.ui.graphics.Color)=color?.let{androidx.compose.ui.graphics.Color(it)}?:plain
@@ -289,17 +273,15 @@ internal fun Tile(glyph:Glyph,title:String,line:String,modifier:Modifier,status:
  @androidx.annotation.DrawableRes icon:Int?=null,danger:Boolean=false,
  /** The device's colour in its group ([Member.color]); null draws it as every other tile. */
  color:Int?=null,onClick:(()->Unit)?){
- // MyGS TV keeps its own tiles: the accent glyph, no danger ink.
- val launcher=BuildConfig.LAUNCHER
- val ink=if(danger&&launcher)Tv.Danger else deviceInk(color,Tv.Accent)
+ val ink=if(danger)Tv.Danger else deviceInk(color,Tv.Accent)
  Column(modifier.tvFocus(onClick,grow=0.04f,kind=FocusLook.TILE).clip(RoundedCornerShape(Tv.CardRadius)).background(Tv.Surface).padding(18.dp).height(112.dp)){
   when{
    pad!=null->PadIcon(pad,Modifier.height(40.dp).aspectRatio(PAD_ART_RATIO))
-   icon!=null&&launcher->androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(icon),null,Modifier.size(28.dp),colorFilter=androidx.compose.ui.graphics.ColorFilter.tint(ink))
+   icon!=null->androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(icon),null,Modifier.size(28.dp),colorFilter=androidx.compose.ui.graphics.ColorFilter.tint(ink))
    else->GlyphIcon(glyph,28.dp,ink)
   }
   Spacer(Modifier.weight(1f))
-  Txt(title,if(danger&&launcher)Tv.ItemTitle.copy(color=Tv.Danger) else Tv.ItemTitle)
+  Txt(title,if(danger)Tv.ItemTitle.copy(color=Tv.Danger) else Tv.ItemTitle)
   Spacer(Modifier.height(4.dp))
   Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
    status?.let{StatusDot(it)}
@@ -324,10 +306,10 @@ fun DeviceScreen(app:TvApp,hostId:String){
   onDispose{if(app.nav.onBack===hook)app.nav.onBack=null}
  }
  if(confirm)return ConfirmCard("Remove ${member.name} from the $groupName group?",null,"Remove",danger=true,
-  if(BuildConfig.LAUNCHER)TAB_START else 0.dp,{confirm=false}){confirm=false;app.group.remove(hostId);app.nav.back()}
+  TAB_START,{confirm=false}){confirm=false;app.group.remove(hostId);app.nav.back()}
  val online=v?.status==HostStatus.ONLINE||(v==null&&member.online)
  val actions=memberActions(v!=null,online,app.model.canWake(hostId))
- Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top=28.dp,start=if(BuildConfig.LAUNCHER)TAB_START else 0.dp)){
+ Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top=28.dp,start=TAB_START)){
   Row(verticalAlignment=Alignment.CenterVertically){GlyphIcon(Glyph.DEVICES,32.dp,deviceInk(member.color,Tv.Foreground));Spacer(Modifier.width(14.dp));Txt(member.name,Tv.PageTitle)}
   Spacer(Modifier.height(10.dp))
   Row(horizontalArrangement=Arrangement.spacedBy(16.dp),verticalAlignment=Alignment.CenterVertically){

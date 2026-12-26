@@ -7,7 +7,7 @@ use mygs_page::i18n::{Locale, text};
 use serde_json::{Value, json};
 
 /// Existing settings Android keeps too, with their `tv_settings` preference (`ClientSettings.kt`).
-const ANDROID_STORES: [(&str, &str); 24] = [
+const ANDROID_STORES: [(&str, &str); 23] = [
     ("display.resolution", "resolution"),
     ("display.fps", "fps"),
     ("display.hdr", "hdr"),
@@ -27,7 +27,6 @@ const ANDROID_STORES: [(&str, &str); 24] = [
     ("appearance.sounds", "sounds"),
     ("appearance.sound_volume", "volume"),
     ("appearance.reduced_motion", "reduced_motion"),
-    ("appearance.library_layout", "library_layout"),
     ("app.language", "language"),
     ("input.swap_face_buttons", "swap_face_buttons"),
     ("streaming.swap_mouse_buttons", "swap_mouse_buttons"),
@@ -92,13 +91,8 @@ pub type Layout = &'static [(
     &'static [(&'static str, &'static [&'static str])],
 )];
 
-/// The phone has no Library layout: Grid upright, Shelf sideways.
-const PHONE_LOOK: [&str; 2] = ["appearance.reduced_motion", "app.language"];
-const TV_LOOK: [&str; 3] = [
-    "appearance.library_layout",
-    "appearance.reduced_motion",
-    "app.language",
-];
+/// Neither has a Library layout: the phone shows Grid upright and Shelf sideways, the TV the Shelf.
+const ANDROID_LOOK: [&str; 2] = ["appearance.reduced_motion", "app.language"];
 const SOUNDS: [&str; 2] = ["appearance.sounds", "appearance.sound_volume"];
 const PLAYING: [&str; 3] = [
     "streaming.stats_bar",
@@ -142,7 +136,7 @@ pub const PHONE: Layout = &[
     (
         "app",
         &[
-            ("look", &PHONE_LOOK),
+            ("look", &ANDROID_LOOK),
             ("sounds", &SOUNDS),
             ("updates", &UPDATES),
         ],
@@ -200,7 +194,7 @@ pub const TV: Layout = &[
     (
         "app",
         &[
-            ("look", &TV_LOOK),
+            ("look", &ANDROID_LOOK),
             ("sounds", &SOUNDS),
             ("playing", &PLAYING),
             ("updates", &UPDATES),
@@ -238,11 +232,6 @@ fn form_values() -> Vec<FormChoices> {
             rates(&[30, 50, 60, 75, 90, 100, 120, 144, 165, 240]),
         ),
         ("display.fps", vec![Form::Tv], rates(&[30, 60, 120])),
-        (
-            "appearance.library_layout",
-            vec![Form::Tv],
-            vec![(json!("shelf"), "Shelf"), (json!("grid"), "Grid")],
-        ),
         (
             "app.language",
             android.clone(),

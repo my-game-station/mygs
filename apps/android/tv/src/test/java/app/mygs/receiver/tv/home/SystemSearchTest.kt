@@ -38,7 +38,8 @@ class SystemSearchTest {
   assertEquals(r,r.within(SearchScope.ALL))
   assertEquals("Search apps",searchHint(SearchScope.APPS))
   assertEquals("Search games",searchHint(SearchScope.GAMES))
-  assertEquals("Apps, games and settings",searchHint(SearchScope.ALL))
+  assertEquals("Apps, games and settings",searchHint(SearchScope.ALL,home=true))
+  assertEquals("Games and settings",searchHint(SearchScope.ALL,home=false))
  }
  @Test fun upAndDownSkipEmptySections(){
   val onlyGamesAndSettings=searchAll("res",apps,games,settings+SettingHit("x","X","x:r","Resume")).let{it.copy(games=listOf("t1"))}

@@ -118,19 +118,15 @@ data class JobRow(
 )
 
 /**
- * Host keys keep records separate even when two hosts use the same job id or name. [tidy], for MyGS Launcher and the phone:
- * one line per finished game, tools by what they are, a completed job's size once.
+ * Host keys keep records separate even when two hosts use the same job id or name.
+ * One line per finished game, tools by what they are, a completed job's size once.
  */
-fun jobRows(
-    hosts: List<Pair<String, List<GameJob>>>,
-    tidy: Boolean,
-): List<JobRow> =
+fun jobRows(hosts: List<Pair<String, List<GameJob>>>): List<JobRow> =
     hosts.flatMap { (hostId, jobs) ->
         jobs.filter { it.id.isNotEmpty() && (it.category == "downloads" || it.category == "background") }
             .distinctBy { it.id }
             .sortedWith(compareBy<GameJob> { it.isFinished() }.thenBy { it.order })
             .let { list ->
-                if (!tidy) return@let list
                 // A game finished twice (a download, then a verify) shows once: its newest finished job.
                 val newest = list.filter { it.isFinished() }.groupBy { it.finishedKey() }
                     .mapValues { (_, same) -> same.maxBy { it.updated } }
@@ -142,8 +138,8 @@ fun jobRows(
                 val word = coverStatus(job.copy(status = status, stage = stage)).label.ifEmpty { "Waiting" }
                 val detail = uninstallFailure(job) ?: if (job.state == "failed") {
                     status.takeIf { job.lastErrorCode != "update-required" && it.isNotBlank() && it != word }
-                } else job.progressDetail(tidy)
-                val title = job.displayTitle?.let { if (tidy) friendlyJobTitle(job.kind, it) else it } ?: "Job"
+                } else job.progressDetail()
+                val title = job.displayTitle?.let { friendlyJobTitle(job.kind, it) } ?: "Job"
                 JobRow(hostId, job, title, word, detail, job.fraction)
             }
     }
@@ -158,7 +154,7 @@ const val JOBS_READ_MS = 2000L
 internal val JOB_PATH = Regex("""(?:^|[\s"'(:=])~?/[\w.-]""")
 
 /**
- * [jobRows] tidy: a runtime, tool or emulator job by what it is, not its raw name and version ("steamrt4 4.0.20261110"
+ * A runtime, tool or emulator job by what it is, not its raw name and version ("steamrt4 4.0.20261110"
  * reads "Steam Runtime 4", "umu 1.4.4" "Compatibility tool", "KytyPS5 0.7.0" "KytyPS5"). The job record has
  * no release payload, so the name is read from the title.
  */
@@ -171,12 +167,12 @@ fun friendlyJobTitle(kind: String, title: String): String {
 private val STEAM_RUNTIME = Regex("^\\s*steamrt(\\d+)\\b", RegexOption.IGNORE_CASE)
 private val TRAILING_VERSION = Regex("\\s+v?\\d+(\\.\\d+)*\\S*\\s*$")
 
-private fun GameJob.progressDetail(tidy: Boolean): String? {
+private fun GameJob.progressDetail(): String? {
     val amount = done ?: return null
     val unit = stage?.unit ?: "bytes".takeIf { isDownloadTransfer() && kind != "extension" }
     fun format(value: Long) = if (unit == "bytes") sizeText(value).ifEmpty { "0 bytes" } else value.toString()
-    // Tidy: a completed job reads its size once ("Completed · 167 MB"), never "1 MB of 1 MB".
-    val quantity = if (tidy && state == "completed") format(maxOf(amount, total ?: 0))
+    // A completed job reads its size once ("Completed · 167 MB"), never "1 MB of 1 MB".
+    val quantity = if (state == "completed") format(maxOf(amount, total ?: 0))
         else total?.takeIf { it > 0 }?.let { "${format(amount)} of ${format(it)}" } ?: format(amount)
     return when (unit) {
         "bytes", null, "" -> quantity

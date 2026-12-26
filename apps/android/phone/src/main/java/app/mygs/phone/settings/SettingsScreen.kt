@@ -151,7 +151,7 @@ fun SettingsScreen(app:PhoneApp)=SettingMenuHost(Modifier.fillMaxSize()){
  val bundle=remember{runCatching{activity.assets.open("settings/phone.json").bufferedReader().use{it.readText()}}.getOrNull()}
  val described=remember{DescribedSettings("phone",app.model::pageFeature,{app.model.views.filter{it.status==HostStatus.ONLINE}.map{it.host.id to it.host.name}},
   DescribedCache(activity.getSharedPreferences("settings_pages",android.content.Context.MODE_PRIVATE)),s,
-  {deviceFacts(sup,hz.map{it.roundToInt()},false,s.lastCodec)},{id->bundledPage(bundle,id)},app.model::submit,app.post){key,_->when(key){
+  {deviceFacts(sup,hz.map{it.roundToInt()},s.lastCodec)},{id->bundledPage(bundle,id)},app.model::submit,app.post){key,_->when(key){
    "appearance.sounds"->{app.sounds.enabled=s.sounds;if(s.sounds)app.cue(Cue.CONFIRM)}
    "appearance.sound_volume"->app.sounds.volume=s.volume/100f
    "updates.check_host"->app.updates?.changeChecks(s.checkHostUpdates)

@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -44,7 +43,6 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
@@ -63,9 +61,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import app.mygs.ui.*
 import app.mygs.ui.TellOpened
 import app.mygs.core.settings.AppLanguage
-import app.mygs.receiver.BuildConfig
 import app.mygs.core.stream.QuestionChoice
-import app.mygs.ui.MygsColors
 import app.mygs.ui.R
 import app.mygs.ui.askTitle
 import app.mygs.core.join.Roster
@@ -74,7 +70,7 @@ import app.mygs.ui.CoverSizes
 
 /**
  * One game's page state for this composition: the shown copy, its served page, and the page's open panels, prompt and
- * note. Built by [rememberGameBody]; the game page and the Shelf draw it with [gameBodyItems] and [GameBodyLayers].
+ * note. Built by [rememberGameBody]; the Shelf draws it with [gameBodyItems] and [GameBodyLayers].
  */
 class GameBodyState internal constructor(
  private val app:TvApp,
@@ -150,7 +146,7 @@ internal fun endedOn(phase:Phase,key:String)=(phase as? Phase.Ended)?.title?.key
 
 /** The state of the game page for [key], which the owner has [opened] or only selected on the Shelf; null when the title is no longer on the hosts. */
 @Composable
-fun rememberGameBody(app:TvApp,key:String,updateBackdrop:Boolean=true,active:Boolean=true,opened:()->Boolean={true}):GameBodyState?{
+fun rememberGameBody(app:TvApp,key:String,active:Boolean=true,opened:()->Boolean):GameBodyState?{
  val model=app.model;val nav=app.nav
  // The ids of the copies this page has shown: it stays with them when the copy in its key leaves.
  val seen=remember(key){HashSet<String>()}
@@ -164,7 +160,6 @@ fun rememberGameBody(app:TvApp,key:String,updateBackdrop:Boolean=true,active:Boo
  val panel=remember(key,locale){GamePanelData(app,locale)}
  val target=PageTarget.game(game.hostId,game.id)
  val page=panel.pageFor(target)
- if(updateBackdrop)LaunchedEffect(game){nav.backdrop=game}
  val ended=app.player.phase as? Phase.Ended
  if(active)LaunchedEffect(ended){ended?.takeIf{it.title.key==key&&it.message!=null}?.let{model.refreshHost(it.game.hostId)}}
  val note=remember(target){mutableStateOf(ended?.endedNote(key))}
@@ -201,24 +196,15 @@ fun rememberGameBody(app:TvApp,key:String,updateBackdrop:Boolean=true,active:Boo
 }
 
 /**
- * The game's list items: Wake (only with [cover]; without it Wake is the first button), the head, on the Shelf its details
- * (seats and description), then the page's banners. [armed] draws the main button with the focus look's tint; [focusPrefix] is the remembered screen name.
- * [onButtons] hears the buttons row gain (true) and lose (false) focus. [shelf] is the Shelf's morph, and [area] the
- * Shelf's height: its head anchors the facts footer above the bottom edge, and its details come in only through the morph.
- * [enter] is put on the game's own first button (Wake, its main action, else More), for the Shelf to focus it directly.
+ * The Shelf's list items under its head: the details (seats and description), then the page's banners. They come in only
+ * through the Shelf's morph ([shelf]).
  */
-fun LazyListScope.gameBodyItems(app:TvApp,body:GameBodyState,cover:Boolean,armed:Boolean,focusPrefix:String,columns:Int,shelf:ShelfMorph?=null,area:Dp=0.dp,enter:FocusRequester?=null,includeHead:Boolean=true,onButtons:(Boolean)->Unit){
+internal fun LazyListScope.gameBodyItems(app:TvApp,body:GameBodyState,columns:Int,shelf:ShelfMorph){
  val game=body.game
- val more=shelf?.details?:Modifier
- if(cover&&body.wake)item(key="wake"){
-  InfoRow("Wake",app.model.wakeStatus[game.hostId].orEmpty(),Modifier.remembered(focusPrefix,"wake",first=body.entry=="wake")){app.model.wakeHost(game.hostId)}
- }
- if(includeHead)item(key="head"){
-  Head(app,body,cover,armed,focusPrefix,shelf,area,enter,onButtons)
- }
- // On the Shelf at rest, only the items composed ahead so far ([ShelfMorph.staged]).
- val laid=if(shelf==null)Int.MAX_VALUE else shelfStaged(shelf.expanded,shelf.staged,1+body.banners.size)
- if(!cover&&laid>=1)item(key="details"){
+ val more=shelf.details
+ // At rest, only the items composed ahead so far ([ShelfMorph.staged]).
+ val laid=shelfStaged(shelf.expanded,shelf.staged,1+body.banners.size)
+ if(laid>=1)item(key="details"){
   val frost=if(shelf!=null)LocalHomeFrost.current else null
   val roster=app.rosters[game.hostId]?.takeIf{game.isPlaying&&it.running}
   Column(Modifier.fillMaxWidth().then(more).then(frost?.run{Modifier.aroundMenu(outset=16.dp)}?:Modifier)){
@@ -238,10 +224,10 @@ fun LazyListScope.gameBodyItems(app:TvApp,body:GameBodyState,cover:Boolean,armed
 
 /** The game's layers over the page: Variants, More, the install and close prompts and the host's launch question. */
 @Composable
-fun GameBodyLayers(app:TvApp,body:GameBodyState,focusPrefix:String="game:${body.title.key}"){
+fun GameBodyLayers(app:TvApp,body:GameBodyState,focusPrefix:String){
  val nav=app.nav
  val title=body.title;val game=body.game
- GameVariants(app,body,focusPrefix=="shelf"&&BuildConfig.LAUNCHER)
+ GameVariants(app,body)
  // More is composed only while it is open or sliding: closed, its settings tabs and rows were built again on every
  // recomposition of the page (the Shelf's per game). Composed shut for a frame first, so it still slides in.
  val more=remember(title.key){mutableStateOf(false)};val moreShown=remember(title.key){mutableStateOf(false)}
@@ -273,8 +259,8 @@ fun GameBodyLayers(app:TvApp,body:GameBodyState,focusPrefix:String="game:${body.
 }
 
 @Composable
-private fun GameVariants(app:TvApp,body:GameBodyState,defer:Boolean){
- SidePanel(body.variantsOpen,"Variants",{body.variantsOpen=false},deferWhenClosed=defer){
+private fun GameVariants(app:TvApp,body:GameBodyState){
+ SidePanel(body.variantsOpen,"Variants",{body.variantsOpen=false},deferWhenClosed=true){
   VariantRows(app,body.title,body.game){app.model.rememberVariant(body.title,it);body.variantsOpen=false}
  }
 }
@@ -297,56 +283,10 @@ fun EndedQuestion(app:TvApp,e:Phase.Ended,close:()->Unit){
  }
 }
 
-@Composable
-private fun Head(app:TvApp,body:GameBodyState,cover:Boolean,armed:Boolean,prefix:String,shelf:ShelfMorph?,area:Dp,enter:FocusRequester?,onButtons:(Boolean)->Unit){
- if(shelf!=null){
-  ShelfGameHead(app,body,armed,prefix,shelf,area,enter,onButtons)
-  return
- }
- val title=body.title;val game=body.game;val online=body.online;val hostName=body.hostName
- // On the Shelf the cover keeps focus: no button takes it on its own as the details follow the covers.
- val entry=body.entry.takeIf{cover}
- // A failed uninstall says why on the game; Maintenance keeps Uninstall.
- val failure=uninstallFailure(jobFor(game,app.model.jobs(game.hostId)))
- val note=body.note?:body.panel.note.takeIf{body.page!=null&&!body.moreOpen}?:failure
- val error=body.ended?.message?:failure
- val errorColor=body.ended?.tone?.let(MygsColors::forTone)?:Tv.Danger
- val roster=app.rosters[game.hostId]?.takeIf{game.isPlaying&&it.running}
- val logo=title.copies.firstOrNull{it.hasLogo}?:game
- val buttons=@Composable{Buttons(app,body,cover,armed,prefix,entry,enter,{true},onButtons)}
- // Recovery lives on the Play row (docs/design.md section 7).
- val noteLine=@Composable{pageLine(note,asked(app,game))?.let{Spacer(Modifier.height(14.dp));Txt(it,Tv.Row.copy(color=if(it==error)errorColor else Tv.Muted),maxLines=2)}}
- val reason=@Composable{if(game.facts.reason.isNotEmpty()){Spacer(Modifier.height(6.dp));Txt(game.facts.reason,Tv.Row.copy(color=Tv.Warn))}}
- Row(Modifier.fillMaxWidth().padding(top=20.dp),horizontalArrangement=Arrangement.spacedBy(36.dp)){
-  CoverBox(app,title,game)
-  Column(Modifier.weight(1f).padding(top=8.dp)){
-   TitleArt(app,logo,Modifier.height(144.dp).widthIn(max=380.dp).fillMaxWidth(),Alignment.CenterStart,fade=true)
-   Spacer(Modifier.height(10.dp))
-   Row(horizontalArrangement=Arrangement.spacedBy(8.dp),verticalAlignment=Alignment.CenterVertically){
-    if(game.isPlaying)PlayingChip(playingDevice(game.now?.device,roster,game,hostName)?.let{"Playing on $it"}?:"Playing")
-    else titleLine(game,hostName,online)?.let{Chip(it,Tv.Muted)}
-    // A ready game's title line is empty and covers no longer name the host: the host is told here, except while it plays.
-    if(!game.isPlaying&&game.ready&&online)hostName?.let{Chip(it,Tv.Muted){Image(painterResource(R.drawable.ic_monitor),null,Modifier.size(14.dp),colorFilter=ColorFilter.tint(Tv.Muted))}}
-    Chip(sourceName(game.source),Tv.Muted)
-   }
-   factsLine(game.facts).takeIf{it.isNotEmpty()}?.let{Spacer(Modifier.height(12.dp));Txt(it,Tv.Row.copy(color=Tv.Muted))}
-   playLine(game)?.let{Spacer(Modifier.height(6.dp));Txt(it,Tv.Row.copy(color=Tv.Muted))}
-   reason()
-   Spacer(Modifier.height(24.dp))
-   buttons()
-   Seats(app,body,roster,22.dp)
-   noteLine()
-   if(!online&&hostName!=null){Spacer(Modifier.height(14.dp));Txt("$hostName is offline",Tv.Row.copy(color=Tv.Warn))}
-   Description(game,20.dp)
-  }
- }
-}
-
 /** The Shelf lays the info out beside the cover, then its layers move the info and the cover to their rest slots. */
 @Composable
-internal fun ShelfGameHead(app:TvApp,body:GameBodyState,armed:Boolean,prefix:String,shelf:ShelfMorph,area:Dp,enter:FocusRequester?,
+internal fun ShelfGameHead(app:TvApp,body:GameBodyState,prefix:String,shelf:ShelfMorph,area:Dp,enter:FocusRequester?,
  onButtons:(Boolean)->Unit,live:()->Boolean={true},ready:List<State<Boolean>>?=null){
- val launcher=BuildConfig.LAUNCHER
  val coverWidth=shelfCoverWidth(area)
  val frost=LocalHomeFrost.current
  val menu=LocalShelfGameMenu.current
@@ -357,13 +297,13 @@ internal fun ShelfGameHead(app:TvApp,body:GameBodyState,armed:Boolean,prefix:Str
  val soften=remember(frost){frost?.run{Modifier.aroundMenu(outset=16.dp)}?:Modifier}
  val softenButtons=remember(frost){frost?.run{Modifier.aroundMenu(outset=20.dp)}?:Modifier}
  val info=remember(shelf,coverWidth,area){shelf.column.then(shelf.info(coverWidth+SHELF_COVER_GAP,area))}
- val height=if(!launcher)Modifier.heightIn(min=if(shelf.laidOut)0.dp else area) else remember(shelf,area){
+ val height=remember(shelf,area){
   Modifier.layout{m,c->
    val min=if(shelf.laidOut)c.minHeight else area.roundToPx().coerceIn(c.minHeight,c.maxHeight)
    val p=m.measure(c.copy(minHeight=min));layout(p.width,p.height){p.placeRelative(0,0)}
   }
  }
- val active=remember(app,live){{live()&&(!launcher||app.nav.homeRow==HomeRow.GAMES)}}
+ val active=remember(app,live){{live()&&app.nav.homeRow==HomeRow.GAMES}}
  Column(Modifier.fillMaxWidth().padding(horizontal=SHELF_INFO_START).then(height)){
   Row(Modifier.padding(top=SHELF_PAGE_TOP),horizontalArrangement=Arrangement.spacedBy(SHELF_COVER_GAP)){
    Box(shelf.place){
@@ -377,10 +317,9 @@ internal fun ShelfGameHead(app:TvApp,body:GameBodyState,armed:Boolean,prefix:Str
     ShelfHeadPart(ready,ShelfHeadPart.TAGS){ShelfTags(app,body.game,body.hostName,soften)}
     Spacer(Modifier.height(SHELF_HEAD_GAP))
     ShelfHeadPart(ready,ShelfHeadPart.BUTTONS){
-     if(!launcher)Buttons(app,body,false,armed,prefix,null,enter,active,onButtons)
-     else ShelfButtonsWithStatus(
+     ShelfButtonsWithStatus(
       Modifier.fillMaxWidth().then(softenButtons),
-      buttons={Buttons(app,body,false,armed,prefix,null,enter,active,onButtons,live)},
+      buttons={Buttons(app,body,prefix,enter,active,onButtons,live)},
       status={ShelfHeadStatus(app,body)},
      )
     }
@@ -388,7 +327,6 @@ internal fun ShelfGameHead(app:TvApp,body:GameBodyState,armed:Boolean,prefix:Str
     ShelfHeadPart(ready,ShelfHeadPart.TAGS){
      Txt(factsRow(body.game),Tv.Row.copy(color=Tv.Muted),shelf.facts.then(soften))
     }
-    if(!launcher)ShelfStatusLines(app,body)
    }
   }
  }
@@ -417,26 +355,8 @@ private fun ShelfHeadStatus(app:TvApp,body:GameBodyState){
  }
 }
 
-@Composable
-private fun ShelfStatusLines(app:TvApp,body:GameBodyState){
- val reason=body.game.facts.reason
- val wake=app.model.wakeStatus[body.game.hostId]?.takeIf{body.wake&&it.isNotEmpty()}
- val failure=uninstallFailure(jobFor(body.game,app.model.jobs(body.game.hostId)))
- val note=body.note?:body.panel.note.takeIf{body.page!=null&&!body.moreOpen}?:failure
- if(reason.isNotEmpty()){Spacer(Modifier.height(6.dp));Txt(reason,Tv.Row.copy(color=Tv.Warn))}
- if(wake!=null){Spacer(Modifier.height(14.dp));Txt(wake,Tv.Row.copy(color=Tv.Muted))}
- if(note!=null){
-  val ink=if(note==(body.ended?.message?:failure))body.ended?.tone?.let(MygsColors::forTone)?:Tv.Danger else Tv.Muted
-  Spacer(Modifier.height(14.dp));Txt(note,Tv.Row.copy(color=ink),maxLines=2)
- }
- asked(app,body.game)?.let{Spacer(Modifier.height(14.dp));Txt(it,Tv.Row.copy(color=Tv.Muted),maxLines=2)}
-}
-
 /** The open question about [game], by its title. */
 private fun asked(app:TvApp,game:Game)=app.asks.about(game.hostId,game.id)?.let{askTitle(it)}
-/** The game page's one line: what a press did or why it failed comes before an open [question]. */
-internal fun pageLine(note:String?,question:String?)=note?:question
-
 /** One status card on the Shelf: [text] in [level]'s colour. */
 data class ShelfNote(val text:String,val level:NoticeLevel)
 /**
@@ -504,8 +424,8 @@ private fun Seats(app:TvApp,body:GameBodyState,roster:Roster?,top:Dp){
 private fun Description(game:Game,top:Dp){
  if(game.facts.description.isEmpty())return
  Spacer(Modifier.height(top))
- // MyGS Launcher: all of it, the details scroll and a cut would end mid-word.
- Txt(game.facts.description,Tv.Row.copy(color=Tv.Muted,lineHeight=Tv.Row.fontSize*1.4f),Modifier.widthIn(max=720.dp),maxLines=if(BuildConfig.LAUNCHER)Int.MAX_VALUE else 4)
+ // All of it, the details scroll and a cut would end mid-word.
+ Txt(game.facts.description,Tv.Row.copy(color=Tv.Muted,lineHeight=Tv.Row.fontSize*1.4f),Modifier.widthIn(max=720.dp),maxLines=Int.MAX_VALUE)
 }
 
 /**
@@ -521,38 +441,34 @@ fun oneHeading(section:PageSection):PageSection{
 /** The game's buttons: Wake (the Shelf's first), the main action, Close game, Variants, the hero's, More and the heart. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun Buttons(app:TvApp,body:GameBodyState,cover:Boolean,armed:Boolean,prefix:String,entry:String?,enter:FocusRequester?,
- active:()->Boolean,onButtons:(Boolean)->Unit,live:(()->Boolean)?=null){
+private fun Buttons(app:TvApp,body:GameBodyState,prefix:String,enter:FocusRequester?,
+ active:()->Boolean,onButtons:(Boolean)->Unit,live:()->Boolean){
  val current=rememberUpdatedState(body)
  val title=body.title;val game=body.game;val first=body.entry
  @Composable fun button(item:String):Modifier{
   val focus=remember(active){Modifier.focusProperties{canFocus=active()}}
   // An unplaced warm button needs its real size but cannot register the live screen's focus or requester.
-  if(live!=null)return remember(item,first,entry,enter,prefix,focus,active,live){
+  return remember(item,first,enter,prefix,focus,active,live){
    focus.composed{
-    if(!live())Modifier else Modifier.remembered(prefix,item,first=entry==item,active=active)
+    if(!live())Modifier else Modifier.remembered(prefix,item,active=active)
      .then(if(enter!=null&&item==first)Modifier.focusRequester(enter) else Modifier)
    }
   }
-  val pin=remember(enter,item,first){if(enter!=null&&item==first)Modifier.focusRequester(enter) else Modifier}
-  return focus.remembered(prefix,item,first=entry==item,active=active).then(pin)
  }
  FlowRow(Modifier.onFocusChanged{onButtons(it.hasFocus)}.focusGroup(),
   horizontalArrangement=Arrangement.spacedBy(14.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
-  val wakeButton=!cover&&body.wake
-  if(wakeButton)TvButton("Wake",{app.model.wakeHost(current.value.game.hostId)},button("wake"),ButtonKind.PRIMARY,armed=armed)
+  if(body.wake)TvButton("Wake",{app.model.wakeHost(current.value.game.hostId)},button("wake"),ButtonKind.PRIMARY)
   val main=button("main")
-  val mainArmed=armed&&!wakeButton
   val play=remember(app,current){{val b=current.value;app.play(b.title,b.game)}}
   when(body.main){
    MainAction.RESUME->{
     // Playing on another device: Play here moves it to this TV; the group's table says, else an older host's roster.
     val roster=app.rosters[game.hostId]?.takeIf{it.running}
     val elsewhere=if(game.nowKnown)game.now?.yours==false else roster?.screen!=null&&!roster.screenYours
-    TvButton(if(elsewhere)"Play here" else "Resume",play,main,ButtonKind.PRIMARY,Glyph.PLAY,armed=mainArmed)
+    TvButton(if(elsewhere)"Play here" else "Resume",play,main,ButtonKind.PRIMARY,Glyph.PLAY)
    }
    MainAction.PLAY->{
-    TvButton(playWord(game),play,main,ButtonKind.PRIMARY,Glyph.PLAY,busy=app.asks.starting(game.hostId,game.id),armed=mainArmed)
+    TvButton(playWord(game),play,main,ButtonKind.PRIMARY,Glyph.PLAY,busy=app.asks.starting(game.hostId,game.id))
     body.job?.let{j->pageJobActions(j,installed=true).toggle?.let{JobToggle(it,{current.value.jobAction(jobAction(it))},button("job"))}}
    }
    // Nothing plays or downloads here: no Back button, B goes back (docs/design.md). A setup's own job keeps its controls.
@@ -563,7 +479,7 @@ private fun Buttons(app:TvApp,body:GameBodyState,cover:Boolean,armed:Boolean,pre
     val busy=a==null&&body.install.installing
     val word=if(a==null)(if(body.main==MainAction.BACK)null else if(busy)"Starting" else "Download") else a.toggle?:"Cancel".takeIf{a.cancel}
     if(word!=null)TvButton(word,{val b=current.value;when(word){"Download","Starting"->b.askInstall();"Cancel"->b.prompt="cancel";else->b.jobAction(jobAction(word))}},
-     main,if(a==null)ButtonKind.PRIMARY else ButtonKind.SECONDARY,jobGlyph(word),busy=busy,armed=mainArmed)
+     main,if(a==null)ButtonKind.PRIMARY else ButtonKind.SECONDARY,jobGlyph(word),busy=busy)
     if(a?.toggle!=null&&a.cancel)TvButton("Cancel",{current.value.prompt="cancel"},button("cancel"),glyph=Glyph.CLOSE)
    }
   }
@@ -588,8 +504,8 @@ private fun Buttons(app:TvApp,body:GameBodyState,cover:Boolean,armed:Boolean,pre
 
 /** The job's Pause, Resume or Retry, with the Downloads card's icons. */
 @Composable
-private fun JobToggle(word:String,onClick:()->Unit,modifier:Modifier,armed:Boolean=false)=
- TvButton(word,onClick,modifier,glyph=jobGlyph(word),armed=armed)
+private fun JobToggle(word:String,onClick:()->Unit,modifier:Modifier)=
+ TvButton(word,onClick,modifier,glyph=jobGlyph(word))
 
 private fun jobGlyph(word:String)=when(word){"Download","Starting"->Glyph.DOWNLOAD;"Pause"->Glyph.PAUSE;"Resume"->Glyph.PLAY;"Cancel"->Glyph.CLOSE;else->Glyph.RETRY}
 
@@ -631,9 +547,9 @@ private fun ShelfTags(app:TvApp,game:Game,hostName:String?,modifier:Modifier){
 internal fun playingDevice(live:String?,roster:Roster?,game:Game,hostName:String?):String? =
  live?:roster?.takeIf{it.running}?.screen?:hostName.takeIf{game.playedOnHost||roster?.running==true&&roster.local}
 
-/** The game page's cover, [width] wide (220 dp on the game page); only the tile's decode unless [big]. */
+/** The game view's cover, [width] wide; only the tile's decode unless [big]. */
 @Composable
-internal fun CoverBox(app:TvApp,title:Title,game:Game,width:Dp=GAME_COVER,modifier:Modifier=Modifier,big:Boolean=true){
+internal fun CoverBox(app:TvApp,title:Title,game:Game,width:Dp,modifier:Modifier=Modifier,big:Boolean=true){
  val density=LocalDensity.current
  val gamePx=with(density){GAME_COVER.roundToPx()}
  // The tile's cover, already decoded, until the larger one arrives: the header never opens on an empty box.

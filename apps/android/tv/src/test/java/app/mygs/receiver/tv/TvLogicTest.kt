@@ -7,7 +7,6 @@ import org.junit.Test
 import app.mygs.core.library.*
 import app.mygs.core.pads.*
 import app.mygs.ui.*
-import app.mygs.receiver.BuildConfig
 import app.mygs.core.join.Roster
 import app.mygs.receiver.DecodeSupport
 
@@ -24,28 +23,23 @@ class TvLogicTest {
   assertTrue(nav.goBack())
   assertEquals(1,closed);assertEquals(0,screen)
   nav.closeSearch=null
-  assertEquals(BuildConfig.LAUNCHER,nav.goBack())   // Library root: MyGS TV may exit, the launcher stays
+  assertEquals(HOME_APP,nav.goBack())   // The first tab: MyGS TV may exit, MyGS Launcher stays.
   assertEquals(1,screen)
  }
 
- @Test fun downloadsSitsBetweenLibraryAndDevicesAndLibraryStillOpensFirst() {
-  assertEquals(listOf(Tab.SETTINGS, Tab.LIBRARY, Tab.DOWNLOADS, Tab.DEVICES), barTabs(launcher=false))
+ @Test fun bothAppsHaveTheSameBarAndOpenOnItsFirstTab() {
+  assertEquals(listOf(Tab.LIBRARY, Tab.DOWNLOADS, Tab.CONTROLLERS, Tab.DEVICES), BAR_TABS)
   assertEquals(Route.Home(Tab.LIBRARY), TvNav().top)
+  assertEquals("Home", Tab.LIBRARY.label(home=true))
+  assertEquals("Library", Tab.LIBRARY.label(home=false))
  }
 
- @Test fun barTabsPerFlavor() {
-  assertEquals(listOf(Tab.LIBRARY, Tab.DOWNLOADS, Tab.CONTROLLERS, Tab.DEVICES), barTabs(launcher=true))
-  assertEquals("Home", Tab.LIBRARY.label(launcher=true))
-  assertEquals("Library", Tab.LIBRARY.label(launcher=false))
- }
-
- @Test fun lbRbFollowBarTabs() {
-  assertEquals(Tab.CONTROLLERS, nextTab(Tab.DOWNLOADS, 1, launcher=true))
-  assertEquals(null, nextTab(Tab.LIBRARY, -1, launcher=true))
-  assertEquals(null, nextTab(Tab.DEVICES, 1, launcher=true))
-  assertEquals(Tab.DEVICES, nextTab(Tab.DOWNLOADS, 1, launcher=false))
-  // Settings sits outside the launcher's tabs: LB and RB from it go to Home.
-  assertEquals(Tab.LIBRARY, nextTab(Tab.SETTINGS, 1, launcher=true))
+ @Test fun lbRbFollowTheBar() {
+  assertEquals(Tab.CONTROLLERS, nextTab(Tab.DOWNLOADS, 1))
+  assertEquals(null, nextTab(Tab.LIBRARY, -1))
+  assertEquals(null, nextTab(Tab.DEVICES, 1))
+  // Settings sits outside the tabs: LB and RB from it go to the first.
+  assertEquals(Tab.LIBRARY, nextTab(Tab.SETTINGS, 1))
  }
 
  private fun game(host:String,id:Char,name:String,key:String=name.lowercase(),ready:Boolean=true,running:Boolean=false,installed:Boolean=ready)=
@@ -120,7 +114,7 @@ class TvSettingsTest {
 }
 
 class PageMotionTest {
- private val library=Route.Home(Tab.LIBRARY);private val devices=Route.Home(Tab.DEVICES);private val game=Route.Game("g")
+ private val library=Route.Home(Tab.LIBRARY);private val devices=Route.Home(Tab.DEVICES);private val game=Route.Device("g")
  /** The page motion keeps the design tokens: peers slide their way, a deeper page grows in, Back shrinks it, reduced motion only fades. */
  @Test fun pages_move_by_their_kind_of_change(){
   assertEquals(PageMotion(Motion.PEER,Motion.MICRO,Motion.PEER,enterShift=1f/6,exitShift=-1f/6),pageMotion(library,devices,true,false))

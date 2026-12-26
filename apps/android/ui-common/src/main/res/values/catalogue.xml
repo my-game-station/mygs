@@ -833,13 +833,13 @@
   <item>@string/s_start_rows_clock_and_hidden_apps</item>
   <item>@string/s_lets_the_screensaver_turn_the_tv_off_after_the_time_you_choose</item>
   <item>@string/s_apps_games_and_settings</item>
+  <item>@string/s_games_and_settings</item>
   <item>@string/s_nothing_found</item>
   <item>@string/s_search_apps</item>
   <item>@string/s_search_games</item>
   <item>@string/s_shortcuts</item>
   <item>@string/s_apps_and_inputs</item>
   <item>@string/s_games_row</item>
-  <item>@string/s_game_shelf</item>
   <item>@string/s_game_page</item>
   <item>@string/s_downloads_and_devices</item>
   <item>@string/s_while_streaming</item>

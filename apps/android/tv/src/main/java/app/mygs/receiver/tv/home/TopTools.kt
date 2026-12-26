@@ -28,13 +28,12 @@ import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import app.mygs.ui.R
 import app.mygs.ui.Cue
 
-/** MyGS Launcher: the bar's ink for what is neither active nor focused: white a little dimmed, always over [BAR_SHADOW]. */
+/** The bar's ink for what is neither active nor focused: white a little dimmed, always over [BAR_SHADOW]. */
 internal val BarInk=Tv.Foreground.copy(alpha=0.7f)
 
 /**

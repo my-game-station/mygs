@@ -57,7 +57,6 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.layout.findRootCoordinates
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
@@ -72,7 +71,7 @@ private val PANEL_WIDTH=400.dp
  * The panel that slides in from the right over a screen (desktop `ui/GamePanel.svelte`): a
  * floating sheet with a title and one list of rows. While it is open the screen behind is
  * dimmed, focus stays inside it and Back closes it first (an open choice list before that); closing puts focus back on the item
- * that opened it (an item registered with [remembered]). MyGS TV: no blur. MyGS Launcher: the screen
+ * that opened it (an item registered with [remembered]). The screen
  * behind is frosted ([Frost]) as well as dimmed.
  * Place it last in the screen's own Box, so it draws over the rest.
  */
@@ -92,9 +91,9 @@ fun SidePanel(open:Boolean,title:String,onClose:()->Unit,deferWhenClosed:Boolean
     if(e.type==KeyEventType.KeyDown&&!focusManager.moveFocus(dir))scope.launch{scroll.animateScrollTo(if(dir==FocusDirection.Up)0 else scroll.maxValue)}
     true
    }
-   // MyGS Launcher: rows past the sheet's edge fade out, and the last row keeps room below it once scrolled to.
-   .then(if(BuildConfig.LAUNCHER)Modifier.edgeFade(16.dp) else Modifier)
-   .verticalScroll(scroll).padding(start=14.dp,end=14.dp,top=16.dp,bottom=if(BuildConfig.LAUNCHER)28.dp else 16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
+   // Rows past the sheet's edge fade out, and the last row keeps room below it once scrolled to.
+   .edgeFade(16.dp)
+   .verticalScroll(scroll).padding(start=14.dp,end=14.dp,top=16.dp,bottom=28.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
    Txt(title,Tv.ItemTitle,Modifier.padding(start=PANEL_HEAD_PAD,bottom=6.dp))
    content()
   }
@@ -120,9 +119,9 @@ fun PanelSheet(open:Boolean,width:Dp,back:()->Unit,focus:FocusRequester,rows:Foc
  val slide=progress?:panelProgress(open)
  val leaving by remember(slide){derivedStateOf{slide.value>0f}}
  var held by remember{mutableStateOf(false)}
- // MyGS Launcher: one blurred copy of the screen, taken as the sheet starts to open, fades in with the slide.
+ // One blurred copy of the screen, taken as the sheet starts to open, fades in with the slide.
  val shelfMenu=LocalShelfGameMenu.current
- val frost=if(BuildConfig.LAUNCHER&&shelfMenu==null)LocalFrost.current else null
+ val frost=if(shelfMenu==null)LocalFrost.current else null
  val shown=open||leaving
  if(shelfMenu!=null&&shown){
   val sheet=remember{arrayOfNulls<ShelfGameMenu.OpenSheet>(1)}
@@ -213,8 +212,8 @@ fun PanelRow(label:String,modifier:Modifier=Modifier,ink:Color=Tv.Foreground,cue
 private val PANEL_ROW=40.dp
 /** A panel row's text inset: the title starts on the same line. */
 private val PANEL_ROW_PAD=12.dp
-/** Where the panel title and section headings start: on the row text in MyGS Launcher, MyGS TV's own 6 dp. */
-private val PANEL_HEAD_PAD get()=if(BuildConfig.LAUNCHER)PANEL_ROW_PAD else 6.dp
+/** Where the panel title and section headings start: on the row text. */
+private val PANEL_HEAD_PAD get()=PANEL_ROW_PAD
 
 /** A row that shows a value, and runs [onClick] when it has one. */
 @Composable

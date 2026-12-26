@@ -10,7 +10,7 @@ import org.junit.Test
 
 class DownloadsScreenTest {
  private val job=GameJob("download","steam","steam:1","running","","","",0.42f,100.0,1,id="a",category="downloads",title="Game",done=42L shl 20,total=100L shl 20,rate=2L shl 20,eta=30)
- private fun line(j:GameJob,online:Boolean=true)=downloadLine(jobRows(listOf("den" to listOf(j)),tidy=true).single(),"Den",online,130_000)
+ private fun line(j:GameJob,online:Boolean=true)=downloadLine(jobRows(listOf("den" to listOf(j))).single(),"Den",online,130_000)
 
  @Test fun a_line_says_where_how_far_and_how_long(){
   assertEquals("Den · Downloading · 42% · 30 s left · 42 MB of 100 MB · 2 MB/s",line(job))

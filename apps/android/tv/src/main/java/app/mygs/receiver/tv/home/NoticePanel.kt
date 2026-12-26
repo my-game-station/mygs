@@ -84,7 +84,6 @@ import kotlinx.coroutines.withContext
 import app.mygs.ui.FROST_DIM
 import app.mygs.ui.LAYER_DIM
 import app.mygs.ui.LocalFrost
-import app.mygs.receiver.BuildConfig
 import app.mygs.ui.Cue
 import app.mygs.ui.R
 import app.mygs.ui.ROW_TINT
@@ -155,7 +154,7 @@ private fun NoticePanel(app:TvApp){
  val notices=LocalNotices.current
  // Read again on return from Android's notification access screen, so Allow goes once access is granted. Only the
  // Launcher has the listener to allow.
- fun access()=!BuildConfig.LAUNCHER||AndroidNotices.granted(context)
+ fun access()=!HOME_APP||AndroidNotices.granted(context)
  var granted by remember{mutableStateOf(access())}
  androidx.lifecycle.compose.LifecycleResumeEffect(Unit){granted=access();onPauseOrDispose{}}
  val open=remember{Animatable(0f)}
@@ -172,13 +171,11 @@ private fun NoticePanel(app:TvApp){
  var frosted by remember{mutableStateOf<ImageBitmap?>(null)}
  val frostIn=remember{Animatable(0f)}
  val list=androidx.compose.foundation.lazy.rememberLazyListState()
- fun close(){if(closing[0])return;closing[0]=true;val page=nav.top;scope.launch{try{open.animateTo(0f,closeSpec)}finally{
+ fun close(){if(closing[0])return;closing[0]=true;scope.launch{try{open.animateTo(0f,closeSpec)}finally{
   // Focus goes back before the cards are let go, so no focus search runs over Home for it. Not when Home closed them
   // meanwhile: focus is going to Home's first app. Moved, focus has left the sheet now, while its focus callbacks wait for
   // the next applyChanges: the close must not clear the bell's focus as if a card still held it.
-  // MyGS TV opens a tab as it takes focus: once an item's action changed the page, focus goes to the new page's own tab.
-  val now=nav.top
-  val to=if(!BuildConfig.LAUNCHER&&now!=page&&now is Route.Home)nav.tabFocus.getValue(now.tab) else nav.overlayFrom?:nav.bell
+  val to=nav.overlayFrom?:nav.bell
   if(nav.noticesOpen){if(runCatching{to.requestFocus()}.getOrDefault(false))inSheet[0]=false;nav.noticesOpen=false}
  }}}
 

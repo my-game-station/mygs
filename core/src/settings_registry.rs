@@ -789,8 +789,7 @@ fn build() -> Vec<Definition> {
             &[device("reducedMotion")], "motion animation reduce"),
         def("appearance.library_layout", "Library layout", Choice, json!("grid"), look,
             &[device("view")], "library layout grid shelf")
-            .values(&[(json!("grid"), "Grid"), (json!("shelf"), "Shelf")])
-            .on("tv", json!("shelf")),
+            .values(&[(json!("grid"), "Grid"), (json!("shelf"), "Shelf")]),
         def("appearance.sounds", "Navigation sounds", Switch, json!(true), sounds,
             &[device("sounds")], "sound navigation mute"),
         def("appearance.sound_volume", "Sound volume", Stepper, json!(70), sounds,
@@ -1430,7 +1429,6 @@ mod tests {
         assert_eq!(on("streaming.latency", "tv"), json!("low"));
         assert_eq!(on("display.fps", "tv"), json!(60));
         assert_eq!(on("display.fps", "phone"), json!(-1));
-        assert_eq!(on("appearance.library_layout", "tv"), json!("shelf"));
         for def in definitions() {
             for (platform, value) in &def.platform_defaults {
                 assert!(
@@ -1455,7 +1453,7 @@ mod tests {
     /// Every Android store names a preference `ClientSettings.kt` keeps (`tv_settings`).
     #[test]
     fn android_stores_name_existing_prefs() {
-        const PREFS: [&str; 40] = [
+        const PREFS: [&str; 39] = [
             "resolution",
             "fps",
             "codec",
@@ -1484,7 +1482,6 @@ mod tests {
             "chroma",
             "stream_audio",
             "audio_frame",
-            "library_layout",
             "on_screen",
             "haptics",
             "haptic_strength",

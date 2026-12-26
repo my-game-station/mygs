@@ -47,7 +47,6 @@ fn tv_facts() -> DeviceFacts {
         hdr: true,
         hdr_unavailable: None,
         refresh_rates: vec![60.0, 120.0],
-        launcher: false,
         last_codec: Some("hevc".into()),
     }
 }
@@ -377,15 +376,10 @@ fn android_forms_place_rows_as_today() {
             &["streaming.latency", "streaming.fec"],
         ),
     ];
-    // The phone has no Library layout.
-    let look: &[&str] = &[
-        "appearance.library_layout",
-        "appearance.reduced_motion",
-        "app.language",
-    ];
+    let look: &[&str] = &["appearance.reduced_motion", "app.language"];
     let sounds: &[&str] = &["appearance.sounds", "appearance.sound_volume"];
     let mut phone = vec![
-        ("app-look", &look[1..]),
+        ("app-look", look),
         ("app-sounds", sounds),
         ("app-updates", &["updates.check_host"][..]),
         (
@@ -454,13 +448,6 @@ fn android_forms_place_rows_as_today() {
     ];
     tv.extend_from_slice(streaming);
     assert_eq!(layout_of(Form::Tv, &facts), expect(&tv));
-    // MyGS Launcher always shows the Shelf: no Library layout row.
-    let launcher = DeviceFacts {
-        launcher: true,
-        ..facts.clone()
-    };
-    let app = page("app", Form::Tv, &launcher, &Map::new());
-    assert!(items(&app).all(|i| i.id != "appearance.library_layout"));
     // Shown only while their row says so.
     let streaming = page("streaming", Form::Phone, &facts, &Map::new());
     let rule = |id: &str| find(&streaming, id).visible_if.clone().unwrap();

@@ -52,8 +52,6 @@ pub struct DeviceFacts {
     pub hdr_unavailable: Option<String>,
     /// The screen's refresh modes in Hz (the phone's frame rates).
     pub refresh_rates: Vec<f32>,
-    /// MyGS Launcher flavor of the TV app: no Library layout row.
-    pub launcher: bool,
     /// The codec the last stream played on Automatic ("Auto (HEVC)").
     pub last_codec: Option<String>,
 }
@@ -441,10 +439,7 @@ fn item(
     options: &BTreeMap<String, Vec<RegistryChoice>>,
 ) -> Option<Item> {
     let android = form != Form::Desktop;
-    if android
-        && ((def.key == "streaming.chroma" && !facts.chroma444)
-            || (def.key == "appearance.library_layout" && form == Form::Tv && facts.launcher))
-    {
+    if android && def.key == "streaming.chroma" && !facts.chroma444 {
         return None;
     }
     let place = def.places.iter().find(|p| p.form == form);
