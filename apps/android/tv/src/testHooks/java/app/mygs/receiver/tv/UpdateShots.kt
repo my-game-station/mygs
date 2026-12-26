@@ -5,6 +5,8 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.os.Handler
 import android.os.Looper
+import android.view.PixelCopy
+import android.view.Window
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.MutableState
@@ -35,13 +37,15 @@ import org.robolectric.Robolectric
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.annotation.Implementation
+import org.robolectric.annotation.Implements
 import java.io.File
 import java.time.Duration
 
 /** Test hook, as [JoinPanelShots]: a newer version of the app in the notice, on Downloads and in About, by the app's own screens. */
 @RunWith(org.robolectric.RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk=[35],application=Application::class,qualifiers="w960dp-h540dp-xhdpi")
+@Config(sdk=[35],application=Application::class,qualifiers="w960dp-h540dp-xhdpi",shadows=[PageCopy::class])
 class UpdateShots {
  private var count=0
  private fun Any.put(name:String,value:Any?){
@@ -97,5 +101,16 @@ class UpdateShots {
   shot("downloads-ar",language="ar",act=downloads)
   shot("about-update",act=about)
   shot("about-current",version=null,status="Up to date",act=about)
+ }
+}
+
+/** Copies a window as it draws, on the main thread, as the phone's pictures do: Robolectric's own draws it on the thread that asks. */
+@Implements(PixelCopy::class)
+internal class PageCopy{
+ companion object{
+  @JvmStatic @Implementation fun request(source:Window,dest:Bitmap,done:PixelCopy.OnPixelCopyFinishedListener,on:Handler){Handler(Looper.getMainLooper()).post{
+   val v=source.decorView;val c=Canvas(dest);c.scale(dest.width/v.width.toFloat(),dest.height/v.height.toFloat());v.draw(c)
+   on.post{done.onPixelCopyFinished(PixelCopy.SUCCESS)}
+  }}
  }
 }
