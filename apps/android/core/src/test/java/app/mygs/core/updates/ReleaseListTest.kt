@@ -47,7 +47,7 @@ class ReleaseListTest {
    "https://github.com/my-game-station/mygs/releases/download/v0.60.0/mygs-phone-0.60.0.apk",
    "$base/v0.60.0/mygs-tv-0.60.0.apk?x=1",
    "$base/v0.60.0/../v0.1.0/mygs-tv-0.60.0.apk"))assertNull(other,newest("0.52.2",release("0.60.0",url=other)))
-  assertNull("another app's file",newest("0.52.2",release("0.60.0",name=name("0.60.0","launcher"))))
+  assertNull("another app's file",newest("0.52.2",release("0.60.0",name=name("0.60.0","tv-launcher"))))
   assertEquals("an older one that is right","0.59.0",newest("0.52.2",release("0.59.0"),release("0.60.0",url="https://example.com/x"))?.version)
  }
 

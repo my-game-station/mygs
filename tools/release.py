@@ -521,7 +521,7 @@ def copy_apks(root, version, dist):
         with tempfile.TemporaryDirectory(prefix='.apks-', dir=dist) as scratch:
             client_updates.publish(root, client_updates.built_apks(root, 'release'), version, dist, Path(scratch))
         # MyGS Launcher is not on the update channel (hosts serve only MyGS TV and the phone app): a release file only.
-        launcher = dist / f'mygs-launcher-{version}.apk'
+        launcher = dist / f'mygs-tv-launcher-{version}.apk'
         shutil.copyfile(launcher_apk(root), launcher)
         client_updates.metadata(launcher, 'app.mygs.launcher', version, client_updates.sdk_tools(root))
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
@@ -562,7 +562,7 @@ Install one file:
   `./mygs-{version}/install.sh`. It installs for your user only, into `~/.local/opt/mygs-desktop/`.
   Do the same with a newer download to update. `install.sh --uninstall` removes it.
 - Android phone: `mygs-phone-{version}.apk`. Android TV: `mygs-tv-{version}.apk`,
-  or `mygs-launcher-{version}.apk` to make MyGS the TV's home screen.
+  or `mygs-tv-launcher-{version}.apk` to make MyGS the TV's home screen.
 
 Quit MyGS from the tray before installing an update. The desktop uses the system's Vulkan and
 OpenGL loaders, xkbcommon, Wayland and X11. Its sign-in helper uses WebKitGTK. The packages
