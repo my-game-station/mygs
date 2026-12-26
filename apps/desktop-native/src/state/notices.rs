@@ -6,7 +6,6 @@
 mod history;
 use crate::focus::Direction;
 use crate::i18n::{Language, t, t_with};
-use crate::state::app_update::AppUpdateRef;
 use crate::state::banners::{About, Action, Banners, Kind, Severity, Toast};
 use crate::state::play_record;
 use serde_json::{Value, json};
@@ -591,7 +590,7 @@ pub enum Open {
     Job(String),
     Devices,
     Downloads,
-    AppUpdate(AppUpdateRef),
+    AppUpdate,
     /// An installed extension's page, checked again.
     Extension(String),
     /// A question's window.
@@ -651,7 +650,7 @@ pub fn take_action(
     let open = match action {
         Action::OpenGame(target) => Open::Game(target),
         Action::OpenJob(target) => Open::Job(target),
-        Action::AppUpdate(target) => Open::AppUpdate(target),
+        Action::AppUpdate(_) => Open::AppUpdate,
         Action::ExtensionUpdate {
             id, agreed: None, ..
         } => Open::Extension(id),

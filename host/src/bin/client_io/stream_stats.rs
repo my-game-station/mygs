@@ -178,7 +178,7 @@ impl SessionSummary {
     }
     pub fn text(&self, freezes: u64, udp_blocked: bool) -> String {
         let net = &self.net;
-        let decode = (self.decode_ms.1 != 0).then(|| self.decode_ms.0 / self.decode_ms.1 as f64);
+        let decode = (self.decode_ms.1 != 0).then_some(self.decode_ms.0 / self.decode_ms.1 as f64);
         let mut parts = vec![
             format!("freezes {freezes}"),
             format!("dropped {}", net.dropped_frames + self.renderer_drops),

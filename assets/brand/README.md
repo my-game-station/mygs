@@ -62,8 +62,9 @@ read [icon-color.svg](svg/icon-color.svg), so rebuild the logos first.
 
 ## In the apps
 
-`python3 assets/brand/source/apps.py`, run from the repository root, copies the wordmark and
-symbol into the desktop app and makes the TV and Launcher banners, the square Android icon and the
+The desktop app reads `app-icon/` itself, and its window and packages use `png/app-icon-color.png`,
+which `source/export.py` draws from `app-icon.svg`.
+`python3 assets/brand/source/apps.py`, run from the repository root, makes the TV and Launcher banners, the square Android icon and the
 adaptive app icon (foreground, background colour and monochrome layer).
 `apps/android/tools/generate_icons.py --logos` makes the Android vectors of the box and of the logo with the name.
 
@@ -73,9 +74,9 @@ The files in [app-icon](app-icon/):
 
 | File | Use |
 | --- | --- |
-| `app-icon.svg` | The Android icon, and the box in the TV banners: a white cross on blue to graphite |
-| `cross-white.svg` | The cross alone, the front layer of the Android icon |
-| `logo.svg` | The box with the name, GS in blue, on dark pages |
+| `app-icon.svg` | The icon of the desktop app and of Android, and the box in the TV banners: a white cross on blue to graphite |
+| `cross-white.svg` | The cross alone: the front layer of the Android icon, and quiet on a cover without a picture |
+| `logo.svg` | The box with the name, GS in blue, on dark pages: the footer and About of the desktop app |
 | `logo-on-light.svg` | The same on light pages |
 | `browser-icon.svg` | The icon of a browser tab: the blue cross, drawn for 16 pixels |
 

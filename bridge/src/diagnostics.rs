@@ -112,6 +112,7 @@ impl RequestFacts {
                 | "downloads.activity"
                 | "steam.cloud.pending"
                 | "steam.runtime.status"
+                | "app.update-status"
                 | "compatibility.runtime-jobs"
                 | "steam.native-saves.status"
                 | "local.installer.status"

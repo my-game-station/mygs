@@ -376,7 +376,7 @@ async fn run(
             progress.send_replace(Progress {
                 done: Some(done),
                 total: Some(total),
-                fraction: (total > 0).then(|| done as f64 / total as f64),
+                fraction: (total > 0).then_some(done as f64 / total as f64),
                 bytes_per_second: None,
                 eta_seconds: None,
                 step: None,

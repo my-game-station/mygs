@@ -284,6 +284,9 @@ pub const PROGRESS_PIECE: f32 = 0.3;
 pub const PROGRESS_STILL: usize = 8;
 /// A download row (`.job-row`: 144 px high) and its flush 2:3 cover.
 pub const JOB_ROW_HEIGHT: f32 = 144.0;
+/// The card about a new version of MyGS above them, and the app's icon in it.
+pub const UPDATE_HEIGHT: f32 = 160.;
+pub const UPDATE_ICON: f32 = 64.;
 pub const JOB_COVER_WIDTH: f32 = JOB_ROW_HEIGHT * 2.0 / 3.0;
 /// A download row's buttons share one width so the columns line up (112 px, 44 px icon only).
 pub const JOB_BUTTON_WIDTH: f32 = 112.0;
@@ -820,6 +823,8 @@ pub const COVER_END: Color = hex(0x18232f);
 pub const ICON_START: Color = hex(0x18345a);
 pub const ICON_END: Color = hex(0x101c32);
 pub const FALLBACK_GAP: f32 = 25.;
+/// How strong the white cross is on a cover without a picture, and on one not installed.
+pub const FALLBACK_MARK: [f32; 2] = [0.35, 0.2];
 pub const GRID_SCROLLBAR: f32 = 20.;
 /// The bar of a scroll area, as iced draws it.
 pub const SCROLLBAR: f32 = 10.;
@@ -866,8 +871,8 @@ pub const BAR_PEEK: f32 = 12.;
 pub const BAR_BADGE: f32 = 16.;
 pub const CHROME_HOVER: Color = hexa(0xffffff0c);
 pub const CLOSE_HOVER: Color = hex(0xb63242);
-pub const BRAND_MARK: f32 = 100.;
-pub const BRAND_HEIGHT: f32 = 40.;
+pub const BRAND_MARK: f32 = 102.;
+pub const BRAND_HEIGHT: f32 = 34.;
 pub const CHROME_ICON: f32 = 15.;
 pub const UTILITY_GAP: f32 = 10.;
 pub const FOOTER_HEIGHT: f32 = 42.;

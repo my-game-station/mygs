@@ -101,6 +101,7 @@ pub(super) fn layout(app: &App) -> Vec<(String, Rect, &'static str)> {
         return out;
     }
     if about {
+        out.extend(about::update_items(app, pane_x, top(), pane_w));
         out.extend(about::layout(
             pane_x,
             app.window_size.height - tokens::FOOTER_HEIGHT - tokens::SPACE_6 - tokens::SPACE_5,
@@ -189,6 +190,7 @@ pub fn items(app: &App, items: &mut Vec<Item>, groups: &mut HashMap<String, Grou
         ("settings-home", Layout::List),
         ("settings-rail", Layout::List),
         ("settings-pane", Layout::List),
+        ("about-update", Layout::Grid),
         ("about-credits", Layout::Grid),
         ("about-footer", Layout::Grid),
     ]

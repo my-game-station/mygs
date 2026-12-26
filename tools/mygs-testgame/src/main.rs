@@ -1,100 +1,3 @@
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn validates_scene_and_overlay_without_a_gpu() {
-        let module = naga::front::wgsl::parse_str(include_str!("scene.wgsl")).unwrap();
-        naga::valid::Validator::new(
-            naga::valid::ValidationFlags::all(),
-            naga::valid::Capabilities::empty(),
-        )
-        .validate(&module)
-        .unwrap();
-    }
-
-    #[test]
-    fn marker_uses_network_bit_order() {
-        let words = marker_words(0x89abcdef, 0x123456789abcdef0);
-        assert_eq!(words, [0x89abcdef, 0x12345678, 0x9abcdef0]);
-    }
-
-    #[test]
-    fn counter_strip_is_a_gray_code_of_the_low_16_bits() {
-        for frame in 0..=0x2_0000u32 {
-            let bits = counter_bits(frame);
-            assert!(bits <= 0xffff);
-            assert_eq!(counter_frame(bits), frame & 0xffff);
-            // A camera exposure across two frames then reads one of them, never a third value.
-            assert_eq!((bits ^ counter_bits(frame.wrapping_add(1))).count_ones(), 1);
-        }
-        assert_eq!(counter_bits(u32::MAX) ^ counter_bits(0), 1 << 15);
-        assert_eq!(
-            [0, 1, 2, 3, 4, 0xffff].map(counter_bits),
-            [0, 1, 3, 2, 6, 0x8000]
-        );
-    }
-
-    #[test]
-    fn only_pad_buttons_count_as_pad_presses() {
-        assert!(is_pad_button(0x130)); // BTN_SOUTH
-        assert!(is_pad_button(0x13e)); // BTN_THUMBR
-        assert!(is_pad_button(0x120)); // BTN_TRIGGER
-        assert!(is_pad_button(0x220)); // BTN_DPAD_UP
-        assert!(is_pad_button(0x2c0)); // BTN_TRIGGER_HAPPY1
-        assert!(!is_pad_button(0x110)); // BTN_LEFT, a mouse
-        assert!(!is_pad_button(0x14a)); // BTN_TOUCH
-        assert!(!is_pad_button(30)); // KEY_A
-    }
-
-    #[test]
-    fn invalid_control_leaves_previous_value_in_place() {
-        let mut settings = Settings::default();
-        settings.set("fps", "120").unwrap();
-        assert!(settings.set("fps", "0").is_err());
-        assert_eq!(settings.fps, 120.0);
-        settings.set("fps", "59.94").unwrap();
-        assert_eq!(settings.fps, 59.94);
-        assert!(settings.set("fps", "NaN").is_err());
-        assert!(settings.set("fps", "240.5").is_err());
-        assert_eq!(settings.fps, 59.94);
-        assert!(settings.set("motion", "3").is_err());
-        assert_eq!(settings.motion, 1);
-    }
-
-    #[test]
-    fn first_fullscreen_size_command_compares_against_the_swapchain() {
-        let (sender, socket) = UnixDatagram::pair().unwrap();
-        socket.set_nonblocking(true).unwrap();
-        let mut settings = Settings {
-            fullscreen: true,
-            ..Settings::default()
-        };
-        let launch_size = PhysicalSize::new(3840, 2160);
-        let smaller_size = PhysicalSize::new(1280, 720);
-
-        assert_eq!(
-            Control::poll(&socket, &mut settings, launch_size).unwrap(),
-            ControlAction::Continue
-        );
-        sender.send(b"size=1280x720\n").unwrap();
-        assert_eq!(
-            Control::poll(&socket, &mut settings, launch_size).unwrap(),
-            ControlAction::Resize(smaller_size)
-        );
-        sender.send(b"size=1280x720\n").unwrap();
-        assert_eq!(
-            Control::poll(&socket, &mut settings, smaller_size).unwrap(),
-            ControlAction::Continue
-        );
-        sender.send(b"size=1920x1080\n").unwrap();
-        assert_eq!(
-            Control::poll(&socket, &mut settings, smaller_size).unwrap(),
-            ControlAction::Resize(PhysicalSize::new(1920, 1080))
-        );
-    }
-}
-
 use std::{
     error::Error,
     fs::{File, OpenOptions},
@@ -973,4 +876,101 @@ fn main() -> Result<()> {
     }
     events.run_app(&mut app)?;
     app.error.map_or(Ok(()), Err)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn validates_scene_and_overlay_without_a_gpu() {
+        let module = naga::front::wgsl::parse_str(include_str!("scene.wgsl")).unwrap();
+        naga::valid::Validator::new(
+            naga::valid::ValidationFlags::all(),
+            naga::valid::Capabilities::empty(),
+        )
+        .validate(&module)
+        .unwrap();
+    }
+
+    #[test]
+    fn marker_uses_network_bit_order() {
+        let words = marker_words(0x89abcdef, 0x123456789abcdef0);
+        assert_eq!(words, [0x89abcdef, 0x12345678, 0x9abcdef0]);
+    }
+
+    #[test]
+    fn counter_strip_is_a_gray_code_of_the_low_16_bits() {
+        for frame in 0..=0x2_0000u32 {
+            let bits = counter_bits(frame);
+            assert!(bits <= 0xffff);
+            assert_eq!(counter_frame(bits), frame & 0xffff);
+            // A camera exposure across two frames then reads one of them, never a third value.
+            assert_eq!((bits ^ counter_bits(frame.wrapping_add(1))).count_ones(), 1);
+        }
+        assert_eq!(counter_bits(u32::MAX) ^ counter_bits(0), 1 << 15);
+        assert_eq!(
+            [0, 1, 2, 3, 4, 0xffff].map(counter_bits),
+            [0, 1, 3, 2, 6, 0x8000]
+        );
+    }
+
+    #[test]
+    fn only_pad_buttons_count_as_pad_presses() {
+        assert!(is_pad_button(0x130)); // BTN_SOUTH
+        assert!(is_pad_button(0x13e)); // BTN_THUMBR
+        assert!(is_pad_button(0x120)); // BTN_TRIGGER
+        assert!(is_pad_button(0x220)); // BTN_DPAD_UP
+        assert!(is_pad_button(0x2c0)); // BTN_TRIGGER_HAPPY1
+        assert!(!is_pad_button(0x110)); // BTN_LEFT, a mouse
+        assert!(!is_pad_button(0x14a)); // BTN_TOUCH
+        assert!(!is_pad_button(30)); // KEY_A
+    }
+
+    #[test]
+    fn invalid_control_leaves_previous_value_in_place() {
+        let mut settings = Settings::default();
+        settings.set("fps", "120").unwrap();
+        assert!(settings.set("fps", "0").is_err());
+        assert_eq!(settings.fps, 120.0);
+        settings.set("fps", "59.94").unwrap();
+        assert_eq!(settings.fps, 59.94);
+        assert!(settings.set("fps", "NaN").is_err());
+        assert!(settings.set("fps", "240.5").is_err());
+        assert_eq!(settings.fps, 59.94);
+        assert!(settings.set("motion", "3").is_err());
+        assert_eq!(settings.motion, 1);
+    }
+
+    #[test]
+    fn first_fullscreen_size_command_compares_against_the_swapchain() {
+        let (sender, socket) = UnixDatagram::pair().unwrap();
+        socket.set_nonblocking(true).unwrap();
+        let mut settings = Settings {
+            fullscreen: true,
+            ..Settings::default()
+        };
+        let launch_size = PhysicalSize::new(3840, 2160);
+        let smaller_size = PhysicalSize::new(1280, 720);
+
+        assert_eq!(
+            Control::poll(&socket, &mut settings, launch_size).unwrap(),
+            ControlAction::Continue
+        );
+        sender.send(b"size=1280x720\n").unwrap();
+        assert_eq!(
+            Control::poll(&socket, &mut settings, launch_size).unwrap(),
+            ControlAction::Resize(smaller_size)
+        );
+        sender.send(b"size=1280x720\n").unwrap();
+        assert_eq!(
+            Control::poll(&socket, &mut settings, smaller_size).unwrap(),
+            ControlAction::Continue
+        );
+        sender.send(b"size=1920x1080\n").unwrap();
+        assert_eq!(
+            Control::poll(&socket, &mut settings, smaller_size).unwrap(),
+            ControlAction::Resize(PhysicalSize::new(1920, 1080))
+        );
+    }
 }

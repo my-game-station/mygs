@@ -46,13 +46,16 @@ pub fn banner<'a, M: Clone + 'static>(
                 .color(palette.muted),
         );
     }
+    // MyGS's own update has the app's icon.
+    let mark = if matches!(toast.action, Some(Action::AppUpdate(_))) {
+        super::app_icon(super::ICON)
+    } else {
+        super::icon(icon, super::ICON, tone)
+    };
     // The box is as wide as its words, so a mirrored window puts it on the right.
-    let mut line = row![
-        super::icon(icon, super::ICON, tone),
-        container(words).width(Length::Fill),
-    ]
-    .spacing(tokens::SPACE_3)
-    .align_y(iced::Alignment::Center);
+    let mut line = row![mark, container(words).width(Length::Fill),]
+        .spacing(tokens::SPACE_3)
+        .align_y(iced::Alignment::Center);
     if toast.count > 1 {
         line = line.push(super::badge::badge(
             toast.count as usize,

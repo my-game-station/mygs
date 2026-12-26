@@ -4,7 +4,7 @@ use crate::focus::{Direction, Focus, GroupInfo, Item, Layout, Rect};
 use crate::i18n::{self, Language};
 use crate::input::{Input, InputMode};
 use crate::shell::chrome::{Chrome, WindowState};
-use crate::state::app_update::{self, AppUpdate};
+use crate::state::app_update::AppUpdate;
 use crate::state::banners::{Action, Banners, Severity};
 use crate::state::dialogs;
 use crate::state::downloads::Downloads;
@@ -15,6 +15,7 @@ use crate::state::library::Library;
 use crate::state::navigation::{Outcome, Route, SECTIONS};
 use crate::state::notices::Notices;
 use crate::state::settings::SettingsPage;
+use crate::views::app_update as update_view;
 use crate::views::devices as devices_view;
 use crate::views::dialogs::app as dialogs_view;
 use crate::views::dialogs::question;
@@ -51,9 +52,6 @@ pub use crate::state::navigation::Section;
 /// opened, so the pad never lands in an empty modal.
 const MODAL_VIEWS: &[&str] = &[notifications_view::MODAL];
 
-/// How often the release check is looked at; it calls the host at most once a day.
-const UPDATE_POLL: Duration = Duration::from_secs(60 * 60);
-
 #[derive(Clone, Debug, PartialEq)]
 pub enum Load {
     Waiting,
@@ -86,9 +84,7 @@ pub enum Message {
     /// A banner's button: its action, or the question's answer at this place.
     BannerAct(String, usize),
     BannerDismiss(String),
-    UpdateDue,
-    UpdateChecked(Result<Value, Value>),
-    UpdateRan(app_update::AppUpdateRef, Result<(), String>),
+    AppUpdate(update_view::Msg),
     Exited(Result<ExitOutcome, Value>),
     SystemReducedMotion(bool),
     Forwarded(Command),
@@ -212,9 +208,12 @@ pub struct App {
     pub typing: Option<crate::osk::Typing>,
     /// The running quit is Exit MyGS; kept through its question about unsaved changes.
     pub(crate) exit_mygs: bool,
-    update: AppUpdate,
-    update_check: bool,
-    update_channel: String,
+    /// MyGS's own update (`state/app_update.rs`).
+    pub update: AppUpdate,
+    /// The first look for one was made, some time after the start.
+    pub(crate) update_looked: bool,
+    /// A good check is written down for the next run.
+    pub(crate) update_kept: bool,
     started: Instant,
     pub(crate) window: Option<window::Id>,
     /// The focus the window system last told.
@@ -306,8 +305,8 @@ impl Default for App {
             typing: None,
             exit_mygs: false,
             update: AppUpdate::default(),
-            update_check: true,
-            update_channel: "stable".into(),
+            update_looked: false,
+            update_kept: false,
             started: Instant::now(),
             window: None,
             focused: true,
@@ -327,6 +326,9 @@ impl App {
     pub fn boot() -> (Self, Task<Message>) {
         let mut app = Self::default();
         app.notices.restore(&mut app.banners);
+        let kept = mygs_bridge::update::kept();
+        app.update.restore(&kept, env!("CARGO_PKG_VERSION"));
+        app.update_kept = true;
         let ground =
             async { drop(tokio::task::spawn_blocking(crate::shell::ground::prepare).await) };
         let ground = Task::perform(ground, |()| Message::GroundDrawn);
@@ -874,19 +876,6 @@ impl App {
         }
     }
 
-    fn check_update(&mut self) -> Task<Message> {
-        let now = self.now();
-        match self
-            .update
-            .check(now, self.update_check, &self.update_channel, self.playing)
-        {
-            Some((operation, payload)) => {
-                Task::perform(bridge::call(operation, payload), Message::UpdateChecked)
-            }
-            None => Task::none(),
-        }
-    }
-
     pub(crate) fn apply_settings(&mut self, reply: &Value) {
         let settings = &reply["settings"];
         self.settings = settings.clone();
@@ -895,11 +884,6 @@ impl App {
             &i18n::system_locale(),
         );
         i18n::open(self.language);
-        self.update_check = settings["updateCheck"].as_bool().unwrap_or(true);
-        self.update_channel = settings["updateChannel"]
-            .as_str()
-            .unwrap_or("stable")
-            .to_owned();
     }
 
     /// One message, then the game page catches up with the route (`views/game::sync`).
@@ -1114,23 +1098,6 @@ impl App {
         task
     }
 
-    /// An app update's action: installed here for an AppImage, else its page.
-    pub(crate) fn run_app_update(&self, target: app_update::AppUpdateRef) -> Task<Message> {
-        let (operation, payload) = app_update::run(&target);
-        Task::perform(bridge::call(operation, payload), move |result| {
-            Message::UpdateRan(
-                target.clone(),
-                result.map(|_| ()).map_err(|error| {
-                    error["message"]
-                        .as_str()
-                        .or(error.as_str())
-                        .unwrap_or_default()
-                        .to_owned()
-                }),
-            )
-        })
-    }
-
     fn handle(&mut self, message: Message) -> Task<Message> {
         match message {
             Message::Accessibility(event) => return self.accessibility_event(event),
@@ -1147,7 +1114,6 @@ impl App {
                     })
                 };
                 return Task::batch([
-                    self.check_update(),
                     library_view::read_hosts(self, true),
                     game_view::boot(self),
                     downloads_view::read(self),
@@ -1251,26 +1217,7 @@ impl App {
             }
             Message::BannerAct(id, at) => return notifications_view::act(self, &id, at),
             Message::BannerDismiss(id) => return notifications_view::dismiss(self, &id),
-            Message::UpdateDue => return self.check_update(),
-            Message::UpdateChecked(reply) => {
-                if let Some(notice) = self.update.checked(self.language, reply) {
-                    self.notify(
-                        &notice.message,
-                        Severity::Info,
-                        notice.update.map(Action::AppUpdate),
-                    );
-                }
-            }
-            Message::UpdateRan(target, result) => {
-                if let Some(notice) = app_update::ran(self.language, &target, result) {
-                    let severity = if notice.warning {
-                        Severity::Warning
-                    } else {
-                        Severity::Info
-                    };
-                    self.notify(&notice.message, severity, None);
-                }
-            }
+            Message::AppUpdate(msg) => return update_view::update(self, msg),
             Message::Exited(result) => {
                 return self.exited(result, crate::tray_process::request_exit);
             }
@@ -1291,6 +1238,9 @@ impl App {
                 WINDOW_FOCUSED.store(focused, Ordering::SeqCst);
                 mygs_bridge::navigation::wake();
                 self.accessibility.window_focus(focused);
+                if focused {
+                    return update_view::returned(self);
+                }
             }
             Message::WindowSize(size) => {
                 self.window_size = size;
@@ -1368,7 +1318,7 @@ impl App {
             window::resize_events().map(|(_, size)| Message::WindowSize(size)),
             Subscription::run(system_motion::preferences).map(Message::SystemReducedMotion),
             library_view::ambient::frames(self),
-            iced::time::every(UPDATE_POLL).map(|_| Message::UpdateDue),
+            update_view::subscription(self),
         ];
         // The banner clock runs only while a banner is up or waiting.
         if self.banners.active() || self.connection.is_some() {

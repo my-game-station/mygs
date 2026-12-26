@@ -118,51 +118,6 @@ pub struct Input {
     #[serde(flatten)]
     pub state: State,
 }
-#[cfg(test)]
-mod tests {
-    use super::*;
-    #[test]
-    fn combine_and_edges() {
-        let a = State {
-            kind: AnalogJoystick,
-            x: -32768,
-            y: 15000,
-        };
-        let b = State {
-            kind: AnalogButton,
-            x: 32767,
-            y: 0,
-        };
-        assert_eq!(a.combine(b), b);
-        assert_eq!(b.combine(a), a);
-        assert_eq!(a.combine(State::new(Pressed)).kind, Pressed);
-        assert_eq!(State::new(Pulse).combine(State::new(Repeat)).kind, Pulse);
-        assert!(!a.just_pressed(State::default()));
-        assert!(a.just_pressed(State::new(Released)));
-        assert_eq!(a.deadzone(0.2).directions(), [32767, 15000, 0, 0]);
-        assert_eq!(
-            State {
-                x: 6000,
-                y: -3000,
-                ..a
-            }
-            .deadzone(0.2)
-            .intensity(),
-            0
-        );
-        assert_eq!(
-            State {
-                x: -16384,
-                y: 8192,
-                ..a
-            }
-            .deadzone(0.2)
-            .directions(),
-            [12288, 6144, 0, 0]
-        );
-    }
-}
-
 /// GameControllerInput button order, followed by synthesized axes.
 /// The SDL artwork and glyph map are unused by the headless helper.
 pub const ACTIONS: &[&str] = &[
@@ -230,5 +185,50 @@ impl InputSystem {
             }
         }
         result
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn combine_and_edges() {
+        let a = State {
+            kind: AnalogJoystick,
+            x: -32768,
+            y: 15000,
+        };
+        let b = State {
+            kind: AnalogButton,
+            x: 32767,
+            y: 0,
+        };
+        assert_eq!(a.combine(b), b);
+        assert_eq!(b.combine(a), a);
+        assert_eq!(a.combine(State::new(Pressed)).kind, Pressed);
+        assert_eq!(State::new(Pulse).combine(State::new(Repeat)).kind, Pulse);
+        assert!(!a.just_pressed(State::default()));
+        assert!(a.just_pressed(State::new(Released)));
+        assert_eq!(a.deadzone(0.2).directions(), [32767, 15000, 0, 0]);
+        assert_eq!(
+            State {
+                x: 6000,
+                y: -3000,
+                ..a
+            }
+            .deadzone(0.2)
+            .intensity(),
+            0
+        );
+        assert_eq!(
+            State {
+                x: -16384,
+                y: 8192,
+                ..a
+            }
+            .deadzone(0.2)
+            .directions(),
+            [12288, 6144, 0, 0]
+        );
     }
 }

@@ -90,6 +90,16 @@ pub const SCENES: &[Scene] = &[
         r.send(Message::Devices(Devices::Status(Ok(status))));
         r.send(Message::Unhover(String::new()));
     }),
+    Scene("notifications/toast-app-update", "as", |r| {
+        r.shelf(20);
+        r.app_update(None);
+        r.send(Message::Unhover(String::new()));
+    }),
+    Scene("notifications/app-update", "a", |r| {
+        r.shelf(20);
+        r.app_update(None);
+        r.pad("notifications");
+    }),
     Scene("notifications/toast-update", "", |r| {
         r.shelf(20);
         told(r, vec![update()]);

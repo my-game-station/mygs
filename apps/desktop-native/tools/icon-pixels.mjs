@@ -77,11 +77,9 @@ try {
     for (const role of ["confirm","back","search","more","prevTab","nextTab"]) {
       await draw(`prompt/${family}/${role}`, `${web}/input-prompts/${family}-${role}.svg`, 30);
     }
-  await draw("wordmark", `${web}/brand/logo.svg`, 70, 28);
-  for (const name of ["steam","epicgames","gog","amazon","kytyps5","astroport","other","mygs"])
+  for (const name of ["steam","epicgames","gog","amazon","kytyps5","astroport","other"])
     for (const size of [24,28])
-      await draw(`source/${name}/${size}`, name==="mygs" ? `${web}/brand/icon.svg` :
-        name==="other" ? `${web}/sources/other.svg` : `assets/brand/stores/${name}-color.svg`, size, size, 2, 6);
+      await draw(`source/${name}/${size}`, name==="other" ? `${web}/sources/other.svg` : `assets/brand/stores/${name}-color.svg`, size, size, 2, 6);
   // Without colour, for games that are not installed (decision 0276).
   for (const [name, style] of Object.entries({
     steam:"flat", gog:"flat", kytyps5:"flat", astroport:"flat", epicgames:"grey", amazon:"grey",

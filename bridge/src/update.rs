@@ -1,13 +1,17 @@
 //! The desktop app's release check. One request to the pinned list of releases with no
 //! user or device data. The list names each release's page, files and SHA-256 sums; a page or
-//! file on another host than ours is refused. An AppImage updates in place after the download
-//! matches its sum; the packaged installs (RPM, deb, Arch) get the release page.
+//! file on another host than ours is refused. `install` puts the file for this install in place
+//! after it matches its sum; an install it does not know gets the release page.
 use anyhow::{Context, Result, bail, ensure};
 use mygs_library::version::Version;
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use std::path::{Path, PathBuf};
 use std::process::Command;
+
+mod install;
+use install::Kind;
+pub use install::{install, restart, status};
 
 const RELEASES: &str = "https://files.mygamestation.app/updates/releases.json";
 /// Where a release's files are. The list cannot name another place, so whoever controls only the
@@ -19,7 +23,6 @@ const OURS: [&str; 2] = [
     "https://github.com/my-game-station/",
 ];
 const MAX_LIST: u64 = 4 << 20;
-const MAX_APPIMAGE: u64 = 2 << 30;
 
 /// The newest published release above `current`; pre-releases only on the testing channel, or when
 /// the installed version is one itself: whoever runs a pre-release hears of the next.
@@ -66,13 +69,15 @@ fn page(release: &Value) -> Result<&str> {
     page.context("Could not check for updates.")
 }
 
-/// Where the AppImage of the release `version` is, and its SHA-256.
-fn file(release: &Value, version: &str) -> Result<(String, String)> {
-    let name = appimage_name(version);
-    let url = format!("{DOWNLOAD}v{version}/{name}");
-    let mut assets = release["assets"].as_array().into_iter().flatten();
-    let asset = assets
-        .find(|asset| asset["name"] == name && asset["browser_download_url"] == url)
+/// Where this install's file of the release `version` is, and its SHA-256.
+fn file(release: &Value, version: &str, kind: &Kind) -> Result<(String, String)> {
+    let assets = release["assets"].as_array().into_iter().flatten();
+    let (asset, url) = assets
+        .filter_map(|asset| {
+            let name = asset["name"].as_str().filter(|n| kind.takes(n, version))?;
+            Some((asset, format!("{DOWNLOAD}v{version}/{name}")))
+        })
+        .find(|(asset, url)| asset["browser_download_url"] == url.as_str())
         .context("The release has no file for this install.")?;
     let sum = asset["digest"]
         .as_str()
@@ -80,10 +85,6 @@ fn file(release: &Value, version: &str) -> Result<(String, String)> {
         .filter(|sum| sum.len() == 64 && sum.bytes().all(|b| b.is_ascii_hexdigit()))
         .context("The release lists no checksum for the update.")?;
     Ok((url, sum.to_ascii_lowercase()))
-}
-
-fn appimage_name(version: &str) -> String {
-    format!("MyGS-{version}-x86_64.AppImage")
 }
 
 /// Refuses a download whose SHA-256 is not the one the list gives.
@@ -163,68 +164,30 @@ pub fn check(channel: &str) -> Result<Value> {
         mygs_library::log::line("update", "update check: app version not set");
         bail!("Could not check for updates.");
     };
-    let in_place = current_appimage().is_some();
-    offer(&releases()?, current, channel == "testing", in_place)
+    let list = releases()?;
+    offer(&list, current, channel == "testing", &install::current())
 }
 
-fn offer(list: &Value, current: &str, prerelease: bool, in_place: bool) -> Result<Value> {
+fn offer(list: &Value, current: &str, prerelease: bool, kind: &Kind) -> Result<Value> {
     Ok(match newest(list, current, prerelease) {
         Some((version, release)) => json!({
             "version": version,
             "page": page(release)?,
-            "inPlace": in_place,
+            "inPlace": file(release, version, kind).is_ok(),
         }),
         None => json!({}),
     })
 }
 
-/// Downloads `version`'s AppImage beside the running one, checks it against the sum in the list
-/// and swaps it in; the next start runs it.
-pub fn install(version: &str) -> Result<Value> {
-    ensure!(
-        Version::parse(version).is_some() && plain(version, b"-."),
-        "Unknown update."
-    );
-    let target = current_appimage().context("This install updates through its package.")?;
-    let directory = target
-        .parent()
-        .context("This install updates through its package.")?;
-    let list = releases()?;
-    let tag = format!("v{version}");
-    let mut published = list.as_array().into_iter().flatten();
-    let release = published
-        .find(|release| release["draft"] != true && release["tag_name"] == tag.as_str())
-        .context("Unknown update.")?;
-    let (url, sum) = file(release, version)?;
-    let staged = tempfile::Builder::new()
-        .prefix(".mygs-update-")
-        .tempfile_in(directory)
-        .context("Could not save the update.")?;
-    let out = curl(MAX_APPIMAGE, "3600")
-        .arg("-o")
-        .arg(staged.path())
-        .arg("--")
-        .arg(url)
-        .output()
-        .context("curl is required")?;
-    if !out.status.success() {
-        mygs_library::log::line(
-            "update",
-            &format!(
-                "download failed: {}",
-                String::from_utf8_lossy(&out.stderr).trim()
-            ),
-        );
-        bail!("Could not download the update.");
+/// The last good check as the app wrote it with `keep`; null without one.
+pub fn kept() -> Value {
+    crate::bridge::read_kept_update().unwrap_or_default()
+}
+
+pub fn keep(check: &Value) {
+    if let Err(error) = crate::bridge::keep_update(check) {
+        mygs_library::log::line("update", &format!("check not kept: {error:#}"));
     }
-    verify(staged.path(), &sum)?;
-    use std::os::unix::fs::PermissionsExt;
-    std::fs::set_permissions(staged.path(), std::fs::Permissions::from_mode(0o755))?;
-    staged
-        .persist(&target)
-        .context("Could not save the update.")?;
-    mygs_library::log::line("update", &format!("AppImage updated to {version}"));
-    Ok(json!({"ok": true, "restart": true}))
 }
 
 #[cfg(test)]
@@ -267,6 +230,9 @@ mod tests {
 
     const PAGE: &str = "https://github.com/my-game-station/mygs/releases/tag/v0.60.0";
     const FILE: &str = "https://github.com/my-game-station/mygs/releases/download/v0.60.0/MyGS-0.60.0-x86_64.AppImage";
+    fn image() -> Kind {
+        Kind::AppImage("/x".into())
+    }
     fn release(html_url: &str, download: &str, digest: &str) -> Value {
         json!([{"tag_name": "v0.60.0", "prerelease": false, "html_url": html_url, "assets": [
             {"name": "MyGS-0.60.0-x86_64.AppImage", "browser_download_url": download, "digest": digest}]}])
@@ -276,12 +242,17 @@ mod tests {
     fn an_update_names_its_page_and_file_from_the_list() {
         let sum = "AB".repeat(32);
         let list = release(PAGE, FILE, &format!("sha256:{sum}"));
-        let offered = offer(&list, "0.52.2", false, true).unwrap();
+        let offered = offer(&list, "0.52.2", false, &image()).unwrap();
         assert_eq!(
             offered,
             json!({"version": "0.60.0", "page": PAGE, "inPlace": true})
         );
-        let (url, found) = file(&list[0], "0.60.0").unwrap();
+        // An install without a file of its own in the release gets the page.
+        for kind in [Kind::Other, Kind::Tar("/x".into())] {
+            let offered = offer(&list, "0.52.2", false, &kind).unwrap();
+            assert_eq!(offered["inPlace"], json!(false));
+        }
+        let (url, found) = file(&list[0], "0.60.0", &image()).unwrap();
         assert_eq!((url.as_str(), found), (FILE, sum.to_ascii_lowercase()));
     }
 
@@ -299,8 +270,8 @@ mod tests {
             "http://github.com/my-game-station/mygs",
         ] {
             assert!(!ours(other), "{other}");
-            assert!(offer(&release(other, FILE, &sum), "0.52.2", false, false).is_err());
-            assert!(file(&release(PAGE, other, &sum)[0], "0.60.0").is_err());
+            assert!(offer(&release(other, FILE, &sum), "0.52.2", false, &image()).is_err());
+            assert!(file(&release(PAGE, other, &sum)[0], "0.60.0", &image()).is_err());
         }
     }
 
@@ -313,36 +284,36 @@ mod tests {
             "https://github.com/my-game-station/mygs/releases/download/v0.52.2/MyGS-0.52.2-x86_64.AppImage",
         ] {
             assert!(
-                file(&release(PAGE, other, &sum)[0], "0.60.0").is_err(),
+                file(&release(PAGE, other, &sum)[0], "0.60.0", &image()).is_err(),
                 "{other}"
             );
         }
-        assert!(file(&release(PAGE, FILE, &sum)[0], "0.60.0").is_ok());
-        assert!(file(&release(PAGE, FILE, &sum)[0], "0.61.0").is_err());
+        assert!(file(&release(PAGE, FILE, &sum)[0], "0.60.0", &image()).is_ok());
+        assert!(file(&release(PAGE, FILE, &sum)[0], "0.61.0", &image()).is_err());
     }
 
     #[test]
     fn a_cut_or_empty_list_offers_nothing() {
         for list in [json!([]), json!({}), json!([{}]), json!([{"tag_name": 5}])] {
-            assert_eq!(offer(&list, "0.52.2", true, true).unwrap(), json!({}));
+            assert_eq!(offer(&list, "0.52.2", true, &image()).unwrap(), json!({}));
         }
         let bare = json!([{"tag_name": "v0.60.0"}]);
-        assert!(offer(&bare, "0.52.2", false, true).is_err());
-        assert!(file(&bare[0], "0.60.0").is_err());
+        assert!(offer(&bare, "0.52.2", false, &image()).is_err());
+        assert!(file(&bare[0], "0.60.0", &image()).is_err());
     }
 
     #[test]
     fn the_appimage_is_checked_against_the_lists_digest() {
         let dir = tempfile::tempdir().unwrap();
-        let image = dir.path().join("MyGS.AppImage");
-        std::fs::write(&image, b"appimage").unwrap();
+        let saved = dir.path().join("MyGS.AppImage");
+        std::fs::write(&saved, b"appimage").unwrap();
         let sum = |digest: &str| {
             let list = release(PAGE, FILE, digest);
-            file(&list[0], "0.60.0").map(|(_, sum)| sum)
+            file(&list[0], "0.60.0", &image()).map(|(_, sum)| sum)
         };
         let hash = |bytes: &[u8]| format!("sha256:{:x}", Sha256::digest(bytes));
-        verify(&image, &sum(&hash(b"appimage")).unwrap()).unwrap();
-        assert!(verify(&image, &sum(&hash(b"other")).unwrap()).is_err());
+        verify(&saved, &sum(&hash(b"appimage")).unwrap()).unwrap();
+        assert!(verify(&saved, &sum(&hash(b"other")).unwrap()).is_err());
         assert!(sum("").is_err() && sum("sha256:12").is_err() && sum("md5:00").is_err());
     }
 

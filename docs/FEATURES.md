@@ -87,6 +87,19 @@ moves in [design](design.md).
 - An update is accepted only from this project's own releases, with the listed checksum, signed as the installed app and newer
   than it. Someone who runs a pre-release is offered the next one; everyone else only full releases.
 
+## Updates of the desktop app
+
+- MyGS looks for its own new version shortly after it opens, when its window comes back to the front and while it stays open:
+  at most every six hours, never while a game is played or streamed. Settings turns that off; Settings › About looks at any time.
+- A new version shows as one notice, as a count on Downloads, at the top of Downloads and in Settings › About. Nothing installs
+  before you press Update.
+- The update comes the way MyGS was installed: the AppImage and the tar are replaced in place, and the RPM, deb and Arch package
+  are installed by the system's package manager, for which the system asks for your password. A package from elsewhere and a
+  build of your own open the release's page.
+- An update is accepted only from this project's own releases, with the listed checksum and newer than the installed version.
+  A package is checked again as the administrator before it is installed.
+- A restart finishes it. MyGS does not restart while a game or a download runs, and says so.
+
 ## Add-ons: emulators, launchers and recomps
 
 - Emulators and launchers are add-ons with their own repositories and licences. They install from a signed list or from an address.

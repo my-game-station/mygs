@@ -2,9 +2,11 @@
 pub(crate) mod credits;
 mod shadow;
 use crate::app::{App, Message};
+use crate::focus::Rect;
 use crate::state::{dialogs::Dialog, titles};
 use crate::tokens::{self as t, Palette};
 use crate::ui::motion::baseline;
+use crate::views::app_update;
 use crate::{i18n, ui};
 pub use credits::layout;
 use iced::widget::{column, container, row, scrollable, svg, text};
@@ -26,7 +28,11 @@ const POINTS: [(&str, &str); 4] = [
 pub const PREFIX: &str = "settings:about:";
 const WIDTH: f32 = 760.;
 const STORY: f32 = 620.;
-const LOGO: f32 = 120.;
+const LOGO: f32 = 96.;
+/// The box and the name beside it, as wide as the drawing.
+const LOGO_ASPECT: f32 = 770. / 256.;
+/// How far the update's button is under the top of the page.
+const HERO: f32 = 232.1;
 
 fn build_line(version: &str, commit: &str, date: &str) -> String {
     [version, commit, date]
@@ -74,7 +80,31 @@ fn lit(app: &App, key: &str) -> bool {
         && (app.input.mode.shows_focus() || app.settings_page.about_focus_visible)
 }
 
+/// The update's button under the version, where the view draws it.
+pub fn update_items(app: &App, x: f32, top: f32, room: f32) -> Vec<(String, Rect, &'static str)> {
+    let buttons = app_update::buttons(app, true);
+    let gaps = (buttons.len() - 1) as f32 * t::SPACE_2;
+    let wide = buttons.iter().map(|b| b.2).sum::<f32>() + gaps;
+    let mut x = x + (room - wide) / 2.;
+    let mut items = Vec::new();
+    for (key, _, width) in buttons {
+        let rect = Rect::new(x, top + HERO, width, t::BUTTON_HEIGHT);
+        items.push((format!("{PREFIX}{key}"), rect, "about-update"));
+        x += width + t::SPACE_2;
+    }
+    items
+}
+
+/// Whether this is one of the update's keys: they stand at the top, the licences at the end.
+pub fn is_update(key: &str) -> bool {
+    let key = key.strip_prefix(PREFIX);
+    key.is_some_and(|key| [app_update::MAIN, app_update::PAGE].contains(&key))
+}
+
 pub fn confirm(app: &mut App, key: &str) -> Option<Task<Message>> {
+    if is_update(key) {
+        return app_update::confirm(app, key.strip_prefix(PREFIX)?);
+    }
     let index = key.strip_prefix(PREFIX)?.parse::<usize>().ok()?;
     let name = CREDITS.get(index)?.0;
     let title = i18n::t_with(app.language, "about.creditLicense", &[("name", name)]);
@@ -127,23 +157,17 @@ pub fn view(app: &App, p: Palette) -> Element<'_, Message> {
         }
     };
     let hero = column![
-        container(iced::widget::stack![
-            Element::new(shadow::Shadow),
-            svg(svg::Handle::from_memory(
-                include_bytes!("../../../assets/brand/icon.svg").as_slice()
-            ))
-            .width(LOGO)
-            .height(LOGO)
-        ])
+        container(crate::accessibility::mark(
+            iced::widget::stack![
+                Element::new(shadow::Shadow),
+                svg(crate::icons::logo())
+                    .width(LOGO * LOGO_ASPECT)
+                    .height(LOGO)
+            ]
+            .into(),
+            || crate::accessibility::Spec::new(accesskit::Role::Image, "MyGS")
+        ))
         .padding(iced::Padding::ZERO.bottom(t::SPACE_3)),
-        baseline(
-            text("MyGS")
-                .size(t::TYPE_28)
-                .font(credits::HEADING)
-                .shaping(text::Shaping::Advanced)
-                .line_height(text::LineHeight::Relative(1.05)),
-            -t::LINE
-        ),
         text(word("about.tagline"))
             .size(t::TYPE_20)
             .line_height(text::LineHeight::Relative(1.65))
@@ -169,6 +193,14 @@ pub fn view(app: &App, p: Palette) -> Element<'_, Message> {
             .align_y(Center)
             .spacing(t::SPACE_2)
         )
+        .padding(iced::Padding::ZERO.top(t::SPACE_2)),
+        container(app_update::about_view(
+            app,
+            PREFIX,
+            |key| lit(app, key),
+            super::press,
+            p
+        ))
         .padding(iced::Padding::ZERO.top(t::SPACE_2))
     ]
     .spacing(t::SPACE_2)

@@ -74,7 +74,7 @@ pub fn view(app: &App) -> Element<'_, Message> {
                 .center_y(tokens::CHROME_BUTTON);
             // On the icon's corner, so that it takes no room and no tab moves.
             let count = if *section == Section::Downloads {
-                app.downloads_active
+                app.downloads_active + usize::from(app.update.found.is_some())
             } else {
                 0
             };

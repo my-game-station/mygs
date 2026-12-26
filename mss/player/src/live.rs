@@ -1157,7 +1157,7 @@ impl LivePlayer {
 
     pub fn take_decode_average(&mut self) -> Option<f64> {
         let (total, count) = std::mem::take(&mut self.stats_decode);
-        (count != 0).then(|| total / count as f64)
+        (count != 0).then_some(total / count as f64)
     }
 
     pub fn set_aspect_mode(&mut self, mode: mss_window::AspectMode) {

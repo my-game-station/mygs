@@ -169,6 +169,7 @@ class BuildAndStage(unittest.TestCase):
                     self.assertEqual((stage / 'libexec' / tool).read_text(), tool)
                 self.assertIn('Exec=mygs\n', (stage / 'share/app.mygs.desktop.desktop').read_text())
                 self.assertTrue(os.access(stage / 'bin/check-system', os.X_OK))
+                self.assertTrue(os.access(stage / 'bin/install-update', os.X_OK))
                 self.assertIn('libxres\n', (stage / 'share/packages/arch').read_text())
 
     def test_a_streamscope_build_with_test_hooks_is_refused(self):
@@ -533,6 +534,58 @@ class InstallScript(unittest.TestCase):
             finally:
                 running.kill()
         self.assertTrue((self.app / 'mygs').is_file())
+
+
+class InstallUpdate(unittest.TestCase):
+    """The root helper, with package managers that answer from a file and note what they install."""
+
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.work = Path(directory.name)
+        (self.work / 'cache').mkdir()
+        text = (release.PACKAGING / 'install-update').read_text()
+        self.assertEqual((text.count('\nPATH=/usr/sbin:'), text.count('\ncache=/var/cache\n')), (1, 1))
+        text = text.replace('\nPATH=/usr/sbin:', f'\nPATH={self.work}/bin:/usr/sbin:')
+        self.helper = self.work / 'install-update'
+        self.helper.write_text(text.replace('\ncache=/var/cache\n', f'\ncache={self.work}/cache\n'))
+        # A package is its name and version in one line. Every other package manager owns nothing.
+        script(self.work / 'bin/rpm', 'exit 1')
+        script(self.work / 'bin/dpkg-query', 'exit 1')
+        script(self.work / 'bin/pacman', f'''case $1 in
+            -Qqo) echo "$OWNER" ;;
+            -Qp) cat "$2" ;;
+            -Q) echo 'mygs 0.60.0-1' ;;
+            -U) [ "$2" = --noconfirm ] && [ $# = 3 ] && cp "$3" {self.work}/installed ;;
+            esac''')
+        script(self.work / 'bin/vercmp', '[ "$1" = "$2" ] && echo 0 && exit\n'
+               '[ "$(printf "%s\\n" "$1" "$2" | sort -V | tail -n 1)" = "$1" ] && echo 1 || echo -1')
+        self.file = self.work / 'a file; $(touch x)'
+
+    def install(self, package, *more, digest=None, owner='mygs'):
+        self.file.write_text(package)
+        digest = digest or hashlib.sha256(package.encode()).hexdigest()
+        done = subprocess.run(['sh', self.helper, self.file, digest, *more], env={'OWNER': owner}, cwd=self.work,
+                              capture_output=True, text=True)
+        installed = self.work / 'installed'
+        self.assertEqual(done.returncode == 0, installed.exists(), done.stderr)
+        self.assertEqual(list((self.work / 'cache').iterdir()), [])
+        return done.stderr.strip()
+
+    def test_a_newer_mygs_with_its_checksum_is_installed(self):
+        self.assertEqual(self.install('mygs 0.60.1-1'), '')
+        self.assertEqual((self.work / 'installed').read_text(), 'mygs 0.60.1-1')
+
+    def test_anything_else_is_refused(self):
+        for package, words in (('mygs 0.60.0-1', 'not newer'), ('mygs 0.59.9-1', 'not newer'),
+                               ('mygs-bin 0.60.1-1', 'package mygs-bin')):
+            self.assertIn(words, self.install(package))
+        newer = 'mygs 0.60.1-1'
+        self.assertIn('does not match', self.install(newer, digest='0' * 64))
+        self.assertIn('not a checksum', self.install(newer, digest='0' * 63 + '*'))
+        self.assertIn('not a checksum', self.install(newer, digest='ab'))
+        self.assertIn('Usage', self.install(newer, '--force'))
+        self.assertIn('No package manager', self.install(newer, owner='mygs-bin'))
 
 
 class AppRun(unittest.TestCase):

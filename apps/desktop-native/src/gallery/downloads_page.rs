@@ -1,10 +1,46 @@
 //! Downloads: every state of a row, the queue, and Clear.
 use super::*;
 use crate::app::Section;
+use crate::state::app_update::Step;
 use crate::state::recomp_changes::tests::{long_reply, reply};
 
 pub const SCENES: &[Scene] = &[
     Scene("downloads/list", "*mzh", |r| list(r, every())),
+    Scene("downloads/app-update", "ash", |r| {
+        list(r, vec![one("a", 0, "running", json!({}))]);
+        r.app_update(Some(Step::Idle));
+        r.focus("downloads:update");
+    }),
+    Scene("downloads/app-update-empty", "as", |r| {
+        list(r, vec![]);
+        r.app_update(Some(Step::Idle));
+        r.focus("downloads:update");
+    }),
+    Scene("downloads/app-update-downloading", "as", |r| {
+        list(r, vec![one("a", 0, "running", json!({}))]);
+        r.app_update(Some(Step::Downloading(Some(42))));
+        r.focus("downloads:update");
+    }),
+    Scene("downloads/app-update-mouse", "a", |r| {
+        list(r, vec![one("a", 0, "running", json!({}))]);
+        r.app_update(Some(Step::Idle));
+        r.send(Message::Input(InputMode::Mouse));
+    }),
+    Scene("downloads/app-update-downloading-mouse", "a", |r| {
+        list(r, vec![one("a", 0, "running", json!({}))]);
+        r.app_update(Some(Step::Downloading(Some(42))));
+        r.send(Message::Input(InputMode::Mouse));
+    }),
+    Scene("downloads/app-update-restart", "as", |r| {
+        list(r, vec![one("a", 0, "running", json!({}))]);
+        r.app_update(Some(Step::Restart(None)));
+        r.focus("downloads:update");
+    }),
+    Scene("downloads/app-update-failed", "as", |r| {
+        list(r, vec![one("a", 0, "running", json!({}))]);
+        r.app_update(Some(Step::Failed("update-not-allowed".into())));
+        r.focus("downloads:update");
+    }),
     Scene("downloads/empty", "ash", |r| list(r, vec![])),
     Scene("downloads/reading", "", |r| {
         r.shelf(20);

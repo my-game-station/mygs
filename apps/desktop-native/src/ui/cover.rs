@@ -84,7 +84,7 @@ pub fn source_logo(icon: &str) -> svg::Handle {
         "amazon-plain" => logo!("amazon", "-grey"),
         "kytyps5-plain" => logo!("kytyps5", "-flat"),
         "astroport-plain" => logo!("astroport", "-flat"),
-        "mygs" => include_bytes!("../../assets/brand/icon.svg").as_slice(),
+        "mygs" => return crate::icons::app_icon(),
         _ => include_bytes!("../../assets/sources/other.svg").as_slice(),
     })
 }
@@ -94,7 +94,7 @@ pub fn source_mark<'a>(icon: &str, size: f32) -> iced::widget::Svg<'a> {
     svg(source_logo(icon)).width(size).height(size)
 }
 
-/// The cover: the picture filling a 7:10 box, or the MyGS mark with the game's name.
+/// The cover: the picture filling a 7:10 box, or a quiet MyGS cross with the game's name.
 pub fn cover<'a, M: 'a>(
     art: Option<&Art>,
     name: &str,
@@ -122,9 +122,10 @@ pub fn cover<'a, M: 'a>(
         }
         None => container(
             column![
-                svg(source_logo("mygs"))
+                svg(crate::icons::cross())
                     .width(tokens::AVATAR)
-                    .height(tokens::AVATAR),
+                    .height(tokens::AVATAR)
+                    .opacity(tokens::FALLBACK_MARK[0]),
                 text(name.to_owned())
                     .size(tokens::TYPE_20)
                     .font(tokens::face(850))

@@ -40,6 +40,10 @@ the same family.
 | discovery | {} | discovery array |
 | receiver.start (removed) | | when `myclient` exits with 78 (the host refused this device as `removed` or `not-member`) the error starts with `device-revoked:` and the app clears its group |
 | backend.start / backend.stop | {} / {afterGame?:boolean} | {ok:true,stop_after_game?}; only stop owned backend, Start cancels a pending stop |
+| app.update-check | {channel} | {version,page,inPlace} for a newer release, else {}. `inPlace`: the release has a file for the way this MyGS was installed |
+| app.update-install | {version} | {ok:true} once it is installed or ready for the restart. Errors are codes (`update-download-failed`, `update-damaged`, `update-save-failed`, `update-not-allowed`, `update-no-permission`, `update-install-failed`, `update-failed`) |
+| app.update-status | {} | {step:"download",percent?} or {step:"install"} while an install runs, else null |
+| app.update-restart | {} | {ok:true}; quits MyGS with its tray and host and starts the new version. Refused with `update-game-runs`, `update-downloads-run`, `management-active` or `update-restart-failed` |
 | shutdown | {} | {ok:true}; terminate owned receiver/backend with acknowledged exit |
 
 `bridge::play::watch()` (not an action) keeps control `{"type":"play.watch"}` open: the host writes one snapshot line `{"playing":[{"hostId":"local"|<member device id>,"gameId","device","deviceId","yours","state":"starting"|"playing"}]}` at once and one full line per change, with no header, until the bridge closes. The stream yields each snapshot; while the host is unreachable it yields nothing and connects again after 1 s.

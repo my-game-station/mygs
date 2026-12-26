@@ -68,6 +68,9 @@ def export(original):
             assert not ImageChops.difference(g, b).getbbox(), path
         if name == 'icon-color':
             assert render(path, 720)[1].tobytes() == original, path
+        if name == 'app-icon-color':
+            # What the desktop window and the packages ship is the app icon with the blue box.
+            data = render(ROOT / 'app-icon/app-icon.svg', width)[0]
         if name in PIXELS:
             (png / f'{name}.png').write_bytes(data)
     assert set(PIXELS) == {f.stem for f in png.glob('*.png')}
