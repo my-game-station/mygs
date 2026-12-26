@@ -13,9 +13,9 @@ use crate::state::titles::Game;
 use crate::tokens::{self, Palette};
 use crate::ui::dialog::Hold;
 use crate::ui::{self, button::Look};
-use crate::views::hot;
 use crate::views::settings::{ext_sources, recomp_changes};
 use crate::views::window::{Part, Sheet};
+use crate::views::{app_update, hot};
 use iced::widget::{column, container, mouse_area, scrollable, text};
 use iced::{Element, Length, Subscription, Task};
 use std::collections::HashMap;
@@ -34,6 +34,7 @@ const CLEAR: &str = "downloads:clear";
 const OPEN_LIBRARY: &str = "downloads:open-library";
 const DELETE: &str = "downloads:delete";
 const KEEP: &str = "downloads:keep";
+const PREFIX: &str = "downloads:";
 
 #[derive(Clone, Debug)]
 pub enum Msg {
@@ -201,18 +202,32 @@ fn empty(app: &App) -> bool {
 /// How high the card of an empty page is: what the window has left under the title, if that is
 /// less than its full height.
 fn empty_height(app: &App) -> f32 {
-    let around = tokens::WINDOW_CHROME_HEIGHT
+    let around = update_height(app)
+        + tokens::WINDOW_CHROME_HEIGHT
         + tokens::HEADER_HEIGHT
         + tokens::SPACE_10
         + tokens::FOOTER_HEIGHT;
-    (app.window_size.height - around).min(tokens::EMPTY_MIN)
+    let least = EMPTY_CONTENT + 2. * tokens::SPACE_8;
+    (app.window_size.height - around).clamp(least, tokens::EMPTY_MIN)
+}
+
+/// The icon, the line and the button of that card.
+const EMPTY_CONTENT: f32 =
+    tokens::EMPTY_ICON + tokens::ITEM_NORMAL_LINE + tokens::BUTTON_HEIGHT + 2. * tokens::SPACE_5;
+
+/// The room of the card about MyGS's own update, above everything.
+fn update_height(app: &App) -> f32 {
+    match app.update.found {
+        Some(_) => app_update::HEIGHT + tokens::SPACE_8,
+        None => 0.,
+    }
 }
 
 /// How high the placeholders are that stand for the rows until this device's list is read.
 const READING: f32 = 2. * tokens::JOB_ROW_HEIGHT + tokens::SPACE_2;
 
 /// The page's controls with their boxes, laid out as the view draws them.
-fn layout(app: &App) -> Vec<(String, Rect)> {
+pub(super) fn layout(app: &App) -> Vec<(String, Rect)> {
     let mut out = Vec::new();
     let window = app.window_size.width;
     let end = window - tokens::gutter(window);
@@ -225,6 +240,12 @@ fn layout(app: &App) -> Vec<(String, Rect)> {
             tokens::BUTTON_HEIGHT,
         )
     };
+    if app.update.found.is_some() {
+        let left = tokens::gutter(window);
+        let stops = app_update::stops(app, left, y, ui::page::width(window)).into_iter();
+        out.extend(stops.map(|(key, rect)| (format!("{PREFIX}{key}"), rect)));
+        y += update_height(app);
+    }
     if !app.downloads.loaded {
         y += READING + tokens::SPACE_8;
     }
@@ -242,11 +263,7 @@ fn layout(app: &App) -> Vec<(String, Rect)> {
         y += tokens::BUTTON_HEIGHT + tokens::SPACE_8 + tokens::SPACE_6;
     }
     if empty(app) {
-        let content = tokens::EMPTY_ICON
-            + tokens::ITEM_NORMAL_LINE
-            + tokens::BUTTON_HEIGHT
-            + 2. * tokens::SPACE_5;
-        let bottom = y + (empty_height(app) + content) / 2.;
+        let bottom = y + (empty_height(app) + EMPTY_CONTENT) / 2.;
         let (width, height) = (
             ui::button::width(tr("Open Library"), false, Look::Primary),
             tokens::BUTTON_HEIGHT,
@@ -294,6 +311,11 @@ pub fn items(app: &App, items: &mut Vec<Item>, groups: &mut HashMap<String, Grou
 
 /// A or Enter, or a click, on one of the page's controls.
 pub fn confirm(app: &mut App, key: &str) -> Option<Task<Message>> {
+    let own = key.strip_prefix(PREFIX);
+    if let Some(task) = own.and_then(|key| app_update::confirm(app, key)) {
+        settle(app);
+        return Some(task);
+    }
     let requests = match key {
         READ_AGAIN => return Some(read(app)),
         RETRY => {
@@ -367,7 +389,7 @@ pub fn queued(app: &App) -> bool {
 /// Focus stays on the page after the rows change: a row whose toggle changed keeps it on the new
 /// one, and a row that left hands it to the page's first control. Neither is ever one that
 /// cancels or removes.
-fn settle(app: &mut App) {
+pub(super) fn settle(app: &mut App) {
     if !on_page(app) || !app.route.modal.is_empty() {
         return;
     }
@@ -759,6 +781,13 @@ pub fn view(app: &App) -> Element<'_, Message> {
     let status = text(status).size(tokens::TYPE_12).color(palette.muted);
     let title = app.route.section.title(app.language);
     let mut parts: Vec<Element<'_, Message>> = vec![];
+    parts.extend(app_update::card_view(
+        app,
+        PREFIX,
+        |key| lit(app, key),
+        press,
+        palette,
+    ));
     if let Some(error) = &d.error {
         let again = hot(
             ui::button::sized(

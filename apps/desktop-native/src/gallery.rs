@@ -334,6 +334,18 @@ impl Room {
         }
     }
 
+    /// A newer MyGS was found, and its update is at `step`.
+    pub fn app_update(&mut self, step: Option<crate::state::app_update::Step>) {
+        use crate::views::app_update::Msg;
+        let reply = json!({"version": "99.0.0", "page": "https://p", "inPlace": true});
+        self.send(Message::AppUpdate(Msg::Checked(Ok(reply))));
+        if let Some(step) = step {
+            self.app.update.step = step;
+            self.app.banners = Default::default();
+            self.send(Message::Unhover(String::new()));
+        }
+    }
+
     pub fn jobs(&mut self, jobs: Value) {
         let all = jobs.as_array().unwrap().iter();
         let active = all.filter(|job| job["phase"]["state"] == "running").count();

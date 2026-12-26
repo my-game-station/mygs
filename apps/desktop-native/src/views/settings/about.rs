@@ -2,9 +2,11 @@
 pub(crate) mod credits;
 mod shadow;
 use crate::app::{App, Message};
+use crate::focus::Rect;
 use crate::state::{dialogs::Dialog, titles};
 use crate::tokens::{self as t, Palette};
 use crate::ui::motion::baseline;
+use crate::views::app_update;
 use crate::{i18n, ui};
 pub use credits::layout;
 use iced::widget::{column, container, row, scrollable, svg, text};
@@ -27,6 +29,8 @@ pub const PREFIX: &str = "settings:about:";
 const WIDTH: f32 = 760.;
 const STORY: f32 = 620.;
 const LOGO: f32 = 120.;
+/// How far the update's button is under the top of the page.
+const HERO: f32 = 293.5;
 
 fn build_line(version: &str, commit: &str, date: &str) -> String {
     [version, commit, date]
@@ -74,7 +78,31 @@ fn lit(app: &App, key: &str) -> bool {
         && (app.input.mode.shows_focus() || app.settings_page.about_focus_visible)
 }
 
+/// The update's button under the version, where the view draws it.
+pub fn update_items(app: &App, x: f32, top: f32, room: f32) -> Vec<(String, Rect, &'static str)> {
+    let buttons = app_update::buttons(app, true);
+    let gaps = (buttons.len() - 1) as f32 * t::SPACE_2;
+    let wide = buttons.iter().map(|b| b.2).sum::<f32>() + gaps;
+    let mut x = x + (room - wide) / 2.;
+    let mut items = Vec::new();
+    for (key, _, width) in buttons {
+        let rect = Rect::new(x, top + HERO, width, t::BUTTON_HEIGHT);
+        items.push((format!("{PREFIX}{key}"), rect, "about-update"));
+        x += width + t::SPACE_2;
+    }
+    items
+}
+
+/// Whether this is one of the update's keys: they stand at the top, the licences at the end.
+pub fn is_update(key: &str) -> bool {
+    let key = key.strip_prefix(PREFIX);
+    key.is_some_and(|key| [app_update::MAIN, app_update::PAGE].contains(&key))
+}
+
 pub fn confirm(app: &mut App, key: &str) -> Option<Task<Message>> {
+    if is_update(key) {
+        return app_update::confirm(app, key.strip_prefix(PREFIX)?);
+    }
     let index = key.strip_prefix(PREFIX)?.parse::<usize>().ok()?;
     let name = CREDITS.get(index)?.0;
     let title = i18n::t_with(app.language, "about.creditLicense", &[("name", name)]);
@@ -169,6 +197,14 @@ pub fn view(app: &App, p: Palette) -> Element<'_, Message> {
             .align_y(Center)
             .spacing(t::SPACE_2)
         )
+        .padding(iced::Padding::ZERO.top(t::SPACE_2)),
+        container(app_update::about_view(
+            app,
+            PREFIX,
+            |key| lit(app, key),
+            super::press,
+            p
+        ))
         .padding(iced::Padding::ZERO.top(t::SPACE_2))
     ]
     .spacing(t::SPACE_2)

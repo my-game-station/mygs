@@ -1,5 +1,6 @@
 //! The screens.
 use crate::app::Message;
+pub mod app_update;
 #[cfg(test)]
 mod control_shots;
 #[cfg(test)]

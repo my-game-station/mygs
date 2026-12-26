@@ -158,6 +158,9 @@ fn extension_of(item: &Toast) -> Option<&str> {
 
 /// The game's cover or the extension's icon.
 fn picture_of<'a>(app: &'a App, item: &Toast) -> Option<&'a ui::cover::Art> {
+    if matches!(item.action, Some(Action::AppUpdate(_))) {
+        return Some(ui::app_art());
+    }
     match game_of(app, item) {
         Some(game) => app.covers.art.get(&game.key()),
         None => crate::views::store::icon_of(app, extension_of(item)?),
@@ -265,7 +268,7 @@ pub fn take(app: &mut App, id: &str, action: Option<Action>) -> Task<Message> {
                 app, &id,
             ));
         }
-        Open::AppUpdate(target) => tasks.push(app.run_app_update(target)),
+        Open::AppUpdate => tasks.push(crate::views::app_update::take(app)),
         Open::Ask(id) => question::open(app, &id),
         Open::Join(request) => tasks.push(crate::views::devices::open_join(app, request)),
     }

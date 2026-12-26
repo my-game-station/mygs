@@ -92,7 +92,11 @@ impl App {
 
     pub(super) fn forwarded(&mut self, command: Command) -> Task<Message> {
         match command {
-            Command::Raise => self.show_window(),
+            Command::Raise => {
+                // A restart that did not come about shows the app again (`finish.sh`).
+                self.update.stayed(None);
+                self.show_window()
+            }
             Command::Notification(id) => {
                 self.notices.request_generation += 1;
                 self.notification = Some(id);

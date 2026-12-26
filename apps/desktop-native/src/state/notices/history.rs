@@ -62,8 +62,8 @@ fn read_about(value: &Value) -> Option<About> {
 fn encode(items: &[Toast]) -> Vec<u8> {
     let rows: Vec<_> = items
         .iter()
-        // A question is read from its host again.
-        .filter(|item| !item.is_ask())
+        // A question is read from its host again, and MyGS's own update is told of again.
+        .filter(|item| !item.is_ask() && !matches!(item.action, Some(Action::AppUpdate(_))))
         .take(100)
         .map(|item| {
             let severity = match item.severity {

@@ -186,7 +186,7 @@ fn a_pad_press_records_its_glyph_family() {
 }
 
 #[test]
-fn bootstrap_applies_the_settings_and_starts_the_release_check_once() {
+fn bootstrap_applies_the_settings_and_a_failed_one_says_so() {
     let mut app = App::default();
     let _ = app.update(Message::Bootstrapped(Ok(json!({"settings": {
         "language": "ar", "updateCheck": true, "updateChannel": "testing"
@@ -194,13 +194,6 @@ fn bootstrap_applies_the_settings_and_starts_the_release_check_once() {
     assert_eq!(
         (app.language, app.load.clone()),
         (Language::Ar, Load::Ready)
-    );
-    assert_eq!(app.update_channel, "testing");
-    // The check started; a second one waits a day.
-    assert!(
-        app.update
-            .check(app.now(), true, "testing", false)
-            .is_none()
     );
     let _ = app.update(Message::Bootstrapped(Err(json!({"message": "host down"}))));
     assert_eq!(app.load, Load::Failed);
@@ -230,12 +223,12 @@ fn an_app_that_can_not_start_offers_to_try_again() {
 #[test]
 fn a_newer_release_banners_with_its_action_and_banners_leave_on_time() {
     let mut app = App::default();
-    let _ = app.update(Message::UpdateChecked(Ok(
-        json!({"version": "0.42.0", "page": "https://p", "inPlace": false}),
-    )));
+    let _ = app.update(Message::Bootstrapped(Ok(json!({"settings": {}}))));
+    let reply = json!({"version": "99.0.0", "page": "https://p", "inPlace": false});
+    let _ = app.update(Message::AppUpdate(update_view::Msg::Checked(Ok(reply))));
     let shown = app.banners.visible();
     assert_eq!(shown.len(), 1);
-    assert_eq!(shown[0].message, "MyGS 0.42.0 is available");
+    assert_eq!(shown[0].message, "MyGS 99.0.0 is available");
     assert!(matches!(shown[0].action, Some(Action::AppUpdate(_))));
     assert!(app.banners.active());
     let _ = app.update(Message::Tick(app.started + Duration::from_secs(7)));

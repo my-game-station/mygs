@@ -142,7 +142,8 @@ fn a_new_window_is_built_on_the_shared_one() {
 }
 
 /// Only a lifted cover or card casts a shadow (`ui/lift.rs`), and what lies on a cover. The light
-/// in the title bar glows, and so does the search that opens over a page.
+/// in the title bar glows, and so do the search that opens over a page and the card about a new
+/// version of MyGS, which is meant to stand out.
 #[test]
 fn panels_windows_and_rows_are_flat() {
     let src = Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
@@ -164,7 +165,9 @@ fn panels_windows_and_rows_are_flat() {
         .filter(|path| path != "tokens.rs" && !path.starts_with("ui/motion"))
         .collect();
     found.sort();
-    assert_eq!(found, ["shell/footer.rs", "ui/cover.rs", "ui/search.rs"]);
+    let glowing = ["shell/footer.rs", "ui/cover.rs", "ui/search.rs"];
+    assert_eq!(found[..3], glowing);
+    assert_eq!(found[3..], ["views/app_update.rs"]);
 }
 
 /// iced's own box has other corners and words, and focus on it cannot be seen; a list of its

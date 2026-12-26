@@ -180,10 +180,21 @@ pub const SCENES: &[Scene] = &[
         said(r, Then::Loaded("Game information"), locked);
     }),
     Scene("settings/about", "*z", |r| {
-        home(r);
-        let task = prefs::choose(&mut r.app, "About");
-        r.keep(task);
+        about(r);
         r.land();
+    }),
+    Scene("settings/about-update", "as", |r| {
+        about(r);
+        r.app_update(None);
+        r.focus("settings:about:update");
+    }),
+    Scene("settings/about-up-to-date", "as", |r| {
+        about(r);
+        r.focus("settings:about:update");
+        r.pad("confirm");
+        r.send(Message::AppUpdate(crate::views::app_update::Msg::Checked(
+            Ok(json!({})),
+        )));
     }),
     // Dialogs of the pages.
     Scene("settings/ask-go-offline", "ash", |r| {
@@ -443,6 +454,12 @@ pub const SCENES: &[Scene] = &[
         r.send(Message::Accounts(accounts::Msg::Reply(then, error)));
     }),
 ];
+
+fn about(r: &mut Room) {
+    home(r);
+    let task = prefs::choose(&mut r.app, "About");
+    r.keep(task);
+}
 
 fn home(r: &mut Room) {
     r.shelf(5);
