@@ -1,0 +1,17 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+ android:width="136dp" android:height="55dp" android:viewportWidth="232" android:viewportHeight="94">
+ <!-- The lettering of assets/brand/app-icon/logo.svg. -->
+ <group android:translateX="16" android:translateY="16">
+  <path android:strokeColor="#F3F6FA" android:strokeWidth="9.5" android:strokeLineCap="round" android:strokeLineJoin="round"
+   android:pathData="M6,43 V7 L27,28 L48,7 V43"/>
+  <path android:fillColor="#F3F6FA"
+   android:pathData="M57,17 A4.75,4.75 0 0 1 66.5,17 V24 Q66.5,31.5 71,31.5 H74 Q81.5,31.5 81.5,24 V17 A4.75,4.75 0 0 1 91,17 V40 Q91,65 63,60 A4.75,4.75 0 0 1 64.6,50.64 Q81.5,53.5 81.5,43 V39 Q78,41 73,41 Q57,41 57,25 Z"/>
+  <path android:strokeWidth="9.5" android:strokeLineCap="round" android:strokeLineJoin="round"
+   android:pathData="M142,7 H119 Q105,7 105,21 V29 Q105,43 119,43 H135 Q145,43 145,33 V26 H128 M192,7 H168 Q158,7 158,16 Q158,25 168,25 H183 Q193,25 193,34 Q193,43 183,43 H159">
+   <aapt:attr name="android:strokeColor">
+    <gradient android:type="linear" android:startX="100" android:startY="0" android:endX="196" android:endY="50"
+     android:startColor="#6DB0FF" android:endColor="#2F6FE0"/>
+   </aapt:attr>
+  </path>
+ </group>
+</vector>

@@ -74,6 +74,7 @@ import app.mygs.core.group.GroupController
 import app.mygs.core.settings.GameStreamSettings
 import app.mygs.core.settings.HostGameValues
 import app.mygs.core.updates.ClientUpdates
+import app.mygs.ui.MygsLogo
 import app.mygs.core.panel.PageReadCache
 import app.mygs.core.settings.ClientSettings
 import app.mygs.core.join.Roster
@@ -798,9 +799,9 @@ private fun TopBar(app:TvApp,active:Tab,modifier:Modifier=Modifier){
  // follows the cards' own slide, read only in its layer: it never recomposes for them and is back as they fade out.
  val nav=app.nav
  val pending=app.group.status?.incoming?.size?:0
- // MyGS Launcher: a dot by Downloads while a job runs or waits.
+ // A dot by Downloads while a newer version of the app is there, in MyGS Launcher also while a job runs or waits.
  // Derived: a job's progress replaces the views every few seconds, and only the dot matters here.
- val downloads by remember(app){androidx.compose.runtime.derivedStateOf{BuildConfig.LAUNCHER&&downloadsActive(app.model.views.flatMap{it.jobs})}}
+ val downloads by remember(app){androidx.compose.runtime.derivedStateOf{app.updates?.row()!=null||BuildConfig.LAUNCHER&&downloadsActive(app.model.views.flatMap{it.jobs})}}
  val tabFocus=app.nav.tabFocus
  // Focus is on the tools: the Library's Search, whose A opened the Library, or the bell.
  val onTools=remember{booleanArrayOf(false)}
@@ -830,7 +831,7 @@ private fun TopBar(app:TvApp,active:Tab,modifier:Modifier=Modifier){
   // MyGS TV keeps its capsule tabs; the launcher's tabs show no fill, so only its token radius matters.
   val tabRadius=Tv.ControlRadius
   // The launcher's bar starts with its tabs, the first icon on the content's start; the logo is in Settings › About.
-  if(!launcher){Logo(26.dp);Spacer(Modifier.width(28.dp))}
+  if(!launcher){MygsLogo(32.dp);Spacer(Modifier.width(28.dp))}
   else Spacer(Modifier.width(Tv.ContentStart-Tv.SafeX-TAB_PAD))
   Box{
    // LB hangs before the first tab and takes no room, so the tabs never move.

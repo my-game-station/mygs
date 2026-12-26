@@ -219,11 +219,11 @@ class Stage(val app:PhoneApp,val activity:ComponentActivity,private val life:Act
   settle(settle)
  }}
  /** The app's updater without a network: [version] found, [note] beside the button. */
- fun updates(version:String?,note:String?,working:Boolean){
+ fun updates(version:String?,note:String?,working:Boolean,percent:Int=0,session:Int?=null){
   val updates=ClientUpdates(activity,activity.lifecycleScope,app.model,app.settings,null){false}
   fun part(name:String)=Class.forName("app.mygs.core.updates.$name").declaredConstructors.first{it.parameterCount in 1..3}.apply{isAccessible=true}
   if(version!=null)updates.force("published",part("ClientUpdates\$OnlineOffer").newInstance(part("ReleaseFile").newInstance(version,"","")))
-  updates.force("status",note);updates.force("working",working)
+  updates.force("status",note);updates.force("working",working);updates.force("percent",percent);updates.force("sessionId",session)
   app.updates=updates
  }
  /** Texts that do not fit where they are, and things to touch lower or narrower than 40 dp. */

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <style name="Phone" parent="Phone.Base">
+  <item name="android:windowSplashScreenBackground">@color/start_ground</item>
+  <item name="android:windowSplashScreenAnimatedIcon">@drawable/phone_start_box</item>
+  <item name="android:windowSplashScreenBrandingImage">@drawable/phone_start_name</item>
+ </style>
+</resources>

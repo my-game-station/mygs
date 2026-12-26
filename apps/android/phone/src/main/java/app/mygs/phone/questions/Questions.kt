@@ -88,6 +88,7 @@ import app.mygs.core.asks.HostAsk
 import app.mygs.core.asks.HostNotice
 import app.mygs.core.asks.JoinAsk
 import app.mygs.core.asks.NoticeOpens
+import app.mygs.core.updates.updateTitle
 import app.mygs.core.group.GroupStatus
 import app.mygs.core.group.Screen
 import app.mygs.core.library.Game
@@ -105,6 +106,7 @@ import app.mygs.phone.sheetScroll
 import app.mygs.ui.ArtShape
 import app.mygs.ui.MygsColors
 import app.mygs.ui.AskCard
+import app.mygs.ui.CardButton
 import app.mygs.ui.BasicText
 import app.mygs.ui.Cue
 import app.mygs.ui.PadKeysInDialog
@@ -176,17 +178,19 @@ fun QuestionWindows(app:PhoneApp){
 }
 
 /**
- * The toast under the bell: one question or join request for [TOAST_MS]. It grows out of the bell and goes back to it,
+ * The toast under the bell: one question or join request for [TOAST_MS], or a newer version of the app once nothing asks. It grows out of the bell and goes back to it,
  * takes taps and never a controller's focus: Select opens the notifications, where its card then is.
  */
 @Composable
 fun BoxScope.QuestionToast(app:PhoneApp){
  val asks=app.asks
- val shown=asks.toast
- val id=when(shown){is AskToast.Question->shown.ask.key;is AskToast.Join->shown.ask.request;null->null}
+ LaunchedEffect(asks.listed){if(asks.listed)app.updateToast=null}
+ // The version, when it is about the app itself.
+ val shown:Any?=asks.toast?:app.updateToast.takeIf{!app.playing&&asks.window==null&&!asks.numbers}
+ val id=when(shown){is AskToast.Question->shown.ask.key;is AskToast.Join->shown.ask.request;else->shown}
  // Its time counts only while the app is in front; coming back starts it again.
  val lifecycle=LocalLifecycleOwner.current.lifecycle
- LaunchedEffect(id){if(id!=null)lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED){delay(TOAST_MS);asks.toastLeft()}}
+ LaunchedEffect(id){if(id!=null)lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED){delay(TOAST_MS);if(shown is String)app.updateToast=null else asks.toastLeft()}}
  val bell=TransformOrigin(if(LocalLayoutDirection.current==LayoutDirection.Rtl)0f else 1f,0f)
  val still=app.settings.reducedMotion
  AnimatedContent(shown,Modifier.align(Alignment.TopEnd).padding(top=(if(LocalUpright.current)Phone.HeadHeight else Phone.TopBarHeight)+6.dp),contentKey={id},label="toast",transitionSpec={
@@ -202,6 +206,7 @@ fun BoxScope.QuestionToast(app:PhoneApp){
    when(t){
     is AskToast.Question->Card(app,t.ask,quiet,hint)
     is AskToast.Join->AskCard(t.ask.from,null,t.ask.title,joinButtons(asks::openNumbers),button=quiet,hint=hint)
+    is String->AskCard("MyGS",null,updateTitle(t),listOf(CardButton("Update",filled=true,app::startUpdate)),button=quiet)
    }
   }
  }
@@ -328,6 +333,7 @@ private fun EventCard(app:PhoneApp,n:HostNotice,now:Long,modifier:Modifier){
  val act:(()->Unit)?=when(n.opens){
   NoticeOpens.DEVICES->{{app.asks.closeList();app.go(Route.Devices)}}
   NoticeOpens.TRY->{{app.notices.tryNext(n)}}
+  NoticeOpens.UPDATE->{{app.asks.closeList();app.startUpdate()}}
   null->null
  }
  Row(Modifier.fillMaxWidth().background(MygsColors.Raised,shape).then(if(n.needsYou)Modifier.border(1.dp,MygsColors.Accent.copy(alpha=0.7f),shape) else Modifier),verticalAlignment=Alignment.CenterVertically){
@@ -338,7 +344,7 @@ private fun EventCard(app:PhoneApp,n:HostNotice,now:Long,modifier:Modifier){
     BasicText("${n.host} · ${ageText(n.time,now)}",style=Phone.Caption,maxLines=1,overflow=TextOverflow.Ellipsis)
     BasicText(n.title,style=Phone.Row,maxLines=2,overflow=TextOverflow.Ellipsis)
     if(n.body.isNotBlank())BasicText(n.body,style=Phone.Caption,maxLines=2,overflow=TextOverflow.Ellipsis)
-    if(act!=null)BasicText(if(n.opens==NoticeOpens.TRY)"Try" else "Open",style=Phone.Caption.copy(color=MygsColors.Accent))
+    if(act!=null)BasicText(when(n.opens){NoticeOpens.TRY->"Try";NoticeOpens.UPDATE->"Update";else->"Open"},style=Phone.Caption.copy(color=MygsColors.Accent))
    }
   }
   if(!n.needsYou)Box(Modifier.size(Phone.RowHeight).semantics{contentDescription=tr("Dismiss")}.phoneFocus({app.notices.dismiss(n)},cue=Cue.BACK),Alignment.Center){SettingIcon(MygsR.drawable.ic_x,16.dp)}

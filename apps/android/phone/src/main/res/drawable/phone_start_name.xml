@@ -1,0 +1,7 @@
+<!-- The branding image's fixed size, with the name in its middle. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+ <item android:width="200dp" android:height="80dp" android:gravity="center">
+  <shape><solid android:color="@android:color/transparent"/></shape>
+ </item>
+ <item android:width="148dp" android:height="60dp" android:gravity="center" android:drawable="@drawable/start_wordmark"/>
+</layer-list>

@@ -49,6 +49,7 @@ The rules for every screen of MyGS on desktop, phone and TV. The principles behi
 - Screens are made of groups (header, primary actions, tabs, content, grid, list). Directions move within a group first and cross to the next group at its edge, in layout order.
 - Exactly one press per move; A activates on the first press.
 - Browse grids contain only game tiles. Download progress on a tile is a visible, unfocusable badge.
+- A newer version of the app is a card of its own on top of Downloads: the app's box where a game has its cover, a blue wash from its side to the middle, a still accent glow and one filled button. That glow is the one that does not mean focus. While the update runs the button gives way to a progress bar, and focus stays on the card.
 - Game grids wrap: Right on a row's last tile goes to the next row's first, Left on a row's first to the previous row's last, in reading order, stopping at the first and last game. A panel or details beside the grid keep Right from the last column. No other grid wraps.
 - Visible Back buttons are for mouse and touch; directional movement never lands on them.
 - Each screen remembers its last focus and restores it on return. Content that loads later takes focus only if the player has not moved.

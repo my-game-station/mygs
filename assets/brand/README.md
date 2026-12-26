@@ -64,8 +64,9 @@ read [icon-color.svg](svg/icon-color.svg), so rebuild the logos first.
 
 The desktop app reads `app-icon/` itself, and its window and packages use `png/app-icon-color.png`,
 which `source/export.py` draws from `app-icon.svg`.
-`python3 assets/brand/source/apps.py`, run from the repository root, makes the Android wordmark, the TV and Launcher banners and the
+`python3 assets/brand/source/apps.py`, run from the repository root, makes the TV and Launcher banners, the square Android icon and the
 adaptive app icon (foreground, background colour and monochrome layer).
+`apps/android/tools/generate_icons.py --logos` makes the Android vectors of the box and of the logo with the name.
 
 ## App icon and the logo with the name
 

@@ -8,6 +8,8 @@ Reads the Lucide icon sources (ISC, lucide-svelte) and the mark of other sources
   apps/desktop-native/assets/sources with its strokes made heavier so it survives a cover's size.
 - ui-common/src/main/res/drawable/store_<name>.xml, the logos of assets/brand/stores in colour, and
   store_<name>_plain.xml without, in the style chosen for each.
+- ui-common/src/main/res/drawable/mygs_box.xml and mygs_logo.xml: MyGS's own icon and its logo with the name, from
+  assets/brand/app-icon.
 
 Usage: generate_icons.py [--lucide <lucide-svelte/dist/icons>] [--logos: the source marks and logos only]
 """
@@ -53,6 +55,7 @@ MARKS = ["other"]
 LOGO_SOURCES = REPO / "assets/brand/stores"
 # Each logo and its style without colour.
 LOGOS = {"steam": "flat", "epicgames": "grey", "gog": "flat", "amazon": "grey", "kytyps5": "flat", "astroport": "flat"}
+OWN = {"mygs_box": "app-icon", "mygs_logo": "logo"}
 # The outline mark is drawn about 18 dp wide on a TV cover: 1.5 times
 # the desktop's stroke keeps their thin lines at least a pixel and a half wide.
 MARK_STROKE = 1.5
@@ -76,7 +79,7 @@ def path_data(tag, attrs):
             f"a{number(rx)},{number(ry)} 0 1,0 {number(-2 * rx)},0"
         )
     if tag == "rect":
-        x, y = float(attrs["x"]), float(attrs["y"])
+        x, y = float(attrs.get("x", 0)), float(attrs.get("y", 0))
         w, h = float(attrs["width"]), float(attrs["height"])
         r = float(attrs.get("rx", 0))
         if r == 0:
@@ -193,13 +196,13 @@ def mark(source, stroke=1.0):
     x, y, w, h = (float(v) for v in root.get("viewBox").split())
     lines = []
 
-    def color(value):
+    def color(value, opacity=1.0):
         value = (value or "none").lstrip("#")
         if value == "none":
             return "#00000000"
         if len(value) == 3:
             value = "".join(c * 2 for c in value)
-        return f"#FF{value.upper()}"
+        return f"#{round(255 * float(opacity)):02X}{value.upper()}"
 
     def walk(node, inherited, depth):
         tag = node.tag.split("}")[-1]
@@ -253,7 +256,7 @@ def mark(source, stroke=1.0):
         for key, value in (("fillColor", current.get("fill", "#000")), ("strokeColor", current.get("stroke"))):
             graded = re.fullmatch(r"url\(#(.+)\)", value or "")
             if graded:
-                inner.append(gradient(key, gradients[graded[1]], depth + 1))
+                inner.append(gradient(key, gradients[graded[1]], depth + 1, tag, node))
             else:
                 plain.append(f'android:{key}="{color(value)}" ')
         lines.append(
@@ -265,14 +268,17 @@ def mark(source, stroke=1.0):
             + ("/>" if not inner else ">\n" + "\n".join(inner) + f'\n{"  " * depth}</path>')
         )
 
-    def gradient(key, node, depth):
+    def gradient(key, node, depth, tag, of_shape):
+        at = [float(node.get(end)) for end in ("x1", "y1", "x2", "y2")]
         if node.get("gradientUnits") != "userSpaceOnUse":
-            raise ValueError(f"{name}: a gradient in the shape's own box is not supported")
+            if tag != "rect":
+                raise ValueError(f"{name}: a gradient in the shape's own box is supported on a rect only")
+            left, top, wide, high = (float(of_shape.get(k, 0)) for k in ("x", "y", "width", "height"))
+            at = [left + at[0] * wide, top + at[1] * high, left + at[2] * wide, top + at[3] * high]
         pad = "  " * depth
-        ends = zip(("startX", "startY", "endX", "endY"), ("x1", "y1", "x2", "y2"))
-        ends = " ".join(f'android:{to}="{number(node.get(of))}"' for to, of in ends)
+        ends = " ".join(f'android:{to}="{number(v)}"' for to, v in zip(("startX", "startY", "endX", "endY"), at))
         stops = "".join(
-            f'\n{pad}  <item android:offset="{number(stop.get("offset", 0))}" android:color="{color(stop.get("stop-color"))}"/>'
+            f'\n{pad}  <item android:offset="{number(stop.get("offset", 0))}" android:color="{color(stop.get("stop-color"), stop.get("stop-opacity", 1))}"/>'
             for stop in node
         )
         return (
@@ -328,6 +334,8 @@ def main():
     for name, plain in LOGOS.items():
         (DRAWABLES / f"store_{name}.xml").write_text(mark(LOGO_SOURCES / f"{name}-color.svg"))
         (DRAWABLES / f"store_{name}_plain.xml").write_text(mark(LOGO_SOURCES / f"{name}-{plain}.svg"))
+    for name, source in OWN.items():
+        (DRAWABLES / f"{name}.xml").write_text(mark(REPO / f"assets/brand/app-icon/{source}.svg"))
 
 
 if __name__ == "__main__":

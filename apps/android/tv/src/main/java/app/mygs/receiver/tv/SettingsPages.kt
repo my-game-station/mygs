@@ -29,7 +29,6 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -88,7 +87,8 @@ fun homePage(app:TvApp,context:android.content.Context,names:Map<String,String>,
   turnOff=if(admin)launcher.turnOffAfter else "off",
   changeTurnOff={v->when{
    v=="off"->{Standby.remove(context);launcher.changeTurnOffAfter(v)}
-   admin->launcher.changeTurnOffAfter(v)
+   // Read now: opening Settings may just have given an unused right back.
+   Standby.active(context)->launcher.changeTurnOffAfter(v)
    else->askAdmin(v)
   }})
 }
@@ -184,12 +184,12 @@ fun AboutPage(app:TvApp,sup:DecodeSupport?,scroll:ScrollState,modifier:Modifier=
  val sources=remember(titles){aboutSources(titles.flatMap{t->t.copies.map{it.source}})}
  Column(modifier.verticalScroll(scroll).padding(horizontal=8.dp,vertical=16.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(22.dp)){
   Column(horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(4.dp)){
-   // The mark alone, as the desktop's icon: the left square of the wordmark already in the APK.
+   // The box alone, as the desktop's icon.
    // Its glow is one gradient drawn under it: no blur and no offscreen pass.
-   Image(painterResource(R.drawable.mygs_logo),null,Modifier.padding(bottom=10.dp).size(97.dp,96.dp).drawBehind{
+   Image(painterResource(R.drawable.mygs_box),null,Modifier.padding(bottom=10.dp).size(96.dp).drawBehind{
     val c=Offset(size.width/2,size.height*0.62f);val r=size.width*0.75f
     drawCircle(Brush.radialGradient(listOf(Tv.Accent.copy(alpha=0.35f),Color.Transparent),c,r),r,c)
-   },alignment=Alignment.CenterStart,contentScale=ContentScale.FillHeight)
+   })
    Txt("MyGS",Tv.PageTitle.copy(letterSpacing=0.04.em))
    Txt("All your games in one place. Play them anywhere.",Tv.ItemTitle)
    Row(Modifier.padding(top=6.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){

@@ -75,6 +75,7 @@ import app.mygs.phone.library.libraryPage
 import app.mygs.core.art.ArtKind
 import app.mygs.core.settings.HostGameValues
 import app.mygs.core.updates.ClientUpdates
+import app.mygs.ui.R as MygsR
 import app.mygs.core.updates.ReleaseSource
 import app.mygs.core.join.ClosesUnderway
 import app.mygs.ui.LanguageRoot
@@ -115,6 +116,8 @@ class PhoneActivity:ComponentActivity(),InputManager.InputDeviceListener {
   super.onCreate(savedInstanceState)
   MenuKeys.bit={app.player.input.menuBit(it)}
   volumeControlStream=AudioManager.STREAM_MUSIC
+  // The starting picture is over: it never shows behind the pages.
+  window.setBackgroundDrawableResource(MygsR.color.start_ground)
   // Draw under the notch; PhoneRoot pads by the cutout inset so nothing sits behind it.
   if(Build.VERSION.SDK_INT>=28)window.attributes=window.attributes.apply{layoutInDisplayCutoutMode=WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES}
   WindowCompat.setDecorFitsSystemWindows(window,false)
@@ -162,7 +165,7 @@ class PhoneActivity:ComponentActivity(),InputManager.InputDeviceListener {
   app.tilePx=tilePx
   lifecycleScope.launch{androidx.compose.runtime.snapshotFlow{app.tilePx}.drop(1).collect{prefs.edit().putInt(TILE_PX,it).apply()}}
   if(BuildConfig.UPDATES)app.updates=ClientUpdates(this,lifecycleScope,model,settings,
-   ReleaseSource("phone",BuildConfig.UPDATE_TEST).takeIf{!BuildConfig.DEBUG||BuildConfig.UPDATE_TEST.isNotEmpty()}){player.active||joiner.active}
+   ReleaseSource("phone",BuildConfig.UPDATE_TEST).takeIf{!BuildConfig.DEBUG||BuildConfig.UPDATE_TEST.isNotEmpty()},app::tellUpdate){player.active||joiner.active}
   player.ended=::ended
   joiner.ended=::joinEnded
   // The screen stays on while the phone's own screen is the controller; a joined physical pad lets it sleep.

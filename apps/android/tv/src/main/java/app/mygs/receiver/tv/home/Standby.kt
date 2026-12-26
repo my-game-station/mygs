@@ -19,9 +19,15 @@ object Standby {
   .putExtra(DevicePolicyManager.EXTRA_ADD_EXPLANATION,"Lets the screensaver turn the TV off after the time you choose.")
  /** Off: no longer an admin, so the app can be uninstalled again. */
  fun remove(context:Context){runCatching{dpm(context).removeActiveAdmin(component(context))}}
+ /** Android's question to become an admin is open: the choice it is for is saved only with its answer. */
+ var asking=false
+ /** Gives the right back when nothing uses it: granted without its choice kept, or left from an older build. */
+ fun giveBackUnused(context:Context,turnOffAfter:String){if(standbyUnused(active(context),turnOffAfter,asking))remove(context)}
  /** The TV goes to standby, as with its power button. */
  fun lock(context:Context){runCatching{dpm(context).lockNow()}}
 }
+
+internal fun standbyUnused(admin:Boolean,turnOffAfter:String,asking:Boolean)=admin&&turnOffAfter=="off"&&!asking
 
 /** The countdown line shows this long before the TV turns off. */
 const val COUNTDOWN_MS=10_000L
