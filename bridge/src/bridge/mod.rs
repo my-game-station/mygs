@@ -267,6 +267,17 @@ fn save(store: &Store) -> Result<()> {
     let bytes = serde_json::to_vec_pretty(store)?;
     write_private(&root(), "desktop.json", &bytes, true)
 }
+const UPDATE: &str = "update.json";
+/// The app's last good release check, beside `desktop.json`. Only a cache.
+pub(crate) fn read_kept_update() -> Result<Value> {
+    Ok(serde_json::from_slice(&private_read(
+        &root().join(UPDATE),
+        4096,
+    )?)?)
+}
+pub(crate) fn keep_update(check: &Value) -> Result<()> {
+    write_private(&root(), UPDATE, check.to_string().as_bytes(), false)
+}
 /// Replaces `dir/name` in one step, 0600 in a 0700 folder. `durable` also waits for the disk,
 /// which a cache does not need.
 fn write_private(dir: &Path, name: &str, bytes: &[u8], durable: bool) -> Result<()> {

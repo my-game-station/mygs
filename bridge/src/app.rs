@@ -51,6 +51,8 @@ pub async fn app_call(
             let version = text("version", "");
             blocking(move || update::install(&version)).await
         }
+        "app.update-status" => Ok(update::status()),
+        "app.update-restart" => update::restart().await.map_err(told),
         _ => return None,
     })
 }
@@ -61,7 +63,13 @@ async fn blocking(
     tokio::task::spawn_blocking(work)
         .await
         .map_err(|e| e.to_string())?
-        .map_err(|e| e.to_string())
+        .map_err(told)
+}
+
+/// The app gets the code or the sentence; the cause stays in the log.
+fn told(error: anyhow::Error) -> String {
+    mygs_library::log::line("update", &format!("{error:#}"));
+    error.to_string()
 }
 
 /// `app.diagnostics.export`: only a native-owned, previously reviewed snapshot. UI-supplied

@@ -94,6 +94,57 @@ pub(crate) async fn require_idle_host() -> Result<()> {
     Ok(())
 }
 
+/// Why MyGS cannot restart now: a game runs here or for another device, or a download runs.
+pub(crate) async fn restart_blocked() -> Result<Option<&'static str>> {
+    let status = profile_status().await?;
+    // No host answers and none is there: nothing runs.
+    let jobs = if status["state"].is_null() {
+        json!({})
+    } else {
+        control_within(json!({}), "jobs.list", Duration::from_secs(3)).await?
+    };
+    Ok(restart_block(&status, &jobs))
+}
+
+fn restart_block(status: &Value, jobs: &Value) -> Option<&'static str> {
+    let game = [
+        "local_game_running",
+        "local_game_preparing",
+        "stream_game_running",
+    ];
+    if game.iter().any(|key| status[key] == true) {
+        return Some("update-game-runs");
+    }
+    let mut jobs = jobs["jobs"].as_array().into_iter().flatten();
+    if jobs.any(|job| job["phase"]["state"] == "running") {
+        return Some("update-downloads-run");
+    }
+    (status["management_operations_active"] == true)
+        .then_some(crate::lifecycle::Failure::ManagementActive.code())
+}
+
+#[test]
+fn a_restart_waits_for_games_and_running_downloads() {
+    let jobs = |state: &str| json!({"jobs": [{"phase": {"state": state}}]});
+    let idle = json!({"state": "Ready", "local_game_running": false,
+        "management_operations_active": false});
+    for state in ["queued", "paused_by_user", "completed", "failed"] {
+        assert_eq!(restart_block(&idle, &jobs(state)), None, "{state}");
+    }
+    let running = Some("update-downloads-run");
+    assert_eq!(restart_block(&idle, &jobs("running")), running);
+    let busy = json!({"management_operations_active": true});
+    assert_eq!(restart_block(&busy, &json!({})), Some("management-active"));
+    for key in [
+        "local_game_running",
+        "local_game_preparing",
+        "stream_game_running",
+    ] {
+        let blocked = restart_block(&json!({key: true}), &json!({}));
+        assert_eq!(blocked, Some("update-game-runs"), "{key}");
+    }
+}
+
 pub(crate) async fn stop_for_exit() -> Result<()> {
     bounded_host_stop(crate::host_service::stop(BACKEND_STOP)).await
 }

@@ -89,6 +89,8 @@ pub const ACTIONS: &[&str] = &[
     "app.open-url",
     "app.update-check",
     "app.update-install",
+    "app.update-status",
+    "app.update-restart",
     // Forwarded to `bridge::dispatch`.
     "bootstrap",
     "receiver.status",
