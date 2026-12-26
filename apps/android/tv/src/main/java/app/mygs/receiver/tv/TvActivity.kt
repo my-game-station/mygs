@@ -66,6 +66,7 @@ import app.mygs.ui.LanguageRoot
 import app.mygs.receiver.R
 import app.mygs.core.art.ArtKind
 import app.mygs.core.updates.ClientUpdates
+import app.mygs.ui.R as MygsR
 import app.mygs.core.updates.ReleaseSource
 import app.mygs.core.launch.LinkKey
 import app.mygs.core.launch.LinkTarget
@@ -179,7 +180,7 @@ class TvActivity:ComponentActivity(),InputManager.InputDeviceListener {
     LanguageRoot(settings.language){TvRoot(app)}
    }
   }
-  if(launcher)window.setBackgroundDrawableResource(R.color.tv_start_ground)
+  if(launcher)window.setBackgroundDrawableResource(MygsR.color.start_ground)
   if(overlay!=null){
    addContentView(overlay,android.view.ViewGroup.LayoutParams(-1,-1))
    lifecycleScope.launch{

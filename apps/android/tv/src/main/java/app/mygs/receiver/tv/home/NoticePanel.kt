@@ -498,7 +498,7 @@ internal fun NoticeIconView(icon:NoticeIcon){
      runCatching{context.packageManager.getApplicationIcon(icon.pkg).toBitmap(px,px).asImageBitmap()}.getOrNull()}?.also{appIcons.put(icon.pkg,it)}}
     img?.let{Image(it,null,Modifier.fillMaxSize())}
    }
-   NoticeIcon.Mygs->Image(painterResource(R.drawable.mygs_logo),"MyGS",Modifier.width(20.dp))
+   NoticeIcon.Mygs->Image(painterResource(R.drawable.mygs_box),"MyGS",Modifier.size(20.dp))
    NoticeIcon.Bell->Image(painterResource(R.drawable.ic_bell_ring),null,Modifier.size(16.dp),colorFilter=ColorFilter.tint(Tv.Foreground))
   }
  }

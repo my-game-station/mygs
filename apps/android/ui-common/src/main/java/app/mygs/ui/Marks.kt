@@ -1,5 +1,8 @@
 package app.mygs.ui
 
+import androidx.compose.ui.unit.Dp
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Color
@@ -26,6 +29,10 @@ fun storeLogo(source:String,installed:Boolean=true):Int? =when(source.lowercase(
  "astroport"->if(installed)R.drawable.store_astroport else R.drawable.store_astroport_plain
  else->null
 }
+
+/** MyGS's logo, the box with the name, [height] tall. */
+@Composable
+fun MygsLogo(height:Dp)=Image(painterResource(R.drawable.mygs_logo),"MyGS",Modifier.height(height).aspectRatio(770f/256f,matchHeightConstraintsFirst=true))
 
 /** A source's mark: its [storeLogo], for a game with that game's [installed], else its extension's own [badge] once that is there, else a plain controller. */
 @Composable

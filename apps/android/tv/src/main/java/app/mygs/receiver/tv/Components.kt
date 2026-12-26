@@ -35,11 +35,9 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -163,11 +161,6 @@ fun InfoRow(label:String,value:String,modifier:Modifier=Modifier,onClick:(()->Un
 /** A section heading above a group of rows or tiles. */
 @Composable
 fun SectionTitle(text:String,modifier:Modifier=Modifier)=Txt(text,Tv.Caption.copy(fontWeight=androidx.compose.ui.text.font.FontWeight.SemiBold),modifier.padding(top=12.dp,bottom=6.dp))
-
-@Composable
-fun Logo(height:Dp=28.dp){
- Image(painterResource(R.drawable.mygs_logo),"MyGS",Modifier.height(height),colorFilter=null as ColorFilter?)
-}
 
 /** A status dot and its word ([app.mygs.core.library.trustState]): Online, Offline, Checking, Removed. */
 @Composable

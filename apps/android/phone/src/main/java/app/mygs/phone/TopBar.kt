@@ -66,6 +66,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.font.FontWeight
 import app.mygs.core.library.Filters
 import app.mygs.phone.downloads.jobsAtWork
+import app.mygs.ui.MygsLogo
 import app.mygs.core.library.libraryFilters
 import app.mygs.ui.MygsColors
 import app.mygs.ui.RING_ROOM
@@ -166,7 +167,7 @@ fun TopBar(app:PhoneApp,active:Route){
   .onPreviewKeyEvent{e->e.key==Key.DirectionDown&&e.type==KeyEventType.KeyDown&&app.enter()}){c->
   val loose=c.copy(minWidth=0,minHeight=0)
   val gap=(RING_ROOM*2).roundToPx()
-  val logo=subcompose("logo"){Image(painterResource(R.drawable.mygs_logo),"MyGS",Modifier.height(16.dp))}.first().measure(loose)
+  val logo=subcompose("logo"){MygsLogo(20.dp)}.first().measure(loose)
   val tools=subcompose("tools"){Tools(app,active)}.first().measure(loose)
   val tabs=subcompose("tabs"){Tabs(app,active,tabFocus,bar=false)}.first().measure(loose)
   layout(c.maxWidth,c.maxHeight){

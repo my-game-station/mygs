@@ -18,16 +18,16 @@ internal class LauncherStartOverlay(activity:Activity,reduced:Boolean):FrameLayo
  init{
   isFocusable=false
   importantForAccessibility=View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
-  setBackgroundResource(R.color.tv_start_ground)
+  setBackgroundResource(app.mygs.ui.R.color.start_ground)
   val density=resources.displayMetrics.density
   val markSize=(288*density).roundToInt()
-  mark.setBackgroundResource(R.drawable.launcher_start_mark)
+  mark.setBackgroundResource(app.mygs.ui.R.drawable.start_mark)
   addView(mark,LayoutParams(markSize,markSize,Gravity.CENTER))
   if(light!=null){
-   val side=(126*density).roundToInt()
+   val side=(104*density).roundToInt()
    mark.addView(View(context).apply{background=light},LayoutParams(side,side,Gravity.CENTER).apply{
-    // Half the symbol's bottom inset in launcher_start_mark (52dp): a layer inset moves the centre by half.
-   bottomMargin=(26*density).roundToInt()
+    // Half the box's bottom inset in start_mark (60dp): a layer inset moves the centre by half.
+    bottomMargin=(30*density).roundToInt()
    })
   }
  }
