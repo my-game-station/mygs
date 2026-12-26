@@ -168,7 +168,10 @@ fn install_as(kind: &Kind, version: &str) -> Result<Option<PathBuf>> {
         }
         Kind::Tar(_) => {
             unpack(&download, &work.path().join("mygs"))?;
-            std::fs::remove_file(&download).context("update-save-failed")?;
+            // Only the unpacked tree stays for the restart, which then removes the empty folder.
+            for used in ["download", "headers", "errors"] {
+                std::fs::remove_file(work.path().join(used)).context("update-save-failed")?;
+            }
             Ok(Some(work.keep().join("mygs")))
         }
         Kind::Package(_) => as_root(Path::new("pkexec"), &download, &sum).map(|()| None),
@@ -477,6 +480,33 @@ mod tests {
         assert_eq!(missing.to_string(), "update-no-permission");
     }
 
+    /// The whole way for whoever runs it, against the published releases: as an RPM install (this
+    /// program as /usr/lib/mygs/mygs, a pkexec that already is root) or as a tar install.
+    #[test]
+    #[ignore = "replaces the installed MyGS; needs the network and a container of its own"]
+    fn a_published_release_is_fetched_and_installed() {
+        let old = std::env::var("MYGS_UPDATE_FROM").expect("the version to update from");
+        crate::set_app_version(old.leak());
+        let kind = current();
+        assert_ne!(kind, Kind::Other);
+        let found = check("testing").unwrap();
+        println!("{kind:?} {found}");
+        assert_eq!(found["inPlace"], json!(true));
+        let version = found["version"].as_str().unwrap().to_owned();
+        let work = std::thread::spawn(move || install(&version));
+        let mut seen = Vec::new();
+        while !work.is_finished() {
+            let now = status();
+            if seen.last() != Some(&now) {
+                seen.push(now);
+            }
+            std::thread::sleep(Duration::from_millis(100));
+        }
+        println!("{} {} .. {:?}", seen.len(), seen[0], seen.last());
+        work.join().unwrap().unwrap();
+        println!("ready {:?}", lock(&READY).as_ref().unwrap());
+    }
+
     /// The whole script, with programs that only write down that they were called.
     #[test]
     fn finishing_quits_installs_and_starts_in_this_order() {
@@ -492,8 +522,12 @@ mod tests {
             let end = if quits { "exit 0" } else { "exit 1" };
             script(&at("mygs"), &format!("{}\n{end}", note("quit \"$@\"")));
             script(&at("start"), &note("start"));
-            script(&at("new/install.sh"), &note("install"));
-            let new = if unpacked { at("new") } else { PathBuf::new() };
+            script(&at("work/new/install.sh"), &note("install"));
+            let new = if unpacked {
+                at("work/new")
+            } else {
+                PathBuf::new()
+            };
             let done = Command::new("/bin/sh")
                 .args(["-c", FINISH, "mygs-update"])
                 .args([at("mygs"), at("start"), new, at("log")])
@@ -502,7 +536,7 @@ mod tests {
             assert!(done.success());
             assert_eq!(std::fs::read_to_string(&log).unwrap(), calls);
             // A refused quit keeps the download for the next try.
-            assert_eq!(at("new").exists(), !(quits && unpacked));
+            assert_eq!(at("work").exists(), !(quits && unpacked));
         }
     }
 }

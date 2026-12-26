@@ -12,5 +12,6 @@ if "$1" --tray --quit && [ -n "$3" ]; then
 		sleep 1
 	done
 	rm -rf "$3"
+	rmdir "${3%/*}"
 fi
 exec "$2"
