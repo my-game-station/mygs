@@ -6,7 +6,8 @@
 curl -fsSL https://install.mygamestation.app | sh
 ```
 
-It says what it will do, asks, and then does everything on this page. Run it again to update.
+It says what it will do, asks, and then does everything on this page. The same command updates MyGS later: it finds the version you
+have, and does nothing when that is the newest.
 
 ## By hand
 
