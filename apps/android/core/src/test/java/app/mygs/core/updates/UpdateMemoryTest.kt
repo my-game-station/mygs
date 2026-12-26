@@ -53,10 +53,11 @@ class UpdateMemoryTest {
 
  @Test fun theRowSaysWhatIsThereThenHowFarItIsThenHowItEnded(){
   var pressed=0
-  fun row(status:String?,working:Boolean)=updateRow("0.60.0",status,working){pressed++}
-  row(null,false).let{assertEquals("MyGS 0.60.0 is available",it.text);assertEquals("Update now",it.button);it.act!!()}
-  row("Downloading 42%",true).let{assertEquals("Downloading 42%",it.text);assertNull("a second press starts nothing",it.act)}
-  row("Update failed",false).let{assertEquals("Update failed",it.text);assertEquals("Try again",it.button);it.act!!()}
+  fun row(step:UpdateStep,status:String?=null,percent:Int=0)=updateRow("0.60.0","0.53.1",step,status,percent){pressed++}
+  row(UpdateStep.READY).let{assertEquals("MyGS 0.60.0 is available",it.title);assertEquals("You have 0.53.1",it.note);assertEquals("Update now",it.button);assertNull(it.percent);it.act!!()}
+  row(UpdateStep.DOWNLOAD,"Downloading 42%",42).let{assertEquals("Updating MyGS to 0.60.0",it.title);assertEquals("Downloading 42%",it.note);assertEquals(42,it.percent);assertNull(it.button);assertNull("a second press starts nothing",it.act)}
+  row(UpdateStep.CONFIRM,"Confirm installation").let{assertEquals("MyGS 0.60.0 is ready",it.title);assertNull(it.percent);assertNull(it.act)}
+  row(UpdateStep.STOPPED,"Update failed").let{assertEquals("MyGS 0.60.0 is available",it.title);assertEquals("Update failed",it.note);assertEquals("Try again",it.button);it.act!!()}
   assertEquals(2,pressed)
  }
 }

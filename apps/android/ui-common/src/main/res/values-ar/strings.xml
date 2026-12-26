@@ -780,6 +780,9 @@
  <string name="s_mygs_s_is_available" formatted="false">يتوفر MyGS %s</string>
  <string name="s_update_now">التحديث الآن</string>
  <string name="s_try_again">حاول مجددًا</string>
+ <string name="s_you_have_s" formatted="false">لديك %s</string>
+ <string name="s_updating_mygs_to_s" formatted="false">جارٍ تحديث MyGS إلى %s</string>
+ <string name="s_mygs_s_is_ready" formatted="false">أصبح MyGS %s جاهزًا</string>
  <string name="s_up_to_date">أحدث إصدار</string>
  <string name="s_update_to_s" formatted="false">التحديث إلى %s</string>
  <string name="s_could_not_check_for_updates">تعذّر التحقق من التحديثات</string>

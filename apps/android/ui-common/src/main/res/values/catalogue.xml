@@ -757,6 +757,9 @@
   <item>@string/s_mygs_s_is_available</item>
   <item>@string/s_update_now</item>
   <item>@string/s_try_again</item>
+  <item>@string/s_you_have_s</item>
+  <item>@string/s_updating_mygs_to_s</item>
+  <item>@string/s_mygs_s_is_ready</item>
   <item>@string/s_up_to_date</item>
   <item>@string/s_update_to_s</item>
   <item>@string/s_could_not_check_for_updates</item>

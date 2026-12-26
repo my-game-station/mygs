@@ -1,6 +1,5 @@
 package app.mygs.receiver.tv
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -12,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -26,7 +24,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.onFocusEvent
 import androidx.compose.ui.unit.dp
@@ -88,7 +85,7 @@ fun JobsScreen(app: TvApp) {
     val update = app.updates?.row()
     if (rows.isEmpty()) {
         Column(Modifier.fillMaxSize()) {
-            update?.let { UpdateLine(it, Modifier.padding(start = TAB_START, end = TAB_START, top = 18.dp)) }
+            update?.let { Update(it, Modifier.padding(start = TAB_START, end = TAB_START, top = 18.dp)) }
             EmptyDownloads(app, first = update == null, Modifier.weight(1f))
         }
         return
@@ -161,7 +158,7 @@ fun JobsScreen(app: TvApp) {
         contentPadding = PaddingValues(start = TAB_START, end = TAB_START, top = 18.dp, bottom = 40.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        update?.let { item(key = "update") { UpdateLine(it) } }
+        update?.let { item(key = "update") { Update(it) } }
         item(key = "summary") { Txt(summaryLine(rows), Tv.Row.copy(color = Tv.Muted)) }
         section("now", "Downloading now", sections.now)
         section("queued", "Queued", sections.queued)
@@ -169,13 +166,14 @@ fun JobsScreen(app: TvApp) {
     }
 }
 
-/** The newer version of this app: what it is or how far its update came, and its button, which keeps its place and focus meanwhile. */
+/** The newer version of this app. While the update runs there is no button and the card takes focus itself, so Up from the first job still ends here. */
 @Composable
-private fun UpdateLine(row: UpdateRow, modifier: Modifier = Modifier) {
-    Row(modifier.fillMaxWidth().clip(RoundedCornerShape(Tv.CardRadius)).background(Tv.Surface).padding(horizontal = 20.dp, vertical = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(20.dp), verticalAlignment = Alignment.CenterVertically) {
-        Txt(row.text, Tv.ScreenTitle, Modifier.weight(1f))
-        TvButton(row.button, { row.act?.invoke() }, Modifier.remembered("downloads", "update", first = true), busy = row.act == null)
+private fun Update(row: UpdateRow, modifier: Modifier = Modifier) {
+    val nav = LocalNav.current
+    val alone = if (row.button != null) Modifier
+        else Modifier.remembered("downloads", "update", first = true).tvFocus(null, radius = Tv.CardRadius, grow = TvControls.rowGrow, kind = FocusLook.ROW)
+    UpdateCard(row, 72.dp, modifier, alone = alone, refocus = { runCatching { nav.spots["downloads"]?.get("update")?.requester?.requestFocus() } }) { place, label ->
+        TvButton(label, { row.act?.invoke() }, place.remembered("downloads", "update", first = true), kind = ButtonKind.PRIMARY)
     }
 }
 

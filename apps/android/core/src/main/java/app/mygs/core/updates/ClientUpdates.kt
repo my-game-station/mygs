@@ -79,9 +79,10 @@ class ClientUpdates(
  private var activeOffer by mutableStateOf<Offer?>(null)
  private var status by mutableStateOf<String?>(null)
  private var working by mutableStateOf(false)
+ private var percent by mutableStateOf(0)
  private var task:Job?=null
- private var waiting:Offer?=null
- private var sessionId:Int?=null
+ private var waiting by mutableStateOf<Offer?>(null)
+ private var sessionId by mutableStateOf<Int?>(null)
  private var confirmation:Intent?=null
  private val news=UpdateNews()
  private var foreground=false
@@ -150,7 +151,13 @@ class ClientUpdates(
  }
 
  /** The top of Downloads, there as long as a newer version is. */
- fun row():UpdateRow? = current()?.let{updateRow(it.version,status,working){request(it)}}
+ fun row():UpdateRow? = current()?.let{offer->
+  updateRow(offer.version,installedName,when{
+   working->if(waiting!=null)UpdateStep.ALLOW else if(sessionId!=null)UpdateStep.CONFIRM else UpdateStep.DOWNLOAD
+   status!=null->UpdateStep.STOPPED
+   else->UpdateStep.READY
+  },status,percent){request(offer)}
+ }
 
  private fun current():Offer? = activeOffer?:bestOffer(
   offers.values.filter(::available).maxByOrNull{it.apk.app.code},published){it.version}
@@ -295,6 +302,7 @@ class ClientUpdates(
 
  private fun download(candidate:Offer){
   working=true
+  percent=0
   status="Downloading 0%"
   task=scope.launch {
    var staged:Int?=null
@@ -302,7 +310,7 @@ class ClientUpdates(
     withContext(Dispatchers.IO){
      val apk=File.createTempFile("mygs-update-",".apk",activity.cacheDir)
      try{
-      val progress={percent:Int->activity.runOnUiThread{if(working&&sessionId==null)status="Downloading $percent%"}}
+      val progress={done:Int->activity.runOnUiThread{if(working&&sessionId==null){percent=done;status="Downloading $done%"}}}
       apk.outputStream().buffered().use{out->when(candidate){
        is HostOffer->downloadApk(candidate.apk,out,{offset->
         ensureActive()

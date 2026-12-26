@@ -19,12 +19,20 @@ internal class UpdateMemory(private val prefs:SharedPreferences){
  fun found(app:String,installed:String)=keptRelease(app,prefs.getString("version",null).orEmpty(),prefs.getString("sha256",null).orEmpty(),installed)
 }
 
-/** The update on top of Downloads: one line, what its button says, and its press ([act], null while the update runs). */
-data class UpdateRow(val text:String,val button:String,val act:(()->Unit)?)
+/** How the update stands; [STOPPED] ended without one, and why is in its words. */
+internal enum class UpdateStep{READY,ALLOW,DOWNLOAD,CONFIRM,STOPPED}
+
+/** The update on top of Downloads: its [title], a line under it, how far the download is, and what its button says; no [button] while the update runs. */
+data class UpdateRow(val title:String,val note:String?,val percent:Int?=null,val button:String?=null,val stopped:Boolean=false,val act:(()->Unit)?=null)
 fun updateTitle(version:String)="MyGS $version is available"
-/** [status] is how far the running update is, or how the last press ended. */
-internal fun updateRow(version:String,status:String?,working:Boolean,act:()->Unit)=
- UpdateRow(status?:updateTitle(version),if(status!=null&&!working)"Try again" else "Update now",act.takeIf{!working})
+/** [status] says how far a running update is or why it stopped, as in About. */
+internal fun updateRow(version:String,installed:String?,step:UpdateStep,status:String?,percent:Int,act:()->Unit)=when(step){
+ UpdateStep.READY->UpdateRow(updateTitle(version),installed?.let{"You have $it"},button="Update now",act=act)
+ UpdateStep.ALLOW->UpdateRow(updateTitle(version),status)
+ UpdateStep.DOWNLOAD->UpdateRow("Updating MyGS to $version",status,percent)
+ UpdateStep.CONFIRM->UpdateRow("MyGS $version is ready",status)
+ UpdateStep.STOPPED->UpdateRow(updateTitle(version),status,button="Try again",stopped=true,act=act)
+}
 
 /** Says each version once, from an opening of the app to the next. */
 internal class UpdateNews {

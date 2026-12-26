@@ -290,13 +290,20 @@ abstract class ScreenShots(private val set:String,private val size:String,privat
   for((n,state) in listOf("check" to null,"none" to "Up to date","found" to null,"loading" to "Downloading 42%").withIndex())
    shot("set20-update${n+1}-${state.first}",ext,pad=true){updates(if(n>1)"0.60.0" else null,state.second,working=n==3);settings("about");rest()}
   // The same newer version in the notice, on the Downloads tab and on top of Downloads, there also with no job.
-  for((n,state) in listOf("ready" to null,"loading" to "Downloading 42%","failed" to "Update failed").withIndex()){
-   shot("upd0${n+1}-${state.first}",Made.TWO,pad=n==0){updates("0.60.0",state.second,working=n==1);app.go(Route.Downloads);rest()}
-   shot("upd0${n+4}-empty-${state.first}",World(listOf(Made.library(2).copy(jobs=emptyList())))){updates("0.60.0",state.second,working=n==1);app.go(Route.Downloads);rest()}
+  for((n,state) in listOf("ready" to null,"loading" to "Downloading 42%","confirm" to "Confirm installation","failed" to "Update failed").withIndex()){
+   fun Stage.found(){updates("0.60.0",state.second,working=n in 1..2,percent=42,session=if(n==2)1 else null);app.go(Route.Downloads);rest()}
+   shot("upd0${n+1}-${state.first}",Made.TWO,pad=n==0){found()}
+   shot("upd1${n+1}-empty-${state.first}",World(listOf(Made.library(2).copy(jobs=emptyList())))){found()}
   }
   shot("upd07-notice",Made.TWO){updates("0.60.0",null,working=false);app.tellUpdate("0.60.0");rest()}
   shot("upd08-badge",Made.TWO){updates("0.60.0",null,working=false);rest()}
   shot("upd09-list",Made.TWO){updates("0.60.0",null,working=false);app.tellUpdate("0.60.0");app.asks.openList();rest()}
+  // The button goes as the update runs and comes back as it stops; a controller's focus stays on the card.
+  shot("upd10-focus",Made.TWO,pad=true){
+   updates("0.60.0",null,working=false);app.go(Route.Downloads);rest()
+   app.updates!!.force("working",true);app.updates!!.force("status","Downloading 42%");rest()
+   app.updates!!.force("working",false);app.updates!!.force("status","Update failed");rest()
+  }
   shot("set07-focus",ext,pad=true){settings("picture");rest();press(dpad)}
   // With motion on, a sheet's page is frosted.
   shot("look01-panel",paged,pad=true,motion=true){game();more();rest()}

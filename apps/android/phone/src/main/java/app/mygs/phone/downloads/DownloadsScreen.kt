@@ -2,6 +2,9 @@ package app.mygs.phone.downloads
 
 import androidx.compose.foundation.Image
 import app.mygs.core.updates.UpdateRow
+import app.mygs.phone.PhoneLook
+import app.mygs.phone.tryFocus
+import app.mygs.ui.UpdateCard
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -112,7 +115,7 @@ fun DownloadsScreen(app:PhoneApp){
  val edge=if(LocalUpright.current)4.dp else 12.dp
  val update=app.updates?.row()
  if(rows.isEmpty())return Column(Modifier.fillMaxSize()){
- update?.let{UpdateLine(it,Modifier.padding(start=edge,end=edge,top=8.dp),Modifier.focusRequester(first))}
+ update?.let{Update(it,Modifier.padding(start=edge,end=edge,top=8.dp),first)}
  Column(Modifier.weight(1f).fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(12.dp,Alignment.CenterVertically),horizontalAlignment=Alignment.CenterHorizontally){
   Image(painterResource(R.drawable.ic_download),null,Modifier.size(28.dp),colorFilter=ColorFilter.tint(MygsColors.Muted))
   BasicText("No downloads",style=Phone.ScreenTitle)
@@ -147,7 +150,7 @@ fun DownloadsScreen(app:PhoneApp){
   }
  }
  LazyColumn(Modifier.fillMaxSize(),app.downloadsList,PaddingValues(start=edge,end=edge,top=8.dp,bottom=16.dp+LocalBottomRoom.current),verticalArrangement=Arrangement.spacedBy(8.dp)){
-  update?.let{item(key="update"){UpdateLine(it,Modifier,Modifier.focusRequester(first))}}
+  update?.let{item(key="update"){Update(it,Modifier,first)}}
   item(key="summary"){BasicText(summaryLine(rows),Modifier.padding(start=4.dp),style=Phone.Caption)}
   section("Downloading now",sections.now);section("Queued",sections.queued);section("Finished",sections.finished)
  }
@@ -156,14 +159,12 @@ fun DownloadsScreen(app:PhoneApp){
   else CancelDialog(row.job,name,{cancelling=null}){cancelling=null;act(row,"cancel")}}
 }
 
-/** The newer version of this app: what it is or how far its update came, and its button, which keeps its place and focus meanwhile. */
+/** The newer version of this app; [entry] is where a controller's focus finds it. */
 @Composable
-private fun UpdateLine(row:UpdateRow,modifier:Modifier,entry:Modifier)=
- Row(modifier.fillMaxWidth().clip(RoundedCornerShape(Phone.CardRadius)).background(MygsColors.Surface).padding(start=12.dp,end=8.dp,top=8.dp,bottom=8.dp),
-  verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)){
-  BasicText(row.text,Modifier.weight(1f),style=Phone.Row.copy(fontWeight=FontWeight.SemiBold),maxLines=2,overflow=TextOverflow.Ellipsis)
-  Box(entry.phoneFocus({row.act?.invoke()}).clip(RoundedCornerShape(Phone.ControlRadius)).background(MygsColors.Raised).height(Phone.RowHeight).padding(horizontal=16.dp),Alignment.Center){
-   BasicText(row.button,style=Phone.Row.copy(color=if(row.act==null)MygsColors.Muted else MygsColors.Foreground),maxLines=1)
+private fun Update(row:UpdateRow,modifier:Modifier,entry:FocusRequester)=
+ UpdateCard(row,56.dp,modifier,LocalUpright.current,Modifier.focusRequester(entry).phoneFocus(null,Phone.CardRadius,grow=0f),{entry.tryFocus()}){place,label->
+  Box(place.focusRequester(entry).phoneFocus({row.act?.invoke()},look=PhoneLook.GLOW).clip(RoundedCornerShape(Phone.ControlRadius)).background(MygsColors.Accent).height(Phone.RowHeight).padding(horizontal=16.dp),Alignment.Center){
+   BasicText(label,style=Phone.Row.copy(color=MygsColors.OnAccent,fontWeight=FontWeight.SemiBold),maxLines=1)
   }
  }
 
