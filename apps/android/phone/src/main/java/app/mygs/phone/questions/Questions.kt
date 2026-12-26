@@ -134,8 +134,6 @@ import app.mygs.ui.R as MygsR
 
 /** How long a question's toast stays (docs/design.md section 6: needs-you items). */
 internal const val TOAST_MS=10_000L
-/** How long the toast of a newer version stays (the same section: events). */
-private const val EVENT_MS=6_000L
 /** A card in the toast and in the list. */
 private val CARD=360.dp
 
@@ -192,7 +190,7 @@ fun BoxScope.QuestionToast(app:PhoneApp){
  val id=when(shown){is AskToast.Question->shown.ask.key;is AskToast.Join->shown.ask.request;else->shown}
  // Its time counts only while the app is in front; coming back starts it again.
  val lifecycle=LocalLifecycleOwner.current.lifecycle
- LaunchedEffect(id){if(id!=null)lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED){if(shown is String){delay(EVENT_MS);app.updateToast=null} else {delay(TOAST_MS);asks.toastLeft()}}}
+ LaunchedEffect(id){if(id!=null)lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED){delay(TOAST_MS);if(shown is String)app.updateToast=null else asks.toastLeft()}}
  val bell=TransformOrigin(if(LocalLayoutDirection.current==LayoutDirection.Rtl)0f else 1f,0f)
  val still=app.settings.reducedMotion
  AnimatedContent(shown,Modifier.align(Alignment.TopEnd).padding(top=(if(LocalUpright.current)Phone.HeadHeight else Phone.TopBarHeight)+6.dp),contentKey={id},label="toast",transitionSpec={
