@@ -50,23 +50,30 @@ Windows or macOS.
 
 ## Install
 
-Take the file for your system from [Releases](https://github.com/my-game-station/mygs/releases):
+On Linux, one command finds the right version for your system, installs it with what it needs, and later updates it. It says
+what it will do first, and asks:
 
-- **Fedora:** `sudo dnf install ./mygs-*.rpm`
-- **Arch, CachyOS:** enable `[multilib]`, then `sudo pacman -U ./mygs-*.pkg.tar.zst`
-- **Ubuntu 26.10 or newer:** `sudo dpkg --add-architecture i386 && sudo apt update`, then `sudo apt install ./mygs_*.deb`
-- **Any system, with updates built in:** make the AppImage executable and start it. MyGS tells you about a new version and
-  installs it when you say so.
-- **Any system, for your user only:** `tar xf mygs-*-linux-x86_64.tar.zst`, then `./mygs-*/install.sh`. The same with a newer download
-  updates it, and `install.sh --uninstall` removes it.
-- **Android:** open the APK for the phone, the TV, or MyGS Launcher.
+```sh
+curl -fsSL https://install.mygamestation.app | sh
+```
 
-The AppImage and `install.sh` name the system packages that are missing and the command that installs them.
+Or take the file yourself:
+
+| For | Newest version | Instructions |
+| --- | --- | --- |
+| AppImage, any Linux | [Download](https://get.mygamestation.app/appimage) | [How to install](docs/install/appimage.md) |
+| Fedora | [Download](https://get.mygamestation.app/fedora) | [How to install](docs/install/fedora.md) |
+| Arch, CachyOS | [Download](https://get.mygamestation.app/arch) | [How to install](docs/install/arch.md) |
+| Ubuntu | [Download](https://get.mygamestation.app/ubuntu) | [How to install](docs/install/ubuntu.md) |
+| Other Linux, without root | [Download](https://get.mygamestation.app/linux) | [How to install](docs/install/linux.md) |
+| Android phone or tablet | [Download](https://get.mygamestation.app/phone) | [How to install](docs/install/android-phone.md) |
+| Android TV, Google TV | [Download](https://get.mygamestation.app/tv) | [How to install](docs/install/android-tv.md) |
+| MyGS Launcher, the TV's home screen | [Download](https://get.mygamestation.app/tv-launcher) | [How to install](docs/install/android-tv-launcher.md) |
 
 Then open MyGS. Your installed games are there. Sign in to your stores in Settings, and add another device under
 **Devices**: one approval and two digits, and both know each other.
 
-Check a download with `SHA256SUMS`.
+Every version, with its `SHA256SUMS`, is in [Releases](https://github.com/my-game-station/mygs/releases).
 
 ## Where things are
 
