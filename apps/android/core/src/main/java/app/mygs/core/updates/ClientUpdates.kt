@@ -44,7 +44,7 @@ import java.util.UUID
 /**
  * Shared foreground update flow. An APK comes from a paired host that carries a newer one, or from the public releases
  * ([online]); the newer version wins, and a host's when both have the same. [online] is null in a build those releases
- * cannot update, because it has another signing key.
+ * cannot update, because it has another signing key. [notice] shows the one notice of a new version, or with null takes it away.
  */
 class ClientUpdates(
  private val activity:Activity,
@@ -52,6 +52,7 @@ class ClientUpdates(
  private val model:LibraryModel,
  private val settings:ClientSettings,
  private val online:ReleaseSource?,
+ private val notice:(String?)->Unit={},
  private val playing:()->Boolean,
 ):AutoCloseable {
  private sealed interface Offer{val version:String}
@@ -66,8 +67,8 @@ class ClientUpdates(
  private val installed=runCatching{installedVersion()}.getOrNull()
  private val installedName=runCatching{manager.getPackageInfo(packageName,0).versionName}.getOrNull()
  private val offers=mutableStateMapOf<String,HostOffer>()
- private var published by mutableStateOf<OnlineOffer?>(null)
- private var publishedCheck:Check?=null
+ private val memory=UpdateMemory(activity.getSharedPreferences("updates",Context.MODE_PRIVATE))
+ private var published by mutableStateOf(online?.let{source->installedName?.let{memory.found(source.app,it)}}?.let(::OnlineOffer))
  private var checkingOnline=false
  private var watch:Job?=null
  /** A check the user asked for: running, then what it found when that is no update. */
@@ -75,7 +76,6 @@ class ClientUpdates(
  private var answer by mutableStateOf<String?>(null)
  private val checked=mutableMapOf<String,Check>()
  private val checking=mutableSetOf<String>()
- private var generation=0
  private var activeOffer by mutableStateOf<Offer?>(null)
  private var status by mutableStateOf<String?>(null)
  private var working by mutableStateOf(false)
@@ -83,7 +83,10 @@ class ClientUpdates(
  private var waiting:Offer?=null
  private var sessionId:Int?=null
  private var confirmation:Intent?=null
+ private val news=UpdateNews()
  private var foreground=false
+ /** The app is in front and its own start is over. */
+ private var settled=false
  private var closed=false
  // Scope the mutable status PendingIntent to this app and to this activity instance.
  private val resultAction="${activity.packageName}.UPDATE.${UUID.randomUUID()}"
@@ -146,6 +149,9 @@ class ClientUpdates(
   }
  }
 
+ /** The top of Downloads, there as long as a newer version is. */
+ fun row():UpdateRow? = current()?.let{updateRow(it.version,status,working){request(it)}}
+
  private fun current():Offer? = activeOffer?:bestOffer(
   offers.values.filter(::available).maxByOrNull{it.apk.app.code},published){it.version}
 
@@ -160,47 +166,44 @@ class ClientUpdates(
     val hosts=model.views.filter{model.online(it.host.id)}.mapNotNull{contact(it.host,true,asked=true)}
     val reached=checkOnline(asked=true)
     hosts.joinAll()
-    if(current()==null)answer=if(reached)"Up to date" else "Could not check for updates"
+    current()?.let{news.seen(it.version)}?:run{answer=if(reached)"Up to date" else "Could not check for updates"}
    }finally{asked=false}
   }
  }
 
- /** Reads the public list when a day has passed since the last answer, an hour since a failure; false when it could not be read. */
+ /** Tells of a newer version by itself; not over a game, nor while the person already deals with it. */
+ private fun announce(){
+  val version=current()?.version?:return notice(null)
+  news.next(version,quiet=!settled||!free()||working||asked)?.let(notice)
+ }
+
+ /** Reads the public list when it is due ([UpdateMemory]) or [asked] for; false when it was not read. */
  private suspend fun checkOnline(asked:Boolean=false):Boolean {
   val source=online?:return true
   val current=installedName?:return false
   if(closed||model.frozen||!asked&&(!foreground||!settings.checkHostUpdates||playing()))return false
-  val now=SystemClock.elapsedRealtime()
-  if(!asked&&(checkingOnline||publishedCheck?.let{now-it.at<it.delay}==true))return false
+  if(!asked&&(checkingOnline||!memory.due(System.currentTimeMillis())))return false
   checkingOnline=true
-  val started=generation
   try{
    val found=withContext(Dispatchers.IO){runCatching{source.newest(current)}}
    found.exceptionOrNull()?.let{Log.w(TAG,"Could not read the public releases",it)}
-   if(closed||generation!=started)return false
-   if(found.isSuccess)published=found.getOrNull()?.let(::OnlineOffer)
-   publishedCheck=Check(now,if(found.isSuccess)DAY_MS else HOUR_MS)
+   if(closed||!asked&&!settings.checkHostUpdates)return false
+   val now=System.currentTimeMillis()
+   if(found.isSuccess){
+    val file=found.getOrNull()
+    published=file?.let(::OnlineOffer)
+    memory.good(now,file)
+   }else memory.failed(now)
    return found.isSuccess
   }finally{checkingOnline=false}
  }
 
- /** Turns the automatic checks on or off; Settings calls it after keeping `updates.check_host`. */
+ /** Turns the automatic checks on or off, and nothing else: what is known and an update under way stay. Settings calls it after keeping `updates.check_host`. */
  fun changeChecks(enabled:Boolean){
   settings.changeCheckHostUpdates(enabled)
-  generation++
-  checked.clear()
-  offers.clear()
-  published=null
-  publishedCheck=null
-  answer=null
-  if(!enabled&&sessionId==null){
-   waiting=null
-   if(task==null)clearWork() else task?.cancel()
-   status=null
-  }
   if(enabled){
    model.views.filter{model.online(it.host.id)}.forEach{contact(it.host,false)}
-   scope.launch{checkOnline()}
+   scope.launch{checkOnline();announce()}
   }
  }
 
@@ -211,18 +214,18 @@ class ClientUpdates(
   val previous=checked[host.id]
   if(!reconnected&&previous!=null&&now-previous.at<previous.delay)return null
   if(!checking.add(host.id))return null
-  val started=generation
   return scope.launch {
    try{
     val reply=withContext(Dispatchers.IO){model.feature(host.id,"GET",current.infoPath)}
-    if(closed||generation!=started||!paired(host))return@launch
+    if(closed||!asked&&!settings.checkHostUpdates||!paired(host))return@launch
     val apk=if(reply?.status==200)runCatching{
      UpdatePackage.parse(JSONObject(String(reply.body,Charsets.UTF_8)),current)
     }.onFailure{Log.w(TAG,"Invalid update metadata")}.getOrNull() else null
     if(apk!=null)offers[host.id]=HostOffer(host,apk) else if(reply!=null)offers.remove(host.id)
-    val interval=if(reply?.status in listOf(200,400,404))DAY_MS else RETRY_MS
+    val interval=if(reply?.status in listOf(200,400,404))CHECK_MS else RETRY_MS
     checked[host.id]=Check(now,interval)
     offers.keys.filter{model.host(it)==null}.forEach{offers.remove(it)}
+    announce()
    }finally{checking.remove(host.id)}
   }
  }
@@ -244,9 +247,12 @@ class ClientUpdates(
   if(sessionId!=null)prompt()
   watch?.cancel()
   watch=scope.launch{
-   // After the app's own start.
+   // After the app's own start: first what is known already, then a look for more.
+   delay(SETTLE_MS)
+   settled=true
+   announce()
    delay(START_MS)
-   while(true){checkOnline();delay(WATCH_MS)}
+   while(true){checkOnline();announce();delay(WATCH_MS)}
   }
   waiting?.let{
    waiting=null
@@ -254,7 +260,7 @@ class ClientUpdates(
    else{clearWork();status="Allow installs to update"}
   }
  }
- fun pause(){foreground=false;watch?.cancel()}
+ fun pause(){foreground=false;settled=false;watch?.cancel()}
 
  /** Keep user confirmation and starting a game mutually exclusive. A game can supersede a download. */
  fun beforePlay():Boolean {
@@ -267,6 +273,7 @@ class ClientUpdates(
 
  private fun request(candidate:Offer){
   if(!free()||working||!available(candidate))return
+  notice(null)
   activeOffer=candidate
   if(manager.canRequestPackageInstalls()){
    download(candidate)
@@ -416,10 +423,8 @@ class ClientUpdates(
 
  private companion object {
   const val TAG="MygsClientUpdates"
-  const val DAY_MS=24*60*60*1000L
-  const val HOUR_MS=60*60*1000L
-  const val RETRY_MS=60*1000L
-  const val START_MS=10*1000L
+  const val SETTLE_MS=2*1000L
+  const val START_MS=8*1000L
   const val WATCH_MS=10*60*1000L
   const val TYPING_MS=1000L
  }

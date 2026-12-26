@@ -18,6 +18,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import app.mygs.core.asks.AskReads
 import app.mygs.core.asks.HostNotice
 import app.mygs.core.library.HostStatus
+import app.mygs.core.updates.updateTitle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -29,7 +30,9 @@ import app.mygs.core.library.GameJob
 /** Where a notification's one action goes (stage 2 design). */
 enum class NoticeAction(val label:String){OPEN_APP("Open"),DEVICES("Review"),DOWNLOADS("Open"),
  /** A game ignores its pad: the host tries the next controller type (`POST .../<id>/try`). */
- TRY("Try")}
+ TRY("Try"),
+ /** A newer version of this app: it starts, and Downloads shows how far it is. */
+ UPDATE("Update")}
 
 /**
  * One item under the bell: a paired host's MyGS notification ([hostId], [hostItem]) or another app's Android
@@ -148,6 +151,11 @@ object TvNotices {
   items.value=(items.value.filter{it.key!=key}+Notice(key,from,title,"",System.currentTimeMillis(),false,null)).takeLast(20)
  }
  fun dismiss(key:String){items.value=items.value.filter{it.key!=key}}
+ /** The one notice of a newer version of this app; null takes it away. */
+ fun update(version:String?){
+  items.value=items.value.filter{it.action!=NoticeAction.UPDATE}+
+   listOfNotNull(version?.let{Notice("tv:update:$it","MyGS",updateTitle(it),NoticeAction.UPDATE.label,System.currentTimeMillis(),false,NoticeAction.UPDATE)})
+ }
 }
 
 /** Everything the bell lists, shared by the bell, its cards, the banners and the badges. */
@@ -216,6 +224,7 @@ fun openNotice(app:TvApp,context:android.content.Context,n:Notice){
   }
   NoticeAction.DEVICES->app.nav.home(Tab.DEVICES)
   NoticeAction.DOWNLOADS->app.nav.home(Tab.DOWNLOADS)
+  NoticeAction.UPDATE->{app.updates?.row()?.act?.invoke();app.nav.home(Tab.DOWNLOADS)}
   // The sheet closes on the press, so the request outlives it; a refusal leaves the item open.
   NoticeAction.TRY->{val hostId=n.hostId;val item=n.hostItem
    if(hostId!=null&&item!=null)kotlinx.coroutines.CoroutineScope(Dispatchers.IO).launch{

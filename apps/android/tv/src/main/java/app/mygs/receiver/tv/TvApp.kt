@@ -798,9 +798,9 @@ private fun TopBar(app:TvApp,active:Tab,modifier:Modifier=Modifier){
  // follows the cards' own slide, read only in its layer: it never recomposes for them and is back as they fade out.
  val nav=app.nav
  val pending=app.group.status?.incoming?.size?:0
- // MyGS Launcher: a dot by Downloads while a job runs or waits.
+ // A dot by Downloads while a newer version of the app is there, in MyGS Launcher also while a job runs or waits.
  // Derived: a job's progress replaces the views every few seconds, and only the dot matters here.
- val downloads by remember(app){androidx.compose.runtime.derivedStateOf{BuildConfig.LAUNCHER&&downloadsActive(app.model.views.flatMap{it.jobs})}}
+ val downloads by remember(app){androidx.compose.runtime.derivedStateOf{app.updates?.row()!=null||BuildConfig.LAUNCHER&&downloadsActive(app.model.views.flatMap{it.jobs})}}
  val tabFocus=app.nav.tabFocus
  // Focus is on the tools: the Library's Search, whose A opened the Library, or the bell.
  val onTools=remember{booleanArrayOf(false)}

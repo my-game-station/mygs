@@ -107,6 +107,18 @@ class NoticesTest {
   assertEquals("d",q.next(more+n("d",11,needs=true))?.key)
  }
 
+ @Test fun aNewVersionOfTheAppIsOneNoticeWithABanner(){
+  try{
+   TvNotices.post("tv:u1","Cedar","Iron Valley uninstalled")
+   TvNotices.update("0.60.0")
+   assertEquals("tv:update:0.60.0",BannerQueue(0).next(TvNotices.items.value.filter{it.action!=null})?.key)
+   TvNotices.update("0.61.0")
+   assertEquals(listOf("tv:u1","tv:update:0.61.0"),TvNotices.items.value.map{it.key})
+   TvNotices.update(null)
+   assertEquals(listOf("tv:u1"),TvNotices.items.value.map{it.key})
+  }finally{TvNotices.items.value=emptyList()}
+ }
+
  @Test fun aDismissalItsHostNeverHeardIsListedAgain(){
   fun kept(status:Int?):Boolean{var kept=false;dismissOnHost({status}){kept=true};return kept}
   assertEquals(listOf(true,true,true),listOf(null,500,403).map(::kept))

@@ -289,6 +289,14 @@ abstract class ScreenShots(private val set:String,private val size:String,privat
   // The update button under the version: before a check, after one that found nothing, with a newer version and while it downloads.
   for((n,state) in listOf("check" to null,"none" to "Up to date","found" to null,"loading" to "Downloading 42%").withIndex())
    shot("set20-update${n+1}-${state.first}",ext,pad=true){updates(if(n>1)"0.60.0" else null,state.second,working=n==3);settings("about");rest()}
+  // The same newer version in the notice, on the Downloads tab and on top of Downloads, there also with no job.
+  for((n,state) in listOf("ready" to null,"loading" to "Downloading 42%","failed" to "Update failed").withIndex()){
+   shot("upd0${n+1}-${state.first}",Made.TWO,pad=n==0){updates("0.60.0",state.second,working=n==1);app.go(Route.Downloads);rest()}
+   shot("upd0${n+4}-empty-${state.first}",World(listOf(Made.library(2).copy(jobs=emptyList())))){updates("0.60.0",state.second,working=n==1);app.go(Route.Downloads);rest()}
+  }
+  shot("upd07-notice",Made.TWO){updates("0.60.0",null,working=false);app.tellUpdate("0.60.0");rest()}
+  shot("upd08-badge",Made.TWO){updates("0.60.0",null,working=false);rest()}
+  shot("upd09-list",Made.TWO){updates("0.60.0",null,working=false);app.tellUpdate("0.60.0");app.asks.openList();rest()}
   shot("set07-focus",ext,pad=true){settings("picture");rest();press(dpad)}
   // With motion on, a sheet's page is frosted.
   shot("look01-panel",paged,pad=true,motion=true){game();more();rest()}
@@ -415,7 +423,7 @@ class ScreenShotsLarge:ScreenShots("large","w932dp-h430dp-xhdpi",only=setOf("lib
 class ScreenShotsTablet:ScreenShots("tablet","w800dp-h1280dp-port-mdpi",only=setOf("lib01","lib09","lib10","game01","game03","more01","dev03","pad01","pad12","set02","ask01","ask07","play06","play11"))
 
 /** The pages that have their upright layout; the others join as they get it. */
-private val UPRIGHT=(listOf("lib","dev","down","game","more","set").flatMap{p->(1..32).map{"$p%02d".format(it)}}+(1..14).map{"ask%02d".format(it)}+(1..3).map{"join%02d".format(it)}+(1..11).map{"pad%02d".format(it)}+listOf("look02","look08","lib31","show01","show02")).toSet()
+private val UPRIGHT=(listOf("lib","dev","down","game","more","set","upd").flatMap{p->(1..32).map{"$p%02d".format(it)}}+(1..14).map{"ask%02d".format(it)}+(1..3).map{"join%02d".format(it)}+(1..11).map{"pad%02d".format(it)}+listOf("look02","look08","lib31","show01","show02")).toSet()
 class ScreenShotsUpEn:ScreenShots("up-en","w390dp-h844dp-port-xhdpi",only=UPRIGHT)
 class ScreenShotsUpAr:ScreenShots("up-ar","w390dp-h844dp-port-xhdpi","ar",only=UPRIGHT)
 class ScreenShotsUpSmall:ScreenShots("up-small","w320dp-h568dp-port-xhdpi",only=UPRIGHT)

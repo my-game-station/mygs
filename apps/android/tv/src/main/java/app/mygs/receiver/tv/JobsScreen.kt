@@ -1,15 +1,18 @@
 package app.mygs.receiver.tv
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -23,6 +26,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.onFocusEvent
 import androidx.compose.ui.unit.dp
@@ -35,13 +39,15 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resume
 import app.mygs.core.library.*
+import app.mygs.core.updates.UpdateRow
 import app.mygs.ui.*
 import app.mygs.receiver.BuildConfig
 
 /**
  * The Downloads tab, laid out as the desktop's Downloads page (DownloadsPage.svelte): a status line, then Downloading
  * now, Queued and Finished, each a list of cards ([DownloadCard]). Jobs of every paired host share the sections, as the
- * desktop's own and remote jobs do; a card names its device only when several hosts have jobs.
+ * desktop's own and remote jobs do; a card names its device only when several hosts have jobs. A newer version of this
+ * app stands over everything, also with no job.
  */
 @Composable
 fun JobsScreen(app: TvApp) {
@@ -79,8 +85,12 @@ fun JobsScreen(app: TvApp) {
 
     val visible = views.filter { it.status != HostStatus.REMOVED }
     val rows = jobRows(visible.map { it.host.id to model.downloadJobs[it.host.id].orEmpty() }, tidy = BuildConfig.LAUNCHER)
+    val update = app.updates?.row()
     if (rows.isEmpty()) {
-        EmptyDownloads(app)
+        Column(Modifier.fillMaxSize()) {
+            update?.let { UpdateLine(it, Modifier.padding(start = TAB_START, end = TAB_START, top = 18.dp)) }
+            EmptyDownloads(app, first = update == null, Modifier.weight(1f))
+        }
         return
     }
     val sections = downloadSections(rows)
@@ -122,7 +132,7 @@ fun JobsScreen(app: TvApp) {
             JobItem(
                 app, row, view?.games.orEmpty(), elsewhere[hostId].orEmpty(),
                 device = if (several) view?.host?.name else null,
-                offline = !online, now = { nowMs }, first = row === first, busy = busy[jobKey],
+                offline = !online, now = { nowMs }, first = update == null && row === first, busy = busy[jobKey],
                 holds = { held.key = row.focusKey; held.movedAt = app.ui.lastMoveAt },
             ) { button ->
                 if (!active || !model.online(hostId) || unreachable[hostId] == true || busy[jobKey] != null) return@JobItem
@@ -151,6 +161,7 @@ fun JobsScreen(app: TvApp) {
         contentPadding = PaddingValues(start = TAB_START, end = TAB_START, top = 18.dp, bottom = 40.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
+        update?.let { item(key = "update") { UpdateLine(it) } }
         item(key = "summary") { Txt(summaryLine(rows), Tv.Row.copy(color = Tv.Muted)) }
         section("now", "Downloading now", sections.now)
         section("queued", "Queued", sections.queued)
@@ -158,16 +169,26 @@ fun JobsScreen(app: TvApp) {
     }
 }
 
+/** The newer version of this app: what it is or how far its update came, and its button, which keeps its place and focus meanwhile. */
+@Composable
+private fun UpdateLine(row: UpdateRow, modifier: Modifier = Modifier) {
+    Row(modifier.fillMaxWidth().clip(RoundedCornerShape(Tv.CardRadius)).background(Tv.Surface).padding(horizontal = 20.dp, vertical = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(20.dp), verticalAlignment = Alignment.CenterVertically) {
+        Txt(row.text, Tv.ScreenTitle, Modifier.weight(1f))
+        TvButton(row.button, { row.act?.invoke() }, Modifier.remembered("downloads", "update", first = true), busy = row.act == null)
+    }
+}
+
 /** The desktop's empty page: the icon, one line and the way to the games. */
 @Composable
-private fun EmptyDownloads(app: TvApp) {
+private fun EmptyDownloads(app: TvApp, first: Boolean, modifier: Modifier) {
     val launcher = BuildConfig.LAUNCHER
-    Column(Modifier.fillMaxSize().padding(bottom = 48.dp), Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
+    Column(modifier.fillMaxWidth().padding(bottom = 48.dp), Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
         Alignment.CenterHorizontally) {
         GlyphIcon(Glyph.DOWNLOAD, 40.dp, Tv.Muted)
         Txt("No downloads", Tv.ItemTitle)
         TvButton(if (launcher) "Open Home" else "Open Library", { app.nav.home(Tab.LIBRARY) },
-            Modifier.remembered("downloads", "empty", first = true), glyph = Tab.LIBRARY.glyph())
+            Modifier.remembered("downloads", "empty", first = first), glyph = Tab.LIBRARY.glyph())
     }
 }
 

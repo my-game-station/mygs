@@ -162,7 +162,7 @@ class PhoneActivity:ComponentActivity(),InputManager.InputDeviceListener {
   app.tilePx=tilePx
   lifecycleScope.launch{androidx.compose.runtime.snapshotFlow{app.tilePx}.drop(1).collect{prefs.edit().putInt(TILE_PX,it).apply()}}
   if(BuildConfig.UPDATES)app.updates=ClientUpdates(this,lifecycleScope,model,settings,
-   ReleaseSource("phone",BuildConfig.UPDATE_TEST).takeIf{!BuildConfig.DEBUG||BuildConfig.UPDATE_TEST.isNotEmpty()}){player.active||joiner.active}
+   ReleaseSource("phone",BuildConfig.UPDATE_TEST).takeIf{!BuildConfig.DEBUG||BuildConfig.UPDATE_TEST.isNotEmpty()},app::tellUpdate){player.active||joiner.active}
   player.ended=::ended
   joiner.ended=::joinEnded
   // The screen stays on while the phone's own screen is the controller; a joined physical pad lets it sleep.

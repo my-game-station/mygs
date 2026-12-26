@@ -116,9 +116,12 @@ import app.mygs.core.group.GroupController
 import app.mygs.core.settings.GameStreamSettings
 import app.mygs.core.settings.HostGameValues
 import app.mygs.core.asks.AskCenter
+import app.mygs.core.asks.HostNotice
 import app.mygs.core.asks.HostNotices
+import app.mygs.core.asks.NoticeOpens
 import app.mygs.core.asks.AskReads
 import app.mygs.core.updates.ClientUpdates
+import app.mygs.core.updates.updateTitle
 import app.mygs.core.join.CloseWay
 import app.mygs.core.join.closeUnpaired
 import app.mygs.core.join.closeGame as mygsCloseGame
@@ -282,7 +285,15 @@ class PhoneApp(
  val askReads=AskReads(asks,notices){playing}
  /** The family of the controller that sent the last key; null after a key of none. */
  var padFamily by mutableStateOf<String?>(null)
- var updates:ClientUpdates?=null
+ var updates by mutableStateOf<ClientUpdates?>(null)
+ /** The newer version whose toast shows; its card stays in the notifications. */
+ var updateToast by mutableStateOf<String?>(null)
+ fun tellUpdate(version:String?){
+  updateToast=version
+  notices.say(version?.let{HostNotice("","MyGS","update:$it",updateTitle(it),"",System.currentTimeMillis(),false,"info",NoticeOpens.UPDATE,job=true)})
+ }
+ /** A notice's Update: it starts, and Downloads shows how far it is. */
+ fun startUpdate(){updates?.row()?.act?.invoke();go(Route.Downloads)}
  /** A Microphone row was switched on: the activity asks for the permission. */
  var askMicrophone:()->Unit={}
  /** The playing game's values ([games]): the stream and the in-game panel read and change these. */

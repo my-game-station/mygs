@@ -8,7 +8,7 @@ import app.mygs.core.panel.pageString
 import org.json.JSONObject
 
 /** Where a notice's one action goes on this device; null has none here. */
-enum class NoticeOpens{DEVICES,TRY}
+enum class NoticeOpens{DEVICES,TRY,UPDATE}
 
 /** One host notification that is not a question (`GET /mygs/v1/notifications`). [needsYou] waits for the owner: it has no Dismiss. [ask]: it is a question's, drawn from the question itself. */
 data class HostNotice(val hostId:String,val host:String,val id:String,val title:String,val body:String,val time:Long,
@@ -41,6 +41,9 @@ class HostNotices(private val call:PageFeature,private val hosts:()->List<Pair<S
  private val served=HashMap<String,List<HostNotice>>()
  private val reading=HashSet<String>()
  private val etags=HashMap<String,String>()
+ /** What this app says itself (a newer version of it), not a host. */
+ private var own:HostNotice?=null
+ fun say(n:HostNotice?){own=n;publish()}
  /** Dismissed here: gone at once, while its host still lists it. */
  private val gone=HashSet<String>()
 
@@ -61,12 +64,13 @@ class HostNotices(private val call:PageFeature,private val hosts:()->List<Pair<S
  }
  private fun questions(l:List<HostNotice>)=l.filter{it.ask!=null}.map{it.ask to it.time}.toSet()
  private fun publish(){
-  val all=served.values.flatten()
+  val all=served.values.flatten()+listOfNotNull(own)
   gone.retainAll(all.map{it.key}.toSet())
   items=all.filter{it.ask==null&&it.key !in gone}.sortedWith(compareByDescending<HostNotice>{it.needsYou}.thenByDescending{it.time})
  }
  fun dismiss(n:HostNotice){
   if(n.needsYou)return
+  if(n===own)return say(null)
   gone+=n.key;publish()
   submit{call(n.hostId,"POST","$PATH/${n.id}/dismiss",null,null)}
  }

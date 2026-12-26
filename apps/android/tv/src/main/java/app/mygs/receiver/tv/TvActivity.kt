@@ -285,7 +285,7 @@ class TvActivity:ComponentActivity(),InputManager.InputDeviceListener {
    }
   }
   if(BuildConfig.UPDATES)app.updates=ClientUpdates(this,lifecycleScope,model,settings,
-   ReleaseSource(if(BuildConfig.LAUNCHER)"tv-launcher" else "tv",BuildConfig.UPDATE_TEST).takeIf{!BuildConfig.DEBUG||BuildConfig.UPDATE_TEST.isNotEmpty()}){app.existingPlayer()?.active==true}
+   ReleaseSource(if(BuildConfig.LAUNCHER)"tv-launcher" else "tv",BuildConfig.UPDATE_TEST).takeIf{!BuildConfig.DEBUG||BuildConfig.UPDATE_TEST.isNotEmpty()},TvNotices::update){app.existingPlayer()?.active==true}
   // The stream test hook exists only in builds with test hooks.
   matrix=if(BuildConfig.TEST_HOOKS)StreamMatrix(this,app) else null
   inputManager=getSystemService(InputManager::class.java).also{it.registerInputDeviceListener(this,null)}

@@ -62,11 +62,21 @@ internal fun newestRelease(list:String,app:String,installed:String):ReleaseFile?
 }
 
 private fun releaseFile(release:JSONObject,app:String,version:String):ReleaseFile? {
- val name="mygs-$app-$version.apk"
- val url="${DOWNLOAD}v$version/$name"
+ val name=fileName(app,version)
+ val url=address(app,version)
  val asset=release.optJSONArray("assets")?.objects()?.firstOrNull{it.optString("name")==name&&it.optString("browser_download_url")==url}
  val sum=DIGEST.matchEntire(asset?.optString("digest").orEmpty())?:return null
  return ReleaseFile(version,url,sum.groupValues[1].lowercase())
+}
+
+private fun fileName(app:String,version:String)="mygs-$app-$version.apk"
+private fun address(app:String,version:String)="${DOWNLOAD}v$version/${fileName(app,version)}"
+
+/** A release found earlier, from its kept [version] and [sha256] as strictly as from the list; null unless above [installed]. */
+internal fun keptRelease(app:String,version:String,sha256:String,installed:String):ReleaseFile? {
+ val current=ReleaseVersion.parse(installed)?:return null
+ if(ReleaseVersion.parse(version)?.let{it>current}!=true||!DIGEST.matches("sha256:$sha256"))return null
+ return ReleaseFile(version,address(app,version),sha256)
 }
 
 private fun JSONArray.objects()=(0 until length()).mapNotNull(::optJSONObject)
@@ -82,7 +92,7 @@ internal fun <T> bestOffer(host:T?,online:T?,version:(T)->String):T? {
  * The public list of releases and its files, for [app] (`phone`, `tv` or `launcher`). A request carries nothing about the
  * user or the device. [test], only in builds with test hooks, is a server that stands in for every host, each under its name.
  */
-class ReleaseSource(private val app:String,private val test:String="") {
+class ReleaseSource(internal val app:String,private val test:String="") {
  internal fun newest(installed:String):ReleaseFile? = open(RELEASES){connection->
   val out=ByteArrayOutputStream()
   connection.inputStream.use{it.copyUpTo(MAX_LIST,out){}}

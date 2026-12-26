@@ -79,7 +79,11 @@ moves in [design](design.md).
 - The phone app works upright and sideways. A game always plays sideways.
 - MyGS TV is an app for Android TV. MyGS Launcher is the same as the TV's home screen, with your apps, inputs and games.
 - All three can update themselves, from a host of the group or from the public releases, whichever has the newer version.
-  They look once a day while in use, and when you ask in Settings › About. Android asks you before it installs anything.
+  They look shortly after you open them, when you come back to them and while they stay open, at most every six hours and never
+  during a game, and when you ask in Settings › About. "Check for updates" turns off only the looking by itself.
+- A new version shows as one notification when you open the app, a mark on Downloads, a line at the top of Downloads with
+  "Update now", and in Settings › About. What was found is kept, so it is there again at the next start. Nothing downloads before you
+  press, and Android asks you before it installs anything.
 - An update is accepted only from this project's own releases, with the listed checksum, signed as the installed app and newer
   than it. Someone who runs a pre-release is offered the next one; everyone else only full releases.
 
