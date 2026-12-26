@@ -63,6 +63,7 @@ Each of the downloaded tools is checked against a pinned SHA-256, and a package 
 - WebKitGTK 4.1 and GTK 3 for the sign-in window; Vulkan, EGL, Wayland, X11 and xkbcommon for the desktop app.
 - GStreamer with its base, good, bad and libav plugins; PipeWire; `pactl`; libei; SDL3; libudev; liblzma; `curl`.
 - Hardware encoders and decoders of NVIDIA, AMD and Intel through GStreamer, and FFmpeg where a native element is missing.
+- To update an RPM, deb or Arch package from inside the app: `pkexec` (polkit) with an agent of the desktop. Without them the app opens the release page.
 - For 32-bit Windows games: the 32-bit libraries Proton does not bring (`WINE32_LIBRARIES` in `tools/release.py`) and a 32-bit graphics driver.
 - Optional, each skipped when it is missing: `systemd-inhibit`, `nmcli`, `ip`, `iw`, `vainfo`, the `tailscale` command,
   the kernel's USB/IP drivers for a forwarded USB controller, and the lsfg-vk layer for frame generation.
