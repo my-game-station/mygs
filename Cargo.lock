@@ -2792,7 +2792,7 @@ dependencies = [
 
 [[package]]
 name = "mss-audio"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "anyhow",
  "opus",
@@ -2801,7 +2801,7 @@ dependencies = [
 
 [[package]]
 name = "mss-capture"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "anyhow",
  "cc",
@@ -2823,7 +2823,7 @@ dependencies = [
 
 [[package]]
 name = "mss-media"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "anyhow",
  "libc",
@@ -2837,7 +2837,7 @@ dependencies = [
 
 [[package]]
 name = "mss-mynav"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "num-bigint",
  "num-traits",
@@ -2849,7 +2849,7 @@ dependencies = [
 
 [[package]]
 name = "mss-player"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "anyhow",
  "cc",
@@ -2870,7 +2870,7 @@ dependencies = [
 
 [[package]]
 name = "mss-session"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "anyhow",
  "serde",
@@ -2879,7 +2879,7 @@ dependencies = [
 
 [[package]]
 name = "mss-transport"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "anyhow",
  "bytes",
@@ -2903,7 +2903,7 @@ dependencies = [
 
 [[package]]
 name = "mss-usbip-relay"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "anyhow",
  "mss-transport",
@@ -2915,7 +2915,7 @@ dependencies = [
 
 [[package]]
 name = "mss-vulkan-layer"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "anyhow",
  "cc",
@@ -2923,7 +2923,7 @@ dependencies = [
 
 [[package]]
 name = "mss-window"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "anyhow",
  "sdl3",
@@ -2938,7 +2938,7 @@ checksum = "956787520e75e9bd233246045d19f42fb73242759cc57fba9611d940ae96d4b0"
 
 [[package]]
 name = "mygs-android"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "anyhow",
  "jni 0.21.1",
@@ -2982,7 +2982,7 @@ dependencies = [
 
 [[package]]
 name = "mygs-discovery"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "anyhow",
  "if-addrs",
@@ -2995,7 +2995,7 @@ dependencies = [
 
 [[package]]
 name = "mygs-downloads"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "anyhow",
  "libc",
@@ -3008,7 +3008,7 @@ dependencies = [
 
 [[package]]
 name = "mygs-extension"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "anyhow",
  "backhand",
@@ -3033,7 +3033,7 @@ dependencies = [
 
 [[package]]
 name = "mygs-host"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "anyhow",
  "image",
@@ -3075,7 +3075,7 @@ dependencies = [
 
 [[package]]
 name = "mygs-library"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "anyhow",
  "libc",
@@ -3090,7 +3090,7 @@ dependencies = [
 
 [[package]]
 name = "mygs-page"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "anyhow",
  "serde",
@@ -3100,7 +3100,7 @@ dependencies = [
 
 [[package]]
 name = "mygs-recomp"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "anyhow",
  "libc",
@@ -3115,7 +3115,7 @@ dependencies = [
 
 [[package]]
 name = "mygs-runners"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "anyhow",
  "flate2",
@@ -3136,7 +3136,7 @@ dependencies = [
 
 [[package]]
 name = "mygs-sign-in"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "anyhow",
  "gtk",
@@ -3152,7 +3152,7 @@ dependencies = [
 
 [[package]]
 name = "mygs-steam-shim"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "cc",
  "libc",
@@ -3164,7 +3164,7 @@ dependencies = [
 
 [[package]]
 name = "mygs-store-amazon"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "anyhow",
  "libc",
@@ -3180,7 +3180,7 @@ dependencies = [
 
 [[package]]
 name = "mygs-store-contract"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "anyhow",
  "crc32fast",
@@ -3198,7 +3198,7 @@ dependencies = [
 
 [[package]]
 name = "mygs-store-epic"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "anyhow",
  "libc",
@@ -3217,7 +3217,7 @@ dependencies = [
 
 [[package]]
 name = "mygs-store-gog"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "anyhow",
  "flate2",
@@ -3234,7 +3234,7 @@ dependencies = [
 
 [[package]]
 name = "mygs-store-steam"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "anyhow",
  "libc",
@@ -3269,7 +3269,7 @@ dependencies = [
 
 [[package]]
 name = "myinput"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "anyhow",
  "cc",
