@@ -1,7 +1,9 @@
 package app.mygs.receiver.tv
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SlideSourcesTest {
@@ -14,6 +16,12 @@ class SlideSourcesTest {
   assertEquals(1,turnOffIn(hour-1,hour))
   assertEquals(0,turnOffIn(hour,hour))
   assertEquals(0,turnOffIn(hour+5_000,hour))
+ }
+ @Test fun anAdminRightThatNothingUsesIsGivenBackButNotWhileItIsAskedFor(){
+  assertTrue(standbyUnused(admin=true,turnOffAfter="off",asking=false))
+  assertFalse("granted, its choice not saved yet",standbyUnused(admin=true,turnOffAfter="off",asking=true))
+  assertFalse("in use",standbyUnused(admin=true,turnOffAfter="1h",asking=false))
+  assertFalse("not an admin",standbyUnused(admin=false,turnOffAfter="off",asking=false))
  }
  @Test fun sampleKeepsAtLeastTheDrawnWidth(){
   assertEquals(1,sampleFor(960,960));assertEquals(2,sampleFor(1920,960));assertEquals(2,sampleFor(3000,960));assertEquals(4,sampleFor(3840,960))

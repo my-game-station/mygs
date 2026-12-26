@@ -277,6 +277,7 @@ class TvActivity:ComponentActivity(),InputManager.InputDeviceListener {
  private fun startServices(){
   val model=app.model
   val settings=app.ui.settings
+  if(BuildConfig.LAUNCHER)Standby.giveBackUnused(this,settings.launcher.turnOffAfter)
   lifecycleScope.launch{
    app.support=withContext(Dispatchers.IO){
     val t=SystemClock.uptimeMillis()

@@ -206,10 +206,13 @@ fun SettingsScreen(app:TvApp)=SettingMenuHost(Modifier.fillMaxSize().padding(top
  val pendingOff=remember{arrayOfNulls<String>(1)}
  val askAdmin=androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()){
   pendingOff[0]?.let{v->if(Standby.active(activity))ui.settings.launcher.changeTurnOffAfter(v)};pendingOff[0]=null
+  Standby.asking=false
  }
+ // Settings gone, an answer reaches nobody and its choice is lost.
+ if(launcher)DisposableEffect(Unit){Standby.giveBackUnused(activity,ui.settings.launcher.turnOffAfter);onDispose{Standby.asking=false}}
  val groups=when(shown){
   Cat.HOME->own(homePage(app,activity,appNames){v->
-   pendingOff[0]=v;runCatching{askAdmin.launch(Standby.ask(activity))}.onFailure{pendingOff[0]=null}
+   pendingOff[0]=v;Standby.asking=true;runCatching{askAdmin.launch(Standby.ask(activity))}.onFailure{pendingOff[0]=null;Standby.asking=false}
   })
   Cat.APP->own(appPage(app,described){PlayingDisplayProbe.copyDeviceReport(activity);app.ui.cue(Cue.CONFIRM)})
   Cat.PICTURE->own(servedPage(app,described,"picture"))
