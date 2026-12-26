@@ -29,37 +29,6 @@ pub const MAX_REPLY: usize = 32 * 1024 * 1024 + 64 * 1024;
 pub const IO_TIMEOUT: Duration = Duration::from_secs(30);
 pub const ALREADY_RUNNING: &str = "MyGS host is already running";
 
-#[cfg(test)]
-mod instance_tests {
-    use super::*;
-    use std::ffi::OsStr;
-
-    #[test]
-    fn comparison_daemon_does_not_share_the_hybrid_singleton_or_sockets() {
-        let runtime = Path::new("/run/user/1000");
-        assert_eq!(
-            runtime.join(directory_name_for(None).unwrap()),
-            runtime.join("mygs-host")
-        );
-        assert_eq!(
-            runtime.join(directory_name_for(Some(OsStr::new("steam-standalone"))).unwrap()),
-            runtime.join("mygs-steam-standalone-host")
-        );
-        for value in [
-            "",
-            "../mygs-host",
-            "unknown",
-            "/tmp/other",
-            "steam-standalone/other",
-        ] {
-            assert!(
-                directory_name_for(Some(OsStr::new(value))).is_err(),
-                "{value}"
-            );
-        }
-    }
-}
-
 /// One reply: the daemon's header fields and body.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct WireReply {
@@ -280,4 +249,35 @@ pub async fn call(socket: &Path, request: &Value) -> Result<(Value, Vec<u8>)> {
         "reply length mismatch"
     );
     Ok((header, body))
+}
+
+#[cfg(test)]
+mod instance_tests {
+    use super::*;
+    use std::ffi::OsStr;
+
+    #[test]
+    fn comparison_daemon_does_not_share_the_hybrid_singleton_or_sockets() {
+        let runtime = Path::new("/run/user/1000");
+        assert_eq!(
+            runtime.join(directory_name_for(None).unwrap()),
+            runtime.join("mygs-host")
+        );
+        assert_eq!(
+            runtime.join(directory_name_for(Some(OsStr::new("steam-standalone"))).unwrap()),
+            runtime.join("mygs-steam-standalone-host")
+        );
+        for value in [
+            "",
+            "../mygs-host",
+            "unknown",
+            "/tmp/other",
+            "steam-standalone/other",
+        ] {
+            assert!(
+                directory_name_for(Some(OsStr::new(value))).is_err(),
+                "{value}"
+            );
+        }
+    }
 }

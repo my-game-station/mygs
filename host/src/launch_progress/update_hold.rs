@@ -107,12 +107,10 @@ impl UpdateHold {
 
 /// An update's progress, 0 to 1: its fraction, or its bytes.
 fn fraction(update: &JobProgress) -> Option<f64> {
-    let fraction = update
-        .fraction
-        .or_else(|| match (update.done, update.total) {
-            (Some(done), Some(total)) if total > 0 => Some(done as f64 / total as f64),
-            _ => None,
-        })?;
+    let fraction = update.fraction.or(match (update.done, update.total) {
+        (Some(done), Some(total)) if total > 0 => Some(done as f64 / total as f64),
+        _ => None,
+    })?;
     fraction.is_finite().then(|| fraction.clamp(0.0, 1.0))
 }
 
