@@ -1,10 +1,10 @@
-<!-- The start screens' picture: the box over the name. Android 12 and newer show it in a round mask 192dp wide, which both stay inside. -->
+<!-- The start screens' picture: the blue cross over the name. Android 12 and newer show it in a round mask 192dp wide, which both stay inside. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
  <item android:width="288dp" android:height="288dp" android:gravity="center">
   <shape><solid android:color="@android:color/transparent"/></shape>
  </item>
- <item android:width="104dp" android:height="104dp" android:bottom="60dp"
-  android:gravity="center" android:drawable="@drawable/mygs_box"/>
+ <item android:width="126dp" android:height="126dp" android:bottom="52dp"
+  android:gravity="center" android:drawable="@drawable/mygs_symbol"/>
  <item android:width="136dp" android:height="55dp" android:top="111dp"
   android:gravity="center" android:drawable="@drawable/start_wordmark"/>
 </layer-list>

@@ -4,9 +4,13 @@ use crate::i18n::{Language, t, t_with};
 use mygs_library::version::Version;
 use serde_json::{Value, json};
 
-/// After a good answer, and after a failed one, in seconds.
-const AGAIN: f64 = 6. * 60. * 60.;
-const RETRY: f64 = 60. * 60.;
+/// After a good answer while MyGS stays open, when it is opened or comes back to the front, and
+/// after a failed one, in seconds.
+const AGAIN: f64 = 3. * 60. * 60.;
+const OPENED: f64 = 30. * 60.;
+const RETRY: f64 = 15. * 60.;
+/// A version that was told of is told of again after this long.
+const REMIND: f64 = 24. * 60. * 60.;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct AppUpdateRef {
@@ -66,7 +70,8 @@ pub struct AppUpdate {
     good: Option<(f64, String)>,
     failed: Option<f64>,
     channel: String,
-    announced: Option<String>,
+    /// The version last told of, and when.
+    told: Option<(f64, String)>,
 }
 
 fn found(reply: &Value) -> Option<AppUpdateRef> {
@@ -90,6 +95,8 @@ impl AppUpdate {
         }
         let good = kept["checked"].as_f64().zip(kept["channel"].as_str());
         self.good = good.map(|(at, channel)| (at, channel.to_owned()));
+        let told = kept["toldAt"].as_f64().zip(kept["told"].as_str());
+        self.told = told.map(|(at, version)| (at, version.to_owned()));
         let newer = |f: &AppUpdateRef| Version::parse(&f.version) > Version::parse(installed);
         self.found = found(&kept["found"]).filter(newer);
     }
@@ -98,7 +105,9 @@ impl AppUpdate {
     pub fn kept(&self) -> Option<Value> {
         let (checked, channel) = self.good.as_ref()?;
         let found = self.found.as_ref();
+        let told = self.told.as_ref();
         Some(json!({"version": 1, "checked": checked, "channel": channel,
+            "toldAt": told.map(|t| t.0), "told": told.map(|t| &t.1),
             "found": found.map(|f| json!({"version": f.version, "page": f.page, "inPlace": f.in_place}))}))
     }
 
@@ -109,10 +118,18 @@ impl AppUpdate {
         )
     }
 
-    /// The check to make now by itself, if one is due.
-    pub fn due(&mut self, now: f64, enabled: bool, channel: &str, playing: bool) -> Option<Call> {
+    /// The check to make now by itself, if one is due; sooner when MyGS was just `opened`.
+    pub fn due(
+        &mut self,
+        now: f64,
+        opened: bool,
+        enabled: bool,
+        channel: &str,
+        playing: bool,
+    ) -> Option<Call> {
+        let wait = if opened { OPENED } else { AGAIN };
         let good = self.good.as_ref();
-        let recent = good.is_some_and(|(at, of)| of == channel && within(*at, now, AGAIN))
+        let recent = good.is_some_and(|(at, of)| of == channel && within(*at, now, wait))
             || self.failed.is_some_and(|at| within(at, now, RETRY));
         if recent || !enabled || playing {
             return None;
@@ -164,13 +181,20 @@ impl AppUpdate {
         answer == Answer::UpToDate
     }
 
-    /// The one notice of this run for a version that was found.
-    pub fn notice(&mut self, language: Language, playing: bool) -> Option<(String, AppUpdateRef)> {
+    /// The notice for a version that was found: once, and again a day later while it waits.
+    pub fn notice(
+        &mut self,
+        language: Language,
+        now: f64,
+        playing: bool,
+    ) -> Option<(String, AppUpdateRef)> {
         let found = self.found.clone().filter(|_| !playing)?;
-        if self.step != Step::Idle || self.announced.as_ref() == Some(&found.version) {
+        let told = self.told.as_ref();
+        let told = told.is_some_and(|(at, v)| *v == found.version && within(*at, now, REMIND));
+        if self.step != Step::Idle || told {
             return None;
         }
-        self.announced = Some(found.version.clone());
+        self.told = Some((now, found.version.clone()));
         Some((self.title(language)?, found))
     }
 
@@ -356,39 +380,84 @@ mod tests {
     }
     fn with(version: &str) -> AppUpdate {
         let mut update = AppUpdate::default();
-        assert!(update.due(NOW, true, "stable", false).is_some());
+        assert!(update.due(NOW, false, true, "stable", false).is_some());
         assert!(update.checked(NOW, Ok(newer(version))));
         update
     }
 
     #[test]
-    fn checks_six_hours_after_an_answer_and_an_hour_after_a_failure() {
+    fn checks_three_hours_after_an_answer_and_a_quarter_after_a_failure() {
         let mut update = AppUpdate::default();
-        assert_eq!(update.due(NOW, true, "stable", true), None, "in play");
-        assert_eq!(update.due(NOW, false, "stable", false), None, "off");
-        let call = update.due(NOW, true, "testing", false);
+        assert_eq!(
+            update.due(NOW, false, true, "stable", true),
+            None,
+            "in play"
+        );
+        assert_eq!(update.due(NOW, false, false, "stable", false), None, "off");
+        let call = update.due(NOW, false, true, "testing", false);
         assert_eq!(
             call,
             Some(("app.update-check", json!({"channel": "testing"})))
         );
-        assert_eq!(update.due(NOW, true, "testing", false), None, "one is out");
+        assert_eq!(
+            update.due(NOW, false, true, "testing", false),
+            None,
+            "one is out"
+        );
         assert!(!update.checked(NOW, Err(json!("offline"))));
-        assert_eq!(update.due(NOW + 0.9 * HOUR, true, "testing", false), None);
-        let later = NOW + 1.1 * HOUR;
-        assert!(update.due(later, true, "testing", false).is_some());
+        assert_eq!(
+            update.due(NOW + 0.24 * HOUR, false, true, "testing", false),
+            None
+        );
+        let later = NOW + 0.26 * HOUR;
+        assert!(update.due(later, false, true, "testing", false).is_some());
         assert!(update.checked(later, Ok(json!({}))));
-        assert_eq!(update.due(later + 5.9 * HOUR, true, "testing", false), None);
+        assert_eq!(
+            update.due(later + 2.9 * HOUR, false, true, "testing", false),
+            None
+        );
         // Another channel, a clock set back and the time gone by each ask again.
         for (at, channel) in [
             (later + HOUR, "stable"),
             (later - HOUR, "testing"),
-            (later + 6.1 * HOUR, "testing"),
+            (later + 3.1 * HOUR, "testing"),
         ] {
             let mut next = AppUpdate::default();
             next.restore(&update.kept().unwrap(), "0.30.0");
-            assert!(next.due(at, true, channel, false).is_some(), "{at}");
+            assert!(next.due(at, false, true, channel, false).is_some(), "{at}");
         }
         assert_eq!(update.line(En), Default::default(), "no words unasked");
+    }
+
+    #[test]
+    fn opening_it_looks_again_after_half_an_hour() {
+        let mut update = with("0.31.0");
+        let soon = NOW + 0.4 * HOUR;
+        assert_eq!(update.due(soon, true, true, "stable", false), None);
+        let later = NOW + 0.6 * HOUR;
+        assert_eq!(
+            update.due(later, false, true, "stable", false),
+            None,
+            "it stayed open"
+        );
+        assert!(update.due(later, true, true, "stable", false).is_some());
+    }
+
+    #[test]
+    fn a_version_that_waits_is_told_of_once_a_day_also_over_a_restart() {
+        let mut update = with("0.31.0");
+        assert!(update.notice(En, NOW, false).is_some());
+        for (after, told) in [(1., false), (23.9, false), (24.1, true)] {
+            let mut next = AppUpdate::default();
+            next.restore(&update.kept().unwrap(), "0.30.0");
+            let notice = next.notice(En, NOW + after * HOUR, false);
+            assert_eq!(notice.is_some(), told, "{after} hours later");
+        }
+        update.checked(NOW, Ok(newer("0.32.0")));
+        assert!(
+            update.notice(En, NOW + 1., false).is_some(),
+            "a newer one at once"
+        );
     }
 
     #[test]
@@ -398,7 +467,7 @@ mod tests {
             let mut next = AppUpdate::default();
             next.restore(&kept, installed);
             assert_eq!(next.found.is_some(), known, "{installed}");
-            assert_eq!(next.due(NOW + HOUR, true, "stable", false), None);
+            assert_eq!(next.due(NOW + HOUR, false, true, "stable", false), None);
         }
         for broken in [
             json!(null),
@@ -407,21 +476,21 @@ mod tests {
         ] {
             let mut next = AppUpdate::default();
             next.restore(&broken, "0.30.0");
-            assert!(next.found.is_none() && next.due(NOW, true, "stable", false).is_some());
+            assert!(next.found.is_none() && next.due(NOW, false, true, "stable", false).is_some());
         }
     }
 
     #[test]
     fn one_notice_for_a_version_and_none_in_play() {
         let mut update = with("0.31.0");
-        assert_eq!(update.notice(En, true), None);
-        let (words, target) = update.notice(En, false).unwrap();
+        assert_eq!(update.notice(En, NOW, true), None);
+        let (words, target) = update.notice(En, NOW, false).unwrap();
         assert_eq!(words, "MyGS 0.31.0 is available");
         assert!(target.in_place);
         update.checked(NOW, Ok(newer("0.31.0")));
-        assert_eq!(update.notice(En, false), None);
+        assert_eq!(update.notice(En, NOW, false), None);
         update.checked(NOW, Ok(newer("0.32.0")));
-        assert!(update.notice(En, false).is_some());
+        assert!(update.notice(En, NOW, false).is_some());
         // A failed check forgets nothing; a release that was withdrawn goes.
         update.checked(NOW, Err(json!("offline")));
         assert!(update.found.is_some());
@@ -444,7 +513,11 @@ mod tests {
             assert_eq!(update.line(En).0, words);
         }
         // One that was already out by itself is the asked one from now on.
-        assert!(update.due(NOW + 2. * HOUR, true, "x", false).is_some());
+        assert!(
+            update
+                .due(NOW + 2. * HOUR, false, true, "x", false)
+                .is_some()
+        );
         assert!(update.ask("x").is_none());
         update.checked(NOW, Ok(newer("0.31.0")));
         assert_eq!(update.label(En, Act::Update, true), "Update to 0.31.0");

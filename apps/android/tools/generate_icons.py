@@ -55,7 +55,7 @@ MARKS = ["other"]
 LOGO_SOURCES = REPO / "assets/brand/stores"
 # Each logo and its style without colour.
 LOGOS = {"steam": "flat", "epicgames": "grey", "gog": "flat", "amazon": "grey", "kytyps5": "flat", "astroport": "flat"}
-OWN = {"mygs_box": "app-icon", "mygs_logo": "logo"}
+OWN = {"mygs_symbol": "svg/icon-color", "mygs_logo": "svg/horizontal-color", "mygs_box": "app-icon/app-icon", "mygs_box_logo": "app-icon/logo"}
 # The outline mark is drawn about 18 dp wide on a TV cover: 1.5 times
 # the desktop's stroke keeps their thin lines at least a pixel and a half wide.
 MARK_STROKE = 1.5
@@ -335,7 +335,7 @@ def main():
         (DRAWABLES / f"store_{name}.xml").write_text(mark(LOGO_SOURCES / f"{name}-color.svg"))
         (DRAWABLES / f"store_{name}_plain.xml").write_text(mark(LOGO_SOURCES / f"{name}-{plain}.svg"))
     for name, source in OWN.items():
-        (DRAWABLES / f"{name}.xml").write_text(mark(REPO / f"assets/brand/app-icon/{source}.svg"))
+        (DRAWABLES / f"{name}.xml").write_text(mark(REPO / f"assets/brand/{source}.svg"))
 
 
 if __name__ == "__main__":

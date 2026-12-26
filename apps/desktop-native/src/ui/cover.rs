@@ -94,7 +94,7 @@ pub fn source_mark<'a>(icon: &str, size: f32) -> iced::widget::Svg<'a> {
     svg(source_logo(icon)).width(size).height(size)
 }
 
-/// The cover: the picture filling a 7:10 box, or a quiet MyGS cross with the game's name.
+/// The cover: the picture filling a 7:10 box, or the MyGS cross with the game's name.
 pub fn cover<'a, M: 'a>(
     art: Option<&Art>,
     name: &str,
@@ -124,8 +124,7 @@ pub fn cover<'a, M: 'a>(
             column![
                 svg(crate::icons::cross())
                     .width(tokens::AVATAR)
-                    .height(tokens::AVATAR)
-                    .opacity(tokens::FALLBACK_MARK[0]),
+                    .height(tokens::AVATAR),
                 text(name.to_owned())
                     .size(tokens::TYPE_20)
                     .font(tokens::face(850))
