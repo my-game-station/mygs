@@ -423,7 +423,7 @@ async fn run(
 }
 
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_mygs_receiver_Native_attachOpen(
+pub extern "system" fn Java_app_mygs_receiver_Native_attachOpen(
     mut env: JNIEnv,
     _class: JClass,
     endpoint: JString,
@@ -487,7 +487,7 @@ fn handle(id: jlong) -> Option<Arc<Client>> {
 }
 /// `{"type":"arrive","arrivals":[...]}` or `{"type":"depart","departures":[[slot,generation]]}`.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_mygs_receiver_Native_attachCommand(
+pub extern "system" fn Java_app_mygs_receiver_Native_attachCommand(
     mut env: JNIEnv,
     _class: JClass,
     id: jlong,
@@ -511,7 +511,7 @@ pub extern "system" fn Java_io_mygs_receiver_Native_attachCommand(
 }
 /// The newest `InputState` (pads only); it replaces one not yet sent.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_mygs_receiver_Native_attachInput(
+pub extern "system" fn Java_app_mygs_receiver_Native_attachInput(
     mut env: JNIEnv,
     _class: JClass,
     id: jlong,
@@ -537,7 +537,7 @@ pub extern "system" fn Java_io_mygs_receiver_Native_attachInput(
     }
 }
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_mygs_receiver_Native_attachPoll(
+pub extern "system" fn Java_app_mygs_receiver_Native_attachPoll(
     env: JNIEnv,
     _class: JClass,
     id: jlong,
@@ -554,7 +554,7 @@ pub extern "system" fn Java_io_mygs_receiver_Native_attachPoll(
 }
 /// Leaves in the background (released pads, `Disconnect`, close) and frees the handle.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_mygs_receiver_Native_attachClose(
+pub extern "system" fn Java_app_mygs_receiver_Native_attachClose(
     _env: JNIEnv,
     _class: JClass,
     id: jlong,

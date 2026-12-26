@@ -127,7 +127,7 @@ fn certificate(env: &mut JNIEnv, value: JByteArray) -> Result<Vec<u8>> {
 }
 
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_mygs_receiver_Native_deviceStream(
+pub extern "system" fn Java_app_mygs_receiver_Native_deviceStream(
     mut env: JNIEnv,
     _class: JClass,
     address: JString,
@@ -151,7 +151,7 @@ pub extern "system" fn Java_io_mygs_receiver_Native_deviceStream(
 }
 
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_mygs_receiver_Native_check(
+pub extern "system" fn Java_app_mygs_receiver_Native_check(
     mut env: JNIEnv,
     _class: JClass,
     address: JString,
@@ -166,7 +166,7 @@ pub extern "system" fn Java_io_mygs_receiver_Native_check(
 }
 
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_mygs_receiver_Native_locate(
+pub extern "system" fn Java_app_mygs_receiver_Native_locate(
     mut env: JNIEnv,
     _class: JClass,
     saved: JString,
