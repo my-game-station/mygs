@@ -311,7 +311,7 @@ def stage(root, output, build, gamescope_runtime=None, notices=True):
         shutil.copy2(resources / 'steam' / source, libexec / name)
     shutil.copytree(resources / 'steam-runtime', libexec / 'steam-runtime', symlinks=True)
     (output / 'bin').mkdir()
-    for name in ('mygs-desktop', 'check-system'):
+    for name in ('mygs-desktop', 'check-system', 'install-update'):
         shutil.copy2(PACKAGING / name, output / 'bin' / name)
     (output / 'share/packages').mkdir(parents=True)
     for system, names in package_lists().items():
@@ -557,14 +557,14 @@ Install one file:
   then `sudo apt install ./{deb}`.
 - Any other Linux: `chmod +x MyGS-{version}-x86_64.AppImage` and run it. The first run copies
   MyGS to `~/.local/opt/mygs-appimage/`, because the host keeps running after the window closes.
-  It updates itself: MyGS tells you about a new version and installs it when you say so.
 - Without a package or an AppImage: `tar xf mygs-{version}-linux-x86_64.tar.zst`, then
   `./mygs-{version}/install.sh`. It installs for your user only, into `~/.local/opt/mygs-desktop/`.
-  Do the same with a newer download to update. `install.sh --uninstall` removes it.
+  Do the same with a newer download to update, or press Update in MyGS. `install.sh --uninstall` removes it.
 - Android phone: `mygs-phone-{version}.apk`. Android TV: `mygs-tv-{version}.apk`,
   or `mygs-tv-launcher-{version}.apk` to make MyGS the TV's home screen.
 
-Quit MyGS from the tray before installing an update. The desktop uses the system's Vulkan and
+MyGS tells you about a new version and installs it when you say so; the system asks for your password for a package.
+Quit MyGS from the tray before installing an update by hand. The desktop uses the system's Vulkan and
 OpenGL loaders, xkbcommon, Wayland and X11. Its sign-in helper uses WebKitGTK. The packages
 also depend on GStreamer and its plugins, pactl, SDL3 and libei.
 They also install the controller rule for DualSense and joined players, and the 32-bit

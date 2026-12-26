@@ -1,0 +1,74 @@
+#!/bin/sh
+# Installs a downloaded MyGS package. The app starts it as root through pkexec, which asks the person:
+#   pkexec /usr/lib/mygs/bin/install-update <file> <sha256>
+# The file belongs to the user and may change at any time, so only a copy that nobody else can write
+# is checked and installed: its checksum, that it is the package mygs, and that it is newer.
+set -eu
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+LC_ALL=C
+export PATH LC_ALL
+umask 077
+self=/usr/lib/mygs/bin/install-update
+cache=/var/cache
+
+fail() {
+	printf '%s\n' "$1" >&2
+	exit 1
+}
+
+[ "$#" -eq 2 ] || fail "Usage: $self <file> <sha256>"
+case $1 in /*) ;; *) fail 'The file needs its whole path.' ;; esac
+case $2 in *[!0-9a-f]*) fail 'This is not a checksum.' ;; esac
+[ "${#2}" -eq 64 ] || fail 'This is not a checksum.'
+[ -f "$1" ] || fail 'There is no such file.'
+
+work=$(mktemp -d "$cache/mygs-update.XXXXXXXX")
+trap 'rm -rf "$work"' EXIT
+# The app may be closed meanwhile; a package manager is not stopped half way.
+trap '' HUP INT TERM PIPE
+head -c 2147483648 "$1" >"$work/download"
+printf '%s  %s\n' "$2" "$work/download" | sha256sum -c --status - || fail 'The checksum does not match.'
+
+is_mygs() { [ "$name" = mygs ] || fail "This is the package $name, not mygs."; }
+
+manager() {
+	"$@" </dev/null >"$work/log" 2>&1 || {
+		tail -n 20 "$work/log" >&2
+		exit 1
+	}
+}
+
+# Whichever package manager owns this script installs the new package.
+if command -v pacman >/dev/null && [ "$(pacman -Qqo "$self" 2>/dev/null)" = mygs ]; then
+	package="$work/mygs.pkg.tar.zst"
+	mv "$work/download" "$package"
+	new=$(pacman -Qp "$package")
+	name=${new%% *}
+	is_mygs
+	old=$(pacman -Q mygs)
+	[ "$(vercmp "${new#* }" "${old#* }")" -gt 0 ] || fail 'This version is not newer.'
+	manager pacman -U --noconfirm "$package"
+elif command -v rpm >/dev/null && [ "$(rpm -qf --qf '%{NAME}' "$self" 2>/dev/null)" = mygs ]; then
+	package="$work/mygs.rpm"
+	mv "$work/download" "$package"
+	name=$(rpm -qp --qf '%{NAME}' "$package")
+	is_mygs
+	new=$(rpm -qp --qf '%{VERSION}' "$package")
+	old=$(rpm -q --qf '%{VERSION}' mygs)
+	case $new$old in *[!0-9A-Za-z.~^+_]*) fail 'The version cannot be read.' ;; esac
+	[ "$(rpm -E "%{lua:print(rpm.vercmp('$new', '$old'))}")" = 1 ] || fail 'This version is not newer.'
+	manager dnf -y install "$package"
+elif command -v dpkg-query >/dev/null && [ "$(dpkg-query -S "$self" 2>/dev/null)" = "mygs: $self" ]; then
+	package="$work/mygs.deb"
+	mv "$work/download" "$package"
+	name=$(dpkg-deb -f "$package" Package)
+	is_mygs
+	new=$(dpkg-deb -f "$package" Version)
+	old=$(dpkg-query -W -f '${Version}' mygs)
+	dpkg --compare-versions "$new" gt "$old" || fail 'This version is not newer.'
+	DEBIAN_FRONTEND=noninteractive
+	export DEBIAN_FRONTEND
+	manager apt-get -y install "$package"
+else
+	fail 'No package manager here owns this MyGS.'
+fi
