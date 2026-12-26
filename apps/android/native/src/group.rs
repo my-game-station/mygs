@@ -423,7 +423,7 @@ mod jni_calls {
     }
 
     #[unsafe(no_mangle)]
-    pub extern "system" fn Java_io_mygs_receiver_Native_groupInit(
+    pub extern "system" fn Java_app_mygs_receiver_Native_groupInit(
         mut env: JNIEnv,
         _class: JClass,
         dir_path: JString,
@@ -440,7 +440,7 @@ mod jni_calls {
     }
 
     #[unsafe(no_mangle)]
-    pub extern "system" fn Java_io_mygs_receiver_Native_groupWait(
+    pub extern "system" fn Java_app_mygs_receiver_Native_groupWait(
         mut env: JNIEnv,
         _class: JClass,
         dir_path: JString,
@@ -456,7 +456,7 @@ mod jni_calls {
     }
 
     #[unsafe(no_mangle)]
-    pub extern "system" fn Java_io_mygs_receiver_Native_groupNearby(
+    pub extern "system" fn Java_app_mygs_receiver_Native_groupNearby(
         mut env: JNIEnv,
         _class: JClass,
         dir_path: JString,
@@ -466,7 +466,7 @@ mod jni_calls {
     }
 
     #[unsafe(no_mangle)]
-    pub extern "system" fn Java_io_mygs_receiver_Native_groupAskAddress(
+    pub extern "system" fn Java_app_mygs_receiver_Native_groupAskAddress(
         mut env: JNIEnv,
         _class: JClass,
         dir_path: JString,
@@ -483,7 +483,7 @@ mod jni_calls {
     }
 
     #[unsafe(no_mangle)]
-    pub extern "system" fn Java_io_mygs_receiver_Native_groupAsk(
+    pub extern "system" fn Java_app_mygs_receiver_Native_groupAsk(
         mut env: JNIEnv,
         _class: JClass,
         dir_path: JString,
@@ -498,7 +498,7 @@ mod jni_calls {
     }
 
     #[unsafe(no_mangle)]
-    pub extern "system" fn Java_io_mygs_receiver_Native_groupCancel(
+    pub extern "system" fn Java_app_mygs_receiver_Native_groupCancel(
         mut env: JNIEnv,
         _class: JClass,
         dir_path: JString,
@@ -513,7 +513,7 @@ mod jni_calls {
     }
 
     #[unsafe(no_mangle)]
-    pub extern "system" fn Java_io_mygs_receiver_Native_groupDecide(
+    pub extern "system" fn Java_app_mygs_receiver_Native_groupDecide(
         mut env: JNIEnv,
         _class: JClass,
         dir_path: JString,
@@ -540,7 +540,7 @@ mod jni_calls {
     }
 
     #[unsafe(no_mangle)]
-    pub extern "system" fn Java_io_mygs_receiver_Native_groupLeave(
+    pub extern "system" fn Java_app_mygs_receiver_Native_groupLeave(
         mut env: JNIEnv,
         _class: JClass,
         dir_path: JString,
@@ -550,7 +550,7 @@ mod jni_calls {
     }
 
     #[unsafe(no_mangle)]
-    pub extern "system" fn Java_io_mygs_receiver_Native_groupRemove(
+    pub extern "system" fn Java_app_mygs_receiver_Native_groupRemove(
         mut env: JNIEnv,
         _class: JClass,
         dir_path: JString,
@@ -565,7 +565,7 @@ mod jni_calls {
     }
 
     #[unsafe(no_mangle)]
-    pub extern "system" fn Java_io_mygs_receiver_Native_groupRename(
+    pub extern "system" fn Java_app_mygs_receiver_Native_groupRename(
         mut env: JNIEnv,
         _class: JClass,
         dir_path: JString,
@@ -580,7 +580,7 @@ mod jni_calls {
     }
 
     #[unsafe(no_mangle)]
-    pub extern "system" fn Java_io_mygs_receiver_Native_deviceRename(
+    pub extern "system" fn Java_app_mygs_receiver_Native_deviceRename(
         mut env: JNIEnv,
         _class: JClass,
         dir_path: JString,
@@ -595,7 +595,7 @@ mod jni_calls {
     }
 
     #[unsafe(no_mangle)]
-    pub extern "system" fn Java_io_mygs_receiver_Native_listenStart(
+    pub extern "system" fn Java_app_mygs_receiver_Native_listenStart(
         mut env: JNIEnv,
         _class: JClass,
         dir_path: JString,
@@ -613,7 +613,7 @@ mod jni_calls {
     }
 
     #[unsafe(no_mangle)]
-    pub extern "system" fn Java_io_mygs_receiver_Native_listenStop(_env: JNIEnv, _class: JClass) {
+    pub extern "system" fn Java_app_mygs_receiver_Native_listenStop(_env: JNIEnv, _class: JClass) {
         listen_stop();
     }
 }

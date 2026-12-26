@@ -2023,7 +2023,7 @@ async fn disconnect_owned_session(conn: &mss_transport::quinn::Connection) -> bo
 }
 
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_mygs_receiver_Native_open(
+pub extern "system" fn Java_app_mygs_receiver_Native_open(
     mut env: JNIEnv,
     _class: JClass,
     host: JString,
@@ -2095,7 +2095,7 @@ pub extern "system" fn Java_io_mygs_receiver_Native_open(
     }
 }
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_mygs_receiver_Native_command(
+pub extern "system" fn Java_app_mygs_receiver_Native_command(
     mut env: JNIEnv,
     _class: JClass,
     id: jlong,
@@ -2122,7 +2122,7 @@ pub extern "system" fn Java_io_mygs_receiver_Native_command(
     u8::from(result.unwrap_or(false))
 }
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_mygs_receiver_Native_poll(
+pub extern "system" fn Java_app_mygs_receiver_Native_poll(
     env: JNIEnv,
     _class: JClass,
     id: jlong,
@@ -2174,7 +2174,7 @@ pub extern "system" fn Java_io_mygs_receiver_Native_poll(
 }
 /// Attaches or detaches the audio thread's lane; false when the handle is closed.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_mygs_receiver_Native_audioLane(
+pub extern "system" fn Java_app_mygs_receiver_Native_audioLane(
     _env: JNIEnv,
     _class: JClass,
     id: jlong,
@@ -2190,7 +2190,7 @@ pub extern "system" fn Java_io_mygs_receiver_Native_audioLane(
 /// most `wait_ms`, so a worker blocked in the decoder does not hold audio back. `queued_ns` is the
 /// audio the output holds and has not played yet, negative when it does not know.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_mygs_receiver_Native_pollAudio(
+pub extern "system" fn Java_app_mygs_receiver_Native_pollAudio(
     env: JNIEnv,
     _class: JClass,
     id: jlong,
@@ -2215,7 +2215,7 @@ pub extern "system" fn Java_io_mygs_receiver_Native_pollAudio(
         .map_or(std::ptr::null_mut(), |array| array.into_raw())
 }
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_mygs_receiver_Native_wake(_env: JNIEnv, _class: JClass, id: jlong) {
+pub extern "system" fn Java_app_mygs_receiver_Native_wake(_env: JNIEnv, _class: JClass, id: jlong) {
     let client = clients().lock().unwrap().get(&(id as u64)).cloned();
     if let Some(client) = client {
         client.events.wake();
@@ -2224,7 +2224,7 @@ pub extern "system" fn Java_io_mygs_receiver_Native_wake(_env: JNIEnv, _class: J
 /// Leaves the session with a close of the game: its media stops at once. Blocks until the host has
 /// the close; false when it never got there. The handle stays open for `closeAnswer` and `close`.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_mygs_receiver_Native_closeGame(
+pub extern "system" fn Java_app_mygs_receiver_Native_closeGame(
     _env: JNIEnv,
     _class: JClass,
     id: jlong,
@@ -2241,7 +2241,7 @@ pub extern "system" fn Java_io_mygs_receiver_Native_closeGame(
 }
 /// Blocks until the host answered the close it has: the game is down, or why not. Null without one.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_mygs_receiver_Native_closeAnswer(
+pub extern "system" fn Java_app_mygs_receiver_Native_closeAnswer(
     env: JNIEnv,
     _class: JClass,
     id: jlong,
@@ -2253,7 +2253,11 @@ pub extern "system" fn Java_io_mygs_receiver_Native_closeAnswer(
         .map_or(std::ptr::null_mut(), |s| s.into_raw())
 }
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_mygs_receiver_Native_close(_env: JNIEnv, _class: JClass, id: jlong) {
+pub extern "system" fn Java_app_mygs_receiver_Native_close(
+    _env: JNIEnv,
+    _class: JClass,
+    id: jlong,
+) {
     let client = clients().lock().unwrap().remove(&(id as u64));
     if let Some(c) = client {
         c.stop();
@@ -3146,7 +3150,7 @@ mod health_tests {
 
 /// One 20 ms frame of mono 48 kHz PCM from this device's microphone.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_mygs_receiver_Native_microphone(
+pub extern "system" fn Java_app_mygs_receiver_Native_microphone(
     env: JNIEnv,
     _class: JClass,
     id: jlong,
@@ -3165,7 +3169,7 @@ pub extern "system" fn Java_io_mygs_receiver_Native_microphone(
     }
 }
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_mygs_receiver_Native_clearFeedback(
+pub extern "system" fn Java_app_mygs_receiver_Native_clearFeedback(
     _env: JNIEnv,
     _class: JClass,
     id: jlong,
@@ -5044,7 +5048,7 @@ fn jni_feature_call(
     Ok(env.byte_array_from_slice(&bytes)?.into_raw())
 }
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_mygs_receiver_Native_featureOpen(
+pub extern "system" fn Java_app_mygs_receiver_Native_featureOpen(
     mut env: JNIEnv,
     _class: JClass,
     pool: jlong,
@@ -5058,7 +5062,7 @@ pub extern "system" fn Java_io_mygs_receiver_Native_featureOpen(
     }
 }
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_mygs_receiver_Native_featureClose(
+pub extern "system" fn Java_app_mygs_receiver_Native_featureClose(
     _env: JNIEnv,
     _class: JClass,
     id: jlong,
@@ -5067,7 +5071,7 @@ pub extern "system" fn Java_io_mygs_receiver_Native_featureClose(
 }
 /// Closes the client's shared connections and returns how many it opened.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_mygs_receiver_Native_featureRelease(
+pub extern "system" fn Java_app_mygs_receiver_Native_featureRelease(
     _env: JNIEnv,
     _class: JClass,
     pool: jlong,
@@ -5075,7 +5079,7 @@ pub extern "system" fn Java_io_mygs_receiver_Native_featureRelease(
     crate::feature_pool::release(pool as u64) as jni::sys::jint
 }
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_mygs_receiver_Native_featureCall(
+pub extern "system" fn Java_app_mygs_receiver_Native_featureCall(
     mut env: JNIEnv,
     _class: JClass,
     id: jlong,
@@ -5092,7 +5096,7 @@ pub extern "system" fn Java_io_mygs_receiver_Native_featureCall(
     }
 }
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_mygs_receiver_Native_feature(
+pub extern "system" fn Java_app_mygs_receiver_Native_feature(
     mut env: JNIEnv,
     _class: JClass,
     host: JString,
@@ -5592,7 +5596,7 @@ mod feature_bounds_tests {
 }
 
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_mygs_receiver_Native_stats(
+pub extern "system" fn Java_app_mygs_receiver_Native_stats(
     env: JNIEnv,
     _class: JClass,
     handle: jlong,
