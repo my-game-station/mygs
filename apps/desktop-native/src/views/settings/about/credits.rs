@@ -11,7 +11,6 @@ use iced::{
 };
 use std::{borrow::Cow, sync::OnceLock};
 
-pub(crate) const HEADING: Font = Font::with_name("Nunito Sans AboutHeading");
 pub(crate) const LABEL: Font = Font::with_name("Nunito Sans AboutLabel");
 pub(crate) const CREDIT: Font = Font::with_name("Nunito Sans AboutCredit");
 
@@ -65,7 +64,6 @@ pub fn widths() -> &'static [f32; COUNT] {
                 .write()
                 .expect("About font system");
             for data in [
-                include_bytes!("NunitoSans-AboutHeading.ttf").as_slice(),
                 include_bytes!("NunitoSans-AboutLabel.ttf").as_slice(),
                 include_bytes!("NunitoSans-AboutCredit.ttf").as_slice(),
             ] {

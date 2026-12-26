@@ -28,9 +28,11 @@ const POINTS: [(&str, &str); 4] = [
 pub const PREFIX: &str = "settings:about:";
 const WIDTH: f32 = 760.;
 const STORY: f32 = 620.;
-const LOGO: f32 = 120.;
+const LOGO: f32 = 96.;
+/// The box and the name beside it, as wide as the drawing.
+const LOGO_ASPECT: f32 = 770. / 256.;
 /// How far the update's button is under the top of the page.
-const HERO: f32 = 293.5;
+const HERO: f32 = 232.1;
 
 fn build_line(version: &str, commit: &str, date: &str) -> String {
     [version, commit, date]
@@ -155,23 +157,17 @@ pub fn view(app: &App, p: Palette) -> Element<'_, Message> {
         }
     };
     let hero = column![
-        container(iced::widget::stack![
-            Element::new(shadow::Shadow),
-            svg(svg::Handle::from_memory(
-                include_bytes!("../../../assets/brand/icon.svg").as_slice()
-            ))
-            .width(LOGO)
-            .height(LOGO)
-        ])
+        container(crate::accessibility::mark(
+            iced::widget::stack![
+                Element::new(shadow::Shadow),
+                svg(crate::icons::logo())
+                    .width(LOGO * LOGO_ASPECT)
+                    .height(LOGO)
+            ]
+            .into(),
+            || crate::accessibility::Spec::new(accesskit::Role::Image, "MyGS")
+        ))
         .padding(iced::Padding::ZERO.bottom(t::SPACE_3)),
-        baseline(
-            text("MyGS")
-                .size(t::TYPE_28)
-                .font(credits::HEADING)
-                .shaping(text::Shaping::Advanced)
-                .line_height(text::LineHeight::Relative(1.05)),
-            -t::LINE
-        ),
         text(word("about.tagline"))
             .size(t::TYPE_20)
             .line_height(text::LineHeight::Relative(1.65))

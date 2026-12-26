@@ -1,6 +1,6 @@
-//! The brand SVG casts a shadow from its alpha, including the open corners.
+//! The app icon at the start of the logo casts a shadow from its alpha.
 //! Cache the soft mask at quarter scale. The sharp foreground remains the SVG.
-use super::LOGO;
+use super::{LOGO, LOGO_ASPECT};
 use crate::tokens;
 use iced::advanced::{
     Layout, Widget,
@@ -18,13 +18,12 @@ const SIDE: f32 = LOGO + 2. * PAD;
 
 fn mask() -> Option<Handle> {
     let icon = image::load_from_memory_with_format(
-        include_bytes!("../../../../../../assets/brand/png/icon-color.png"),
+        include_bytes!("../../../../../../assets/brand/png/app-icon-color.png"),
         image::ImageFormat::Png,
     )
     .ok()?
     .into_rgba8();
-    // The app icon has an opaque square under the mark. Only the transparent
-    // version can cast the shadow in About.
+    // Its corners are open: an opaque square would cast a square.
     if icon.get_pixel(0, 0)[3] != 0 {
         return None;
     }
@@ -45,10 +44,11 @@ fn mask() -> Option<Handle> {
     Some(Handle::from_rgba(side, side, rgba.into_raw()))
 }
 
+/// As wide as the whole logo; the icon is at its left in a mirrored window too.
 pub(super) struct Shadow;
 impl<M> Widget<M, iced::Theme, iced::Renderer> for Shadow {
     fn size(&self) -> Size<Length> {
-        Size::new(LOGO.into(), LOGO.into())
+        Size::new((LOGO * LOGO_ASPECT).into(), LOGO.into())
     }
     fn layout(
         &mut self,
@@ -56,7 +56,7 @@ impl<M> Widget<M, iced::Theme, iced::Renderer> for Shadow {
         _: &iced::Renderer,
         limits: &layout::Limits,
     ) -> layout::Node {
-        layout::Node::new(limits.resolve(LOGO, LOGO, Size::ZERO))
+        layout::Node::new(limits.resolve(LOGO * LOGO_ASPECT, LOGO, Size::ZERO))
     }
     fn draw(
         &self,

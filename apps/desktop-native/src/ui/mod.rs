@@ -216,19 +216,14 @@ pub fn icon<'a>(name: &str, size: f32, ink: Color) -> Svg<'a> {
 }
 
 /// The app's own icon, the blue box.
-static APP_ICON: std::sync::LazyLock<svg::Handle> = std::sync::LazyLock::new(|| {
-    let icon = include_bytes!("../../../../assets/brand/app-icon/app-icon.svg");
-    svg::Handle::from_memory(icon.as_slice())
-});
-
 pub fn app_icon<'a>(size: f32) -> Svg<'a> {
-    svg(APP_ICON.clone()).width(size).height(size)
+    svg(icons::app_icon()).width(size).height(size)
 }
 
 /// It as a notification's picture.
 pub fn app_art() -> &'static cover::Art {
     static ART: std::sync::LazyLock<cover::Art> =
-        std::sync::LazyLock::new(|| cover::Art::Svg(APP_ICON.clone()));
+        std::sync::LazyLock::new(|| cover::Art::Svg(icons::app_icon()));
     &ART
 }
 

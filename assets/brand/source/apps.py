@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Puts the brand pack into the apps. Run from the repository root: python3 assets/brand/source/apps.py
 
-Desktop: the wordmark and symbol SVGs. Android: the wordmark PNG, the TV banner (320x180 dp,
+The desktop app reads the files of app-icon/ itself. Android: the wordmark PNG, the TV banner (320x180 dp,
 drawn at 1280x720), the launcher flavour's banner, and an adaptive icon (foreground, background
 colour, monochrome layer) shared by the phone and TV apps.
 Needs Python 3 with Pillow and rsvg-convert.
 """
-import io, pathlib, shutil, subprocess
+import io, pathlib, subprocess
 from PIL import Image, ImageDraw, ImageFont
 
 BRAND = pathlib.Path("assets/brand/svg")
@@ -66,9 +66,6 @@ def layer(svg, path, size):
 
 
 def main():
-    shutil.copyfile(BRAND / "horizontal-color.svg", "apps/desktop-native/assets/brand/logo.svg")
-    shutil.copyfile(BRAND / "icon-color.svg", "apps/desktop-native/assets/brand/icon.svg")
-
     logo = fit(render(BRAND / "horizontal-color.svg", 2400), 1200, 271)
     logo.save(NODPI / "mygs_logo.png", optimize=True)
 

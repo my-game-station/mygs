@@ -113,22 +113,26 @@ registry![
     "zap",
 ];
 
-/// The brand mark, from the web app's `public/brand`.
-pub const LOGO: &[u8] = include_bytes!("../assets/brand/icon.svg");
+/// The app's own icon: the white cross on its blue box.
+const APP_ICON: &[u8] = include_bytes!("../../../assets/brand/app-icon/app-icon.svg");
+/// The icon with the name beside it.
+const LOGO: &str = include_str!("../../../assets/brand/app-icon/logo.svg");
+/// The cross alone, white.
+const CROSS: &[u8] = include_bytes!("../../../assets/brand/app-icon/cross-white.svg");
 
 /// An icon by registry name; `None` for a name outside the registry.
 pub fn handle(name: &str) -> Option<svg::Handle> {
     bytes(name).map(svg::Handle::from_memory)
 }
 
-/// The drawing of an icon that must exist. The mark stands in for a missing one, but in a test
+/// The drawing of an icon that must exist. The app icon stands in for a missing one, but in a test
 /// that fails.
 fn drawing(name: &str) -> &'static [u8] {
     bytes(name).unwrap_or_else(|| {
         if cfg!(test) {
             panic!("no icon {name:?} in assets/icons")
         }
-        LOGO
+        APP_ICON
     })
 }
 
@@ -218,8 +222,16 @@ pub fn favorite() -> svg::Handle {
         .clone()
 }
 
+pub fn app_icon() -> svg::Handle {
+    svg::Handle::from_memory(APP_ICON)
+}
+
+pub fn cross() -> svg::Handle {
+    svg::Handle::from_memory(CROSS)
+}
+
 pub fn logo() -> svg::Handle {
-    svg::Handle::from_memory(LOGO)
+    svg::Handle::from_memory(LOGO.as_bytes())
 }
 
 // The fixed-size masks are built from the registry SVG files with
@@ -251,20 +263,16 @@ pub fn optical(key: &str) -> Option<svg::Handle> {
 }
 
 pub fn wordmark() -> svg::Handle {
-    if let Some(mark) = optical("wordmark") {
-        return mark;
-    }
     // Supply the CSS viewport before resvg fits the original viewBox. Otherwise
     // the backend rounds the intrinsic height after scaling to the widget width.
     static MARK: std::sync::OnceLock<svg::Handle> = std::sync::OnceLock::new();
     MARK.get_or_init(|| {
-        let source = include_str!("../assets/brand/logo.svg");
         let viewport = format!(
             r#"<svg width="{}" height="{}" "#,
             crate::tokens::BRAND_MARK,
             crate::tokens::BRAND_HEIGHT
         );
-        svg::Handle::from_memory(source.replacen("<svg ", &viewport, 1).into_bytes())
+        svg::Handle::from_memory(LOGO.replacen("<svg ", &viewport, 1).into_bytes())
     })
     .clone()
 }
@@ -300,7 +308,6 @@ mod tests {
     #[test]
     fn optical_sizes_have_a_scalable_fallback() {
         for key in [
-            "wordmark",
             "window/bell",
             "tab/library",
             "rail/monitor",
@@ -309,7 +316,7 @@ mod tests {
             assert!(optical(key).is_some(), "{key}");
         }
         set_scale(1.5);
-        assert!(optical("wordmark").is_none());
+        assert!(optical("window/bell").is_none());
         set_scale(1.);
     }
 
@@ -355,6 +362,6 @@ mod tests {
         }
         assert!(handle("no-such-icon").is_none());
         assert!(std::panic::catch_unwind(|| known("no-such-icon")).is_err());
-        assert!(std::str::from_utf8(LOGO).unwrap().contains("<svg"));
+        assert!(LOGO.contains("<svg"));
     }
 }
