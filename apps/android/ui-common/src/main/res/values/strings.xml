@@ -778,6 +778,12 @@
  <string name="s_downloading_0_percent" formatted="false">Downloading 0%%</string>
  <string name="s_downloading_d_percent" formatted="false">Downloading %d%%</string>
  <string name="s_update_paused">Update paused</string>
+ <string name="s_mygs_s_is_available" formatted="false">MyGS %s is available</string>
+ <string name="s_update_now">Update now</string>
+ <string name="s_try_again">Try again</string>
+ <string name="s_you_have_s" formatted="false">You have %s</string>
+ <string name="s_updating_mygs_to_s" formatted="false">Updating MyGS to %s</string>
+ <string name="s_mygs_s_is_ready" formatted="false">MyGS %s is ready</string>
  <string name="s_up_to_date">Up to date</string>
  <string name="s_update_to_s" formatted="false">Update to %s</string>
  <string name="s_could_not_check_for_updates">Could not check for updates</string>

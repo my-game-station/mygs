@@ -1,20 +1,13 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
- android:width="126dp" android:height="126dp" android:viewportWidth="360" android:viewportHeight="360">
- <!-- Same transform as mygs_symbol, so the light stays inside the symbol. -->
- <group android:rotation="-45" android:pivotX="180" android:pivotY="158" android:translateY="22">
-  <clip-path android:pathData="M186,98.60303 L278.69848,191.30152 A42,42 0 0 1 219.30152,250.69848 L186,217.39697 Z M186,98.60303 L219.30152,65.30152 A42,42 0 0 1 278.69848,124.69848 L186,217.39697 Z M174,98.60303 L81.30152,191.30152 A42,42 0 0 0 140.69848,250.69848 L174,217.39697 Z M174,98.60303 L140.69848,65.30152 A42,42 0 0 0 81.30152,124.69848 L174,217.39697 Z"/>
-  <!-- Undo the symbol's turn so the light crosses straight. -->
-  <group android:rotation="45" android:pivotX="180" android:pivotY="158">
-   <group android:translateY="-22">
-    <group android:name="sweep" android:translateX="-228">
-     <path android:pathData="M0,0 H228 L144,360 H-84 Z">
-      <aapt:attr name="android:fillColor">
-       <gradient android:startX="12" android:startY="156" android:endX="198" android:endY="204"
-        android:startColor="#00FFFFFF" android:centerColor="#30FFFFFF" android:endColor="#00FFFFFF"/>
-      </aapt:attr>
-     </path>
-    </group>
-   </group>
-  </group>
+ android:width="104dp" android:height="104dp" android:viewportWidth="360" android:viewportHeight="360">
+ <!-- The outline of mygs_box, so the light stays inside the box. -->
+ <clip-path android:pathData="M78.75,0 H281.25 A78.75,78.75 0 0 1 360,78.75 V281.25 A78.75,78.75 0 0 1 281.25,360 H78.75 A78.75,78.75 0 0 1 0,281.25 V78.75 A78.75,78.75 0 0 1 78.75,0 Z"/>
+ <group android:name="sweep" android:translateX="-240">
+  <path android:pathData="M0,0 H228 L144,360 H-84 Z">
+   <aapt:attr name="android:fillColor">
+    <gradient android:startX="12" android:startY="156" android:endX="198" android:endY="204"
+     android:startColor="#00FFFFFF" android:centerColor="#30FFFFFF" android:endColor="#00FFFFFF"/>
+   </aapt:attr>
+  </path>
  </group>
 </vector>

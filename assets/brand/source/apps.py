@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Puts the brand pack into the apps. Run from the repository root: python3 assets/brand/source/apps.py
 
-Desktop: the wordmark and symbol SVGs. Android: the wordmark PNG, the TV banner (320x180 dp,
-drawn at 1280x720), the launcher flavour's banner, and an adaptive icon (foreground, background
-colour, monochrome layer) shared by the phone and TV apps.
+Desktop: the wordmark and symbol SVGs. Android: the TV banner (320x180 dp, drawn at 1280x720), the
+launcher flavour's banner, the square icon of shortcuts and of the TV's channel, and an adaptive icon
+(foreground, background colour, monochrome layer) shared by the phone and TV apps. The logo and the
+box as vectors come from apps/android/tools/generate_icons.py --logos.
 Needs Python 3 with Pillow and rsvg-convert.
 """
 import io, pathlib, shutil, subprocess
@@ -21,6 +22,13 @@ def render(svg, width):
     png = subprocess.run(["rsvg-convert", "-w", str(width), str(svg)], check=True, capture_output=True).stdout
     im = Image.open(io.BytesIO(png)).convert("RGBA")
     return im.crop(im.getbbox())  # tight to the drawing
+
+
+def wordmark():
+    """The name of logo.svg without its box, which ends 254 units in."""
+    png = subprocess.run(["rsvg-convert", "-w", "3080", str(ICON / "logo.svg")], check=True, capture_output=True).stdout
+    im = Image.open(io.BytesIO(png)).convert("RGBA").crop((4 * 256, 0, 3080, 1024))
+    return im.crop(im.getbbox())
 
 
 def fit(im, w, h):
@@ -44,7 +52,7 @@ def ground(w, h):
 def banner(path, caption=None):
     canvas = ground(1280, 720)
     box = render(ICON / "app-icon.svg", 1228).resize((308, 308), Image.LANCZOS)
-    name = fit(render("assets/brand/source/wordmark.svg", 2400), 636, 300)
+    name = fit(wordmark(), 636, 300)
     # The capitals stand level with the middle of the box; the y hangs below.
     capitals = round(name.width * 45.5 / 196.5)
     middle = 360 if caption is None else 342
@@ -69,8 +77,8 @@ def main():
     shutil.copyfile(BRAND / "horizontal-color.svg", "apps/desktop-native/assets/brand/logo.svg")
     shutil.copyfile(BRAND / "icon-color.svg", "apps/desktop-native/assets/brand/icon.svg")
 
-    logo = fit(render(BRAND / "horizontal-color.svg", 2400), 1200, 271)
-    logo.save(NODPI / "mygs_logo.png", optimize=True)
+    for path in ("phone/src/main/res/drawable-nodpi/phone_icon.png", "tv/src/main/res/drawable-nodpi/tv_icon.png"):
+        render(ICON / "app-icon.svg", 2048).resize((512, 512), Image.LANCZOS).save(ANDROID / path, optimize=True)
 
     banner(ANDROID / "tv/src/main/res/drawable-nodpi/tv_banner.png")
     banner(ANDROID / "tv/src/launcher/res/drawable-nodpi/tv_banner.png", "Launcher")

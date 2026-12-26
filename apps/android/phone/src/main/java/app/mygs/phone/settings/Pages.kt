@@ -82,7 +82,7 @@ fun AboutPane(app:PhoneApp,sup:DecodeSupport?,scroll:ScrollState,entry:FocusRequ
  val sources=remember(titles){aboutSources(titles.flatMap{t->t.copies.map{it.source}})}
  Column(modifier.verticalScroll(scroll).padding(12.dp).padding(bottom=LocalBottomRoom.current),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(14.dp)){
   Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)){
-   Image(painterResource(R.drawable.mygs_logo),null,Modifier.size(49.dp,48.dp),alignment=Alignment.CenterStart,contentScale=androidx.compose.ui.layout.ContentScale.FillHeight)
+   Image(painterResource(R.drawable.mygs_box),null,Modifier.size(48.dp))
    Column(verticalArrangement=Arrangement.spacedBy(2.dp)){
     BasicText("MyGS",style=Phone.ItemTitle)
     BasicText("All your games in one place. Play them anywhere.",style=Phone.Row)

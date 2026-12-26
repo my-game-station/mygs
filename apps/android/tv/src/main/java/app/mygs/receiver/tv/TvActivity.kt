@@ -66,6 +66,7 @@ import app.mygs.ui.LanguageRoot
 import app.mygs.receiver.R
 import app.mygs.core.art.ArtKind
 import app.mygs.core.updates.ClientUpdates
+import app.mygs.ui.R as MygsR
 import app.mygs.core.updates.ReleaseSource
 import app.mygs.core.launch.LinkKey
 import app.mygs.core.launch.LinkTarget
@@ -179,7 +180,7 @@ class TvActivity:ComponentActivity(),InputManager.InputDeviceListener {
     LanguageRoot(settings.language){TvRoot(app)}
    }
   }
-  if(launcher)window.setBackgroundDrawableResource(R.color.tv_start_ground)
+  if(launcher)window.setBackgroundDrawableResource(MygsR.color.start_ground)
   if(overlay!=null){
    addContentView(overlay,android.view.ViewGroup.LayoutParams(-1,-1))
    lifecycleScope.launch{
@@ -277,6 +278,7 @@ class TvActivity:ComponentActivity(),InputManager.InputDeviceListener {
  private fun startServices(){
   val model=app.model
   val settings=app.ui.settings
+  if(BuildConfig.LAUNCHER)Standby.giveBackUnused(this,settings.launcher.turnOffAfter)
   lifecycleScope.launch{
    app.support=withContext(Dispatchers.IO){
     val t=SystemClock.uptimeMillis()
@@ -284,7 +286,7 @@ class TvActivity:ComponentActivity(),InputManager.InputDeviceListener {
    }
   }
   if(BuildConfig.UPDATES)app.updates=ClientUpdates(this,lifecycleScope,model,settings,
-   ReleaseSource(if(BuildConfig.LAUNCHER)"tv-launcher" else "tv",BuildConfig.UPDATE_TEST).takeIf{!BuildConfig.DEBUG||BuildConfig.UPDATE_TEST.isNotEmpty()}){app.existingPlayer()?.active==true}
+   ReleaseSource(if(BuildConfig.LAUNCHER)"tv-launcher" else "tv",BuildConfig.UPDATE_TEST).takeIf{!BuildConfig.DEBUG||BuildConfig.UPDATE_TEST.isNotEmpty()},TvNotices::update){app.existingPlayer()?.active==true}
   // The stream test hook exists only in builds with test hooks.
   matrix=if(BuildConfig.TEST_HOOKS)StreamMatrix(this,app) else null
   inputManager=getSystemService(InputManager::class.java).also{it.registerInputDeviceListener(this,null)}

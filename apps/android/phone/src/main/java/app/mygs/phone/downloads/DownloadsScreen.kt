@@ -1,6 +1,10 @@
 package app.mygs.phone.downloads
 
 import androidx.compose.foundation.Image
+import app.mygs.core.updates.UpdateRow
+import app.mygs.phone.PhoneLook
+import app.mygs.phone.tryFocus
+import app.mygs.ui.UpdateCard
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -84,7 +88,7 @@ internal fun downloadLine(row:JobRow,device:String,online:Boolean,nowMs:Long):St
 
 /**
  * Downloads: what the group's devices download, install and check, as on the PC and the TV: Downloading now, Queued
- * and Finished, one card per job with its device. The jobs are read while the page is in front.
+ * and Finished, one card per job with its device. A newer version of this app stands over them. The jobs are read while the page is in front.
  */
 @Composable
 fun DownloadsScreen(app:PhoneApp){
@@ -108,10 +112,15 @@ fun DownloadsScreen(app:PhoneApp){
  val rows=jobRows(views.map{it.host.id to (model.downloadJobs[it.host.id]?:it.jobs)},tidy=true)
  val first=remember{FocusRequester()}
  EntryFocus(first,late=rows.isEmpty())
- if(rows.isEmpty())return Column(Modifier.fillMaxSize(),verticalArrangement=Arrangement.spacedBy(12.dp,Alignment.CenterVertically),horizontalAlignment=Alignment.CenterHorizontally){
+ val edge=if(LocalUpright.current)4.dp else 12.dp
+ val update=app.updates?.row()
+ if(rows.isEmpty())return Column(Modifier.fillMaxSize()){
+ update?.let{Update(it,Modifier.padding(start=edge,end=edge,top=8.dp),first)}
+ Column(Modifier.weight(1f).fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(12.dp,Alignment.CenterVertically),horizontalAlignment=Alignment.CenterHorizontally){
   Image(painterResource(R.drawable.ic_download),null,Modifier.size(28.dp),colorFilter=ColorFilter.tint(MygsColors.Muted))
   BasicText("No downloads",style=Phone.ScreenTitle)
-  Box(Modifier.focusRequester(first).phoneFocus({app.go(Route.Library)}).clip(RoundedCornerShape(Phone.ControlRadius)).background(MygsColors.Raised).height(Phone.RowHeight).padding(horizontal=16.dp),Alignment.Center){BasicText("Open Library",style=Phone.Row)}
+  Box((if(update==null)Modifier.focusRequester(first) else Modifier).phoneFocus({app.go(Route.Library)}).clip(RoundedCornerShape(Phone.ControlRadius)).background(MygsColors.Raised).height(Phone.RowHeight).padding(horizontal=16.dp),Alignment.Center){BasicText("Open Library",style=Phone.Row)}
+ }
  }
  val sections=downloadSections(rows)
  val top=(sections.now+sections.queued+sections.finished).first()
@@ -136,12 +145,12 @@ fun DownloadsScreen(app:PhoneApp){
    val title=game?.let{g->model.titles.firstOrNull{t->t.copies.any{it.hostId==g.hostId&&it.id==g.id}}}
    // A job the host sent without a title is named by its library game.
    val name=row.job.displayTitle?.let{row.title}?:game?.name?:row.title
-   DownloadCard(app,row,name,game,view.host.name,view.status==HostStatus.ONLINE,now,if(row===top)Modifier.focusRequester(first) else Modifier,
+   DownloadCard(app,row,name,game,view.host.name,view.status==HostStatus.ONLINE,now,if(update==null&&row===top)Modifier.focusRequester(first) else Modifier,
     title?.let{t->{app.go(Route.Game(t.key))}}){a->if(a=="cancel")cancelling=row to name else act(row,a)}
   }
  }
- val edge=if(LocalUpright.current)4.dp else 12.dp
  LazyColumn(Modifier.fillMaxSize(),app.downloadsList,PaddingValues(start=edge,end=edge,top=8.dp,bottom=16.dp+LocalBottomRoom.current),verticalArrangement=Arrangement.spacedBy(8.dp)){
+  update?.let{item(key="update"){Update(it,Modifier,first)}}
   item(key="summary"){BasicText(summaryLine(rows),Modifier.padding(start=4.dp),style=Phone.Caption)}
   section("Downloading now",sections.now);section("Queued",sections.queued);section("Finished",sections.finished)
  }
@@ -149,6 +158,15 @@ fun DownloadsScreen(app:PhoneApp){
  cancelling?.let{(row,name)->if(rows.none{it.hostId==row.hostId&&it.job.id==row.job.id&&"cancel" in jobActions(it.job)})cancelling=null
   else CancelDialog(row.job,name,{cancelling=null}){cancelling=null;act(row,"cancel")}}
 }
+
+/** The newer version of this app; [entry] is where a controller's focus finds it. */
+@Composable
+private fun Update(row:UpdateRow,modifier:Modifier,entry:FocusRequester)=
+ UpdateCard(row,56.dp,modifier,LocalUpright.current,Modifier.focusRequester(entry).phoneFocus(null,Phone.CardRadius,grow=0f),{entry.tryFocus()}){place,label->
+  Box(place.focusRequester(entry).phoneFocus({row.act?.invoke()},look=PhoneLook.GLOW).clip(RoundedCornerShape(Phone.ControlRadius)).background(MygsColors.Accent).height(Phone.RowHeight).padding(horizontal=16.dp),Alignment.Center){
+   BasicText(label,style=Phone.Row.copy(color=MygsColors.OnAccent,fontWeight=FontWeight.SemiBold),maxLines=1)
+  }
+ }
 
 /** One job: its game's cover, its name, its line and its bar; at the end its buttons. A tap or A opens the game's page, when it has one. */
 @Composable

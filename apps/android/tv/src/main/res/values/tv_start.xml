@@ -1,5 +1,4 @@
 <resources>
- <color name="tv_start_ground">#060818</color>
  <style name="Theme.MygsTv.Base" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">
   <item name="android:windowBackground">@drawable/tv_start</item>
  </style>

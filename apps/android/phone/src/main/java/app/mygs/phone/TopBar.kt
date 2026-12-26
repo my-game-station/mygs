@@ -66,6 +66,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.font.FontWeight
 import app.mygs.core.library.Filters
 import app.mygs.phone.downloads.jobsAtWork
+import app.mygs.ui.MygsLogo
 import app.mygs.core.library.libraryFilters
 import app.mygs.ui.MygsColors
 import app.mygs.ui.RING_ROOM
@@ -106,8 +107,8 @@ private fun Tabs(app:PhoneApp,active:Route,tabFocus:Map<Route,FocusRequester>,ba
    val name=!searching&&(selected||hovered)
    val look=Modifier.hoverable(over).semantics{if(!name)contentDescription=tr(t.label())}.background(if(selected)Color.White.copy(alpha=OPEN_TAB) else Color.Transparent)
    val press={if(nav.top!=t)app.go(t)};val cue=if(selected)Cue.NAVIGATE else Cue.PAGE
-   // How many jobs are at work, as on the PC; the open page lists them.
-   val count=if(t==Route.Downloads&&!selected)jobsAtWork(app.model.views) else 0
+   // How many jobs are at work, as on the PC, and a newer version of the app; the open page lists them.
+   val count=if(t==Route.Downloads&&!selected)jobsAtWork(app.model.views)+(if(app.updates?.row()!=null)1 else 0) else 0
    if(bar)Row(Modifier.height(44.dp).widthIn(min=52.dp).then(tab).phoneFocus(press,TAB_RADIUS,cue=cue).clip(RoundedCornerShape(TAB_RADIUS)).then(look).padding(horizontal=14.dp),
     Arrangement.spacedBy(8.dp,Alignment.CenterHorizontally),Alignment.CenterVertically){
     Counted(count){Icon(t.icon(),ink,22.dp)}
@@ -166,7 +167,7 @@ fun TopBar(app:PhoneApp,active:Route){
   .onPreviewKeyEvent{e->e.key==Key.DirectionDown&&e.type==KeyEventType.KeyDown&&app.enter()}){c->
   val loose=c.copy(minWidth=0,minHeight=0)
   val gap=(RING_ROOM*2).roundToPx()
-  val logo=subcompose("logo"){Image(painterResource(R.drawable.mygs_logo),"MyGS",Modifier.height(16.dp))}.first().measure(loose)
+  val logo=subcompose("logo"){MygsLogo(20.dp)}.first().measure(loose)
   val tools=subcompose("tools"){Tools(app,active)}.first().measure(loose)
   val tabs=subcompose("tabs"){Tabs(app,active,tabFocus,bar=false)}.first().measure(loose)
   layout(c.maxWidth,c.maxHeight){
