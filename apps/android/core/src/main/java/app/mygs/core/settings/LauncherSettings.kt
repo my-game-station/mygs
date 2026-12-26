@@ -5,7 +5,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 
-/** MyGS Launcher's own choices, kept on this TV (Settings › Home). MyGS TV never reads them. */
+/** The choices kept on this TV alone: MyGS Launcher's Settings › Home, and for both TV apps the clock's date and what was seen in Notifications. */
 class LauncherSettings(private val prefs:SharedPreferences){
  /** The clock in the top bar shows the date under the time. */
  var showDate by mutableStateOf(prefs.getBoolean("home.show_date",true));private set
@@ -61,6 +61,9 @@ class LauncherSettings(private val prefs:SharedPreferences){
  }
 }
 
+/** The clock's date: on Settings › Home in MyGS Launcher, on App in MyGS TV. */
+fun showDateRow(s:LauncherSettings)=RowSpec.Toggle("home:show_date",SettingInfo("Show date","The date under the clock.",listOf("Default" to "On")),s.showDate,s::changeShowDate)
+
 /**
  * MyGS Launcher's Settings › Home: where Home opens, its rows and clock, the apps left off the Apps row ([hidden]: package
  * to name, one row each that shows it again), and Android's own home page. Android's settings are Settings' own first entry.
@@ -72,7 +75,7 @@ fun launcherHomeRows(s:LauncherSettings,hidden:List<Pair<String,String>>,openHom
  RowGroup("home","Home",GroupIcon.Section("launcher:home"),listOf(
   RowSpec.Pick("home:start_on",SettingInfo("Start on","The row Home opens on.",listOf("Default" to "Apps")),listOf(Choice("apps","Apps"),Choice("games","Games")),s.startOn,s::changeStartOn),
   RowSpec.Toggle("home:inputs",SettingInfo("Inputs row","The TV's inputs above your apps.",listOf("Default" to "On")),s.showInputs,s::changeShowInputs),
-  RowSpec.Toggle("home:show_date",SettingInfo("Show date","The date under the clock.",listOf("Default" to "On")),s.showDate,s::changeShowDate),
+  showDateRow(s),
   RowSpec.Link("home:hidden_apps",SettingInfo("Hidden apps","Apps left off the Apps row. Choose one below to show it again."),if(hidden.isEmpty())"None" else "${hidden.size}"),
   RowSpec.Link("home:default_home",SettingInfo("Default home app","Android's choice of the app the Home button opens."),"",open=openHomeSettings),
  )),

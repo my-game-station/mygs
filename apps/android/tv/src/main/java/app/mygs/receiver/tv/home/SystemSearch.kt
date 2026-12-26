@@ -72,7 +72,7 @@ internal fun nextStop(from:SearchStop,step:Int,found:SearchResults):SearchStop?{
 }
 
 /** The field's placeholder: it names what the search looks through. */
-fun searchHint(scope:SearchScope)=when(scope){SearchScope.ALL->"Apps, games and settings";SearchScope.APPS->"Search apps";SearchScope.GAMES->"Search games"}
+fun searchHint(scope:SearchScope,home:Boolean=HOME_APP)=when(scope){SearchScope.ALL->if(home)"Apps, games and settings" else "Games and settings";SearchScope.APPS->"Search apps";SearchScope.GAMES->"Search games"}
 
 /** Search across apps, games ([games]: title key to name) and settings rows, best matches first; nothing for an empty query. */
 fun searchAll(query:String,apps:List<HomeApp>,games:List<Pair<String,String>>,settings:List<SettingHit>):SearchResults{
@@ -92,10 +92,9 @@ internal fun searchOpener(from:androidx.compose.ui.geometry.Rect?,reduced:Boolea
 fun SystemSearch(app:TvApp){
  val nav=app.nav
  val context=androidx.compose.ui.platform.LocalContext.current
- val lists=checkNotNull(app.homeLists)
- val installed=lists.installed
+ val lists=app.homeLists
  val launcher=app.ui.settings.launcher
- val apps=arrangeApps(lists.apps.orEmpty(),launcher.appOrder,launcher.hiddenApps)
+ val apps=arrangeApps(lists?.apps.orEmpty(),launcher.appOrder,launcher.hiddenApps)
  val activity=context as android.app.Activity
  val settings=androidx.compose.runtime.remember(app.support,app.updates){settingHits(app,activity)}
  val shown=androidx.compose.runtime.remember(app.model.titles,app.model.views,app.model.playFirst){libraryShown(app.model)}
@@ -181,13 +180,13 @@ fun SystemSearch(app:TvApp){
    // Room above a row for its focused item's lift; 12 dp under the title, as on Home. Below, each item keeps its name's line,
    // which also holds the shadow: no extra band under the row.
    val rowPad=androidx.compose.foundation.layout.PaddingValues(start=start,end=start,top=12.dp)
-   if(found.apps.isNotEmpty()){
+   if(lists!=null&&found.apps.isNotEmpty()){
     ResultSection("Apps",Glyph.APPS){
     androidx.compose.foundation.lazy.LazyRow(androidx.compose.ui.Modifier.fillMaxWidth()
      .stops(SearchStop.APPS),
      state=appsRow,horizontalArrangement=androidx.compose.foundation.layout.Arrangement.spacedBy(16.dp),contentPadding=rowPad){
      items(found.apps.size,key={found.apps[it].pkg}){i->val a=found.apps[i]
-      Lifted{AppBanner(lists.banners,a,false,if(i==0)androidx.compose.ui.Modifier.focusRequester(firstApp) else androidx.compose.ui.Modifier,{},{}){close();installed.launch(a.pkg)}}}
+      Lifted{AppBanner(lists.banners,a,false,if(i==0)androidx.compose.ui.Modifier.focusRequester(firstApp) else androidx.compose.ui.Modifier,{},{}){close();lists.installed.launch(a.pkg)}}}
     }}
    }
    if(found.games.isNotEmpty()){

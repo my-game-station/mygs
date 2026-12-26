@@ -117,7 +117,7 @@ class QuestionsTest {
 
  @Test fun the_join_toast_stays_away_on_devices(){
   assertTrue(joinIsOnPage(Route.Home(Tab.DEVICES)))
-  assertFalse(joinIsOnPage(Route.Home(Tab.LIBRARY)));assertFalse(joinIsOnPage(Route.Game("g")))
+  assertFalse(joinIsOnPage(Route.Home(Tab.LIBRARY)));assertFalse(joinIsOnPage(Route.Device("g")))
  }
 
  @Test fun the_group_names_the_request(){
@@ -138,8 +138,6 @@ class QuestionsTest {
  }
 
  @Test fun a_page_error_is_not_replaced_by_the_questions_title(){
-  assertEquals("The game could not start",pageLine("The game could not start","Download extra files?"))
-  assertEquals("Download extra files?",pageLine(null,"Download extra files?"))
   val cards=shelfStatuses("",null,"The game could not start","The game could not start","Download extra files?")
   assertEquals(listOf("The game could not start" to NoticeLevel.ERROR,"Download extra files?" to NoticeLevel.INFO),cards.map{it.text to it.level})
  }

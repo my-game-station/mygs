@@ -58,7 +58,7 @@ import app.mygs.ui.R
 import app.mygs.ui.tr
 import app.mygs.ui.Cue
 
-// MyGS Launcher's row tools: Left on a row's first item opens a small
+// The row tools: Left on a row's first item opens a small
 // column of tools at the row's start, and the row slides over to make room. Apps: Search, Show hidden, Reorder. Games: Search,
 // Filter, Sort.
 

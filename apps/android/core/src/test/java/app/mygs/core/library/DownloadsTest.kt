@@ -112,7 +112,7 @@ class DownloadsTest {
 
     @Test
     fun jobRowsUseHostWordsAndOrder() {
-        val rows = jobRows(listOf("Den" to jobs, "Deck" to jobs.reversed()), tidy = false)
+        val rows = jobRows(listOf("Den" to jobs, "Deck" to jobs.reversed()))
         val order = listOf("download", "build", "complete", "failed")
         assertEquals(order + order, rows.map { it.job.id })
         assertEquals(List(4) { "Den" } + List(4) { "Deck" }, rows.map { it.hostId })
@@ -126,12 +126,12 @@ class DownloadsTest {
         assertNull(rows[3].detail)
         val failed = rows[3].job.copy(lastErrorCode = null)
         val bytes = build.copy(done = 3L shl 20, total = 8L shl 20, stage = build.stage?.copy(unit = "bytes"))
-        val extra = jobRows(listOf("Den" to listOf(failed, bytes)), tidy = false)
+        val extra = jobRows(listOf("Den" to listOf(failed, bytes)))
         assertEquals("3 MB of 8 MB", extra.first().detail)
         assertEquals("Failed", extra.last().word)
         assertEquals("Conflicting failure", extra.last().detail)
         val withPath = failed.copy(status = "Cannot open /home/example/game")
-        assertNull(jobRows(listOf("Den" to listOf(withPath)), tidy = false).single().detail)
+        assertNull(jobRows(listOf("Den" to listOf(withPath))).single().detail)
     }
 
     @Test
@@ -182,14 +182,12 @@ class DownloadsTest {
         val verify = done.copy(id = "verify", kind = "verify", store = "epic", gameId = "e1", updated = 9.0)
         val other = done.copy(id = "other", title = "Other game")
         val running = done.copy(id = "again", state = "running")
-        val rows = jobRows(listOf("Den" to listOf(done, verify, other, running)), tidy = true)
+        val rows = jobRows(listOf("Den" to listOf(done, verify, other, running)))
         assertEquals(listOf("again", "verify", "other"), rows.map { it.job.id })
-        // MyGS TV keeps every job.
-        assertEquals(4, jobRows(listOf("Den" to listOf(done, verify, other, running)), tidy = false).size)
     }
 
     @Test
-    fun launcherNamesToolsAndSizesCompletedJobsOnce() {
+    fun namesToolsAndSizesCompletedJobsOnce() {
         assertEquals("Steam Runtime 4", friendlyJobTitle("tool_install", "steamrt4 4.0.20261110.268882"))
         assertEquals("Compatibility tool", friendlyJobTitle("tool_install", "umu 1.4.4"))
         assertEquals("KytyPS5", friendlyJobTitle("extension-install", "KytyPS5 0.7.0"))
@@ -197,20 +195,16 @@ class DownloadsTest {
         // A game keeps its own title, numbers and all.
         assertEquals("Tomb Raider 2013", friendlyJobTitle("download", "Tomb Raider 2013"))
         val tool = download.copy(kind = "tool_install", title = "umu 1.4.4", state = "completed", done = 1L shl 20, total = 1L shl 20)
-        val row = jobRows(listOf("Den" to listOf(tool)), tidy = true).single()
+        val row = jobRows(listOf("Den" to listOf(tool))).single()
         assertEquals("Compatibility tool", row.title)
         assertEquals("1 MB", row.detail)
-        // MyGS TV keeps its own words.
-        val tv = jobRows(listOf("Den" to listOf(tool)), tidy = false).single()
-        assertEquals("umu 1.4.4", tv.title)
-        assertEquals("1 MB of 1 MB", tv.detail)
     }
 
     @Test
     fun aFailedUninstallRowSaysWhyAndOffersNoRetry() {
         val job = GameJob("uninstall", "steam", "steam:620", "failed", "Steam said: /home/me/x", "", "", null, 1.0, 1, "u", "downloads",
             lastErrorCode = "uninstall-by-client", title = "Portal")
-        val row = jobRows(listOf("Den" to listOf(job)), tidy = false).single()
+        val row = jobRows(listOf("Den" to listOf(job))).single()
         assertEquals("Uninstall it in Steam", row.detail)
         assertEquals("Uninstall it in Steam", finishedParts(row).detail)
         assertEquals(emptyList<String>(), jobActions(job))

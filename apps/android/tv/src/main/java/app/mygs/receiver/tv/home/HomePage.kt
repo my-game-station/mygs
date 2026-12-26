@@ -38,3 +38,7 @@ fun appsDownToGames(moving:String?,tools:Boolean)=moving==null&&!tools
 
 /** The tile a row takes focus on when Home moves to it from elsewhere (Up from Games, B): the last one, else the first. */
 fun rowEntry(last:String?,shown:List<String>)=last?.takeIf{it in shown}?:shown.firstOrNull()
+
+/** Start on Games takes the first focus once its covers can be selected, unless the player has already moved. */
+internal fun startOnGames(startOn:String,appsFocused:Boolean,gamesReady:Boolean,interacted:Boolean)=
+ startOn=="games"&&appsFocused&&gamesReady&&!interacted

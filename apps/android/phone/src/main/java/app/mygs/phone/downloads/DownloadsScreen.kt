@@ -109,7 +109,7 @@ fun DownloadsScreen(app:PhoneApp){
  }}
  val views=model.views.filter{it.status!=HostStatus.REMOVED}
  // Until the first answer, what the library read.
- val rows=jobRows(views.map{it.host.id to (model.downloadJobs[it.host.id]?:it.jobs)},tidy=true)
+ val rows=jobRows(views.map{it.host.id to (model.downloadJobs[it.host.id]?:it.jobs)})
  val first=remember{FocusRequester()}
  EntryFocus(first,late=rows.isEmpty())
  val edge=if(LocalUpright.current)4.dp else 12.dp

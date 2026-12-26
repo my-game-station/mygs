@@ -857,13 +857,13 @@
  <string name="s_start_rows_clock_and_hidden_apps">البدء والصفوف والساعة والتطبيقات المخفية</string>
  <string name="s_lets_the_screensaver_turn_the_tv_off_after_the_time_you_choose">يتيح لشاشة التوقف إطفاء التلفزيون بعد المدة التي تختارها.</string>
  <string name="s_apps_games_and_settings">التطبيقات والألعاب والإعدادات</string>
+ <string name="s_games_and_settings">الألعاب والإعدادات</string>
  <string name="s_nothing_found">لم يُعثر على شيء</string>
  <string name="s_search_apps">البحث في التطبيقات</string>
  <string name="s_search_games">البحث في الألعاب</string>
  <string name="s_shortcuts">الاختصارات</string>
  <string name="s_apps_and_inputs">التطبيقات والمداخل</string>
  <string name="s_games_row">صف الألعاب</string>
- <string name="s_game_shelf">رف الألعاب</string>
  <string name="s_game_page">صفحة اللعبة</string>
  <string name="s_downloads_and_devices">التنزيلات والأجهزة</string>
  <string name="s_while_streaming">أثناء البث</string>

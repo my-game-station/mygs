@@ -20,17 +20,12 @@ class DevicesTest {
   }
   assertEquals("Wake",memberActions(host=true,online=false,canWake=true).first())
  }
- @Test fun padTilesBelongToOneTab(){
-  assertFalse(padsOnDevices(launcher=true))
-  assertTrue(padsOnDevices(launcher=false))
- }
  @Test fun rawModelIdsReadAsThisTv(){
-  assertEquals("sdk_google_atv64_amati_x86_64",friendlyDeviceName(launcher=false,name="sdk_google_atv64_amati_x86_64"))
-  assertEquals("This TV",friendlyDeviceName(launcher=true,name="sdk_google_atv64_amati_x86_64"))
-  assertEquals("This TV",friendlyDeviceName(launcher=true,name=null))
-  assertEquals("This TV",friendlyDeviceName(launcher=true,name="  "))
-  assertEquals("Living Room TV",friendlyDeviceName(launcher=true,name="Living Room TV"))
-  assertEquals("SHIELD",friendlyDeviceName(launcher=true,name="SHIELD"))
-  assertEquals("bravia",friendlyDeviceName(launcher=true,name="bravia"))
+  assertEquals("This TV",friendlyDeviceName("sdk_google_atv64_amati_x86_64"))
+  assertEquals("This TV",friendlyDeviceName(null))
+  assertEquals("This TV",friendlyDeviceName("  "))
+  assertEquals("Living Room TV",friendlyDeviceName("Living Room TV"))
+  assertEquals("SHIELD",friendlyDeviceName("SHIELD"))
+  assertEquals("bravia",friendlyDeviceName("bravia"))
  }
 }

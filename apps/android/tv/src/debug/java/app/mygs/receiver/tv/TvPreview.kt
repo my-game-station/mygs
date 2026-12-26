@@ -108,7 +108,7 @@ object TvPreview {
 
  private suspend fun notices(app:TvApp){
   TvNotices.post("tv:p1","Cedar","Iron Valley uninstalled")
-  if(!BuildConfig.LAUNCHER)return
+  if(!HOME_APP)return
   // Other apps' notifications come from Android's own listener: the first app of the row stands for them, its badge too.
   val pkg=snapshotFlow{app.homeLists?.apps?.firstOrNull()}.first{it!=null}!!.pkg
   val now=System.currentTimeMillis()
@@ -120,7 +120,7 @@ object TvPreview {
   "ended","quit","crashed","failed","cloud","nobackup","nobackupsync","nocloud","route","hiddencloud")
  /** The player's state as a session would leave it: there is none, so nothing streams and the picture is drawn here. */
  private suspend fun play(app:TvApp,scene:String,scope:CoroutineScope){
-  if(app.launcherReveal!=null)snapshotFlow{app.homePresented}.first{it}
+  snapshotFlow{app.homePresented}.first{it}
   val title=snapshotFlow{app.model.titles.firstOrNull{it.name=="Castle Quest"}}.first{it!=null}!!
   snapshotFlow{app.shelfReady()}.first{it}
   delay(2000)

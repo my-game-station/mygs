@@ -3,35 +3,11 @@
     {
       "id": "app",
       "page": {
-        "revision": "ee88b1db17716cd2",
+        "revision": "17c72096f0ed08b8",
         "sections": [
           {
             "id": "app-look",
             "items": [
-              {
-                "default": "shelf",
-                "from": "default",
-                "help": "How the library shows your games.",
-                "id": "appearance.library_layout",
-                "kind": "choice",
-                "label": "Library layout",
-                "options": [
-                  {
-                    "label": "Shelf",
-                    "reach": "anywhere",
-                    "value": "shelf"
-                  },
-                  {
-                    "label": "Grid",
-                    "reach": "anywhere",
-                    "value": "grid"
-                  }
-                ],
-                "reach": "anywhere",
-                "restart": "live",
-                "scope": "device",
-                "value": "shelf"
-              },
               {
                 "default": false,
                 "from": "default",
@@ -74,7 +50,7 @@
                 "value": "system"
               }
             ],
-            "revision": "3642dcbdf06cb6f7",
+            "revision": "8e179987eb5e38e1",
             "surface": "panel",
             "title": "Look & feel"
           },

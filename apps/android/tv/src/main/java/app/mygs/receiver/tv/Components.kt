@@ -2,7 +2,6 @@ package app.mygs.receiver.tv
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.runtime.CompositionLocalProvider
@@ -14,9 +13,6 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -29,7 +25,6 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.foundation.layout.offset
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.drawBehind
@@ -43,8 +38,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.mygs.core.library.*
 import app.mygs.ui.*
-import app.mygs.receiver.BuildConfig
-import app.mygs.ui.R
 
 enum class Glyph { PLAY, GRID, DOWNLOAD, DEVICES, PAD, SETTINGS, PLUS, CLOSE, BACK, HOME, INPUT, APPS, ETHERNET, MORE, COPIES, PAUSE, RETRY }
 
@@ -135,12 +128,12 @@ fun TvButton(text:String,onClick:()->Unit,modifier:Modifier=Modifier,kind:Button
 }
 
 /**
- * A window's button. MyGS Launcher has no ring, so the strong fill is the focus: the focused
- * button is blue, a [ButtonKind.DANGER] one red; the others are grey, the dangerous one with red text. MyGS TV: [TvButton].
+ * A window's button. There is no ring, so the strong fill is the focus: the focused
+ * button is blue, a [ButtonKind.DANGER] one red; the others are grey, the dangerous one with red text.
  */
 @Composable
 fun WindowButton(text:String,onClick:()->Unit,modifier:Modifier=Modifier,kind:ButtonKind=ButtonKind.SECONDARY,maxLines:Int=1){
- if(!BuildConfig.LAUNCHER){TvButton(text,onClick,modifier,kind);return}
+ 
  val danger=kind==ButtonKind.DANGER
  val focus=rememberFocusProgress()
  // The words change colour once, halfway through the fill, so a focus move composes each button once.

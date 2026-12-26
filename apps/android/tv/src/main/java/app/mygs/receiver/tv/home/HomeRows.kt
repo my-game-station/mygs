@@ -24,7 +24,6 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -58,7 +57,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.layout.boundsInRoot
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
@@ -66,7 +64,6 @@ import app.mygs.ui.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
-import app.mygs.receiver.BuildConfig
 import app.mygs.ui.R
 import app.mygs.ui.tr
 import app.mygs.ui.SettingIcon
@@ -93,8 +90,6 @@ fun startRow(startOn:String)=if(startOn=="games")HomeRow.GAMES else HomeRow.APPS
 sealed interface AppTile { data class App(val app:HomeApp):AppTile; data object Unhide:AppTile }
 /** An app wears the hidden mark while Show hidden apps stands it in the row: only a hidden app, only then. */
 fun hiddenBadge(pkg:String,hidden:Set<String>,showHidden:Boolean)=showHidden&&pkg in hidden
-/** Search in the bar narrows the Apps row too, by name. */
-fun appMatches(app:HomeApp,query:String)=app.label.contains(query.trim(),ignoreCase=true)
 fun appTiles(apps:List<HomeApp>):List<AppTile> =if(apps.isEmpty())listOf(AppTile.Unhide) else apps.map{AppTile.App(it)}
 
 /** Home's rows' focus memory ([remembered]); [TvNav.goHome] forgets it. */
@@ -103,15 +98,15 @@ private const val SCREEN=HOME_SCREEN
 internal val INPUT_W=150.dp;private val INPUT_H=85.dp
 internal val BANNER_W=176.dp;private val BANNER_H=99.dp
 /**
- * MyGS Launcher: the resting gap between Inputs' and Apps' tiles, wide enough that a tile lifted to [FocusLook.TILE] keeps
+ * The resting gap between Inputs' and Apps' tiles, wide enough that a tile lifted to [FocusLook.TILE] keeps
  * 12 to 16 dp of air to its neighbours past [liftReach] and never touches one.
  */
-internal val HOME_TILE_GAP=if(BuildConfig.LAUNCHER)30.dp else 16.dp
+internal val HOME_TILE_GAP=30.dp
 /**
  * How far a lifted tile of [width] reaches past its sides; a row's first tile rests this far in, so its lifted edge meets
  * the content start. None with Reduce motion on, where tiles do not lift, so the first tile stays under the row's title.
  */
-internal fun rowLift(width:androidx.compose.ui.unit.Dp,reduced:Boolean)=if(BuildConfig.LAUNCHER&&!reduced)liftReach(width,FocusLook.TILE.scale) else 0.dp
+internal fun rowLift(width:androidx.compose.ui.unit.Dp,reduced:Boolean)=if(!reduced)liftReach(width,FocusLook.TILE.scale) else 0.dp
 /** An app's icon on its tile when it has no TV banner. */
 private val ICON=56.dp
 private val APP_LABEL_GAP=14.dp
@@ -133,7 +128,7 @@ internal val GAMES_TITLE_GAP=12.dp
  * The Shelf's room above its covers, for a lifted cover's halo: on Home it rises behind the Games title instead, so the
  * title sits [GAMES_TITLE_GAP] over its covers as the other rows' titles do over their tiles.
  */
-internal val GAMES_HALO_ROOM=if(BuildConfig.LAUNCHER)SHELF_TOP-GAMES_TITLE_GAP else 0.dp
+internal val GAMES_HALO_ROOM=SHELF_TOP-GAMES_TITLE_GAP
 
 /**
  * Home's apps and inputs, read off the main thread and kept for Home's lifetime. Apps follow installs and removals;
@@ -182,6 +177,17 @@ class HomeLists(context:android.content.Context){
  }
 }
 
+/** Notes the first tab's first drawing on a warm start, which has no reveal that would. */
+@Composable
+internal fun rememberHomeDrawn(app:TvApp):Modifier{
+ val view=LocalView.current
+ val hidden=LocalPageHidden.current
+ return remember{Modifier.drawWithContent{
+  drawContent()
+  if(!app.launcherReveal.cold&&!app.homePresented&&!hidden())view.post{app.homePresented=true}
+ }}
+}
+
 /**
  * MyGS Launcher Home, top to bottom: Inputs, Apps and Games. Inputs always stay above Apps, even when they arrive later. Moving between rows slides the page
  * ([homeShift]); each row keeps its scroll and focus ([HomeMemory], [TvNav.libraryShelf]).
@@ -192,7 +198,7 @@ class HomeLists(context:android.content.Context){
 fun HomeRows(app:TvApp,lists:HomeLists){
  val nav=app.nav;val launcher=app.ui.settings.launcher;val mem=nav.homeMemory
  val installed=lists.installed
- val start=checkNotNull(app.launcherReveal)
+ val start=app.launcherReveal
  val all=lists.apps
  val showInputs=launcher.showInputs
  val shownInputs=if(showInputs)visibleInputs(lists.inputs.orEmpty(),launcher.hiddenInputs) else emptyList()
@@ -200,8 +206,7 @@ fun HomeRows(app:TvApp,lists:HomeLists){
  LaunchedEffect(rows){if(nav.homeRow !in rows)nav.homeRow=HomeRow.APPS}
  val hidden=launcher.hiddenApps
  val arranged=all?.let{arrangeApps(it,launcher.appOrder,if(lists.showHidden)emptySet() else hidden)}
- val query=libraryQuery
- val apps=arranged?.let{a->appTiles(a.filter{appMatches(it,query)})}.orEmpty()
+ val apps=arranged?.let{a->appTiles(a)}.orEmpty()
  val visible=apps.mapNotNull{(it as? AppTile.App)?.app?.pkg}
  // Each app's Android notifications, counted once, so a notice change does not recount on every tile.
  val notices=LocalNotices.current
@@ -225,7 +230,7 @@ fun HomeRows(app:TvApp,lists:HomeLists){
  fun requester(id:String)=requesters.getOrPut(id){androidx.compose.ui.focus.FocusRequester()}
  var refocus by remember{mutableStateOf<String?>(null)}
  // The Apps row's apps as they stand now (read when needed, not from this composition).
- fun shownApps()=lists.apps?.let{arrangeApps(it,launcher.appOrder,if(lists.showHidden)emptySet() else launcher.hiddenApps)}.orEmpty().filter{appMatches(it,libraryQuery)}.map{it.pkg}
+ fun shownApps()=lists.apps?.let{arrangeApps(it,launcher.appOrder,if(lists.showHidden)emptySet() else launcher.hiddenApps)}.orEmpty().map{it.pkg}
  fun appsEntry()=rowEntry(mem.lastApp,shownApps().map{"app:$it"})?:"app:unhide"
  fun firstApp()=shownApps().firstOrNull()
  fun shownInputIds()=visibleInputs(lists.inputs.orEmpty(),launcher.hiddenInputs).map{"input:${it.id}"}
@@ -268,14 +273,8 @@ fun HomeRows(app:TvApp,lists:HomeLists){
    byPkg[pkg]?.let{lists.banners.load(it,bannerDensity.density.toBits(),bannerPx,diskOnly=true)}
   }}
  }
- val view=LocalView.current
  val hiddenPage=LocalPageHidden.current
- val firstHomeDraw=remember{
-  Modifier.drawWithContent{
-   drawContent()
-   if(!start.cold&&!app.homePresented&&!hiddenPage())view.post{app.homePresented=true}
-  }
- }
+ val firstHomeDraw=rememberHomeDrawn(app)
  val topBarHome=Route.Home(Tab.LIBRARY)
  val scope=androidx.compose.runtime.rememberCoroutineScope()
  // A moved app stays in the row's focus slot: the row scrolls under it once the new order is laid out.
@@ -421,7 +420,7 @@ fun HomeRows(app:TvApp,lists:HomeLists){
  // As on the Shelf (and in Projectivy), the focused tile sits in a fixed slot at the row's start; the row moves under it.
  val rtl=androidx.compose.ui.platform.LocalLayoutDirection.current==androidx.compose.ui.unit.LayoutDirection.Rtl
  val density=LocalDensity.current
- // MyGS Launcher: as on the Shelf, the slot and the row's ends sit a lift further in, so a lifted first, pinned or last
+ // As on the Shelf, the slot and the row's ends sit a lift further in, so a lifted first, pinned or last
  // tile's edge meets the content start or end.
  val reduced=app.ui.reduced
  fun slotFor(w:androidx.compose.ui.unit.Dp)=with(density){SlotSpec((ROW_START+ROW_BLEED+rowLift(w,reduced)).toPx(),rtl)}
@@ -505,18 +504,18 @@ fun HomeRows(app:TvApp,lists:HomeLists){
          else if(e.type==KeyEventType.KeyUp&&k==MoveKey.CANCEL&&!e.nativeKeyEvent.isCanceled)cancelMove()
          true
         }
-        // MyGS Launcher: Left on the row's first app opens the row's tools.
+        // Left on the row's first app opens the row's tools.
         val first=index==0
         val toTools=Modifier.onPreviewKeyEvent{e->
-         if(!BuildConfig.LAUNCHER||!first||isMoving||e.key!=(if(rtl)Key.DirectionRight else Key.DirectionLeft))false
+         if(!first||isMoving||e.key!=(if(rtl)Key.DirectionRight else Key.DirectionLeft))false
          else{if(e.type==KeyEventType.KeyDown&&toolsGate.opens(app.ui,e.nativeKeyEvent)){app.ui.cue(Cue.NAVIGATE);tools=true};true}
         }
         val id="app:$pkg"
         // A held key opens the menu as the hold is reached, a finger once lifted; the rest of that press never starts Move.
         val press=rememberHoldPress()
         val click={if(isMoving){moving=null;app.ui.cue(Cue.CONFIRM)}else installed.launch(pkg)}
-        // MyGS Launcher: three dots before the first app say the row's tools lie past it.
-        val dots=if(BuildConfig.LAUNCHER&&first)Modifier.toolDots(toolsMorph,rowLift(BANNER_W,reduced)+TOOL_DOTS_GAP,LocalRowShade.current) else Modifier
+        // Three dots before the first app say the row's tools lie past it.
+        val dots=if(first)Modifier.toolDots(toolsMorph,rowLift(BANNER_W,reduced)+TOOL_DOTS_GAP,LocalRowShade.current) else Modifier
         val loadBanner=remember(pkg,index){derivedStateOf{appsRow.layoutInfo.visibleItemsInfo.any{it.key==pkg}}}
         AppBanner(lists.banners,t.app,isMoving,dots.onPlaced{coords[id]=it}.remembered(SCREEN,id,first=first,active={nav.homeRow!=HomeRow.GAMES}).focusRequester(requester(id)).then(move).then(toTools).onMenu{menuApp=t.app}
          .holdPress(press,app.ui::cue,click){if(isMoving)click() else menuApp=t.app},{
@@ -534,7 +533,7 @@ fun HomeRows(app:TvApp,lists:HomeLists){
      }
     }
     // The tools stand at the row's start, centred on the tiles, while the row slides over; composed while closed too, so Left only flips state.
-    if(BuildConfig.LAUNCHER)RowTools(app,appTools,toolsMorph,Modifier.align(Alignment.TopStart).padding(start=ROW_START+ROW_BLEED,top=12.dp+(BANNER_H-120.dp)/2),onExitRight={closeTools()},firstFocus=toolsFirst)
+    RowTools(app,appTools,toolsMorph,Modifier.align(Alignment.TopStart).padding(start=ROW_START+ROW_BLEED,top=12.dp+(BANNER_H-120.dp)/2),onExitRight={closeTools()},firstFocus=toolsFirst)
     }
    }
    }
@@ -670,7 +669,7 @@ private fun InputTile(i:HomeInput,modifier:Modifier,onFocused:()->Unit,onLongCli
   Column(horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(6.dp)){
    SettingIcon(inputIcon(i.type),24.dp,ink)
    // As the apps' names: dim at rest, bright as the tile lifts (it grows and flies with the tile). Read in draw only.
-   Txt(i.label,Tv.Row.copy(color=if(BuildConfig.LAUNCHER)Tv.Foreground else ink),if(!BuildConfig.LAUNCHER)Modifier else Modifier.graphicsLayer{alpha=inputLabelAlpha(p.value*effects());compositingStrategy=androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha})
+   Txt(i.label,Tv.Row.copy(color=Tv.Foreground),Modifier.graphicsLayer{alpha=inputLabelAlpha(p.value*effects());compositingStrategy=androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha})
   }
   if(i.connected)Box(Modifier.align(Alignment.TopEnd).padding(10.dp).size(7.dp).clip(CircleShape).background(Tv.Ok))
  }
@@ -725,7 +724,7 @@ internal fun AppBanner(banners:AppBanners,a:HomeApp,moving:Boolean,modifier:Modi
   // The app's Android notifications, counted on its tile.
   if(notes>0)CountBadge(notes,Modifier.align(Alignment.TopEnd).padding(6.dp).shadeFade(dim))
   // Shown by Show hidden apps: a crossed eye in the top start corner says it leaves the row again.
-  if(hidden&&BuildConfig.LAUNCHER)Box(Modifier.align(Alignment.TopStart).padding(6.dp).shadeFade(shade).size(22.dp).background(Tv.Background.copy(alpha=0.7f),CircleShape),contentAlignment=Alignment.Center){
+  if(hidden)Box(Modifier.align(Alignment.TopStart).padding(6.dp).shadeFade(shade).size(22.dp).background(Tv.Background.copy(alpha=0.7f),CircleShape),contentAlignment=Alignment.Center){
    androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(R.drawable.ic_eye_off),null,Modifier.size(14.dp),colorFilter=androidx.compose.ui.graphics.ColorFilter.tint(Tv.Foreground))
   }
  }
@@ -798,7 +797,7 @@ private fun moveLift(moving:Boolean):Modifier{
  if(!active)return Modifier
  val extra=MOVE_SCALE/FocusLook.TILE.scale-1f
  return Modifier.graphicsLayer{val s=1f+extra*lift.value;scaleX=s;scaleY=s}
-  .liftShadow(ArtCorner,narrow=BuildConfig.LAUNCHER,strength=effects){lift.value}
+  .liftShadow(ArtCorner,narrow=true,strength=effects){lift.value}
   .graphicsLayer{translationY=-(MOVE_RISE.toPx()*lift.value+MOVE_BOB.toPx()*bob.value)}
 }
 

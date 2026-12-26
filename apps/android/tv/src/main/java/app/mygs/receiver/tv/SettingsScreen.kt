@@ -63,7 +63,6 @@ import app.mygs.core.library.*
 import app.mygs.core.settings.*
 import app.mygs.core.stream.*
 import app.mygs.ui.*
-import app.mygs.receiver.BuildConfig
 import app.mygs.ui.Strings
 
 /** The categories with the desktop's icons and card lines; hosting, input, downloads and compatibility belong to a host. */
@@ -79,10 +78,10 @@ private enum class Cat(val id:String,val label:String,val icon:Int,val summary:S
 /** How soon after a direction key Settings opening counts as moving along the tab bar. */
 private const val TAB_MOVE_MS=400L
 /** The categories this app shows: Home is MyGS Launcher's alone. */
-private val CATS=categories(BuildConfig.LAUNCHER)
-private fun categories(launcher:Boolean)=Cat.entries.filter{it!=Cat.HOME||launcher}
+private val CATS=categories(HOME_APP)
+private fun categories(home:Boolean)=Cat.entries.filter{it!=Cat.HOME||home}
 /** The categories' ids in order: Home only in MyGS Launcher, no Controller (its values are fixed on the TV). */
-internal fun categoryIds(launcher:Boolean)=categories(launcher).map{it.id}
+internal fun categoryIds(home:Boolean)=categories(home).map{it.id}
 
 private const val SCREEN="settings"
 
@@ -99,14 +98,14 @@ fun settingHits(app:TvApp,activity:android.app.Activity,described:DescribedSetti
   else->emptyList()
  }
  return CATS.flatMap{c->rows(c).flatMap{g->g.rows.map{SettingHit(c.id,c.label,it.key,it.info.title)}+g.advanced.map{SettingHit(c.id,c.label,advancedKey(g.id),it.info.title)}}}+
-  if(BuildConfig.LAUNCHER)listOf(ANDROID_HIT) else emptyList()
+  if(HOME_APP)listOf(ANDROID_HIT) else emptyList()
 }
 private const val ANCHOR="anchor"
 /** MyGS Launcher's entry for Android's own settings, above the categories. */
 private const val ANDROID="android"
 /** Search still finds Android's settings, now an entry above the categories rather than a Home row. */
 internal val ANDROID_HIT=SettingHit(ANDROID,"Settings",ANDROID,"Android Settings")
-/** MyGS Launcher: where the cards and the rail start inside the screen's safe margin, the shared content start. */
+/** Where the cards and the rail start inside the screen's safe margin, the shared content start. */
 private val RAIL_START=Tv.ContentStart-BAR_SIDE_CUT-Tv.SafeX
 private val HOME_WIDTH=560.dp
 private val RAIL_WIDTH=176.dp
@@ -114,7 +113,7 @@ private val INFO_WIDTH=232.dp
 private val GAP=24.dp
 private val PANE_TOP=8.dp
 private val RAIL_ICON_INSET=14.dp
-/** MyGS Launcher's lists keep this far from the scroll area's edges, where they fade. */
+/** The lists keep this far from the scroll area's edges, where they fade. */
 private val EDGE=24.dp
 /** The row each category (or extension page) was left on, for the next time it is entered. */
 private val lastRow=mutableMapOf<String,String>()
@@ -162,7 +161,6 @@ fun SettingsScreen(app:TvApp)=SettingMenuHost(Modifier.fillMaxSize().padding(top
  val servingHosts by rememberOnline(app)
  val paired by remember(app){derivedStateOf{app.model.views.isNotEmpty()}}
  LaunchedEffect(shown,servingHosts,Strings.revision,support){if(shown.id in SERVED_PAGES)described.load(shown.id)}
- val launcher=BuildConfig.LAUNCHER
  /** The focused row; null while focus is on the categories or outside the screen. Read by the information column only, so a move between rows recomposes that alone. */
  val focusKey=remember{mutableStateOf<String?>(null)}
  /** The group whose Advanced page is open in place of the category's rows; null on the category itself. */
@@ -172,7 +170,7 @@ fun SettingsScreen(app:TvApp)=SettingMenuHost(Modifier.fillMaxSize().padding(top
  var pending by remember{mutableStateOf(false)}
  /** The category or row of this screen that holds focus now, if one does. */
  val held=remember{arrayOfNulls<String>(1)}
- fun railHeld()=launcher&&cat!=null&&CATS.any{it.id==held[0]}
+ fun railHeld()=cat!=null&&CATS.any{it.id==held[0]}
  val menu=LocalSettingMenu.current
  val catFocus=remember{CATS.associateWith{FocusRequester()}}
  val rowFocus=remember{mutableMapOf<String,FocusRequester>()}
@@ -190,7 +188,7 @@ fun SettingsScreen(app:TvApp)=SettingMenuHost(Modifier.fillMaxSize().padding(top
  val panes by remember{derivedStateOf{open.value>0f}}
 
  /** This TV's own rows, each group ending with its Advanced row, or the open Advanced page alone. */
- /** MyGS Launcher: the rows where the key towards the rail (Left, in Arabic Right) has nothing left to change, so it goes on to the rail. Filled as the page is built. */
+ /** The rows where the key towards the rail (Left, in Arabic Right) has nothing left to change, so it goes on to the rail. Filled as the page is built. */
  val leftFree=HashSet<String>()
  // The keys towards the rail and back to its rows: the rail is at the right in Arabic.
  val rtl=LocalLayoutDirection.current==LayoutDirection.Rtl
@@ -209,7 +207,7 @@ fun SettingsScreen(app:TvApp)=SettingMenuHost(Modifier.fillMaxSize().padding(top
   Standby.asking=false
  }
  // Settings gone, an answer reaches nobody and its choice is lost.
- if(launcher)DisposableEffect(Unit){Standby.giveBackUnused(activity,ui.settings.launcher.turnOffAfter);onDispose{Standby.asking=false}}
+ if(HOME_APP)DisposableEffect(Unit){Standby.giveBackUnused(activity,ui.settings.launcher.turnOffAfter);onDispose{Standby.asking=false}}
  val groups=when(shown){
   Cat.HOME->own(homePage(app,activity,appNames){v->
    pendingOff[0]=v;Standby.asking=true;runCatching{askAdmin.launch(Standby.ask(activity))}.onFailure{pendingOff[0]=null;Standby.asking=false}
@@ -270,8 +268,8 @@ fun SettingsScreen(app:TvApp)=SettingMenuHost(Modifier.fillMaxSize().padding(top
  // Opening Settings puts focus on the category it was left on, unless the user is moving along the tab bar.
  LaunchedEffect(nav.windowFocus){
   withFrameNanos{}
-  // Moving along the tab bar keeps focus there; a gear or tab chosen with A moved nothing just now (MyGS Launcher).
-  if(nav.inTabs&&ui.lastMoveAt>0&&(!launcher||android.os.SystemClock.uptimeMillis()-ui.lastMoveAt<TAB_MOVE_MS))return@LaunchedEffect
+  // Moving along the tab bar keeps focus there; a gear or tab chosen with A moved nothing just now.
+  if(nav.inTabs&&ui.lastMoveAt>0&&android.os.SystemClock.uptimeMillis()-ui.lastMoveAt<TAB_MOVE_MS)return@LaunchedEffect
   // The first frames can come before the window has focus, and the screen being left asks for focus
   // while it slides away: ask for the whole window, as that screen does, not only until the first time it lands.
   val opened=android.os.SystemClock.uptimeMillis()
@@ -292,17 +290,17 @@ fun SettingsScreen(app:TvApp)=SettingMenuHost(Modifier.fillMaxSize().padding(top
  }){
   // One list for the cards and the rail. Its width and place follow the opening in the layout
   // pass only: nothing recomposes while it moves.
-  // The cards sit centred and slide to the rail's place as a category opens (MyGS Launcher: to the content start).
+  // The cards sit centred and slide to the rail's place as a category opens (To the content start).
   // Down from the top bar lands on the remembered category (Home by default), never on Android Settings above it.
   Column(Modifier.focusProperties{onEnter={if(cat==null&&requestedFocusDirection==androidx.compose.ui.focus.FocusDirection.Down)runCatching{catFocus.getValue(shown).requestFocus()}}}.focusGroup().layout{m,c->
    val t=open.value;val home=HOME_WIDTH.roundToPx().coerceAtMost(c.maxWidth);val w=lerp(home,RAIL_WIDTH.roundToPx(),t)
    val p=m.measure(Constraints(w,w,0,c.maxHeight))
    // The folded Android Settings entry still leaves its gap: lift the rail by it so it lines up with the rows.
-   layout(c.maxWidth,p.height){p.placeRelative(lerp((c.maxWidth-home)/2,if(launcher)RAIL_START.roundToPx() else 0,t),if(launcher)-(PANE_TOP.toPx()*t).roundToInt() else 0)}
+   layout(c.maxWidth,p.height){p.placeRelative(lerp((c.maxWidth-home)/2,RAIL_START.roundToPx(),t),-(PANE_TOP.toPx()*t).roundToInt())}
   }.padding(top=PANE_TOP),verticalArrangement=Arrangement.spacedBy(PANE_TOP)){
-   // MyGS Launcher: Android's own settings sit above Home, reached with Up; focus still starts on Home.
+   // Android's own settings sit above Home, reached with Up; focus still starts on Home.
    // Not a category: it fades and folds away as one opens, so the rail lines up with the rows.
-   if(launcher)Box(Modifier.layout{m,c->
+   if(HOME_APP)Box(Modifier.layout{m,c->
     val p=m.measure(c);val t=open.value
     layout(p.width,(p.height*(1f-t)).roundToInt()){p.placeRelativeWithLayer(0,0){alpha=1f-t}}
    }){
@@ -317,10 +315,9 @@ fun SettingsScreen(app:TvApp)=SettingMenuHost(Modifier.fillMaxSize().padding(top
     Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
      CATS.forEachIndexed{i,c->
       val m=Modifier.focusRequester(catFocus.getValue(c))
-       // MyGS Launcher: beside an open category the rail takes focus too (Left from the rows); focusing an entry shows it.
+       // Beside an open category the rail takes focus too (Left from the rows); focusing an entry shows it.
        .focusProperties{
-        canFocus=cat==null||launcher
-        if(launcher&&cat!=null){
+        if(cat!=null){
          CATS.getOrNull(i-1)?.let{up=catFocus.getValue(it)}
          down=CATS.getOrNull(i+1)?.let{catFocus.getValue(it)}?:FocusRequester.Cancel
         }
@@ -335,11 +332,10 @@ fun SettingsScreen(app:TvApp)=SettingMenuHost(Modifier.fillMaxSize().padding(top
        }
        // Nothing is reached sideways or below the cards; beside an open category Right goes back to its rows.
        .onKeyEvent{e->
-        if(e.key==toRows&&cat!=null&&launcher){if(e.type==KeyEventType.KeyDown)enter();true}
+        if(e.key==toRows&&cat!=null){if(e.type==KeyEventType.KeyDown)enter();true}
         else e.key==Key.DirectionRight||e.key==Key.DirectionLeft||(e.key==Key.DirectionDown&&cat==null&&c==CATS.last())
        }
-      if(launcher)LauncherRailItem(c.icon,c.label,home=cat==null,selected=cat!=null&&shown==c,open=open,modifier=m){choose(c)}
-      else RailItem(c.icon,c.label,c.summary,home=cat==null,selected=cat!=null&&shown==c,open=open,modifier=m){choose(c)}
+      LauncherRailItem(c.icon,c.label,home=cat==null,selected=cat!=null&&shown==c,open=open,modifier=m){choose(c)}
      }
     }
     val index=CATS.indexOf(shown)
@@ -347,19 +343,19 @@ fun SettingsScreen(app:TvApp)=SettingMenuHost(Modifier.fillMaxSize().padding(top
     PadHint(PadKey.R2,ui,Modifier.align(Alignment.BottomStart).padding(start=RAIL_ICON_INSET).hang(),show=cat!=null&&stepIndex(CATS.size,index,1)!=null)
    }
   }
-  if(panes||cat!=null)Row(Modifier.fillMaxSize().padding(start=RAIL_WIDTH+GAP+if(launcher)RAIL_START else 0.dp,end=if(launcher)RAIL_START else 0.dp).graphicsLayer{alpha=open.value;translationX=side*(1f-open.value)*32.dp.toPx()},horizontalArrangement=Arrangement.spacedBy(GAP)){
+  if(panes||cat!=null)Row(Modifier.fillMaxSize().padding(start=RAIL_WIDTH+GAP+RAIL_START,end=RAIL_START).graphicsLayer{alpha=open.value;translationX=side*(1f-open.value)*32.dp.toPx()},horizontalArrangement=Arrangement.spacedBy(GAP)){
    // About fills the width: it has no information column, as on the desktop.
    if(shown==Cat.ABOUT)AboutPage(app,support,aboutScroll,Modifier.weight(1f).fillMaxHeight(),anchored)
    else {
     key(pane){
      val scroll=rememberScrollState();val scope=rememberCoroutineScope()
-     // Padding inside the scroll area keeps the focused row's ring from being clipped. MyGS Launcher: the list fades at
+     // Padding inside the scroll area keeps the focused row's ring from being clipped. The list fades at
      // its top and bottom edges and keeps the focused row clear of the fade.
-     CompositionLocalProvider(androidx.compose.foundation.gestures.LocalBringIntoViewSpec provides if(launcher)edgeSpec else androidx.compose.foundation.gestures.LocalBringIntoViewSpec.current){
-     Column(Modifier.weight(1f).fillMaxHeight().then(if(launcher)Modifier.edgeFade(fadeTop={scroll.value>0}) else Modifier).verticalScroll(scroll)
-      .padding(start=if(launcher)0.dp else PANE_TOP,end=if(launcher)0.dp else PANE_TOP,top=PANE_TOP,bottom=if(launcher)EDGE else PANE_TOP),verticalArrangement=Arrangement.spacedBy(8.dp)){
+     CompositionLocalProvider(androidx.compose.foundation.gestures.LocalBringIntoViewSpec provides edgeSpec){
+     Column(Modifier.weight(1f).fillMaxHeight().edgeFade(fadeTop={scroll.value>0}).verticalScroll(scroll)
+      .padding(top=PANE_TOP,bottom=EDGE),verticalArrangement=Arrangement.spacedBy(8.dp)){
       if(items.isEmpty())Txt(extensionsQuiet(paired,extensions,online),Tv.Caption,
-       if(launcher)Modifier else Modifier.padding(top=14.dp,start=8.dp))
+       Modifier)
       groups.forEachIndexed{g,group->
        // The first heading stays short, so the first row sits near the top; Up from it finds the tab bar.
        key(group.id){
@@ -378,17 +374,17 @@ fun SettingsScreen(app:TvApp)=SettingMenuHost(Modifier.fillMaxSize().padding(top
            // Its explanation stays while its own list is open over it.
            } else {if(held[0]==item.key)held[0]=null;focusKey.value=infoAfterBlur(focusKey.value,item.key,menu?.open!=null)}
           }
-          // MyGS Launcher: a control on its first value, an off switch or a slider at its minimum passes Left on to the rail.
+          // A control on its first value, an off switch or a slider at its minimum passes Left on to the rail.
           .onPreviewKeyEvent{
-           if(!launcher||it.key!=toRail||item.key !in leftFree)false
+           if(it.key!=toRail||item.key !in leftFree)false
            else {if(it.type==KeyEventType.KeyDown)runCatching{catFocus.getValue(shown).requestFocus()};true}
           }
           // Left does nothing on a row that does not use it (a control takes Left itself): the rail is never reached.
           // Down stops at the last row: the anchor lies below it.
           .onKeyEvent{
            when {
-            // MyGS Launcher: Left reaches the open category on the rail.
-            it.key==toRail->{if(launcher&&it.type==KeyEventType.KeyDown)runCatching{catFocus.getValue(shown).requestFocus()};true}
+            // Left reaches the open category on the rail.
+            it.key==toRail->{if(it.type==KeyEventType.KeyDown)runCatching{catFocus.getValue(shown).requestFocus()};true}
             it.key==Key.DirectionDown->item===items.last()&&extensions.open==null
             else->false
            }
@@ -421,7 +417,7 @@ fun SettingsScreen(app:TvApp)=SettingMenuHost(Modifier.fillMaxSize().padding(top
     }
     val down=e.key==Key.DirectionDown
     if(!down&&e.key!=Key.DirectionUp){
-     if(launcher&&e.key==toRail&&e.type==KeyEventType.KeyDown)runCatching{catFocus.getValue(shown).requestFocus()}
+     if(e.key==toRail&&e.type==KeyEventType.KeyDown)runCatching{catFocus.getValue(shown).requestFocus()}
      return@onKeyEvent e.key==Key.DirectionLeft||e.key==Key.DirectionRight
     }
     val by=if(shown==Cat.ABOUT)aboutScrollBy(down,aboutScroll.value,aboutScroll.maxValue,aboutScroll.viewportSize) else 0
@@ -436,7 +432,7 @@ fun SettingsScreen(app:TvApp)=SettingMenuHost(Modifier.fillMaxSize().padding(top
 private fun FocusedInfo(focusKey:State<String?>,items:List<SettingItem>,fallback:SettingInfo,note:String?,modifier:Modifier)=
  InfoPane(items.firstOrNull{it.key==focusKey.value}?.info?:fallback,note,modifier)
 
-/** MyGS Launcher's scroll areas keep a focused row [EDGE] clear of their edges (where [edgeFade] fades them). */
+/** The scroll areas keep a focused row [EDGE] clear of their edges (where [edgeFade] fades them). */
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 private val edgeSpec=object:androidx.compose.foundation.gestures.BringIntoViewSpec{
  override fun calculateScrollDistance(offset:Float,size:Float,containerSize:Float):Float{
@@ -458,7 +454,7 @@ internal fun Modifier.edgeFade(edge:androidx.compose.ui.unit.Dp=EDGE,fadeTop:()-
 }
 
 /**
- * MyGS Launcher's category entry: one line, icon and name, flat. A card on the surface while only the cards show; on the
+ * A category's entry: one line, icon and name, flat. A card on the surface while only the cards show; on the
  * rail the open category is marked by a short accent bar, an accent icon and a faint fill, never a tint: the focused
  * row's tint stays the only blue fill, so "selected" never reads as "focused".
  */

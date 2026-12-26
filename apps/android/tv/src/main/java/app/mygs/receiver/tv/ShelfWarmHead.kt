@@ -74,5 +74,5 @@ private fun ShelfHead(app:TvApp,slot:ShelfHeadSlot,active:State<ShelfHeadSlot?>,
  val staged=remember{mutableIntStateOf(-1)}
  LaunchedEffect(Unit){stageShelfHead({withFrameNanos{}}){staged.intValue=it.ordinal}}
  val ready=remember(live,staged){ShelfHeadPart.entries.map{part->derivedStateOf{live()||staged.intValue>=part.ordinal}}}
- Box(Modifier.layoutId(slot)){ShelfGameHead(app,body,false,"shelf",morph,area,enter,onButtons,live,ready)}
+ Box(Modifier.layoutId(slot)){ShelfGameHead(app,body,"shelf",morph,area,enter,onButtons,live,ready)}
 }

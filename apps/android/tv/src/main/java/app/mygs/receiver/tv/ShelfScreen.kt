@@ -65,7 +65,6 @@ import kotlinx.coroutines.launch
 import app.mygs.core.library.*
 import app.mygs.core.stream.*
 import app.mygs.ui.*
-import app.mygs.receiver.BuildConfig
 
 /** The covers decoded past the row's last visible one: about a screen of the row. */
 internal const val SHELF_AHEAD=9
@@ -110,7 +109,6 @@ fun mainFor(runFor:String?,bodyKey:String,shownKey:String?):MainRun=when{runFor=
 internal fun ShelfScreen(app:TvApp,tiles:List<Shown>,px:Int,swap:androidx.compose.animation.core.Animatable<Float,*>){
  if(tiles.isEmpty())return
  val nav=app.nav;val page=nav.shelfPage;val row=nav.libraryShelf
- val launcher=BuildConfig.LAUNCHER
  val frost=LocalHomeFrost.current
  val scope=rememberCoroutineScope()
  val focusManager=LocalFocusManager.current
@@ -150,7 +148,7 @@ internal fun ShelfScreen(app:TvApp,tiles:List<Shown>,px:Int,swap:androidx.compos
  // Y on the Shelf opens that game's More once its body is composed.
  val more=remember{mutableStateOf<String?>(null)}
  var moreFor by more
- // MyGS Launcher: the Games tools, opened by Left on the first cover.
+ // The Games tools, opened by Left on the first cover.
  // Kept in TvNav so Home's Games title slides with them.
  var tools by nav.shelfTools
  // The dots morph into the tools and back as they open and close.
@@ -170,7 +168,7 @@ internal fun ShelfScreen(app:TvApp,tiles:List<Shown>,px:Int,swap:androidx.compos
  val filters=libraryFilters
  val filtered=remember{arrayOf(filters)}
  // The Launcher keeps the Shelf composed off its tab: it selects only while shown.
- val shelfActive by remember{derivedStateOf{!launcher||nav.top==Route.Home(Tab.LIBRARY)}}
+ val shelfActive by remember{derivedStateOf{nav.top==Route.Home(Tab.LIBRARY)}}
  LaunchedEffect(keys,filters,shelfActive){
   if(!shelfActive)return@LaunchedEffect
   val reset=filtered[0]!=filters
@@ -184,31 +182,22 @@ internal fun ShelfScreen(app:TvApp,tiles:List<Shown>,px:Int,swap:androidx.compos
   if(reset||fold||i!=at[0])row.requestScrollToItem(i)
   val key=keys[i]
   val focusCover=fold&&!tools&&!nav.overlayOpen&&nav.layer==null&&
-   (!BuildConfig.LAUNCHER||nav.homeRow==HomeRow.GAMES)
+   nav.homeRow==HomeRow.GAMES
   // The replacement cover selects itself as focus reaches it, after the details have folded.
   if(focusCover)for(attempt in 0 until 10){
-   if(nav.overlayOpen||nav.layer!=null||BuildConfig.LAUNCHER&&nav.homeRow!=HomeRow.GAMES)break
+   if(nav.overlayOpen||nav.layer!=null||nav.homeRow!=HomeRow.GAMES)break
    if(runCatching{requester(key).requestFocus()}.getOrDefault(false)&&sel.value==key)return@LaunchedEffect
    withFrameNanos{}
   }
-  if(launcher||key!=sel.value||reset)nav.backdrop=tiles[i].game
+  nav.backdrop=tiles[i].game
   at[0]=i;sel.value=key;nav.shelfKey=key
- }
- // A new search selects its first match, in the slot; clearing it keeps the game chosen, as a poll does above.
- val query=libraryQuery
- val searched=remember{arrayOf(query)}
- LaunchedEffect(query){
-  if(searched[0]==query)return@LaunchedEffect
-  searched[0]=query
-  if(query.isEmpty()&&sel.value in keys)return@LaunchedEffect
-  at[0]=0;sel.value=keys[0];nav.shelfKey=keys[0];nav.backdrop=tiles[0].game;row.requestScrollToItem(0)
  }
  // A game landed here while the Shelf stayed open (a home entry): that game in the slot, its buttons focused.
  val landedAt=remember{nav.landed}
  LaunchedEffect(nav.landed){
   if(nav.landed==landedAt)return@LaunchedEffect
   val i=shelfSelection(keys,nav.shelfKey,at[0]);at[0]=i;sel.value=keys[i];bodyKey=keys[i];nav.shelfKey=keys[i]
-  if(launcher)nav.backdrop=tiles[i].game
+  nav.backdrop=tiles[i].game
   zone=if(nav.focus["shelf"]==SHELF_LANDING)ShelfZone.DETAILS else ShelfZone.COVER
   page.requestScrollToItem(0);row.requestScrollToItem(i);nav.windowFocus++
  }
@@ -232,7 +221,7 @@ internal fun ShelfScreen(app:TvApp,tiles:List<Shown>,px:Int,swap:androidx.compos
  }}}
  val latest=remember{arrayOfNulls<GameBodyState>(1)}
  // A variant change can update the selected tile's art without moving its focus.
- if(launcher&&shelfActive)LaunchedEffect(tiles){
+ if(shelfActive)LaunchedEffect(tiles){
   tiles.firstOrNull{it.title.key==sel.value}?.let{nav.backdrop=it.game}
  }
  // Back to the cover: the details scroll back to their top first, so the reverse morph starts from the game page layout.
@@ -243,23 +232,23 @@ internal fun ShelfScreen(app:TvApp,tiles:List<Shown>,px:Int,swap:androidx.compos
  fun toDetails(){
   menu?.scroll?.allowFocusScroll()
   zone=ShelfZone.DETAILS;bodyKey=sel.value
-  // Into its buttons is looking at it: MyGS Launcher clears its New mark.
-  tiles.firstOrNull{it.title.key==sel.value}?.let{app.model.seen(it.title,BuildConfig.LAUNCHER)}
+  // Into its buttons is looking at it: that clears its New mark.
+  tiles.firstOrNull{it.title.key==sel.value}?.let{app.model.seen(it.title)}
   scope.launch{repeat(30){
    withFrameNanos{}
-   if(nav.overlayOpen||BuildConfig.LAUNCHER&&nav.homeRow!=HomeRow.GAMES)return@launch
+   if(nav.overlayOpen||nav.homeRow!=HomeRow.GAMES)return@launch
    if(latest[0]?.title?.key==sel.value&&enter.requestFocus(FocusDirection.Enter))return@launch
   }}
  }
  val inputMode=LocalInputModeManager.current.inputMode
- // MyGS Launcher: the Shelf is Home's Games row; it takes focus and Back only while that row is Home's focused one.
- fun onHomeRow()=!BuildConfig.LAUNCHER||nav.homeRow==HomeRow.GAMES
- // MyGS Launcher: off the Games row the info and details lie below the screen, so they record no drawing: Home shown
+ // The Shelf is Home's Games row; it takes focus and Back only while that row is Home's focused one.
+ fun onHomeRow()=nav.homeRow==HomeRow.GAMES
+ // Off the Games row the info and details lie below the screen, so they record no drawing: Home shown
  // again (from a tab) drew all of them on its first frame. They draw again as the row is chosen, and stop once the
  // page has slid away from it. Read in their draw alone, so the switch recomposes nothing.
  // Read without observing: a read here would recompose the whole Shelf at the next row change.
  val drawBody=remember{mutableStateOf(androidx.compose.runtime.snapshots.Snapshot.withoutReadObservation{onHomeRow()})}
- if(BuildConfig.LAUNCHER)LaunchedEffect(Unit){snapshotFlow{nav.homeRow==HomeRow.GAMES}.collectLatest{on->
+ LaunchedEffect(Unit){snapshotFlow{nav.homeRow==HomeRow.GAMES}.collectLatest{on->
   if(!on)delay(Motion.DRILL.toLong());drawBody.value=on
  }}
  LaunchedEffect(inputMode){
@@ -274,24 +263,23 @@ internal fun ShelfScreen(app:TvApp,tiles:List<Shown>,px:Int,swap:androidx.compos
  val keysNow by rememberUpdatedState(keys);val tilesNow by rememberUpdatedState(tiles)
  val back=remember{{
   if(shelfKey(zone,ShelfInput.B,true,true) is ShelfMove.Focus){toCover();true}
-  // MyGS Launcher, on a cover: B goes to the first game, then back to the Apps row.
-  else if(BuildConfig.LAUNCHER)when(homeBack(HomeRow.GAMES,at[0])){
+  // On a cover: B goes to the first game, then up to MyGS Launcher's Apps row, or out of MyGS TV.
+  else when(homeBack(HomeRow.GAMES,at[0])){
    HomeBack.FIRST->{app.ui.cue(Cue.BACK);at[0]=0;val k=keysNow[0];sel.value=k;nav.shelfKey=k;nav.backdrop=tilesNow[0].game;row.requestScrollToItem(0);scope.launch{withFrameNanos{};runCatching{requester(k).requestFocus()}};true}
    // Home moves focus up to the Apps row ([HomeRows]).
-   else->{app.ui.cue(Cue.BACK);nav.homeRow=HomeRow.APPS;true}
+   else->HOME_APP&&run{app.ui.cue(Cue.BACK);nav.aboveGames();true}
   }
-  else false
  }}
  // Out of the tools: the selected cover takes focus as the row slides back, and the Shelf keeps its Back.
  fun closeTools(){runCatching{requester(sel.value).requestFocus()};tools=false;if(nav.onBack==null)nav.onBack=back}
  // A tool's menu closed: B steps back one layer, so the tools stay open with focus on the tool it opened from.
  fun toolMenuClosed(){scope.launch{repeat(10){withFrameNanos{};if(toolsMorph.focusTool())return@launch}}}
- // MyGS Launcher: Down on Apps lands on the selected cover, wherever the row was left.
+ // Down on Apps lands on the selected cover, wherever the row was left.
  val focusCover=remember{{tools=false;runCatching{requester(sel.value).requestFocus()}.getOrDefault(false)}}
  DisposableEffect(Unit){
   // Composed again under an open panel (a filter emptied and refilled the list): the panel keeps Back.
   if(!nav.panelOpen&&onHomeRow())nav.onBack=back
-  if(BuildConfig.LAUNCHER)nav.focusShelf=focusCover
+  nav.focusShelf=focusCover
   onDispose{
    tools=false
    if(nav.onBack===back)nav.onBack=null
@@ -300,22 +288,22 @@ internal fun ShelfScreen(app:TvApp,tiles:List<Shown>,px:Int,swap:androidx.compos
    if(zone!=ShelfZone.COVER){nav.focus.remove("shelf");page.requestScrollToItem(0)}
   }
  }
- // MyGS Launcher: Home left the Games row (the Home key, a search result elsewhere): the game view folds back into its cover.
+ // Home left the Games row (the Home key, a search result elsewhere): the game view folds back into its cover.
  // Watched, not read here: a row change must not recompose the whole Shelf as the page starts to slide.
- if(BuildConfig.LAUNCHER)LaunchedEffect(Unit){snapshotFlow{nav.homeRow==HomeRow.GAMES}.collect{on->
+ LaunchedEffect(Unit){snapshotFlow{nav.homeRow==HomeRow.GAMES}.collect{on->
   if(on)return@collect
   tools=false
   if(zone!=ShelfZone.COVER){zone=ShelfZone.COVER;nav.focus.remove("shelf");page.requestScrollToItem(0)}
  }}
- // MyGS Launcher keeps Home composed under the other pages ([KeptHome]): leaving it folds the game view back into its
+ // Home stays composed under the other pages ([KeptHome]): leaving it folds the game view back into its
  // cover, as this screen's disposal did, so Back from a tab finds the selected cover and the page at rest.
  val pageHidden=LocalPageHidden.current
- if(BuildConfig.LAUNCHER)LaunchedEffect(Unit){snapshotFlow{pageHidden()}.collect{h->
+ LaunchedEffect(Unit){snapshotFlow{pageHidden()}.collect{h->
   if(h&&zone!=ShelfZone.COVER){tools=false;zone=ShelfZone.COVER;nav.focus.remove("shelf");page.requestScrollToItem(0)}
  }}
  val keyed=Modifier.onPreviewKeyEvent{e->
   val native=e.nativeKeyEvent
-  when(shelfFaceKey(zone,native.keyCode,native.action,native.repeatCount,BuildConfig.LAUNCHER,!tools&&!nav.overlayOpen)){
+  when(shelfFaceKey(zone,native.keyCode,native.action,native.repeatCount,!tools&&!nav.overlayOpen)){
    ShelfMove.Menu->{app.ui.cue(Cue.CONFIRM);bodyKey=sel.value;moreFor=sel.value;return@onPreviewKeyEvent true}
    ShelfMove.Consume->return@onPreviewKeyEvent true
    else->Unit
@@ -329,9 +317,7 @@ internal fun ShelfScreen(app:TvApp,tiles:List<Shown>,px:Int,swap:androidx.compos
    // The press's one cue now: the focus moves made for it in code are silent.
    is ShelfMove.Focus->{app.ui.cueMove();if(move.zone==ShelfZone.COVER)toCover() else toDetails();true}
    ShelfMove.Tabs->{
-    // MyGS Launcher: Up returns to Apps, the row above Games.
-    if(BuildConfig.LAUNCHER){app.ui.cueMove();nav.homeRow=HomeRow.APPS}
-    else runCatching{nav.tabFocus.getValue(Tab.LIBRARY).requestFocus()};true}
+app.ui.cueMove();nav.aboveGames();true}
    // Down the details: the next item below, else one eased scroll when nothing below takes focus.
    else->zone==ShelfZone.DETAILS&&input==ShelfInput.DOWN&&(focusManager.moveFocus(FocusDirection.Down)||
     run{scope.launch{page.animateScrollBy(page.layoutInfo.viewportSize.height*0.6f,Motion.page(app.ui.fastMove))};true})
@@ -357,8 +343,8 @@ internal fun ShelfScreen(app:TvApp,tiles:List<Shown>,px:Int,swap:androidx.compos
  ShelfBodies(app,shelfActive,sel,bodySelection,shelfZone,morph,run,more,latest,details,active,warm)
  Box(Modifier.fillMaxSize()){
   BoxWithConstraints(Modifier.fillMaxSize().onPlaced{morph.container=it}
-   // MyGS Launcher: focus coming down from Apps takes Back from Home's rows.
-   .onFocusChanged{holds[0]=it.hasFocus;if(it.hasFocus&&!tools&&(nav.onBack==null||BuildConfig.LAUNCHER&&!nav.panelOpen))nav.onBack=back}.then(keyed)){
+   // Focus coming down from Apps takes Back from Home's rows.
+   .onFocusChanged{holds[0]=it.hasFocus;if(it.hasFocus&&!tools&&(nav.onBack==null||!nav.panelOpen))nav.onBack=back}.then(keyed)){
    val area=maxHeight
    val columns=pageCardColumns(maxWidth-SHELF_INFO_START)
    // Room after the last cover so it can reach the slot.
@@ -368,18 +354,18 @@ internal fun ShelfScreen(app:TvApp,tiles:List<Shown>,px:Int,swap:androidx.compos
    morph.rtl=rtl
    // The row: always composed, so Back focuses its cover at once; in the details it is moved and faded, never laid out again.
    // Clipped at its top alone, so sliding up it never draws over the tab bar while the lifted cover's shadow shows below it.
-   // MyGS Launcher: only while it slides; at rest the focused cover's halo rises over the bar whole.
-   // MyGS Launcher: the covers run on to the screen's edges past the side margins.
+   // Only while it slides; at rest the focused cover's halo rises over the bar whole.
+   // The covers run on to the screen's edges past the side margins.
    // At rest it is over the page, so a tap or the mouse reaches the covers; moving, the travelling cover passes above it.
    Box(Modifier.layout{m,c->val p=m.measure(c);layout(p.width,p.height){p.place(0,0,if(rowOnTop.value)1f else 0f)}}
-    .fillMaxWidth().toScreenEdges(ROW_BLEED).topClip{if(!BuildConfig.LAUNCHER||morph.p.value>0f)0f else Float.NEGATIVE_INFINITY}.then(morph.row)){
+    .fillMaxWidth().toScreenEdges(ROW_BLEED).topClip{if(morph.p.value>0f)0f else Float.NEGATIVE_INFINITY}.then(morph.row)){
     val slot=remember(density,rtl,menu){
      val normal=with(density){SlotSpec((SHELF_START+ROW_BLEED).toPx(),rtl)}
      menu?.scroll?.guard(normal){app.ui.keys}?:normal
     }
     CompositionLocalProvider(LocalBringIntoViewSpec provides slot){
      // Up from a cover goes to the Library tab ([ShelfMove.Tabs]).
-     // MyGS Launcher: the row's own bounds hold the lifted cover's halo and shadow ([SHELF_ROW_ROOM]): its clip never cuts them.
+     // The row's own bounds hold the lifted cover's halo and shadow ([SHELF_ROW_ROOM]): its clip never cuts them.
      LazyRow(Modifier.fillMaxWidth().swapIn(swap,density).liftRoom(SHELF_ROW_ROOM,SHELF_ROW_ROOM).rowToolsShift({tools})
       .onFocusChanged{if(it.hasFocus){zone=ShelfZone.COVER;nav.focus.remove("shelf")}}
       // Entering the row from above lands on the selected cover, not the nearest one.
@@ -400,14 +386,14 @@ internal fun ShelfScreen(app:TvApp,tiles:List<Shown>,px:Int,swap:androidx.compos
        val keepCover={frost?.anchor==GAME_FROST_ANCHOR&&sel.value==key}
        val softened=frost?.run{Modifier.aroundMenu(keepCover,outset=28.dp)}?:Modifier
        val tracked=if(selected)menu?.run{Modifier.track(ShelfGameMenu.Artwork.ROW_COVER)}?:Modifier else Modifier
-       // MyGS Launcher: three dots before the first cover say the row's tools lie past it.
-       val dots=if(BuildConfig.LAUNCHER&&i==0)Modifier.toolDots(toolsMorph,SHELF_LIFT+TOOL_DOTS_GAP,LocalRowShade.current) else Modifier
+       // Three dots before the first cover say the row's tools lie past it.
+       val dots=if(i==0)Modifier.toolDots(toolsMorph,SHELF_LIFT+TOOL_DOTS_GAP,LocalRowShade.current) else Modifier
        Tile(app,s,px,dots.then(travel).width(SHELF_COVER).then(softened).then(tracked).focusRequester(requester(key)).then(entry)
-        .then(rowEnds(i,tiles.size,if(BuildConfig.LAUNCHER){{e->if(toolsGate.opens(app.ui,e)){app.ui.cue(Cue.NAVIGATE);tools=true}}}else null)),
-        onFocused={select();if(i==0)toolsGate.arrived(app.ui.directionHeld,app.ui.directionUps)},look=!away,newMark=BuildConfig.LAUNCHER,kind=FocusLook.COVER,holdLook=if(frost!=null)keepCover else null){
+        .then(rowEnds(i,tiles.size){e->if(toolsGate.opens(app.ui,e)){app.ui.cue(Cue.NAVIGATE);tools=true}}),
+        onFocused={select();if(i==0)toolsGate.arrived(app.ui.directionHeld,app.ui.directionUps)},look=!away,kind=FocusLook.COVER,holdLook=if(frost!=null)keepCover else null){
         // A tap or click on another cover selects it, to the slot; on the selected one it is A.
         tools=false
-        if(BuildConfig.LAUNCHER)nav.homeRow=HomeRow.GAMES
+        nav.homeRow=HomeRow.GAMES
         menu?.scroll?.allowFocusScroll()
         if(sel.value!=key){select();runCatching{requester(key).requestFocus()};scope.launch{row.animateScrollToItem(i)}}
         else{bodyKey=key;runFor=key}
@@ -416,7 +402,7 @@ internal fun ShelfScreen(app:TvApp,tiles:List<Shown>,px:Int,swap:androidx.compos
      }
     }
     // Composed while closed too, so Left only flips state ([RowTools]).
-    if(BuildConfig.LAUNCHER)RowTools(app,remember{gamesTools(app,::toolMenuClosed)},toolsMorph,Modifier.align(Alignment.CenterStart).padding(start=ROW_BLEED+SHELF_INFO_START),
+    RowTools(app,remember{gamesTools(app,::toolMenuClosed)},toolsMorph,Modifier.align(Alignment.CenterStart).padding(start=ROW_BLEED+SHELF_INFO_START),
      onExitRight=::closeTools,firstFocus=toolsFirst)
    }
    // Over the row, so the travelling cover passes above its neighbours.
@@ -432,14 +418,12 @@ internal fun ShelfScreen(app:TvApp,tiles:List<Shown>,px:Int,swap:androidx.compos
 private fun ShelfPage(app:TvApp,page:androidx.compose.foundation.lazy.LazyListState,swap:androidx.compose.animation.core.Animatable<Float,*>,
  density:androidx.compose.ui.unit.Density,tools:()->Boolean,onHomeRow:()->Boolean,drawBody:State<Boolean>,active:State<ShelfHeadSlot?>,
  warm:State<ShelfHeadSlot?>,zone:State<ShelfZone>,morph:ShelfMorph,area:Dp,columns:Int,enter:FocusRequester,onButtons:(Boolean)->Unit){
- val launcher=BuildConfig.LAUNCHER
  LazyColumn(Modifier.fillMaxSize().swapIn(swap,density).rowToolsShift(tools)
   .focusProperties{onEnter={if(!onHomeRow())cancelFocusChange()}}.focusGroup().drawWithContent{if(drawBody.value)drawContent()},
   state=page,contentPadding=PaddingValues(bottom=SHELF_BOTTOM),verticalArrangement=Arrangement.spacedBy(SHELF_INFO_GAP)){
-  if(launcher)item(key="head"){ShelfWarmHead(app,active,warm,morph,area,enter,onButtons)}
+  item(key="head"){ShelfWarmHead(app,active,warm,morph,area,enter,onButtons)}
   val b=active.value?.body?.value
-  if(b!=null)gameBodyItems(app,b,cover=false,armed=if(launcher)false else shelfArmed(zone.value),focusPrefix="shelf",
-   columns=columns,shelf=morph,area=area,enter=enter,includeHead=!launcher,onButtons=onButtons)
+  if(b!=null)gameBodyItems(app,b,columns,morph)
  }
 }
 
@@ -459,11 +443,11 @@ private fun ShelfLayers(app:TvApp,active:State<ShelfHeadSlot?>,menu:ShelfGameMen
 private fun ShelfBodies(app:TvApp,shelfActive:Boolean,sel:State<String>,selection:State<String>,zone:State<ShelfZone>,
  morph:ShelfMorph,run:MutableState<String?>,more:MutableState<String?>,latest:Array<GameBodyState?>,toDetails:State<()->Unit>,
  active:MutableState<ShelfHeadSlot?>,warm:MutableState<ShelfHeadSlot?>){
- val nav=app.nav;val launcher=BuildConfig.LAUNCHER
+ val nav=app.nav
  val header=LocalGamesHeader.current
  val bodyKey=selection.value
  val showBody=header.value&&shelfActive
- val prepared=rememberShelfWarmKey(launcher&&shelfActive,header,sel,selection,zone)
+ val prepared=rememberShelfWarmKey(shelfActive,header,sel,selection,zone)
  val activeKey=bodyKey.takeIf{showBody}
  // Keep the prepared game's model and the head's content identity when it becomes active.
  val warmKey=prepared?.takeUnless{it==activeKey}
@@ -471,7 +455,7 @@ private fun ShelfBodies(app:TvApp,shelfActive:Boolean,sel:State<String>,selectio
  var incoming:ShelfHeadSlot?=null
  for(gameKey in listOfNotNull(activeKey,warmKey))key(gameKey){
   val current=gameKey==activeKey
-  val model=rememberGameBody(app,gameKey,updateBackdrop=!launcher,active=current,opened={opensGame(zone.value)})
+  val model=rememberGameBody(app,gameKey,active=current,opened={opensGame(zone.value)})
   val state=rememberUpdatedState(model)
   val slot=remember{ShelfHeadSlot(state)}
   if(current)shown=slot else incoming=slot
@@ -533,12 +517,12 @@ fun HiddenEnded(app:TvApp,keys:Collection<String>){
 
 /**
  * Right on the last cover and Left on the first stay put: the row does not loop, and focus does not leave it sideways.
- * With [onStart] (MyGS Launcher), Left on the first cover opens the row's tools instead.
+ * Left on the first cover asks [onStart] for the row's tools.
  */
-private fun rowEnds(index:Int,count:Int,onStart:((android.view.KeyEvent)->Unit)?)=Modifier.onPreviewKeyEvent{
+private fun rowEnds(index:Int,count:Int,onStart:(android.view.KeyEvent)->Unit)=Modifier.onPreviewKeyEvent{
  if(it.key!=Key.DirectionRight&&it.key!=Key.DirectionLeft)return@onPreviewKeyEvent false
  if(towardsEnd(it.key==Key.DirectionRight,Strings.rightToLeft))index==count-1
- else index==0&&run{if(onStart!=null&&it.type==KeyEventType.KeyDown)onStart(it.nativeKeyEvent);true}
+ else index==0&&run{if(it.type==KeyEventType.KeyDown)onStart(it.nativeKeyEvent);true}
 }
 
 /**
@@ -552,7 +536,7 @@ internal fun Modifier.topClip(top:()->Float={0f})=drawWithContent{
 
 /**
  * Focus brings a cover to the slot at the row's start ([start] from its edge; the right edge in a right-to-left language).
- * MyGS Launcher: the box asked for is the cover's resting box however far it has lifted ([tvFocus] reports it so), so a
+ * The box asked for is the cover's resting box however far it has lifted ([tvFocus] reports it so), so a
  * cover lands the same whether focus reaches it grown or still ungrown (round 5 on the TV: back from the game view a
  * cover landed one lift past the content start).
  */

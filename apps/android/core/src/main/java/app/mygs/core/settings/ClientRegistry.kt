@@ -14,7 +14,6 @@ import org.json.JSONObject
 fun ClientSettings.registryValues():Map<String,Any?> = mapOf(
  "app.language" to (language.ifEmpty{"system"}),
  "appearance.reduced_motion" to reducedMotion,
- "appearance.library_layout" to libraryLayout,
  "appearance.sounds" to sounds,
  "appearance.sound_volume" to volume,
  "updates.check_host" to checkHostUpdates,
@@ -74,7 +73,6 @@ fun ClientSettings.applyRegistry(key:String,value:Any?):Boolean {
  return when(key){
   "app.language"->set(text()?.let{if(it=="system")AppLanguage.SYSTEM else it}){changeLanguage(it)}
   "appearance.reduced_motion"->set(bool(),::changeReducedMotion)
-  "appearance.library_layout"->set(text(),::changeLibraryLayout)
   "appearance.sounds"->set(bool(),::changeSounds)
   "appearance.sound_volume"->set(int(),::changeVolume)
   "updates.check_host"->set(bool(),::changeCheckHostUpdates)
@@ -123,8 +121,8 @@ fun ClientSettings.undo(key:String):()->Unit = when(key){
  else->{val value=registryValues()[key];{applyRegistry(key,value)}}
 }
 
-/** What the host trims choices by (`DeviceFacts`): this device's decoder, screen and rates, and whether it is MyGS Launcher. */
-fun deviceFacts(support:DecodeSupport?,refreshRates:List<Int>,launcher:Boolean,lastCodec:String?)=JSONObject().apply{
+/** What the host trims choices by (`DeviceFacts`): this device's decoder, screen and rates. */
+fun deviceFacts(support:DecodeSupport?,refreshRates:List<Int>,lastCodec:String?)=JSONObject().apply{
  support?.let{s->
   if(s.maxFps>0)put("max_fps",s.maxFps)
   screenSize(s)?.let{(w,h)->put("screen",JSONArray(listOf(w,h)))}
@@ -134,6 +132,7 @@ fun deviceFacts(support:DecodeSupport?,refreshRates:List<Int>,launcher:Boolean,l
   s.hdrUnavailable?.let{put("hdr_unavailable",it)}
  }
  put("refresh_rates",JSONArray(refreshRates))
- put("launcher",launcher)
+ // A host up to 0.53 offers the TV a Library layout without it.
+ put("launcher",true)
  lastCodec?.let{put("last_codec",it)}
 }

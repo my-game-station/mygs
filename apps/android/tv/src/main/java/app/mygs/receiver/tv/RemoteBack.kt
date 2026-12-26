@@ -1,14 +1,13 @@
 package app.mygs.receiver.tv
 
 import android.view.KeyEvent
-import app.mygs.receiver.BuildConfig
 
 /**
  * A keyboard's Escape is Back on every screen, so it closes one layer (a menu, a panel, the search) as Back and B do.
  * It goes straight to Back's handlers: sent on as a Back key, Compose would spend it as a focus exit. During a stream
- * it stays the game's own key. MyGS Launcher only: MyGS TV keeps its own keys.
+ * it stays the game's own key.
  */
-fun escapeIsBack(keyCode:Int,streaming:Boolean,launcher:Boolean=BuildConfig.LAUNCHER)=launcher&&keyCode==KeyEvent.KEYCODE_ESCAPE&&!streaming
+fun escapeIsBack(keyCode:Int,streaming:Boolean)=keyCode==KeyEvent.KEYCODE_ESCAPE&&!streaming
 
 /**
  * The remote's Back while the overlay is closed during a stream: the stream takes its press and opens the overlay on

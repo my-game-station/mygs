@@ -250,7 +250,6 @@ pub(super) const SETTINGS: &[(&str, &str, &str)] = &[
     ("streaming.latency.help@phone", "How much sound this phone keeps ready and how long it waits for a late video packet. Less is quicker. More rides out an unsteady connection.", ""),
     ("streaming.latency.help@tv", "How much sound this TV keeps ready and how long it waits for a late video packet. Less is quicker. More rides out an unsteady connection.", ""),
     ("streaming.fec.help@android", "Send recovery data for lost packets.", ""),
-    ("appearance.library_layout.help@android", "How the library shows your games.", ""),
     ("display.avoid_cutout.help@android", "Stream the screen's size less the camera cutout, so no part of the picture sits behind it.", ""),
     ("display.aspect.help@android", "Fit shows the whole picture, Fill fills the screen and crops the edges, Stretch fills it and changes the shape.", ""),
     ("input.swap_face_buttons.help@android", "Swap A with B and X with Y for the game.", ""),

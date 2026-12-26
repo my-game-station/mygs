@@ -30,7 +30,6 @@ import androidx.compose.ui.unit.min
 import kotlin.math.abs
 import kotlinx.coroutines.flow.first
 import kotlin.math.roundToInt
-import app.mygs.receiver.BuildConfig
 
 /** Shelf covers: smaller than the grid's so the selected game's buttons show under the row; decoded at the grid's size (106 dp). */
 internal val SHELF_COVER=86.dp
@@ -42,45 +41,45 @@ internal val SHELF_LIFT=SHELF_COVER*((FocusLook.COVER.scale-1f)/2f)
  * The covers' start inset at rest: the focused cover, grown, lands with its edge on the content start, the same for the
  * first game and a later one in the slot.
  */
-internal val SHELF_START=if(BuildConfig.LAUNCHER)SHELF_INFO_START+SHELF_LIFT else 24.dp
+internal val SHELF_START=SHELF_INFO_START+SHELF_LIFT
 /**
  * Below the lifted cover before the info at rest: air, so the cover flies clear of the logo and its shadow fades over it
- * (round 5 on the TV: 12 dp read cramped). MyGS Launcher only ([SHELF_REST_FLOOR]).
+ * (round 5 on the TV: 12 dp read cramped). See [SHELF_REST_FLOOR].
  */
 internal val SHELF_SHADOW=32.dp
 /**
- * The Shelf info's logo slot, the space under the logo and the gaps around the buttons. MyGS Launcher gives the 20 dp the
- * wider [SHELF_SHADOW] took back here, so the buttons and the facts line keep their place on a 1080p screen.
+ * The Shelf info's logo slot, the space under the logo and the gaps around the buttons: small, for the room
+ * [SHELF_SHADOW] takes, so the buttons and the facts line keep their place on a 1080p screen.
  */
-internal val SHELF_LOGO=if(BuildConfig.LAUNCHER)100.dp else 108.dp
-internal val SHELF_LOGO_GAP=if(BuildConfig.LAUNCHER)6.dp else 10.dp
-internal val SHELF_HEAD_GAP=if(BuildConfig.LAUNCHER)12.dp else 16.dp
+internal val SHELF_LOGO=100.dp
+internal val SHELF_LOGO_GAP=6.dp
+internal val SHELF_HEAD_GAP=12.dp
 /**
- * Above the row of covers, under the tab bar. MyGS Launcher: the covers close under the bar, at one place on the screen (the bar
- * and Home's top are fixed); the lifted cover's halo is not clipped there but rises over the bar. MyGS TV keeps its ringed cover's 24 dp.
+ * Above the row of covers, under the tab bar. The covers close under the bar, at one place on the screen (the bar
+ * and Home's top are fixed); the lifted cover's halo is not clipped there but rises over the bar.
  */
 internal val SHELF_TOP=24.dp
 /**
- * MyGS Launcher: the room the row of covers takes past its place above and below, so a lifted cover's halo and shadow
+ * The room the row of covers takes past its place above and below, so a lifted cover's halo and shadow
  * fit inside the row's own clip (a scrolling row clips just past its bounds) now that [SHELF_TOP] is small.
  */
-internal val SHELF_ROW_ROOM=if(BuildConfig.LAUNCHER)40.dp else 0.dp
+internal val SHELF_ROW_ROOM=40.dp
 /** Above the game view (its cover, logo and buttons), under the tab bar. */
-internal val SHELF_PAGE_TOP=if(BuildConfig.LAUNCHER)32.dp else 24.dp
+internal val SHELF_PAGE_TOP=32.dp
 /**
  * The least [shelfRestDown] (from the info's place, [SHELF_PAGE_TOP] down): under the row of covers, lifted with its
- * shadow (MyGS TV: grown 1.5x and ringed).
+ * shadow.
  */
-internal val SHELF_REST_FLOOR=if(BuildConfig.LAUNCHER)SHELF_TOP-SHELF_PAGE_TOP+SHELF_COVER*1.5f*(1f+(FocusLook.COVER.scale-1f)/2f)+SHELF_SHADOW else SHELF_TOP+SHELF_COVER*1.5f+18.dp
+internal val SHELF_REST_FLOOR=SHELF_TOP-SHELF_PAGE_TOP+SHELF_COVER*1.5f*(1f+(FocusLook.COVER.scale-1f)/2f)+SHELF_SHADOW
 internal val SHELF_GAP=24.dp
 /** The details' room below their last item. */
 internal val SHELF_BOTTOM=24.dp
 /**
  * The facts footer's bottom edge above the screen's at rest: the info line, buttons and tags stand on it, each on one
- * line for every game, and the logo grows up from the tags. MyGS Launcher: lower than MyGS TV's start inset.
+ * line for every game, and the logo grows up from the tags.
  */
-internal val SHELF_REST_BOTTOM=if(BuildConfig.LAUNCHER)16.dp else SHELF_BOTTOM
-/** Between the details' cover and the logo, as on the game page. */
+internal val SHELF_REST_BOTTOM=16.dp
+/** Between the details' cover and the logo. */
 internal val SHELF_COVER_GAP=36.dp
 /** Between the tags and the buttons, and the buttons and the facts. */
 internal val SHELF_INFO_GAP=16.dp
@@ -106,14 +105,14 @@ fun shelfStaged(expanded:Boolean,staged:Int,total:Int)=if(expanded)total else st
 /** [p]'s part between [from] and [to] of the one transition (0 before, 1 after), eased: running p back plays every part in reverse. */
 fun shelfStage(p:Float,from:Float,to:Float):Float=Motion.Easing.transform(((p-from)/(to-from)).coerceIn(0f,1f))
 
-/** The details' cover width: the game page's, less on a short screen so the details below it keep a third of the screen. */
+/** The details' cover width: [GAME_COVER], less on a short screen so the details below it keep a third of the screen. */
 fun shelfCoverWidth(area:Dp):Dp=((area*2f/3f-SHELF_PAGE_TOP)/1.5f).coerceIn(SHELF_COVER,GAME_COVER)
 
 /**
  * How far the info sits below its laid out place (SHELF_PAGE_TOP under the page's top) at rest: the facts footer's bottom
  * ([factsEnd], always reserved right under the buttons) SHELF_REST_BOTTOM above [area]'s edge, so the tags, the buttons
- * and the footer stay put whatever the logo's height; lifted only so a note under them ([columnEnd], the info's height;
- * MyGS TV, MyGS Launcher shows notes beside the buttons) still shows, and never up over the row of covers, lifted with its
+ * and the footer stay put whatever the logo's height; lifted only so anything under them ([columnEnd], the info's height)
+ * still shows, and never up over the row of covers, lifted with its
  * shadow (wrapped buttons at the info's narrower details width would push it there).
  */
 fun shelfRestDown(area:Dp,factsEnd:Dp,columnEnd:Dp):Dp=

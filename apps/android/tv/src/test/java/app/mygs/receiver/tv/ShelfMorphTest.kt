@@ -8,7 +8,6 @@ import org.junit.Test
 import kotlinx.coroutines.launch
 import app.mygs.ui.LIFT_GLOW_BLUR
 import app.mygs.ui.LIFT_GLOW_SPREAD
-import app.mygs.receiver.BuildConfig
 
 class ShelfMorphTest {
  @Test fun stageIsFlatOutsideItsWindow(){
@@ -61,7 +60,6 @@ class ShelfMorphTest {
   * facts line ends on the same line, so the buttons and tags above it do too: the floor is never what holds the info.
   */
  @Test fun restAnchorsTheInfoFromTheBottomOnTheTv(){
-  if(!BuildConfig.LAUNCHER)return
   val area=540.dp-(Tv.SafeY-BAR_TOP_CUT)-BAR_H
   // Logo, its gap, tags (a 28 dp chip), the gap, the 44 dp buttons, the gap, a 22 dp facts line.
   for(logo in listOf(0.dp,40.dp,SHELF_LOGO)){
@@ -70,7 +68,6 @@ class ShelfMorphTest {
    assertTrue(down>SHELF_REST_FLOOR)
    assertEquals((area-SHELF_REST_BOTTOM).value,(SHELF_PAGE_TOP+down+facts).value,1e-3f)
   }
-  // The bottom margin is less than MyGS TV's: the info sits lower.
   assertTrue(SHELF_REST_BOTTOM<SHELF_BOTTOM)
  }
 
@@ -105,11 +102,10 @@ class ShelfMorphTest {
   assertEquals(SHELF_REST_FLOOR.value,down.value,1e-3f)
  }
 
- /** The floor leaves the lifted cover's bottom growth and shadow clear (MyGS Launcher); MyGS TV keeps its ringed cover's. */
+ /** The floor leaves the lifted cover's bottom growth and shadow clear. */
  @Test fun restFloorClearsTheLiftedCover(){
   // MyGS Launcher: the info's top at the floor (from the game view's top) is the row's lifted cover bottom plus its shadow.
-  if(BuildConfig.LAUNCHER)assertEquals((SHELF_TOP+SHELF_COVER*1.5f*FocusLook.COVER.scale.let{1f+(it-1f)/2f}+SHELF_SHADOW).value,(SHELF_PAGE_TOP+SHELF_REST_FLOOR).value,1e-3f)
-  else assertEquals((24.dp+SHELF_COVER*1.5f+18.dp).value,SHELF_REST_FLOOR.value,1e-3f)
+  assertEquals((SHELF_TOP+SHELF_COVER*1.5f*FocusLook.COVER.scale.let{1f+(it-1f)/2f}+SHELF_SHADOW).value,(SHELF_PAGE_TOP+SHELF_REST_FLOOR).value,1e-3f)
  }
 
  /**
@@ -117,7 +113,6 @@ class ShelfMorphTest {
   * slimmer logo slot and gaps give that room back, so a full logo's buttons and facts line sit no lower than in round 5.
   */
  @Test fun liftedCoverHasAirAboveTheLogoAndTheFooterKeepsItsPlace(){
-  if(!BuildConfig.LAUNCHER)return
   val coverBottom=SHELF_TOP+SHELF_COVER*1.5f*(1f+(FocusLook.COVER.scale-1f)/2f)
   val air=SHELF_PAGE_TOP+SHELF_REST_FLOOR-coverBottom
   assertTrue(air.value in 28f..36f)
@@ -128,8 +123,7 @@ class ShelfMorphTest {
 
  /** MyGS Launcher: on Home the halo room rises behind the Games title, so the covers sit right under it as Apps' do. */
  @Test fun homeGamesCoversSitRightUnderTheirTitle(){
-  if(BuildConfig.LAUNCHER)assertEquals(12f,(SHELF_TOP-GAMES_HALO_ROOM).value,1e-3f)
-  else assertEquals(0f,GAMES_HALO_ROOM.value,1e-3f)
+  assertEquals(12f,(SHELF_TOP-GAMES_HALO_ROOM).value,1e-3f)
  }
 
  /**
@@ -137,7 +131,6 @@ class ShelfMorphTest {
   * top), and the lifted cover's halo, no longer clipped at Home's top, fades out before the screen's edge.
   */
  @Test fun coversSitHighAndTheirHaloFitsOnScreen(){
-  if(!BuildConfig.LAUNCHER)return
   val coverTop=Tv.SafeY-BAR_TOP_CUT+BAR_H+SHELF_TOP
   assertEquals(86f,coverTop.value,1e-3f)
   // The halo's shape reaches past the lifted cover by its spread too.
@@ -149,15 +142,9 @@ class ShelfMorphTest {
   assertTrue(SHELF_TOP+SHELF_ROW_ROOM>=reach)
  }
 
- /** MyGS TV keeps its own Shelf insets. */
- @Test fun mygsTvKeepsItsInsets(){
-  if(BuildConfig.LAUNCHER)return
-  assertEquals(24.dp,SHELF_START);assertEquals(24.dp,SHELF_TOP);assertEquals(24.dp,SHELF_PAGE_TOP)
- }
-
  /** The focused cover, grown, lands with its edge on the shared content start, as the info does. */
  @Test fun liftedCoverStartsOnTheContentStart(){
-  if(BuildConfig.LAUNCHER)assertEquals(Tv.ContentStart.value,(Tv.SafeX+SHELF_START-SHELF_COVER*((FocusLook.COVER.scale-1f)/2f)).value,1e-3f)
+  assertEquals(Tv.ContentStart.value,(Tv.SafeX+SHELF_START-SHELF_COVER*((FocusLook.COVER.scale-1f)/2f)).value,1e-3f)
   assertEquals(Tv.ContentStart,Tv.SafeX+SHELF_INFO_START)
  }
 

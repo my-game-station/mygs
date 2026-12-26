@@ -21,7 +21,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
 import kotlinx.coroutines.flow.first
@@ -37,11 +36,9 @@ import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.isSpecified
 import app.mygs.core.settings.*
 import app.mygs.ui.*
-import app.mygs.receiver.BuildConfig
 
 /** What every TV composable shares: cues, motion preference and the UI thread. */
 class TvUi(val sounds:Sounds,val settings:ClientSettings,val post:(()->Unit)->Unit) {
@@ -76,8 +73,7 @@ const val FAST_MOVE_MS=150L
 fun isFastMove(sincePrevious:Long)=sincePrevious in 0 until FAST_MOVE_MS
 
 /**
- * How a focused item shows focus in MyGS Launcher. MyGS TV ignores it and keeps its ring and
- * tint with the caller's grow ([PLAIN] aside).
+ * How a focused item shows focus.
  * - [TILE], [COVER], [SMALL]: a card lifts to one absolute [scale], whatever grow the caller passes, over a big soft
  *   deep soft shadow, a halo in its own colour and a sheen across its top: it flies (after tvOS).
  * - [ROW]: a row, menu option or button gets a flat accent tint and at most a [ROW_GROW_MAX] scale, no shadow.
@@ -100,10 +96,9 @@ fun resolveLook(kind:FocusLook,plain:Boolean,cardRadius:Boolean)=when{
  cardRadius->FocusLook.TILE
  else->FocusLook.ROW
 }
-/** The focused scale: MyGS TV grows by [grow]; MyGS Launcher lifts each [kind] to its own size ([launcher] true). */
-fun focusScale(kind:FocusLook,grow:Float,launcher:Boolean):Float=when{
+/** The focused scale: a card lifts to its [kind]'s own size, the rest grow by [grow]. */
+fun focusScale(kind:FocusLook,grow:Float):Float=when{
  kind==FocusLook.PLAIN->1f+grow*PLAIN_GROW
- !launcher->1f+grow
  kind.shadow->kind.scale
  else->1f+grow.coerceAtMost(ROW_GROW_MAX)
 }
@@ -117,18 +112,17 @@ fun rememberFocusProgress()=remember{Animatable(0f)}
  * height and [kind] its look. Read in the draw phase only.
  */
 fun Modifier.followLift(progress:Animatable<Float,AnimationVector1D>,kind:FocusLook,tileHeight:Dp)=
- if(!BuildConfig.LAUNCHER)this else graphicsLayer{translationY=(kind.scale-1f)*tileHeight.toPx()/2f*progress.value}
+ graphicsLayer{translationY=(kind.scale-1f)*tileHeight.toPx()/2f*progress.value}
 
 /** What a focused item remembers without composing: not state, so a focus move or hover redraws and recomposes nothing. */
 private class FocusFlags{var focused=false;var hovered=false;var pressed=false;var look=true}
 
 /**
- * The MyGS focus look on TV. MyGS TV: the focused item grows by [grow], gets a ring just outside
- * its edge and is tinted. MyGS Launcher: the look of [kind] ([FocusLook]). Focus is read in the draw and layout phases
+ * The MyGS focus look on TV: the look of [kind] ([FocusLook]), never a ring. Focus is read in the draw and layout phases
  * only, so a focus move redraws two items and recomposes none. Focusing runs faster than unfocusing.
  * A, Enter and the remote's centre key activate with the confirm cue.
  *
- * @param kind MyGS Launcher's look: [FocusLook.TILE], [FocusLook.COVER] or [FocusLook.SMALL] for cards, [FocusLook.ROW]
+ * @param kind [FocusLook.TILE], [FocusLook.COVER] or [FocusLook.SMALL] for cards, [FocusLook.ROW]
  *  for rows, menu options and buttons, [FocusLook.PLAIN] for the top bar; [FocusLook.AUTO] picks by [radius].
  * @param progress the item's focus progress from [rememberFocusProgress], to move a label ([followLift]) or recolour a
  *  fill in step with the look; null keeps it private.
@@ -138,10 +132,9 @@ fun Modifier.tvFocus(
  onClick:(()->Unit)?=null,
  radius:Dp=Tv.CardRadius,
  grow:Float=0.06f,
- ring:Boolean=true,
  onFocused:(()->Unit)?=null,
  cue:Cue=Cue.CONFIRM,
- /** False holds the focus look off (its grow and ring animate in once it is true again). */
+ /** False holds the focus look off (its grow and tint animate in once it is true again). */
  look:Boolean=true,
  /** A long press with touch or the mouse (the menu Y or Menu opens from the remote). */
  onLongClick:(()->Unit)?=null,
@@ -149,15 +142,14 @@ fun Modifier.tvFocus(
  plain:Boolean=false,
  kind:FocusLook=FocusLook.AUTO,
  progress:Animatable<Float,AnimationVector1D>?=null,
- /** MyGS Launcher: the halo's colour for a card ([glowInk] of its picture); null is soft white. */
+ /** The halo's colour for a card ([glowInk] of its picture); null is soft white. */
  glow:Color?=null,
  /** Holds the real item's current lift while its Home menu owns focus. */
  holdLook:(()->Boolean)?=null,
 ):Modifier {
  val ui=LocalTvUi.current
- val launcher=BuildConfig.LAUNCHER
  val k=resolveLook(kind,plain,radius==Tv.CardRadius||!radius.isSpecified)
- val scale=if(ui.reduced)1f else focusScale(k,grow,launcher)
+ val scale=if(ui.reduced)1f else focusScale(k,grow)
  val p=progress?:rememberFocusProgress()
  val flags=remember{FocusFlags()}
  val z=remember{mutableFloatStateOf(0f)}
@@ -171,7 +163,7 @@ fun Modifier.tvFocus(
   val on=(flags.focused||flags.hovered)&&flags.look
   if(on)z.floatValue=1f else if(z.floatValue>0f)z.floatValue=0.5f
   scope.launch{
-   if(!on&&launcher&&ui.fastMove)p.snapTo(0f)
+   if(!on&&ui.fastMove)p.snapTo(0f)
    else p.animateTo(if(on)1f else 0f,if(ui.reduced)Motion.micro() else if(on)Motion.focus() else Motion.peer())
    if(!on&&!flags.focused&&!flags.hovered)z.floatValue=0f
   }
@@ -184,9 +176,9 @@ fun Modifier.tvFocus(
    if(held)p.stop() else retarget()
   }
  }
- // MyGS Launcher: the mouse highlights what it is over with the same look until a direction key is used (a mouse never
+ // The mouse highlights what it is over with the same look until a direction key is used (a mouse never
  // moves the remote's focus, and a stale hover would leave two items looking focused).
- if(launcher)LaunchedEffect(interaction){
+ LaunchedEffect(interaction){
   var clear:kotlinx.coroutines.Job?=null
   interaction.interactions.collect{i->
    when(i){
@@ -200,20 +192,19 @@ fun Modifier.tvFocus(
   }
  }
  // Above its neighbours while focused or settling, so the grown item and its shadow are never covered: placed, not composed.
- // MyGS Launcher: a row is asked to show the item's resting box, outside its scale ([RestBox]).
- var m=(if(launcher&&scale>1f)this.then(RestBox) else this).layout{mm,c->val pl=mm.measure(c);layout(pl.width,pl.height){pl.place(0,0,z.floatValue)}}
+ // A row is asked to show the item's resting box, outside its scale ([RestBox]).
+ var m=(if(scale>1f)this.then(RestBox) else this).layout{mm,c->val pl=mm.measure(c);layout(pl.width,pl.height){pl.place(0,0,z.floatValue)}}
   .graphicsLayer{val s=1f+(scale-1f)*p.value;scaleX=s;scaleY=s}
  // The halo first, then the shadow over its lower half: lit around, dark below, the card flying between.
  val effects=LocalStartEffects.current
- if(launcher&&k.shadow)m=m.liftGlow(radius,glow?.toArgb()?:GLOW_INK,effects){p.value}
+ if(k.shadow)m=m.liftGlow(radius,glow?.toArgb()?:GLOW_INK,effects){p.value}
   .liftShadow(radius,narrow=true,strength=effects){p.value}
  m=m.drawWithContent{
    drawContent()
    val v=p.value
    if(v<=0f)return@drawWithContent
-   if(!launcher){if(k!=FocusLook.PLAIN)focusLook(radius,v,v,Tv.Accent,Tv.Foreground,ring)}
    // A flat accent wash, screened so white text stays white: no shadow, no sheen.
-   else if(k==FocusLook.ROW)drawRoundRect(Tv.Accent,alpha=ROW_TINT*v*effects(),cornerRadius=CornerRadius(radius.cornerPx(this,size)),blendMode=BlendMode.Screen)
+   if(k==FocusLook.ROW)drawRoundRect(Tv.Accent,alpha=ROW_TINT*v*effects(),cornerRadius=CornerRadius(radius.cornerPx(this,size)),blendMode=BlendMode.Screen)
   }
   .onFocusChanged{
    val now=it.isFocused
@@ -261,11 +252,11 @@ fun tvControls(ui:TvUi,nav:TvNav)=Controls(TvControls,{ui.cue(it)},{ui.reduced},
  {close->val before=nav.onBack;val route=nav.top;val mine={menuBack(nav.top==route){close(true)}};nav.onBack=mine
   {open->if(nav.onBack===mine)nav.onBack=if(open)null else before}},device="TV")
 
-/** MyGS Launcher: the soft shadow under a lifted text, so it floats without a pill: the top bar's own BAR_SHADOW. */
+/** The soft shadow under a lifted text, so it floats without a pill: the top bar's own BAR_SHADOW. */
 val TextLift=BAR_SHADOW
 
 /**
- * MyGS Launcher: lays a row out [edge] wider on each side than its slot, so its items run on to the screen's edges past
+ * Lays a row out [edge] wider on each side than its slot, so its items run on to the screen's edges past
  * the side margins; the row's own padding keeps its first item where it was.
  */
 fun Modifier.toScreenEdges(edge:androidx.compose.ui.unit.Dp)=layout{m,c->
@@ -275,7 +266,7 @@ fun Modifier.toScreenEdges(edge:androidx.compose.ui.unit.Dp)=layout{m,c->
  layout(p.width-2*e,p.height){p.place(-e,0)}
 }
 /**
- * MyGS Launcher: lays a scrolling row out [above] and [below] taller than it reports, its content padded by as much, so
+ * Lays a scrolling row out [above] and [below] taller than it reports, its content padded by as much, so
  * the row's own clip falls past its lifted cards' halo and shadow ([LIFT_ROOM_ABOVE], [LIFT_ROOM_BELOW]) and they fade out
  * softly. Its place and the room it takes in its column are unchanged.
  */
@@ -284,5 +275,5 @@ fun Modifier.liftRoom(above:Dp,below:Dp)=layout{m,c->
  val p=m.measure(c.copy(minHeight=c.minHeight+t+b,maxHeight=if(c.hasBoundedHeight)c.maxHeight+t+b else c.maxHeight))
  layout(p.width,(p.height-t-b).coerceAtLeast(0)){p.place(0,-t)}
 }
-/** The room the launcher's rows take past the side margins: the safe margin, in MyGS Launcher only. */
-val ROW_BLEED get()=if(BuildConfig.LAUNCHER)Tv.SafeX else 0.dp
+/** The room rows take past the side margins: the safe margin. */
+val ROW_BLEED=Tv.SafeX

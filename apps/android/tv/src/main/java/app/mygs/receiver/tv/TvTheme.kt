@@ -9,7 +9,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.mygs.ui.MygsColors
 import app.mygs.ui.ControlSizes
-import app.mygs.receiver.BuildConfig
 
 /** The MyGS tokens (docs/design.md section 8) for the TV. */
 object Tv {
@@ -56,12 +55,12 @@ object Tv {
 }
 
 /** The setting controls' sizes on the TV. */
-val TvControls=ControlSizes(rowHeight=48.dp,rowPadding=16.dp,rowGrow=if(BuildConfig.LAUNCHER)0.01f else 0.02f,radius=Tv.ControlRadius,cardRadius=Tv.CardRadius,
+val TvControls=ControlSizes(rowHeight=48.dp,rowPadding=16.dp,rowGrow=0.01f,radius=Tv.ControlRadius,cardRadius=Tv.CardRadius,
  row=Tv.Row,section=Tv.ScreenTitle,infoTitle=Tv.ItemTitle,infoText=Tv.Row.copy(color=Tv.Muted,lineHeight=21.sp),caption=Tv.Caption,hint=Tv.Hint,
  sectionIcon=18.dp,choiceMax=200.dp,linkMax=260.dp,sliderWidth=132.dp,sliderValue=84.dp,switchWidth=44.dp,switchHeight=24.dp,knob=18.dp,
  menuItem=40.dp,logo=26.dp,
  // MyGS Launcher also shows Home and the Android Settings card.
- homeItem=if(BuildConfig.LAUNCHER)55.dp else 62.dp,railItem=44.dp)
+ homeItem=55.dp,railItem=44.dp)
 
 /**
  * Motion tokens (docs/design.md section 9): one soft ease-out, four durations. Slower than before: focus lifts in at [FOCUS] and settles out at [PEER]; rows, the page's vertical moves and drill-ins take [DRILL].
@@ -72,12 +71,10 @@ object Motion {
  const val START_X2=0.24f
  const val START_Y2=1f
  val Easing=CubicBezierEasing(START_X1,START_Y1,START_X2,START_Y2)
- // MyGS TV keeps its own timing (120, 120, 220, 260).
- private val launcher=BuildConfig.LAUNCHER
- val MICRO=if(launcher)160 else 120
- val FOCUS=if(launcher)220 else 120
- val PEER=if(launcher)300 else 220
- val DRILL=if(launcher)340 else 260
+ val MICRO=160
+ val FOCUS=220
+ val PEER=300
+ val DRILL=340
  /** Startup uses the shared 120 ms and 220 ms tokens in both flavors. */
  fun <T> startFade(reduced:Boolean=false):FiniteAnimationSpec<T> = tween(startFadeMs(reduced),easing=Easing)
  fun startFadeMs(reduced:Boolean)=if(reduced)120 else 220

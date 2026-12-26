@@ -3,7 +3,7 @@
  <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES"/>
  <application android:label="MyGS Launcher" tools:replace="android:label">
   <!-- The TV's home screen: the Home button and start-up land here once it is the default home app. -->
-  <activity android:name=".tv.TvActivity" android:theme="@style/Theme.MygsLauncher" tools:replace="android:theme">
+  <activity android:name=".tv.TvActivity">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.HOME"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
   </activity>
   <!-- Android's notifications from other apps for the bell, once the owner grants notification access. Not an accessibility service. -->

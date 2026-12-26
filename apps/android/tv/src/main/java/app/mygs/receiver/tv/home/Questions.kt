@@ -67,7 +67,6 @@ import app.mygs.ui.group.invitedTitle
 import app.mygs.ui.joinButtons
 import kotlinx.coroutines.delay
 import app.mygs.core.library.Game
-import app.mygs.receiver.BuildConfig
 
 // A host's questions on the TV: the toast, the window and the join request's numbers. What shows and when
 // is [app.mygs.core.asks.AskCenter]'s; the list is [NoticeLayer]'s.
@@ -151,7 +150,7 @@ internal fun CardWindow(close:()->Unit,opaque:Boolean=false,content:@Composable 
   PadKeysInDialog()
   val window=(LocalView.current.parent as? DialogWindowProvider)?.window
   LaunchedEffect(window){window?.setDimAmount(0f)}
-  CompositionLocalProvider(LocalNav provides nav,LocalControls provides controls,LocalAskButton provides if(BuildConfig.LAUNCHER)LAUNCHER_ANSWER else null){
+  CompositionLocalProvider(LocalNav provides nav,LocalControls provides controls,LocalAskButton provides WINDOW_ANSWER){
    Box(Modifier.fillMaxSize().background(if(opaque)Tv.Background else Tv.Scrim.copy(alpha=WINDOW_DIM)).onPreviewKeyEvent{e->
     val down=e.type==KeyEventType.KeyDown
     when(e.key){
@@ -165,8 +164,8 @@ internal fun CardWindow(close:()->Unit,opaque:Boolean=false,content:@Composable 
  }
 }
 
-/** MyGS Launcher: an answer in a window, filled only while it has focus. */
-private val LAUNCHER_ANSWER:@Composable (String,Modifier,Boolean,Boolean,androidx.compose.ui.graphics.Color,()->Unit)->Unit={label,modifier,_,danger,_,press->
+/** An answer in a window, filled only while it has focus. */
+private val WINDOW_ANSWER:@Composable (String,Modifier,Boolean,Boolean,androidx.compose.ui.graphics.Color,()->Unit)->Unit={label,modifier,_,danger,_,press->
  WindowButton(label,press,modifier,if(danger)ButtonKind.DANGER else ButtonKind.SECONDARY,maxLines=2)
 }
 

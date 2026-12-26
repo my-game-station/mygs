@@ -2393,7 +2393,7 @@ dependencies = [
 
 [[package]]
 name = "mss-session"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "anyhow",
  "serde",
@@ -2401,7 +2401,7 @@ dependencies = [
 
 [[package]]
 name = "mss-transport"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "anyhow",
  "bytes",
@@ -2456,7 +2456,7 @@ checksum = "13d2233c9842d08cfe13f9eac96e207ca6a2ea10b80259ebe8ad0268be27d2af"
 
 [[package]]
 name = "mygs"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "accesskit",
  "accesskit_unix",
@@ -2507,7 +2507,7 @@ dependencies = [
 
 [[package]]
 name = "mygs-discovery"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "anyhow",
  "if-addrs",
@@ -2520,7 +2520,7 @@ dependencies = [
 
 [[package]]
 name = "mygs-downloads"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "anyhow",
  "libc",
@@ -2532,7 +2532,7 @@ dependencies = [
 
 [[package]]
 name = "mygs-extension"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "anyhow",
  "backhand",
@@ -2557,7 +2557,7 @@ dependencies = [
 
 [[package]]
 name = "mygs-library"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "anyhow",
  "libc",
@@ -2572,7 +2572,7 @@ dependencies = [
 
 [[package]]
 name = "mygs-page"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "anyhow",
  "serde",
@@ -2582,7 +2582,7 @@ dependencies = [
 
 [[package]]
 name = "mygs-runners"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "anyhow",
  "flate2",
@@ -2603,7 +2603,7 @@ dependencies = [
 
 [[package]]
 name = "mygs-store-contract"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "anyhow",
  "crc32fast",
@@ -2621,7 +2621,7 @@ dependencies = [
 
 [[package]]
 name = "mygs-store-epic"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "anyhow",
  "libc",
@@ -2639,7 +2639,7 @@ dependencies = [
 
 [[package]]
 name = "mygs-store-steam"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "anyhow",
  "libc",

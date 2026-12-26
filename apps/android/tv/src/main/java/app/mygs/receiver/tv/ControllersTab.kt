@@ -47,7 +47,7 @@ fun rememberPads(app:TvApp):Pair<List<PadRef.Local>,Map<String,List<HostPad>>>{
  return local to remote
 }
 
-/** MyGS Launcher's Controllers tab: this TV's controllers, then each host's, each opening its live test. */
+/** The Controllers tab: this TV's controllers, then each host's, each opening its live test. */
 @Composable
 fun ControllersTab(app:TvApp){
  val (local,remote)=rememberPads(app)

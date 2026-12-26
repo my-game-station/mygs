@@ -3,8 +3,4 @@
   <item name="android:windowSplashScreenBackground">@color/start_ground</item>
   <item name="android:windowSplashScreenAnimatedIcon">@drawable/start_mark</item>
  </style>
- <style name="Theme.MygsLauncher" parent="Theme.MygsLauncher.Base">
-  <item name="android:windowSplashScreenBackground">@color/start_ground</item>
-  <item name="android:windowSplashScreenAnimatedIcon">@drawable/start_mark</item>
- </style>
 </resources>

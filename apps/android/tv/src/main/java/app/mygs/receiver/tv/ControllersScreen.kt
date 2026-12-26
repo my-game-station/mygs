@@ -1,16 +1,5 @@
 package app.mygs.receiver.tv
 
-import android.os.Build
-import android.os.SystemClock
-import android.os.VibrationEffect
-import android.view.InputDevice
-import android.view.KeyEvent
-import android.view.MotionEvent
-import app.mygs.receiver.PadBit
-import app.mygs.receiver.PadDevice
-import app.mygs.receiver.PadProfile
-import app.mygs.receiver.PadState
-import app.mygs.receiver.padDevice
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -63,7 +52,6 @@ import app.mygs.core.pads.*
 import app.mygs.core.settings.*
 import app.mygs.core.stream.*
 import app.mygs.ui.*
-import app.mygs.receiver.BuildConfig
 
 
 /** A controller's model as a still icon, for a tile. */
@@ -139,7 +127,7 @@ fun PadTestScreen(app:TvApp,pad:PadRef){
  val checklist=testButtons(family,extras=!local)
  // During a test the local controller under test is captured whole; before it, it navigates the page like any other.
  SettingMenuHost(Modifier.fillMaxSize()){
- Column(Modifier.fillMaxSize().padding(top=18.dp,start=if(BuildConfig.LAUNCHER)TAB_START else 0.dp).onPreviewKeyEvent{pad is PadRef.Local&&app.padMonitor.owns(it.nativeKeyEvent.deviceId)}){
+ Column(Modifier.fillMaxSize().padding(top=18.dp,start=TAB_START).onPreviewKeyEvent{pad is PadRef.Local&&app.padMonitor.owns(it.nativeKeyEvent.deviceId)}){
   Row(verticalAlignment=Alignment.Bottom){
    Txt(FAMILY_NAMES[family]?:"Controller",Tv.PageTitle)
    Spacer(Modifier.width(14.dp))

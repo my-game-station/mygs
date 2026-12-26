@@ -83,8 +83,8 @@ class UpdateShots {
   val quiet=object:HapticActuator{override val available=false;override val amplitudeControl=false;override fun play(pattern:HapticPattern){};override fun cancel(){}}
   val app=TvApp(ui,TvNav(),model,{ArtCache(activity,model)},{TvPlayer(HapticRouter(quiet){0L},{JSONObject()},{null})},
    GroupController(PreviewGroup("alone"),"","TV","tv",{post{it.run()}}),{_,_,_->},{},{emptyList()},LocalPadMonitor(),
-   if(BuildConfig.LAUNCHER)HomeLists(activity).apply{put("apps",emptyList<HomeApp>());put("inputs",emptyList<HomeInput>())} else null,
-   if(BuildConfig.LAUNCHER)LauncherReveal(cold=false) else null,"apps",{GameStreamSettings(prefs,prefs,tv=true)},{HostGameValues(it,{_,_,_,_->null},{},{60},post)})
+   if(HOME_APP)HomeLists(activity).apply{put("apps",emptyList<HomeApp>());put("inputs",emptyList<HomeInput>())} else null,
+   LauncherReveal(cold=false),"apps",{GameStreamSettings(prefs,prefs,tv=true)},{HostGameValues(it,{_,_,_,_->null},{},{60},post)})
   val updates=ClientUpdates(activity,activity.lifecycleScope,model,settings,null,TvNotices::update){false}
   fun part(of:String)=Class.forName("app.mygs.core.updates.$of").declaredConstructors.first{it.parameterCount in 1..3}.apply{isAccessible=true}
   if(version!=null)updates.put("published",part("ClientUpdates\$OnlineOffer").newInstance(part("ReleaseFile").newInstance(version,"","")))
@@ -95,12 +95,12 @@ class UpdateShots {
   settle();app.act();settle()
   val view=activity.window.decorView
   val bitmap=Bitmap.createBitmap(view.width,view.height,Bitmap.Config.ARGB_8888);view.draw(Canvas(bitmap))
-  File(System.getProperty("joinShots")?:"build/join-shots").apply{mkdirs()}.resolve("${if(BuildConfig.LAUNCHER)"launcher" else "tv"}-$name.png").outputStream().use{bitmap.compress(Bitmap.CompressFormat.PNG,100,it)}
+  File(System.getProperty("joinShots")?:"build/join-shots").apply{mkdirs()}.resolve("${if(HOME_APP)"launcher" else "tv"}-$name.png").outputStream().use{bitmap.compress(Bitmap.CompressFormat.PNG,100,it)}
   updates.close();TvNotices.items.value=emptyList()
   controller.pause().stop().destroy()
  }
 
- /** The start screens: the theme's window picture, Android 12's round mask over the same mark, and the Launcher's own with its light half way. */
+ /** The start screens: the theme's window picture, Android 12's round mask over the same mark, and the app's own with its light half way. */
  private fun start(){
   val controller=Robolectric.buildActivity(ComponentActivity::class.java);controller.get().setTheme(android.R.style.Theme_Material_NoActionBar_Fullscreen)
   val activity=controller.setup().get();val d=activity.resources.displayMetrics.density
@@ -109,15 +109,15 @@ class UpdateShots {
    val b=Bitmap.createBitmap(w,h,Bitmap.Config.ARGB_8888);draw(Canvas(b))
    File(System.getProperty("joinShots")?:"build/join-shots","logo").apply{mkdirs()}.resolve("$name.png").outputStream().use{b.compress(Bitmap.CompressFormat.PNG,100,it)}
   }
-  val app=if(BuildConfig.LAUNCHER)"launcher" else "tv"
-  save("$app-start"){c->activity.getDrawable(if(BuildConfig.LAUNCHER)R.drawable.launcher_start else R.drawable.tv_start)!!.apply{setBounds(0,0,w,h)}.draw(c)}
+  val app=if(HOME_APP)"launcher" else "tv"
+  save("$app-start"){c->activity.getDrawable(R.drawable.tv_start)!!.apply{setBounds(0,0,w,h)}.draw(c)}
   save("$app-start-android12"){c->
    c.drawColor(activity.getColor(MygsR.color.start_ground))
    val side=(144*d).toInt()
    c.clipPath(android.graphics.Path().apply{addCircle(w/2f,h/2f,96*d,android.graphics.Path.Direction.CW)})
    activity.getDrawable(MygsR.drawable.start_mark)!!.apply{setBounds(w/2-side,h/2-side,w/2+side,h/2+side)}.draw(c)
   }
-  if(BuildConfig.LAUNCHER)save("launcher-start-light"){c->
+  save("$app-start-light"){c->
    val view=LauncherStartOverlay(activity,true)
    view.measure(View.MeasureSpec.makeMeasureSpec(w,View.MeasureSpec.EXACTLY),View.MeasureSpec.makeMeasureSpec(h,View.MeasureSpec.EXACTLY));view.layout(0,0,w,h);view.draw(c)
    // The animation's own picture moved to its middle, where the overlay puts it.

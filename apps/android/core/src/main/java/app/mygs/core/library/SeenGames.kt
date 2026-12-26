@@ -1,7 +1,7 @@
 package app.mygs.core.library
 
-/** The route that clears [game]'s New mark on its host; null when it has none or outside MyGS Launcher ([launcher]). */
-fun seenPath(game:Game,launcher:Boolean):String?=if(launcher&&game.isNew)"/mygs/v1/games/${game.id}/seen" else null
+/** The route that clears [game]'s New mark on its host; null when it has none. */
+fun seenPath(game:Game):String?=if(game.isNew)"/mygs/v1/games/${game.id}/seen" else null
 
 /**
  * Games whose New mark the owner cleared on this device. They show without it at once, also in answers the host gave

@@ -4,13 +4,6 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class TvStartupTest {
- @Test fun onlySlowColdStartsRevealTheLiveSplash(){
-  assertFalse(showLiveSplash(false,ready=false,elapsedMs=500))
-  assertFalse(showLiveSplash(true,ready=false,elapsedMs=299))
-  assertTrue(showLiveSplash(true,ready=false,elapsedMs=300))
-  assertFalse(showLiveSplash(true,ready=true,elapsedMs=300))
- }
-
  @Test fun keptAppsPreservePackageLabelsOrderAndMenuCapabilities(){
   val apps=listOf(HomeApp("z.tv","Télévision",removable=false),HomeApp("a.app","A \"label\"",tv=false))
   assertEquals(apps,restoreApps(keepApps(apps)))

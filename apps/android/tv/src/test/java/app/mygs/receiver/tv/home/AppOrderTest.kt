@@ -50,11 +50,6 @@ class AppOrderTest {
   val row=arrangeApps(apps("a","b","c"),listOf("a","b","c"),emptySet()).map{it.pkg}
   assertEquals(listOf("a","c","b"),moveApp(row,"b",1))
  }
- @Test fun searchMatchesLabel(){
-  assertEquals(true,appMatches(HomeApp("x","SmartTube"),"tube"))
-  assertEquals(false,appMatches(HomeApp("x","SmartTube"),"jelly"))
-  assertEquals(true,appMatches(HomeApp("x","SmartTube"),""))
- }
  @Test fun moveKeys(){
   // A keeps the new place; B, Back and Escape put the app back where it started; the rest stay with the move.
   assertEquals(MoveKey.LEFT,moveKey(android.view.KeyEvent.KEYCODE_DPAD_LEFT))

@@ -8,7 +8,7 @@ import org.junit.Test
 
 class ClientRegistryTest {
  /** Every registry key with an `Android tv_settings <pref>` store (core/src/settings_registry.rs, 21 December 2026). */
- private val androidKeys=setOf("app.language","appearance.reduced_motion","appearance.library_layout","appearance.sounds",
+ private val androidKeys=setOf("app.language","appearance.reduced_motion","appearance.sounds",
   "appearance.sound_volume","updates.check_host","display.resolution","display.fps","display.hdr","display.aspect",
   "streaming.video_codec","streaming.bitrate","streaming.max_bitrate","streaming.audio_codec","streaming.audio_channels",
   "streaming.system_audio_effects","streaming.microphone","streaming.audio","streaming.audio_frame","streaming.latency",
@@ -54,7 +54,7 @@ class ClientRegistryTest {
  }
 
  @Test fun facts_carry_what_the_host_trims_by(){
-  val f=deviceFacts(DecodeSupport(listOf("h264","hevc"),1920,1080,60,false,"No HDR screen",chroma444=true),listOf(60,90),true,"hevc")
+  val f=deviceFacts(DecodeSupport(listOf("h264","hevc"),1920,1080,60,false,"No HDR screen",chroma444=true),listOf(60,90),"hevc")
   assertEquals(60,f.getInt("max_fps"))
   assertEquals("[1920,1080]",f.getJSONArray("screen").toString())
   assertEquals("[\"h264\",\"hevc\"]",f.getJSONArray("codecs").toString())
