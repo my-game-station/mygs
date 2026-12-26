@@ -29,7 +29,7 @@ These come from the same build; do not mix them. Android has its own receiver in
   when that card's path has certainly failed.
 - GStreamer with its base, good, bad and libav plugins, PipeWire, and `pactl` for the game's own sound device.
 - Access to controllers: the packages install the udev rule, and `packaging/udev/` has it for other systems.
-- An open firewall: UDP 48189 for control and 48190 for media. The packages bring the firewalld service `mygs-desktop`.
+- An open firewall: UDP 48189 for control and 48190 for media. The packages bring the firewalld service `mygs`.
 
 ## Capture
 
