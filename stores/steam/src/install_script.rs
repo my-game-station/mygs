@@ -306,7 +306,7 @@ pub fn parse(bytes: &[u8], tokens: &Tokens) -> Result<Script> {
                 }
                 script.steps.push(Step::Run {
                     name: name.clone(),
-                    has_run_key: get(entry, "HasRunKey").and_then(Value::as_str).map(&text),
+                    has_run_key: get(entry, "HasRunKey").and_then(Value::as_str).map(text),
                     commands,
                 });
             }
