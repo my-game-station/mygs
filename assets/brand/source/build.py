@@ -9,11 +9,13 @@ NS = 'http://www.w3.org/2000/svg'
 ET.register_namespace('', NS)
 SYMBOL = ET.parse(ROOT / 'source/approved-symbol.svg').getroot()
 WORD = ET.parse(ROOT / 'source/wordmark.svg').getroot()
+# The two letters GS have their own colour: the blue of the ribbon's light, or its grey.
+BLUE=['#6DB0FF','#2F6FE0']
 STYLES={
- 'color':{'text':'#F3F6FA','background':'#151A21','symbol':'color'},
- 'color-on-light':{'text':'#151A21','background':'#F3F6FA','symbol':'color'},
- 'grayscale':{'text':'#F5F5F5','background':'#1B1B1B','symbol':'gray'},
- 'grayscale-on-light':{'text':'#1B1B1B','background':'#F5F5F5','symbol':'gray'},
+ 'color':{'gs':BLUE,'text':'#F3F6FA','background':'#151A21','symbol':'color'},
+ 'color-on-light':{'gs':BLUE,'text':'#151A21','background':'#F3F6FA','symbol':'color'},
+ 'grayscale':{'gs':['#B4B4B4','#7C7C7C'],'text':'#F5F5F5','background':'#1B1B1B','symbol':'gray'},
+ 'grayscale-on-light':{'gs':['#9A9A9A','#6A6A6A'],'text':'#1B1B1B','background':'#F5F5F5','symbol':'gray'},
  'white':{'text':'#FFFFFF','background':'#151A21','symbol':'#FFFFFF'},
  'dark':{'text':'#151A21','background':'#F3F6FA','symbol':'#151A21'},
  'flat-blue':{'text':'#4C8DFF','background':'#151A21','symbol':'#4C8DFF'}}
@@ -57,13 +59,23 @@ def symbol(prefix, x, y, size, mode):
     return g
 
 
-def word(x, y, color, scale=1):
+def word(prefix, x, y, color, gs=None, scale=1):
     g = ET.Element('g', transform=f'translate({x:g} {y:g}) scale({scale:g})')
     g.extend(content(WORD))
     for e in g.iter():
         for key in ('fill', 'stroke'):
             if e.get(key, 'none') != 'none':
                 e.set(key, color)
+    if gs:
+        fade = ET.Element('linearGradient', id=f'{prefix}-gs', gradientUnits='userSpaceOnUse', x1='100', y1='0', x2='196', y2='50')
+        for offset, stop in zip('01', gs):
+            ET.SubElement(fade, 'stop', {'offset': offset, 'stop-color': stop})
+        for e in g.iter():
+            if tag(e) == 'path' and e.get('d').startswith(('M142 ', 'M192 ')):
+                e.set('stroke', f'url(#{prefix}-gs)')
+        defs = ET.Element('defs')
+        defs.append(fade)
+        g.insert(0, defs)
     return g
 
 
@@ -73,23 +85,23 @@ def layouts(style, config):
     def mark(layout, x, y, size):
         return symbol(f'mygs-c2-{layout}-{style}', x, y, size, config['symbol'])
 
-    def letters(x, y, scale=1):
-        return word(x, y, config['text'], scale)
+    def letters(layout, x, y, scale=1):
+        return word(f'mygs-c2-{layout}-{style}', x, y, config['text'], config.get('gs'), scale)
 
     # Align the capitals to the ribbon's center. Let the descender hang below.
     stack_x = (220 - width * .84) / 2
     tile = ET.Element('rect', width='256', height='256', rx='56', fill=config['background'])
     return {
         'icon': (360, 360, [mark('icon', 0, 0, 360)]),
-        'wordmark': (width + 32, 94, [letters(16, 16)]),
+        'wordmark': (width + 32, 94, [letters('wordmark', 16, 16)]),
         'horizontal': (width + 156, 144, [
-            mark('horizontal', 16, 16, 112), letters(140, 47.5)]),
+            mark('horizontal', 16, 16, 112), letters('horizontal', 140, 47.5)]),
         'horizontal-reversed': (width + 156, 144, [
-            letters(16, 47.5), mark('horizontal-reversed', width + 28, 16, 112)]),
+            letters('horizontal-reversed', 16, 47.5), mark('horizontal-reversed', width + 28, 16, 112)]),
         'stacked': (220, 260, [
-            mark('stacked', 20, 12, 180), letters(stack_x, 192, .84)]),
+            mark('stacked', 20, 12, 180), letters('stacked', stack_x, 192, .84)]),
         'stacked-reversed': (220, 260, [
-            letters(stack_x, 16, .84), mark('stacked-reversed', 20, 80, 180)]),
+            letters('stacked-reversed', stack_x, 16, .84), mark('stacked-reversed', 20, 80, 180)]),
         'app-icon': (256, 256, [tile, mark('app-icon', 16, 16, 224)]),
     }
 

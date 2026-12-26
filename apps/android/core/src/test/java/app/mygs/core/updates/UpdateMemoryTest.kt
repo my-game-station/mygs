@@ -10,22 +10,23 @@ class UpdateMemoryTest {
  private val sum="ab".repeat(32)
  private val file=ReleaseFile("0.60.0","https://github.com/my-game-station/mygs/releases/download/v0.60.0/mygs-tv-0.60.0.apk",sum)
 
- @Test fun aGoodAnswerHoldsForSixHoursAlsoOverARestart(){
+ @Test fun aGoodAnswerHoldsForThreeHoursAlsoOverARestart(){
   val prefs=FakePrefs();val memory=UpdateMemory(prefs)
-  assertTrue("never read",memory.due(now))
+  assertTrue("never read",memory.due(now,false))
   memory.good(now,null)
   for(m in listOf(memory,UpdateMemory(prefs))){
-   assertFalse(m.due(now));assertFalse(m.due(now+6*hour-1));assertTrue(m.due(now+6*hour))
-   assertTrue("the clock was set back",m.due(now-1))
+   assertFalse(m.due(now,false));assertFalse(m.due(now+3*hour-1,false));assertTrue(m.due(now+3*hour,false))
+   assertFalse("opened again at once",m.due(now+hour/2-1,true));assertTrue("opened after a break",m.due(now+hour/2,true))
+   assertTrue("the clock was set back",m.due(now-1,false))
   }
  }
 
- @Test fun aFailureIsTriedAgainAfterAnHourAndKeepsWhatIsKnown(){
+ @Test fun aFailureIsTriedAgainAfterAQuarterAndKeepsWhatIsKnown(){
   val prefs=FakePrefs();val memory=UpdateMemory(prefs)
   memory.good(now,file)
   val later=now+7*hour
   memory.failed(later)
-  assertFalse(memory.due(later+hour-1));assertTrue(memory.due(later+hour))
+  assertFalse(memory.due(later+hour/4-1,true));assertTrue(memory.due(later+hour/4,false))
   assertEquals(file,memory.found("tv","0.53.1"))
   memory.good(later+hour,null)
   assertNull("withdrawn since",memory.found("tv","0.53.1"))
@@ -43,12 +44,14 @@ class UpdateMemoryTest {
   for(bad in listOf("","12",sum+"0","g".repeat(64)))assertNull(bad,keptRelease("tv","0.60.0",bad,"0.53.1"))
  }
 
- @Test fun aVersionIsToldOncePerStartAndNotWhileQuiet(){
-  val news=UpdateNews()
-  assertNull("in play",news.next("0.60.0",quiet=true))
-  assertEquals("0.60.0",news.next("0.60.0",quiet=false));assertNull(news.next("0.60.0",quiet=false))
-  assertEquals("0.61.0",news.next("0.61.0",quiet=false))
-  news.seen("0.62.0");assertNull("found by the person's own check",news.next("0.62.0",quiet=false))
+ @Test fun aVersionIsToldOnceADayAlsoOverARestartAndNotWhileQuiet(){
+  val prefs=FakePrefs();val news=UpdateNews(prefs)
+  assertNull("in play",news.next("0.60.0",quiet=true,now))
+  assertEquals("0.60.0",news.next("0.60.0",quiet=false,now))
+  assertNull("opened again",UpdateNews(prefs).next("0.60.0",quiet=false,now+23*hour))
+  assertEquals("a newer one at once","0.61.0",UpdateNews(prefs).next("0.61.0",quiet=false,now+23*hour))
+  assertNull(news.next("0.61.0",quiet=false,now+46*hour));assertEquals("0.61.0",news.next("0.61.0",quiet=false,now+47*hour))
+  news.seen("0.62.0",now);assertNull("found by the person's own check",news.next("0.62.0",quiet=false,now+hour))
  }
 
  @Test fun theRowSaysWhatIsThereThenHowFarItIsThenHowItEnded(){

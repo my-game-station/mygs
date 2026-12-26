@@ -79,9 +79,9 @@ moves in [design](design.md).
 - The phone app works upright and sideways. A game always plays sideways.
 - MyGS TV is an app for Android TV. MyGS Launcher is the same as the TV's home screen, with your apps, inputs and games.
 - All three can update themselves, from a host of the group or from the public releases, whichever has the newer version.
-  They look shortly after you open them, when you come back to them and while they stay open, at most every six hours and never
+  They look shortly after you open them, when you come back to them and while they stay open, at most every three hours (half an hour after a break) and never
   during a game, and when you ask in Settings › About. "Check for updates" turns off only the looking by itself.
-- A new version shows as one notification when you open the app, a mark on Downloads, a card at the top of Downloads with
+- A new version shows as one notification, again a day later while it waits, a mark on Downloads, a card at the top of Downloads with
   "Update now", and in Settings › About. What was found is kept, so it is there again at the next start. Nothing downloads before you
   press, and Android asks you before it installs anything.
 - An update is accepted only from this project's own releases, with the listed checksum, signed as the installed app and newer
@@ -90,8 +90,8 @@ moves in [design](design.md).
 ## Updates of the desktop app
 
 - MyGS looks for its own new version shortly after it opens, when its window comes back to the front and while it stays open:
-  at most every six hours, never while a game is played or streamed. Settings turns that off; Settings › About looks at any time.
-- A new version shows as one notice, as a count on Downloads, at the top of Downloads and in Settings › About. Nothing installs
+  at most every three hours (half an hour when you come back), never while a game is played or streamed. Settings turns that off; Settings › About looks at any time.
+- A new version shows as one notice, again a day later while it waits, as a count on Downloads, at the top of Downloads and in Settings › About. Nothing installs
   before you press Update.
 - The update comes the way MyGS was installed: the AppImage and the tar are replaced in place, and the RPM, deb and Arch package
   are installed by the system's package manager, for which the system asks for your password. A package from elsewhere and a

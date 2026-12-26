@@ -3,21 +3,37 @@
   "selected_symbol": "midpoint rotated -45 degrees counterclockwise",
   "styles": {
     "color": {
+      "gs": [
+        "#6DB0FF",
+        "#2F6FE0"
+      ],
       "text": "#F3F6FA",
       "background": "#151A21",
       "symbol": "color"
     },
     "color-on-light": {
+      "gs": [
+        "#6DB0FF",
+        "#2F6FE0"
+      ],
       "text": "#151A21",
       "background": "#F3F6FA",
       "symbol": "color"
     },
     "grayscale": {
+      "gs": [
+        "#B4B4B4",
+        "#7C7C7C"
+      ],
       "text": "#F5F5F5",
       "background": "#1B1B1B",
       "symbol": "gray"
     },
     "grayscale-on-light": {
+      "gs": [
+        "#9A9A9A",
+        "#6A6A6A"
+      ],
       "text": "#1B1B1B",
       "background": "#F5F5F5",
       "symbol": "gray"

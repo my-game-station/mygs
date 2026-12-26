@@ -15,7 +15,7 @@ Every logo is an [SVG](svg/). The two
 
 - Choose the symbol, wordmark, horizontal pair, stacked pair or app icon.
   Both pairs also come in reverse order.
-- Use `color` or `grayscale` on dark surfaces. Use the `-on-light` versions on
+- In `color` and `grayscale`, My and GS have two colors. Use them on dark surfaces. Use the `-on-light` versions on
   light surfaces. White, dark and flat blue are single-color versions.
 - Only the app icon has a background tile.
 
@@ -62,11 +62,13 @@ read [icon-color.svg](svg/icon-color.svg), so rebuild the logos first.
 
 ## In the apps
 
-The desktop app reads `app-icon/` itself, and its window and packages use `png/app-icon-color.png`,
+The logo is the blue cross with the name, `svg/horizontal-color.svg`: in the desktop's footer, on top of the phone and TV apps and on the
+start screens. The box is a variant for the app icon, the TV tiles, About and the card of an update.
+The desktop app reads `app-icon/` and `svg/` itself, and its window and packages use `png/app-icon-color.png`,
 which `source/export.py` draws from `app-icon.svg`.
 `python3 assets/brand/source/apps.py`, run from the repository root, makes the TV and Launcher banners, the square Android icon and the
 adaptive app icon (foreground, background colour and monochrome layer).
-`apps/android/tools/generate_icons.py --logos` makes the Android vectors of the box and of the logo with the name.
+`apps/android/tools/generate_icons.py --logos` makes the Android vectors of the cross, the box and both with the name.
 
 ## App icon and the logo with the name
 
@@ -75,8 +77,8 @@ The files in [app-icon](app-icon/):
 | File | Use |
 | --- | --- |
 | `app-icon.svg` | The icon of the desktop app and of Android, and the box in the TV banners: a white cross on blue to graphite |
-| `cross-white.svg` | The cross alone: the front layer of the Android icon, and quiet on a cover without a picture |
-| `logo.svg` | The box with the name, GS in blue, on dark pages: the footer and About of the desktop app |
+| `cross-white.svg` | The cross alone: the front layer of the Android icon |
+| `logo.svg` | The box with the name, on dark pages: About on the desktop and the phone |
 | `logo-on-light.svg` | The same on light pages |
 | `browser-icon.svg` | The icon of a browser tab: the blue cross, drawn for 16 pixels |
 

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -81,13 +82,10 @@ fun AboutPane(app:PhoneApp,sup:DecodeSupport?,scroll:ScrollState,entry:FocusRequ
  val facts=aboutFacts(name,listOfNotNull(android.os.Build.MANUFACTURER,android.os.Build.MODEL).joinToString(" "),android.os.Build.VERSION.RELEASE?:"",sup,views.size,views.count{it.status==HostStatus.ONLINE},R.drawable.ic_smartphone)
  val sources=remember(titles){aboutSources(titles.flatMap{t->t.copies.map{it.source}})}
  Column(modifier.verticalScroll(scroll).padding(12.dp).padding(bottom=LocalBottomRoom.current),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(14.dp)){
-  Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)){
-   Image(painterResource(R.drawable.mygs_box),null,Modifier.size(48.dp))
-   Column(verticalArrangement=Arrangement.spacedBy(2.dp)){
-    BasicText("MyGS",style=Phone.ItemTitle)
-    BasicText("All your games in one place. Play them anywhere.",style=Phone.Row)
-    BasicText("Version $version",style=Phone.Caption)
-   }
+  Column(horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(4.dp)){
+   Image(painterResource(R.drawable.mygs_box_logo),"MyGS",Modifier.padding(top=4.dp,bottom=8.dp).height(64.dp).aspectRatio(770f/256f,matchHeightConstraintsFirst=true))
+   BasicText("All your games in one place. Play them anywhere.",style=Phone.Row.copy(textAlign=androidx.compose.ui.text.style.TextAlign.Center))
+   BasicText("Version $version",style=Phone.Caption)
   }
   app.updates?.button()?.let{b->
    Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)){

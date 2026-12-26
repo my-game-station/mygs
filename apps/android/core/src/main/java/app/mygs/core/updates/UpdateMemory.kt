@@ -2,14 +2,18 @@ package app.mygs.core.updates
 
 import android.content.SharedPreferences
 
-internal const val CHECK_MS=6*60*60*1000L
-internal const val RETRY_MS=60*60*1000L
+/** After a good answer while the app stays open, when it is opened or comes back to the front, and after a failure. */
+internal const val CHECK_MS=3*60*60*1000L
+internal const val OPENED_MS=30*60*1000L
+internal const val RETRY_MS=15*60*1000L
+/** A version that was told is told again after this long. */
+internal const val REMIND_MS=24*60*60*1000L
 
 /** When the public list was last read and what it held, kept over a restart of the app. Times are the clock's, in ms. */
 internal class UpdateMemory(private val prefs:SharedPreferences){
  private var failed=0L
- /** Six hours after a good answer, an hour after a failure; at once when the clock was set back. */
- fun due(now:Long)=now-prefs.getLong("checked",0) !in 0 until CHECK_MS&&now-failed !in 0 until RETRY_MS
+ /** [opened]: the app was just opened or came back, so it looks again sooner. At once when the clock was set back. */
+ fun due(now:Long,opened:Boolean)=now-prefs.getLong("checked",0) !in 0 until (if(opened)OPENED_MS else CHECK_MS)&&now-failed !in 0 until RETRY_MS
  fun failed(now:Long){failed=now}
  fun good(now:Long,found:ReleaseFile?){
   failed=0
@@ -34,11 +38,11 @@ internal fun updateRow(version:String,installed:String?,step:UpdateStep,status:S
  UpdateStep.STOPPED->UpdateRow(updateTitle(version),status,button="Try again",stopped=true,act=act)
 }
 
-/** Says each version once, from an opening of the app to the next. */
-internal class UpdateNews {
- private var told:String?=null
- /** The version to tell now; null when it was told, or while [quiet]. */
- fun next(version:String,quiet:Boolean):String? = version.takeIf{!quiet&&it!=told}?.also{told=it}
- /** Seen where the person asked for it. */
- fun seen(version:String){told=version}
+/** Says each version once, and again a day later while it waits; kept over a restart of the app. */
+internal class UpdateNews(private val prefs:SharedPreferences) {
+ /** The version to tell now; null when it was told within a day, or while [quiet]. */
+ fun next(version:String,quiet:Boolean,now:Long):String? =
+  version.takeIf{!quiet&&(it!=prefs.getString("told",null)||now-prefs.getLong("toldAt",0) !in 0 until REMIND_MS)}?.also{seen(it,now)}
+ /** Told, or seen where the person asked for it. */
+ fun seen(version:String,now:Long){prefs.edit().putString("told",version).putLong("toldAt",now).apply()}
 }

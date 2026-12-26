@@ -831,7 +831,7 @@ private fun TopBar(app:TvApp,active:Tab,modifier:Modifier=Modifier){
   // MyGS TV keeps its capsule tabs; the launcher's tabs show no fill, so only its token radius matters.
   val tabRadius=Tv.ControlRadius
   // The launcher's bar starts with its tabs, the first icon on the content's start; the logo is in Settings › About.
-  if(!launcher){MygsLogo(32.dp);Spacer(Modifier.width(28.dp))}
+  if(!launcher){MygsLogo(44.dp);Spacer(Modifier.width(28.dp))}
   else Spacer(Modifier.width(Tv.ContentStart-Tv.SafeX-TAB_PAD))
   Box{
    // LB hangs before the first tab and takes no room, so the tabs never move.

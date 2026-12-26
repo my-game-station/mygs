@@ -30,9 +30,9 @@ fun storeLogo(source:String,installed:Boolean=true):Int? =when(source.lowercase(
  else->null
 }
 
-/** MyGS's logo, the box with the name, [height] tall. */
+/** MyGS's logo, the blue cross with the name, [height] tall with the drawing's own margin. */
 @Composable
-fun MygsLogo(height:Dp)=Image(painterResource(R.drawable.mygs_logo),"MyGS",Modifier.height(height).aspectRatio(770f/256f,matchHeightConstraintsFirst=true))
+fun MygsLogo(height:Dp)=Image(painterResource(R.drawable.mygs_logo),"MyGS",Modifier.height(height).aspectRatio(356f/144f,matchHeightConstraintsFirst=true))
 
 /** A source's mark: its [storeLogo], for a game with that game's [installed], else its extension's own [badge] once that is there, else a plain controller. */
 @Composable

@@ -184,13 +184,13 @@ fun AboutPage(app:TvApp,sup:DecodeSupport?,scroll:ScrollState,modifier:Modifier=
  val sources=remember(titles){aboutSources(titles.flatMap{t->t.copies.map{it.source}})}
  Column(modifier.verticalScroll(scroll).padding(horizontal=8.dp,vertical=16.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(22.dp)){
   Column(horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(4.dp)){
-   // The box alone, as the desktop's icon.
+   // The box with the name under it.
    // Its glow is one gradient drawn under it: no blur and no offscreen pass.
    Image(painterResource(R.drawable.mygs_box),null,Modifier.padding(bottom=10.dp).size(96.dp).drawBehind{
     val c=Offset(size.width/2,size.height*0.62f);val r=size.width*0.75f
     drawCircle(Brush.radialGradient(listOf(Tv.Accent.copy(alpha=0.35f),Color.Transparent),c,r),r,c)
    })
-   Txt("MyGS",Tv.PageTitle.copy(letterSpacing=0.04.em))
+   Image(painterResource(R.drawable.start_wordmark),"MyGS",Modifier.padding(bottom=10.dp).height(38.dp))
    Txt("All your games in one place. Play them anywhere.",Tv.ItemTitle)
    Row(Modifier.padding(top=6.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
     Txt("Version",Tv.Caption.copy(color=Tv.Foreground,fontWeight=FontWeight.Bold),Modifier.clip(CircleShape).background(Tv.Raised).padding(horizontal=8.dp,vertical=2.dp))

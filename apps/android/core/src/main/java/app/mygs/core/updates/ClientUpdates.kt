@@ -67,7 +67,8 @@ class ClientUpdates(
  private val installed=runCatching{installedVersion()}.getOrNull()
  private val installedName=runCatching{manager.getPackageInfo(packageName,0).versionName}.getOrNull()
  private val offers=mutableStateMapOf<String,HostOffer>()
- private val memory=UpdateMemory(activity.getSharedPreferences("updates",Context.MODE_PRIVATE))
+ private val prefs=activity.getSharedPreferences("updates",Context.MODE_PRIVATE)
+ private val memory=UpdateMemory(prefs)
  private var published by mutableStateOf(online?.let{source->installedName?.let{memory.found(source.app,it)}}?.let(::OnlineOffer))
  private var checkingOnline=false
  private var watch:Job?=null
@@ -84,7 +85,7 @@ class ClientUpdates(
  private var waiting by mutableStateOf<Offer?>(null)
  private var sessionId by mutableStateOf<Int?>(null)
  private var confirmation:Intent?=null
- private val news=UpdateNews()
+ private val news=UpdateNews(prefs)
  private var foreground=false
  /** The app is in front and its own start is over. */
  private var settled=false
@@ -173,7 +174,7 @@ class ClientUpdates(
     val hosts=model.views.filter{model.online(it.host.id)}.mapNotNull{contact(it.host,true,asked=true)}
     val reached=checkOnline(asked=true)
     hosts.joinAll()
-    current()?.let{news.seen(it.version)}?:run{answer=if(reached)"Up to date" else "Could not check for updates"}
+    current()?.let{news.seen(it.version,System.currentTimeMillis())}?:run{answer=if(reached)"Up to date" else "Could not check for updates"}
    }finally{asked=false}
   }
  }
@@ -181,15 +182,15 @@ class ClientUpdates(
  /** Tells of a newer version by itself; not over a game, nor while the person already deals with it. */
  private fun announce(){
   val version=current()?.version?:return notice(null)
-  news.next(version,quiet=!settled||!free()||working||asked)?.let(notice)
+  news.next(version,quiet=!settled||!free()||working||asked,System.currentTimeMillis())?.let(notice)
  }
 
  /** Reads the public list when it is due ([UpdateMemory]) or [asked] for; false when it was not read. */
- private suspend fun checkOnline(asked:Boolean=false):Boolean {
+ private suspend fun checkOnline(asked:Boolean=false,opened:Boolean=false):Boolean {
   val source=online?:return true
   val current=installedName?:return false
   if(closed||model.frozen||!asked&&(!foreground||!settings.checkHostUpdates||playing()))return false
-  if(!asked&&(checkingOnline||!memory.due(System.currentTimeMillis())))return false
+  if(!asked&&(checkingOnline||!memory.due(System.currentTimeMillis(),opened)))return false
   checkingOnline=true
   try{
    val found=withContext(Dispatchers.IO){runCatching{source.newest(current)}}
@@ -259,7 +260,8 @@ class ClientUpdates(
    settled=true
    announce()
    delay(START_MS)
-   while(true){checkOnline();announce();delay(WATCH_MS)}
+   var opened=true
+   while(true){checkOnline(opened=opened);opened=false;announce();delay(WATCH_MS)}
   }
   waiting?.let{
    waiting=null
