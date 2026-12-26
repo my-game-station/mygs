@@ -133,7 +133,7 @@ install_ubuntu() {
 install_linux() {
 	command -v zstd >/dev/null || fail 'Install zstd first, then run this again.'
 	mkdir "$work/tree"
-	tar --zstd -xf "$work/$file" -C "$work/tree"
+	tar --zstd -xf "$work/$file" -C "$work/tree" || fail "The download could not be unpacked. Update zstd, then run this again."
 	"$work/tree/mygs-$version/install.sh" || fail 'Do what the message above says, then run this again.'
 }
 open_firewall() {
