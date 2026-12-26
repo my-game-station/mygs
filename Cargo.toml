@@ -61,7 +61,7 @@ default-members = [
 ]
 
 [workspace.package]
-version = "0.53.1"
+version = "0.53.2"
 edition = "2024"
 license = "MIT"
 

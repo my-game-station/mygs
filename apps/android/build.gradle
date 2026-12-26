@@ -7,7 +7,7 @@ buildscript {
  }
 }
 // One version for all APKs (TV, Launcher and phone); raised with the rest of MyGS.
-ext { mygsVersionName = '0.53.1'; mygsVersionCode = 95 }
+ext { mygsVersionName = '0.53.2'; mygsVersionCode = 96 }
 // Test and debug hooks: off by default; builds for the owner's devices pass -PmygsTestHooks=true.
 ext { mygsTestHooks = (findProperty('mygsTestHooks') ?: 'false').toBoolean() }
 // Android updates an app only with the same key, so a release build never falls back to another one. tools/release.py sets these.
