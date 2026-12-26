@@ -6,8 +6,9 @@
 curl -fsSL https://install.mygamestation.app | sh
 ```
 
-It says what it will do, asks, and then does everything on this page. The same command updates MyGS later: it finds the version you
-have, and does nothing when that is the newest.
+It says what it will do, asks, and then does everything on this page. **The first time it updates your whole system**, because Arch
+does not support adding packages to one that is behind. The same command updates MyGS later: then only MyGS changes, and nothing
+happens when you have the newest version.
 
 ## By hand
 

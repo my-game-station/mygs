@@ -91,7 +91,11 @@ plan() {
 	case $system in
 		arch)
 			multilib || say '  - turn on the [multilib] repository in /etc/pacman.conf (32-bit libraries for games)'
-			say '  - bring the system up to date, then install the package with pacman'
+			if [ -n "$old" ]; then
+				say '  - install the package with pacman; the rest of the system stays as it is'
+			else
+				say '  - update your whole system, as Arch asks for before new packages come in, then install MyGS with pacman'
+			fi
 			;;
 		fedora) say '  - install it with dnf, with the libraries it needs' ;;
 		ubuntu) say '  - turn on 32-bit packages, and install it with apt, with the libraries it needs' ;;
@@ -119,10 +123,11 @@ install_arch() {
 		fi
 		multilib || fail 'Turn on [multilib] in /etc/pacman.conf yourself, then run this again.'
 	fi
-	# Arch wants the whole system on one level before something new comes in.
+	# Arch wants the whole system on one level before something new comes in. A newer MyGS alone brings nothing new.
 	# shellcheck disable=SC2046 # one word per driver
-	ask_root pacman -Syu --needed ${yes:+--noconfirm} $(drivers)
-	ask_root pacman -U ${yes:+--noconfirm} "$work/$file"
+	[ -n "$old" ] || ask_root pacman -Syu --needed ${yes:+--noconfirm} $(drivers)
+	ask_root pacman -U ${yes:+--noconfirm} "$work/$file" ||
+		fail 'If pacman could not get a package, update your system with "sudo pacman -Syu" and run this again.'
 }
 install_fedora() { ask_root dnf install ${yes:+-y} "$work/$file"; }
 install_ubuntu() {
