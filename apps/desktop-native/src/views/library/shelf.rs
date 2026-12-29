@@ -492,6 +492,18 @@ pub(super) fn view<'a>(app: &'a App, titles: &[Title]) -> Element<'a, Message> {
             (app.window_size.height - tokens::WINDOW_CHROME_HEIGHT - tokens::FOOTER_HEIGHT).max(0.),
         )
     ];
+    page(app, titles, strip, hero)
+}
+
+/// The scrolled page of the Shelf: the toolbar over `strip`, or over what stands in its place,
+/// then `hero`.
+pub(super) fn page<'a>(
+    app: &'a App,
+    titles: &[Title],
+    strip: impl Into<Element<'a, Message>>,
+    hero: impl Into<Element<'a, Message>>,
+) -> Element<'a, Message> {
+    let (strip, hero) = (strip.into(), hero.into());
     let content = if app.route.filters_open {
         column![strip, hero]
     } else {

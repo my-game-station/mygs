@@ -11,7 +11,7 @@ use iced::advanced::{
     widget::{Id, Operation, Tree, operation},
 };
 use iced::window::{self, RedrawRequest};
-use iced::{Element, Event, Rectangle, Renderer, Size, Vector, mouse};
+use iced::{Element, Event, Rectangle, Renderer, Size, Vector, keyboard, mouse};
 use serde_json::{Value, json};
 use std::borrow::Cow;
 use std::cell::{Cell, RefCell};
@@ -210,13 +210,33 @@ impl Stage {
 
     /// What the widgets of `view` send for a press or a release of the mouse at `at`. What was
     /// pressed is remembered for the next view, as in the window.
-    pub fn mouse<M>(&mut self, mut view: Element<'_, M>, down: bool, at: iced::Point) -> Vec<M> {
+    pub fn mouse<M>(&mut self, view: Element<'_, M>, down: bool, at: iced::Point) -> Vec<M> {
         let left = mouse::Button::Left;
         let event = Event::Mouse(if down {
             mouse::Event::ButtonPressed(left)
         } else {
             mouse::Event::ButtonReleased(left)
         });
+        self.send(view, event, mouse::Cursor::Available(at))
+    }
+
+    /// What the widgets of `view` send for a key that types `text`.
+    pub fn key<M>(&mut self, view: Element<'_, M>, key: keyboard::Key, text: &str) -> Vec<M> {
+        let event = Event::Keyboard(keyboard::Event::KeyPressed {
+            modified_key: key.clone(),
+            key,
+            physical_key: keyboard::key::Physical::Unidentified(
+                keyboard::key::NativeCode::Unidentified,
+            ),
+            location: keyboard::Location::Standard,
+            modifiers: keyboard::Modifiers::empty(),
+            text: (!text.is_empty()).then(|| text.into()),
+            repeat: false,
+        });
+        self.send(view, event, mouse::Cursor::Unavailable)
+    }
+
+    fn send<M>(&mut self, mut view: Element<'_, M>, event: Event, cursor: mouse::Cursor) -> Vec<M> {
         self.tree.diff(&view);
         let (whole, tree) = (Rectangle::with_size(self.size), &mut self.tree);
         let limits = layout::Limits::new(Size::ZERO, self.size);
@@ -227,11 +247,10 @@ impl Stage {
             Shell::new(&mut messages),
             &mut iced::advanced::clipboard::Null,
         );
-        let (cursor, layout) = (mouse::Cursor::Available(at), Layout::new(&node));
         widget.update(
             tree,
             &event,
-            layout,
+            Layout::new(&node),
             cursor,
             &self.renderer,
             clip,

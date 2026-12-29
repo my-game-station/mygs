@@ -135,6 +135,62 @@ fn search_narrows_the_shelf_and_back_clears_it() {
     assert_eq!(super::shelf(&app).len(), 7);
 }
 
+/// The field keeps its caret only while it stays at one place in the widget tree.
+#[test]
+fn the_search_field_takes_every_key_while_the_games_come_and_go() {
+    use iced::keyboard::{Key, key::Named};
+    for shelf_view in [false, true] {
+        let mut app = app_with_games();
+        app.library.shelf_view = shelf_view;
+        let _ = app.update(Message::Library(Msg::SearchFocus));
+        let mut stage = crate::test_support::Stage::new(app.window_size);
+        let field = stage.find(app.view(), super::SEARCH_ID).unwrap();
+        for down in [true, false] {
+            for message in stage.mouse(app.view(), down, field.center()) {
+                let _ = app.update(message);
+            }
+        }
+        let mut press = |app: &mut App, key: Key, text: &str, query: &str| {
+            for message in stage.key(app.view(), key, text) {
+                let _ = app.update(message);
+            }
+            assert_eq!(app.route.query, query, "shelf view: {shelf_view}");
+        };
+        for (letter, query) in [("z", "z"), ("z", "zz"), ("z", "zzz"), ("z", "zzzz")] {
+            press(&mut app, Key::Character(letter.into()), letter, query);
+        }
+        assert!(super::shelf(&app).is_empty());
+        for query in ["zzz", "zz", "z", ""] {
+            press(&mut app, Key::Named(Named::Backspace), "", query);
+        }
+        assert_eq!(super::shelf(&app).len(), 7);
+        // The games leave and come back, as while the library is read.
+        let games = std::mem::take(&mut app.library.games);
+        app.library.loading = true;
+        assert!(super::waiting(&app));
+        press(&mut app, Key::Character("b".into()), "b", "b");
+        app.library.games = games;
+        app.library.loading = false;
+        press(&mut app, Key::Character("e".into()), "e", "be");
+        assert!(!super::shelf(&app).is_empty());
+    }
+}
+
+#[test]
+fn the_empty_library_stands_as_high_with_the_filters_as_without() {
+    for shelf_view in [false, true] {
+        let mut app = app_with_games();
+        app.library.shelf_view = shelf_view;
+        let _ = app.update(Message::Library(Msg::Query("zzz".into())));
+        let mut top = |filters: bool| {
+            app.route.filters_open = filters;
+            let mut stage = crate::test_support::Stage::new(app.window_size);
+            stage.find(app.view(), "library-empty").unwrap().y
+        };
+        assert_eq!(top(false), top(true), "shelf view: {shelf_view}");
+    }
+}
+
 #[test]
 fn switching_input_never_changes_the_library_layout() {
     let mut app = app_with_games();
