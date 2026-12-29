@@ -91,6 +91,17 @@ pub fn heading_font(words: &str, font: iced::Font) -> iced::Font {
     }
 }
 
+/// The face of a title of 28 px. The system's letters stand in for those that MyGS Display does not
+/// have, and are found by weight: many systems have them in bold and few in heavy.
+pub fn display(words: &str) -> iced::Font {
+    let own = |c: char| matches!(c, '\0'..='\u{ff}' | '\u{2000}'..='\u{203a}');
+    if words.chars().all(own) {
+        tokens::DISPLAY
+    } else {
+        tokens::DISPLAY_BOLD
+    }
+}
+
 /// A picture baked with `pad` of glow or shadow on every side, which lies outside the box of
 /// `size` that the layout sees.
 pub fn spill<'a, M: 'a>(
@@ -241,6 +252,20 @@ pub const ICON: f32 = tokens::ICON;
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn a_title_is_heavy_unless_it_has_letters_of_another_font() {
+        for own in ["Settings", "Fernport: Édition", "“Port”…", "42%"] {
+            assert_eq!(super::display(own), super::tokens::DISPLAY, "{own}");
+        }
+        for other in ["الإعدادات", "Fernport الإعدادات", "ポート", "Łódź"] {
+            assert_eq!(
+                super::display(other),
+                super::tokens::DISPLAY_BOLD,
+                "{other}"
+            );
+        }
+    }
+
     #[test]
     fn an_arabic_line_that_opens_with_a_latin_name_reads_from_the_right() {
         let marked = |text: &str, rtl| super::marked(text.into(), rtl);

@@ -475,14 +475,14 @@ pub(crate) fn centre<'a, M: 'a>(
 
 fn title_box(words: &str, width: f32) -> f32 {
     let words = super::words(words);
-    let font = tokens::DISPLAY;
+    let font = super::display(&words);
     super::measure(&words, font, tokens::TYPE_28, TITLE_LINE, width).height
 }
 
 /// Whether a window's title stands on at most two lines beside the X.
 pub fn title_fits(words: &str) -> bool {
     let words = super::words(words);
-    let font = tokens::DISPLAY;
+    let font = super::display(&words);
     let room = INSIDE - CLEAR;
     let size = super::measure(&words, font, tokens::TYPE_28, TITLE_LINE, room);
     // A word that is too long does not wrap.
@@ -491,7 +491,7 @@ pub fn title_fits(words: &str) -> bool {
 
 fn title<'a, M: 'a>(words: String) -> Element<'a, M> {
     let words = super::words(words);
-    let font = tokens::DISPLAY;
+    let font = super::display(&words);
     let side = super::start(&words);
     crate::accessibility::mark(
         super::motion::baseline(
@@ -510,7 +510,7 @@ fn title<'a, M: 'a>(words: String) -> Element<'a, M> {
 
 /// The title of a centred window: the same face, centred lines.
 fn title_centered<'a, M: 'a>(words: String) -> Element<'a, M> {
-    let font = tokens::DISPLAY;
+    let font = super::display(&words);
     crate::accessibility::mark(
         centre(
             words,

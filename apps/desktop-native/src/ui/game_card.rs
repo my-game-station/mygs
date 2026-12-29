@@ -404,10 +404,11 @@ pub fn logo<'a, M: 'a>(art: Option<&Art>, name: String, size: Size, p: Palette) 
         }
         _ => {
             let side = super::start(&name);
+            let font = super::display(&name);
             let name = text(super::words(name))
                 .size(tokens::TYPE_28)
                 .align_x(side)
-                .font(tokens::DISPLAY)
+                .font(font)
                 .shaping(text::Shaping::Advanced)
                 .wrapping(text::Wrapping::WordOrGlyph)
                 .color(p.fg);

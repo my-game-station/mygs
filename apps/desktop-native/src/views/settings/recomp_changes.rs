@@ -93,8 +93,9 @@ fn open(app: &mut App, key: &str, mut question: Question, version: &str) -> Task
 /// are cut to two lines of title.
 fn title(name: &str, version: &str, language: Language) -> String {
     let version = (!version.is_empty()).then(|| {
-        let (font, size) = (tokens::DISPLAY, tokens::TYPE_28);
-        ui::elide(&quoted(version), font, size, ui::dialog::INSIDE / 3.)
+        let version = quoted(version);
+        let (font, size) = (ui::display(&version), tokens::TYPE_28);
+        ui::elide(&version, font, size, ui::dialog::INSIDE / 3.)
     });
     let key = if version.is_some() {
         "recomp.title.version"

@@ -344,7 +344,7 @@ fn nothing<'a>(app: &'a App, p: Palette) -> Element<'a, Message> {
     let said = t(line);
     let page = column![
         game_card::emblem(icon, colours),
-        words(t(line), tokens::TYPE_28, p.fg).font(tokens::DISPLAY),
+        words(t(line), tokens::TYPE_28, p.fg).font(ui::display(&said)),
         words(t(more), tokens::TYPE_14, p.muted),
     ]
     .spacing(tokens::SPACE_4)

@@ -785,11 +785,11 @@ fn state_of(app: &App, item: &Value) -> Option<&'static str> {
 }
 
 fn title<'a>(words: String, p: Palette) -> Element<'a, Message> {
-    let side = ui::start(&words);
+    let (side, font) = (ui::start(&words), ui::display(&words));
     let words = text(ui::words(words))
         .size(tokens::TYPE_28)
         .align_x(side)
-        .font(tokens::DISPLAY)
+        .font(font)
         .shaping(text::Shaping::Advanced)
         .wrapping(text::Wrapping::WordOrGlyph)
         .color(p.fg);

@@ -279,12 +279,17 @@ pub fn source_tag<'a, M: 'a>(icons: &[&'static str], width: f32, more: usize) ->
 
 /// `GameTitle`: the game's name as a heading.
 // shortcut: the name only; the chosen logo (`logo` art) comes with the game page's art loading (group 3).
-pub fn game_title<'a, M: 'a>(name: String, size: f32, palette: Palette) -> Element<'a, M> {
+pub fn game_title<'a, M: 'a>(
+    name: String,
+    font: iced::Font,
+    size: f32,
+    palette: Palette,
+) -> Element<'a, M> {
     row![
         super::motion::baseline(
             text(name)
                 .size(size)
-                .font(tokens::DISPLAY)
+                .font(font)
                 .shaping(iced::widget::text::Shaping::Advanced)
                 .color(palette.fg),
             tokens::LINE

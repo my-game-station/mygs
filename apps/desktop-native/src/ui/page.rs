@@ -47,7 +47,7 @@ pub fn kept<'a>(
 /// A page's title at the place the Library has its own, and at the end of the line what sits
 /// beside it (a status line, actions). The parts begin right under it.
 pub fn header<'a, M: 'a>(title: String, beside: Element<'a, M>) -> Element<'a, M> {
-    let font = tokens::DISPLAY;
+    let font = super::display(&title);
     let line = row![crate::accessibility::mark(
         text(super::words(title))
             .size(tokens::TYPE_28)

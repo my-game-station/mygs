@@ -141,7 +141,7 @@ pub(super) fn info_view<'a>(
                 ui::line::Line {
                     size: tokens::TYPE_28,
                     height: tokens::TYPE_28 * tokens::TITLE_HEIGHT,
-                    font: tokens::DISPLAY,
+                    font: ui::display(&device.name),
                     ..ui::line::Line::new(device.name.clone())
                 },
                 device::status(device.state, app.language, palette)
