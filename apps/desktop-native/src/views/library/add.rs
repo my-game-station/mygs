@@ -654,7 +654,7 @@ pub fn view<'a>(app: &'a App, f: &'a Form, shown: bool) -> Element<'a, Message> 
                 row![
                     art,
                     column![
-                        text(f.name()).size(tokens::TYPE_20).font(tokens::face(700)),
+                        text(f.name()).size(tokens::TYPE_20).font(tokens::TITLE),
                         text(f.path.rsplit('/').next().unwrap_or_default())
                             .size(tokens::TYPE_12)
                             .color(p.muted)

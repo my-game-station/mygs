@@ -592,12 +592,8 @@ pub fn view<'a>(
                     } else if e.kind() == "colour" && v.is_null() {
                         let active = lit(app, &focus);
                         let b = crate::accessibility::button(
-                            container(
-                                text(s.clone())
-                                    .font(tokens::face(700))
-                                    .size(tokens::TYPE_12),
-                            )
-                            .center_y(tokens::SPACE_8),
+                            container(text(s.clone()).font(tokens::BUTTON).size(tokens::TYPE_12))
+                                .center_y(tokens::SPACE_8),
                         )
                         .state(|spec| {
                             spec.role = accesskit::Role::RadioButton;

@@ -343,6 +343,7 @@ def stage(root, output, build, gamescope_runtime=None, notices=True):
     # The crate ships no licence text for collect_notices to find.
     shutil.copy2(root / "platform/extension/LICENSE-backhand", licenses)
     shutil.copy2(root / 'LICENSE', licenses / 'MyGS-MIT.txt')
+    shutil.copy2(root / 'assets/fonts/OFL.txt', licenses / 'MyGS-fonts-OFL.txt')
     shutil.copy2(root / 'LICENSES.md', licenses / 'LICENSES.md')
     if notices:
         # MyGS downloads these programs itself, so their licence and where their source is travel with it.

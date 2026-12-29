@@ -161,7 +161,7 @@ class BuildAndStage(unittest.TestCase):
                     executable.chmod(0o755)
                 layer_fixture(build / 'vulkan-layer')
                 for item in ('assets/brand/png/app-icon-color.png', 'LICENSE', 'LICENSES.md', 'mss/mynav/LICENSE-Xalia',
-                             'platform/extension/LICENSE-backhand',
+                             'platform/extension/LICENSE-backhand', 'assets/fonts/OFL.txt',
                              'packaging/udev/70-mygs-controllers.rules'):
                     path = root / item
                     path.parent.mkdir(parents=True, exist_ok=True)
@@ -182,6 +182,7 @@ class BuildAndStage(unittest.TestCase):
                 self.assertEqual((stage / 'licenses/LICENSE-Xalia').read_bytes(),
                                  (root / 'mss/mynav/LICENSE-Xalia').read_bytes())
                 self.assertIn('Permission is hereby granted', (stage / 'licenses/LICENSE-backhand').read_text())
+                self.assertIn('SIL Open Font License', (stage / 'licenses/MyGS-fonts-OFL.txt').read_text())
                 for name in release.HOST_PROGRAMS:
                     self.assertEqual((stage / 'libexec' / name).read_text(), name)
                 self.assertIn('Exec=mygs\n', (stage / 'share/app.mygs.desktop.desktop').read_text())

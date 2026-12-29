@@ -574,6 +574,7 @@ mod tests {
             "Steam Linux Runtime 4",
             "Lucide",
             "Nunito Sans",
+            "MyGS Fonts",
             "Xalia",
             "Linux",
             "Windows",

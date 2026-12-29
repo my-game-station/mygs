@@ -74,7 +74,7 @@ pub(super) fn rail<'a>(app: &'a App, p: Palette, width: f32) -> Element<'a, Mess
                         ui::line::Line {
                             size: tokens::TYPE_20,
                             height: tokens::ITEM_NORMAL_LINE,
-                            font: tokens::face(750),
+                            font: tokens::TITLE,
                             ..ui::line::Line::new(if detail.is_some() {
                                 category_label(app.language, "Extensions")
                             } else {
@@ -272,7 +272,7 @@ pub(super) fn group<'a>(
         _ => "sliders-horizontal",
     };
     let title = text(title)
-        .font(tokens::face(750))
+        .font(tokens::TITLE)
         .size(tokens::TYPE_16)
         .line_height(iced::Pixels(tokens::SECTION_HEIGHT))
         .color(p.fg)

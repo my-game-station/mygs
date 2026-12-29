@@ -35,9 +35,14 @@ macro_rules! license {
         include_str!(concat!("../../../../assets/licenses/", $file, ".txt"))
     };
 }
-pub const CREDITS: [(&str, &str, &str); 4] = [
+pub const CREDITS: [(&str, &str, &str); 5] = [
     ("Lucide", "ISC", license!("lucide")),
     ("Nunito Sans", "OFL-1.1", license!("nunito-sans")),
+    (
+        "MyGS Fonts",
+        "OFL-1.1",
+        include_str!("../../../../../../assets/fonts/OFL.txt"),
+    ),
     (
         "Xalia",
         "MIT",
@@ -131,11 +136,8 @@ pub fn layout(
         }
         top += t::SPACE_10 + t::SPACE_1;
     }
-    let w = measure(
-        &i18n::t(language, "about.license"),
-        t::FONT_BOLD,
-        t::TYPE_14,
-    ) + 2. * (t::BUTTON_PAD + t::LINE);
+    let w = measure(&i18n::t(language, "about.license"), t::BUTTON, t::TYPE_14)
+        + 2. * (t::BUTTON_PAD + t::LINE);
     items.push((
         format!("{PREFIX}{COUNT}"),
         Rect::new(center - w / 2., footer, w, t::BUTTON_HEIGHT),

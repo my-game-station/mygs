@@ -60,7 +60,7 @@ pub(super) fn status<'a>(app: &'a App, game: &Game, p: Palette) -> Option<Elemen
         top = top.push(
             text(format!("{n}%"))
                 .size(tokens::TYPE_28)
-                .font(tokens::face(850))
+                .font(tokens::DISPLAY)
                 .line_height(iced::Pixels(tokens::TYPE_28))
                 .color(p.fg),
         );

@@ -142,7 +142,11 @@ pub(super) fn overlay<'a>(
                         } else {
                             tokens::TYPE_20
                         })
-                        .font(tokens::face(850))
+                        .font(if clock {
+                            tokens::DISPLAY
+                        } else {
+                            tokens::TITLE
+                        })
                         .color(ink)
                 },
                 p.fg,

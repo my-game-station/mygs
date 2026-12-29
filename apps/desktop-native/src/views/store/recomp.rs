@@ -109,7 +109,7 @@ fn words<'a>(words: String, size: f32, ink: iced::Color) -> iced::widget::Text<'
 fn written<'a>(lines: &[markdown::Line], p: Palette) -> Element<'a, Message> {
     let lines = lines.iter().map(|line| match line.kind {
         Kind::Heading => words(line.text.clone(), tokens::TYPE_16, p.fg)
-            .font(tokens::FONT_BOLD)
+            .font(tokens::TITLE)
             .into(),
         Kind::Text => words(line.text.clone(), tokens::TYPE_14, p.fg).into(),
         Kind::Item => row![

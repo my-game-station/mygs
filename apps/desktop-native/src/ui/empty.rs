@@ -32,7 +32,7 @@ pub fn card<'a, M: Clone + 'static>(
         super::motion::baseline(
             text(line)
                 .size(tokens::TYPE_20)
-                .font(tokens::EMPTY_FONT)
+                .font(tokens::TITLE)
                 .shaping(text::Shaping::Advanced)
                 .line_height(iced::Pixels(tokens::ITEM_NORMAL_LINE))
                 .color(palette.fg),

@@ -191,7 +191,7 @@ pub(super) fn shelf_card<'a>(
         column![
             ui::line::Line {
                 ink: Some(p.fg),
-                ..name(title, tokens::face(750))
+                ..name(title)
             },
             detail(place, p.muted)
         ]
@@ -319,7 +319,7 @@ fn nearby<'a>(app: &'a App, palette: Palette) -> Element<'a, Message> {
             container(
                 row![
                     ui::icon(icon, tokens::TYPE_20, palette.fg),
-                    container(name(words, tokens::FONT_BOLD)).width(Length::Fill),
+                    container(name(words)).width(Length::Fill),
                     near_button(
                         app,
                         &key,
@@ -343,11 +343,11 @@ fn nearby<'a>(app: &'a App, palette: Palette) -> Element<'a, Message> {
 }
 
 /// The name on a card or a row.
-pub(super) fn name(words: String, font: iced::Font) -> ui::line::Line {
+pub(super) fn name(words: String) -> ui::line::Line {
     ui::line::Line {
         size: tokens::TYPE_16,
         height: tokens::SECTION_HEIGHT,
-        font,
+        font: tokens::TITLE,
         ..ui::line::Line::new(words)
     }
 }
@@ -357,7 +357,7 @@ pub(super) fn title_line(words: impl Into<String>) -> ui::line::Line {
     ui::line::Line {
         size: tokens::TYPE_20,
         height: tokens::SPACE_6 + 2. * tokens::LINE,
-        font: tokens::face(750),
+        font: tokens::TITLE,
         ..ui::line::Line::new(words)
     }
 }

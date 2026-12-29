@@ -127,7 +127,7 @@ pub fn cover<'a, M: 'a>(
                     .height(tokens::AVATAR),
                 text(name.to_owned())
                     .size(tokens::TYPE_20)
-                    .font(tokens::face(850))
+                    .font(tokens::TITLE)
                     .line_height(iced::widget::text::LineHeight::Relative(1.15))
                     .color(tokens::FALLBACK_FG)
                     .center(),
@@ -279,12 +279,17 @@ pub fn source_tag<'a, M: 'a>(icons: &[&'static str], width: f32, more: usize) ->
 
 /// `GameTitle`: the game's name as a heading.
 // shortcut: the name only; the chosen logo (`logo` art) comes with the game page's art loading (group 3).
-pub fn game_title<'a, M: 'a>(name: String, size: f32, palette: Palette) -> Element<'a, M> {
+pub fn game_title<'a, M: 'a>(
+    name: String,
+    font: iced::Font,
+    size: f32,
+    palette: Palette,
+) -> Element<'a, M> {
     row![
         super::motion::baseline(
             text(name)
                 .size(size)
-                .font(tokens::GAME_FONT)
+                .font(font)
                 .shaping(iced::widget::text::Shaping::Advanced)
                 .color(palette.fg),
             tokens::LINE

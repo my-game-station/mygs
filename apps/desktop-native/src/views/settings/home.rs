@@ -2,14 +2,16 @@
 use super::*;
 use iced::widget::column;
 pub(super) fn view(app: &App, p: Palette) -> Element<'_, Message> {
+    let title = i18n::t(app.language, "nav.settings");
+    let font = ui::display(&title);
     let header = row![
         container(journey::part(
             Key::Title,
             p.fg,
             container(crate::accessibility::mark(
                 ui::motion::baseline(
-                    text(i18n::t(app.language, "nav.settings"))
-                        .font(tokens::TOOLBAR_FONT)
+                    text(title)
+                        .font(font)
                         .size(tokens::TYPE_28)
                         .line_height(iced::widget::text::LineHeight::Relative(
                             tokens::HOME_HEADER_LINE
