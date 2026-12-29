@@ -38,7 +38,7 @@ use crate::ui::cover::Art;
 use crate::ui::tile::{self, TileEvents, TileView, TileWords};
 use crate::ui::{self, empty};
 use iced::widget::operation::{self, AbsoluteOffset};
-use iced::widget::{Id, column, container, row, scrollable, text};
+use iced::widget::{Id, Space, column, container, row, scrollable, text};
 use iced::{Element, Length, Task};
 use serde_json::{Value, json};
 use std::collections::{HashMap, HashSet};
@@ -1054,12 +1054,25 @@ pub fn view(app: &App) -> Element<'_, Message> {
 fn content(app: &App) -> Element<'_, Message> {
     let palette = tokens::DARK;
     let shelf = shelf(app);
-    let body: Element<'_, Message> = if waiting(app) {
-        placeholders(app)
+    let body = if waiting(app) {
+        instead(app, &shelf, placeholders(app))
     } else if shelf.is_empty() && !embedded(app) {
         let state = empty_state(app);
         let action = Message::Library(Msg::Empty(state.on.clone()));
-        container(empty::empty(
+        let top = tokens::GRID_TOP
+            - 5.
+            - if app.library.shelf_view {
+                tokens::SPACE_6
+            } else {
+                0.
+            };
+        // A small window has less room for the card.
+        let room = app.window_size.height
+            - tokens::WINDOW_CHROME_HEIGHT
+            - tokens::FOOTER_HEIGHT
+            - tokens::HEADER_HEIGHT
+            - top;
+        let card = container(empty::card(
             state.icon,
             crate::i18n::t(app.language, state.line),
             Some((
@@ -1069,34 +1082,41 @@ fn content(app: &App) -> Element<'_, Message> {
             )),
             lit(app, "library-empty"),
             palette,
+            tokens::EMPTY_MIN.min(room),
         ))
         .padding(iced::Padding {
-            top: tokens::GRID_TOP
-                - 5.
-                - if app.library.shelf_view {
-                    tokens::SPACE_6
-                } else {
-                    0.
-                },
+            top,
             left: tokens::grid(app.window_size.width).2,
             right: tokens::grid(app.window_size.width).2 + tokens::GRID_SCROLLBAR,
             bottom: 0.,
-        })
-        .into()
+        });
+        instead(app, &shelf, card.into())
     } else if app.library.shelf_view {
         shelf::view(app, &shelf)
     } else {
         grid(app, &shelf)
     };
-    let mut layout =
+    let layout =
         row![container(body).width(Length::Fill).height(Length::Fill)].spacing(filters::gap(app));
     if app.route.filters_open {
-        layout = layout.push(filters::view(app, shelf.len()));
-    }
-    if (!shelf.is_empty() || embedded(app)) && !app.route.filters_open {
-        layout.into()
-    } else {
+        let layout = layout.push(filters::view(app, shelf.len()));
         column![header::view(app, &shelf), layout].into()
+    } else {
+        layout.into()
+    }
+}
+
+/// `body` where the games would be, on the same page as theirs. The search field keeps its caret
+/// only while it stays at one place in the widget tree, whatever a letter finds.
+fn instead<'a>(app: &'a App, shelf: &[Title], body: Element<'a, Message>) -> Element<'a, Message> {
+    if app.route.filters_open {
+        body
+    } else if app.library.shelf_view {
+        // The strip starts this much higher than the toolbar ends.
+        let body = container(body).padding(iced::Padding::ZERO.top(tokens::SPACE_6 * 0.75));
+        shelf::page(app, shelf, body, Space::new())
+    } else {
+        grid::page(app, shelf, body)
     }
 }
 

@@ -222,6 +222,15 @@ impl<'a> Reach<'a> {
     }
 }
 
+/// Beside the filters the grid scrolls in a wider box than it takes, so that no halo is cut.
+fn room(app: &App) -> f32 {
+    if app.route.filters_open {
+        filters::gap(app)
+    } else {
+        0.
+    }
+}
+
 pub(super) fn grid<'a>(app: &'a App, shelf: &[Title]) -> Element<'a, Message> {
     let (columns, tile_width, inset) = grid_metrics(app);
     let heights: Vec<_> = shelf
@@ -251,12 +260,7 @@ pub(super) fn grid<'a>(app: &'a App, shelf: &[Title]) -> Element<'a, Message> {
             .spacing(tokens::GRID_GAP_X)
             .into()
     });
-    // Beside the filters the grid scrolls in a wider box than it takes, so that no halo is cut.
-    let room = if app.route.filters_open {
-        filters::gap(app)
-    } else {
-        0.
-    };
+    let room = room(app);
     let tiles = column(rows)
         .spacing(tokens::GRID_GAP_Y)
         .padding(iced::Padding {
@@ -265,6 +269,18 @@ pub(super) fn grid<'a>(app: &'a App, shelf: &[Title]) -> Element<'a, Message> {
             left: inset,
             right: inset + room,
         });
+    page(app, shelf, tiles)
+}
+
+/// The scrolled page of the grid: the toolbar over `tiles`, or over what stands in their place.
+pub(super) fn page<'a>(
+    app: &'a App,
+    shelf: &[Title],
+    tiles: impl Into<Element<'a, Message>>,
+) -> Element<'a, Message> {
+    let inset = grid_metrics(app).2;
+    let room = room(app);
+    let tiles = tiles.into();
     // The standard grid scrolls its toolbar away with the first row.
     // Filters have their own column and keep the full-width toolbar.
     let content = if app.route.filters_open {
@@ -312,17 +328,20 @@ pub(super) fn placeholders(app: &App) -> Element<'_, Message> {
         .spacing(tokens::GRID_GAP_X)
         .into()
     });
-    let page = scrollable(
-        column(lines)
-            .spacing(tokens::GRID_GAP_Y)
-            .padding(iced::Padding {
-                top: tokens::GRID_TOP,
-                left: inset,
-                right: inset,
-                bottom: tokens::SPACE_12 + tokens::SPACE_1 + tokens::LINE,
-            }),
-    );
-    ui::scroll::barred(page.height(Length::Fill))
+    let lines = column(lines)
+        .spacing(tokens::GRID_GAP_Y)
+        .padding(iced::Padding {
+            top: tokens::GRID_TOP,
+            left: inset,
+            right: inset,
+            bottom: tokens::SPACE_12 + tokens::SPACE_1 + tokens::LINE,
+        });
+    // Without the filters the library's page scrolls them.
+    if app.route.filters_open {
+        ui::scroll::barred(scrollable(lines).height(Length::Fill))
+    } else {
+        lines.into()
+    }
 }
 
 #[test]
