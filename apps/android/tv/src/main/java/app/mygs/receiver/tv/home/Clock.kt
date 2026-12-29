@@ -38,7 +38,7 @@ fun Clock(showDate:Boolean,modifier:Modifier=Modifier){
  val date=Date(now)
  Column(modifier,horizontalAlignment=Alignment.End){
   // Never cut short: the clock takes the room it needs (a squeezed one showed only "…").
-  StartupText(DateFormat.getTimeFormat(context).format(date),Tv.ItemTitle.copy(fontWeight=FontWeight.Medium),BAR_SHADOW,softWrap=false)
+  StartupText(DateFormat.getTimeFormat(context).format(date),Tv.ItemTitle.copy(fontFamily=null,fontWeight=FontWeight.Medium),BAR_SHADOW,softWrap=false)
   if(showDate)StartupText(java.text.SimpleDateFormat(DateFormat.getBestDateTimePattern(Locale.getDefault(),"EEEdMMM"),Locale.getDefault()).format(date),Tv.Hint.copy(color=BarInk),BAR_SHADOW,softWrap=false,
    // The date hangs under the time and takes no height, so the time sits on the bar's line with the tabs and tools.
    modifier=Modifier.layout{m,c->val p=m.measure(c);layout(p.width,0){p.place(0,0)}})
