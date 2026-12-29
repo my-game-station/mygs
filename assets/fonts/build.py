@@ -30,7 +30,7 @@ SOURCE = HERE.parents[1] / 'apps/desktop-native/assets/fonts'
 OUT = HERE / 'res/font'
 # The Android apps use the system's Roboto beside these fonts, so their copies have its line height. Nothing else differs (tools/test_fonts.py).
 ANDROID = HERE.parents[1] / 'apps/android/ui-common/src/main/res/font'
-ANDROID_FONTS = 'Display Bold', 'Title Bold', 'Title SemiBold', 'Text Bold', 'Text SemiBold'
+ANDROID_FONTS = 'Display Bold', 'Title Bold', 'Title SemiBold', 'Text Bold', 'Text SemiBold', 'Text Regular'
 ROBOTO = .9277, .2441            # up and down, in parts of the em
 
 # source: weight of Nunito Sans; cap, low: how much capitals and small letters gain on every side; ends: corner radius; cut: width of the slanted gap in y, k and K (0 is none); air: space between letters, 1 is Display Heavy's; share: how
