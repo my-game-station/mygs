@@ -9,7 +9,7 @@ Reads the Lucide icon sources (ISC, lucide-svelte) and the mark of other sources
 - ui-common/src/main/res/drawable/store_<name>.xml, the logos of assets/brand/stores in colour, and
   store_<name>_plain.xml without, in the style chosen for each.
 - ui-common/src/main/res/drawable/mygs_box.xml and mygs_logo.xml: MyGS's own icon and its logo with the name, from
-  assets/brand/app-icon.
+  assets/brand/app-icon, and start_wordmark.xml, the name alone for the start screens.
 
 Usage: generate_icons.py [--lucide <lucide-svelte/dist/icons>] [--logos: the source marks and logos only]
 """
@@ -304,6 +304,18 @@ def mark(source, stroke=1.0):
 AAPT = 'xmlns:aapt="http://schemas.android.com/aapt" '
 
 
+def start_wordmark():
+    """The name in the middle of a fixed frame, so that the start screens' layers keep their size whatever the lettering's width."""
+    source = REPO / "assets/brand/svg/wordmark-color.svg"
+    _, _, wide, _ = (float(v) for v in ET.parse(source).getroot().get("viewBox").split())
+    drawing = mark(source)
+    frame = 'android:width="136dp" android:height="55dp" android:viewportWidth="232" android:viewportHeight="94">'
+    drawing, sizes = re.subn(r'android:width="[^"]*" android:height="[^"]*" android:viewportWidth="[^"]*" android:viewportHeight="[^"]*">', frame, drawing)
+    drawing, moves = re.subn(r'<group android:translateX="0" android:translateY="0">', f'<group android:translateX="{number((232 - wide) / 2)}" android:translateY="0">', drawing, count=1)
+    assert sizes == moves == 1
+    return drawing
+
+
 def self_check():
     # The Android 11 path parser workarounds: a close's relative move and run-together arc flags.
     assert absolute_moves("m 1 2 3 4 z m 1 1 2 2".split()) == [
@@ -336,6 +348,7 @@ def main():
         (DRAWABLES / f"store_{name}_plain.xml").write_text(mark(LOGO_SOURCES / f"{name}-{plain}.svg"))
     for name, source in OWN.items():
         (DRAWABLES / f"{name}.xml").write_text(mark(REPO / f"assets/brand/{source}.svg"))
+    (DRAWABLES / "start_wordmark.xml").write_text(start_wordmark())
 
 
 if __name__ == "__main__":

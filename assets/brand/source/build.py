@@ -1,4 +1,4 @@
-"""Build the MyGS C2 Flow family from the approved ribbon and editable lettering."""
+"""Build the MyGS logos from the approved ribbon and the lettering in MyGS Display."""
 import copy
 import json
 from pathlib import Path
@@ -67,12 +67,12 @@ def word(prefix, x, y, color, gs=None, scale=1):
             if e.get(key, 'none') != 'none':
                 e.set(key, color)
     if gs:
-        fade = ET.Element('linearGradient', id=f'{prefix}-gs', gradientUnits='userSpaceOnUse', x1='100', y1='0', x2='196', y2='50')
+        left, right = WORD.get('data-gs').split()
+        fade = ET.Element('linearGradient', id=f'{prefix}-gs', gradientUnits='userSpaceOnUse', x1=left, y1='0', x2=right, y2='50')
         for offset, stop in zip('01', gs):
             ET.SubElement(fade, 'stop', {'offset': offset, 'stop-color': stop})
-        for e in g.iter():
-            if tag(e) == 'path' and e.get('d').startswith(('M142 ', 'M192 ')):
-                e.set('stroke', f'url(#{prefix}-gs)')
+        for e in [e for e in g.iter() if tag(e) == 'path'][2:]:
+            e.set('fill', f'url(#{prefix}-gs)')
         defs = ET.Element('defs')
         defs.append(fade)
         g.insert(0, defs)
@@ -117,16 +117,16 @@ def build():
             svg = ET.Element(f'{{{NS}}}svg', {
                 'viewBox': f'0 0 {w} {h}', 'role': 'img', 'aria-labelledby': title})
             ET.SubElement(svg, 'title', id=title).text = (
-                f'MyGS C2 Flow {name.replace("-", " ")}')
+                f'MyGS {name.replace("-", " ")}')
             svg.extend(body)
             ET.indent(svg)
             (out / f'{name}.svg').write_text(ET.tostring(svg, encoding='unicode') + '\n')
             entries.append(dict(name=name, layout=layout, style=style,
                                 viewBox=[w, h], background=layout == 'app-icon'))
-    manifest = dict(option='Flow', selected_symbol='midpoint rotated -45 degrees counterclockwise',
+    manifest = dict(lettering='MyGS Display Heavy', selected_symbol='midpoint rotated -45 degrees counterclockwise',
                     styles=STYLES, assets=entries)
     (ROOT / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
-    print(f'C2 Flow: built {len(entries)} SVGs')
+    print(f'MyGS: built {len(entries)} SVGs')
 
 
 if __name__ == '__main__':

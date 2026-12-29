@@ -19,6 +19,7 @@ authoritative for everything under its folder, including MyGS changes made there
 | `dependencies/llvm-mingw/fetch.py` | MIT for the downloader. The local SDK retains its upstream notices | `LICENSE` |
 | `dependencies/gamescope-pts/` | The Streamscope fork retains the upstream Gamescope BSD-2-Clause core license and third-party notices | `dependencies/gamescope-pts/UPSTREAM_LICENSE` |
 | `apps/android/` | MIT for new MyGS code; build tools retain their notices | `apps/android/LICENSE` |
+| `assets/fonts/` | SIL Open Font License 1.1 for the fonts, MIT for the scripts that build them | `assets/fonts/OFL.txt`, `LICENSE` |
 | `apps/sign-in/` | MIT for the MyGS WebKit sign-in helper | `LICENSE` |
 | `apps/desktop-native/`, `apps/sign-in/`, `apps/desktop/tools/` | MIT for the independently authored desktop app, sign-in helper and installer; font, icon and runtime dependencies retain notices | `LICENSE` |
 | Other root files (`README.md`, `CONTRIBUTING.md`, `CREDITS.md`, this file) | MIT | `LICENSE` |
@@ -40,6 +41,10 @@ The native desktop app (`apps/desktop-native`) ships the Nunito Sans font as sta
 from the web app's variable font (SIL Open Font License 1.1, copyright The Nunito Sans Project
 Authors; `apps/desktop-native/assets/fonts/OFL.txt`) and the web app's Lucide 0.468.0 icons as
 SVG files (ISC; portions from Feather, MIT; `apps/desktop-native/assets/icons/LICENSE`).
+
+The MyGS fonts (`assets/fonts/res/font/`: MyGS Display, MyGS Title and MyGS Text) are changed versions of
+Nunito Sans under the same SIL Open Font License 1.1. `assets/fonts/OFL.txt` has both copyright lines and
+goes with every copy of the fonts. Their build scripts are MIT.
 
 The independently written Steam account/download helper uses MIT
 [steam-user](https://github.com/DoctorMcKay/node-steam-user) 5.3.0 and

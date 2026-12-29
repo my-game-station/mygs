@@ -254,7 +254,7 @@ pub const SETUP_STORE: f32 = 200.0;
 pub const SETUP_MARK: f32 = 52.0;
 pub const SETUP_LABEL: f32 = 84.0;
 pub const SETUP_CODE: f32 = 92.0;
-pub const SETUP_LOGO: f32 = 160.0;
+pub const SETUP_LOGO: f32 = 143.0;
 /// Its covers: the front one and the room of all three, then how the two behind it differ: how far
 /// out and down, their size, their turn in degrees and their light.
 pub const SETUP_COVER: f32 = 190.0;
@@ -899,7 +899,7 @@ pub const BAR_PEEK: f32 = 12.;
 pub const BAR_BADGE: f32 = 16.;
 pub const CHROME_HOVER: Color = hexa(0xffffff0c);
 pub const CLOSE_HOVER: Color = hex(0xb63242);
-pub const BRAND_MARK: f32 = 100.;
+pub const BRAND_MARK: f32 = 89.;
 pub const BRAND_HEIGHT: f32 = 40.;
 pub const CHROME_ICON: f32 = 15.;
 pub const UTILITY_GAP: f32 = 10.;
