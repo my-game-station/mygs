@@ -3,9 +3,9 @@
 [Download the brand pack](mygs-logo-pack.zip) · [Preview all 49 logos](preview.png) · [MIT license](LICENSE)
 
 The official MyGS logo pairs the [folded ribbon](source/approved-symbol.svg)
-with the [C2 Flow wordmark](source/wordmark.svg). The lowercase y has a continuous
-stroke and a curved tail. The G and S have slightly squared curves. The lettering
-uses editable vector paths and needs no fonts.
+with the [name](source/wordmark.svg) in MyGS Display Heavy, the heaviest of the
+[MyGS fonts](../fonts/). The y has a slanted cut, like the gap in the ribbon. The
+logos hold outlines, so no font has to be installed to show them.
 
 ## Logo files
 
@@ -50,6 +50,8 @@ The desktop tray shows the cross alone, without a tile. The [drawings](tray/) ha
 ## Rebuild
 
 Run these commands from `assets/brand/` with Python 3, Pillow and `rsvg-convert` available.
+When the font has changed, run `python3 source/lettering.py` first (it needs fontTools): it writes the
+name into `source/wordmark.svg` and the two logos with the box in `app-icon/`.
 
 ```sh
 python3 source/build.py
@@ -73,7 +75,7 @@ The desktop app reads `app-icon/` and `svg/` itself, and its window and packages
 which `source/export.py` draws from `app-icon.svg`.
 `python3 assets/brand/source/apps.py`, run from the repository root, makes the TV and Launcher banners, the square Android icon and the
 adaptive app icon (foreground, background colour and monochrome layer).
-`apps/android/tools/generate_icons.py --logos` makes the Android vectors of the cross, the box and both with the name.
+`apps/android/tools/generate_icons.py --logos` makes the Android vectors of the cross, the box, both with the name, and the name alone.
 
 ## App icon and the logo with the name
 

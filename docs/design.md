@@ -119,10 +119,16 @@ The rules for every screen of MyGS on desktop, phone and TV. The principles behi
 
 ## 8. Visual system
 
-- **Brand:** use `assets/brand` unchanged; never redraw the logo or replace its wordmark with a font. Rounded, restrained surfaces; no neon or esports styling.
+- **Brand:** use `assets/brand` unchanged. The name in the logo is drawn in MyGS Display Heavy; never type it or redraw it, use the logo files. Rounded, restrained surfaces; no neon or esports styling.
 - **Colours** (`apps/desktop-native/src/tokens.rs`): background `#151A21`, surface `#1B222C`, raised `#242C38`, line `#303A48`, foreground `#F3F6FA`, muted `#A2ADBD`, accent `#4C8DFF`, accent soft `#223959`, danger `#F5A5A5`; status tokens `--ok`, `--warn`, `--info` (text and soft fills, never a raw hex), `--on-accent`, and `--qr-paper` and `--qr-ink` for pairing QR codes (always dark on light). There is one theme, Graphite, and no setting for it. Availability and focus never rely on colour alone.
 - **Ground, panels and windows of the desktop**: every page lies on the launcher's ground at 75%, Settings at 60%, and a game's picture lies over it at 41% under two shades; the title bar is see-through and the footer has a veil. Panels, menus, windows and cards are solid `surface` without a shadow. A side panel, Variants and Notifications lie on the page, blurred once and dimmed by half; a game's own panel keeps its cover and title sharp. A window only dims what is behind it. Rows have no frame, and neither have cards, but for a chosen card and a taken seat. A focused cover grows 2%, and no page carries the MyGS mark. On a page rows are plain `surface`, on a panel or in a window they have no ground until the pointer (a weak tint) or focus (the tint) is on them, and a row that can only be read stays on `raised` there with a grey value. One part draws it (`ui::row::ground`). Text boxes, segments and open lists keep their `line` edge. Edges: a panel its words' colour at 12%, a window `line`, a notification that waits for an answer the accent.
-- **Type:** Nunito Sans Variable in the desktop app.
+- **Type:** by size, the same in every app. The files are in `assets/fonts/res/font/`.
+  - 28 px and up: MyGS Display (Heavy 900, Bold 700).
+  - 16 to 28 px, titles and buttons: MyGS Title (Bold 700, SemiBold 600).
+  - Button labels under 16 px: MyGS Text (Bold 700, SemiBold 600).
+  - All other text under 16 px, and all running text: Nunito Sans on the desktop and the system's font on Android, for now.
+  - The Android apps use copies with the line height of Android's Roboto (`apps/android/ui-common/src/main/res/font/`).
+  - The MyGS fonts cover the same signs as the Nunito Sans files. The system's font draws every other letter; a typeface for Arabic is not decided.
   - One fixed scale app-wide: 28 page title, 20 selected item title, 16 screen title, 14 row, 12 caption, 11 hint, as `--type-*` tokens. The phone app uses the same roles (20, 16, 14, 12, 11 and 44 dp rows). A test on each side refuses other sizes.
 - **Spacing and shape:** a 4 px grid; rows at least 44 px tall; card radius 16 px (`--radius-card`), control radius 10 px (`--radius-control`), and `--radius-round` for pills. These are the desktop's numbers; the corners of art are 8% of its short side, controls and panels one value per app. On the TV, app and input tiles are a little rounder than game covers (11% of their short side), and device and controller cards take 12.
 

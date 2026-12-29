@@ -102,6 +102,7 @@ import app.mygs.phone.sheetScroll
 import app.mygs.ui.onlineHosts
 import app.mygs.ui.ArtShape
 import app.mygs.ui.MygsColors
+import app.mygs.ui.MygsFonts
 import app.mygs.ui.AskCard
 import app.mygs.ui.CardButton
 import app.mygs.ui.BasicText
@@ -282,7 +283,7 @@ private fun NoticesSheet(app:PhoneApp){
   val keyed=Modifier.onPreviewKeyEvent{e->if(e.key!=Key.ButtonSelect)false else {if(e.type==KeyEventType.KeyUp){app.cue(Cue.BACK);close()};true}}.dialogKeys(close)
   @Composable fun ClearAll(){
    if(events.any{!it.needsYou})Box(Modifier.phoneFocus(app.notices::clear).clip(RoundedCornerShape(Phone.ControlRadius)).height(36.dp).padding(horizontal=8.dp),Alignment.Center){
-    BasicText("Clear all",style=Phone.Caption.copy(color=MygsColors.Accent))
+    BasicText("Clear all",style=Phone.Caption.copy(fontFamily=MygsFonts.Text,color=MygsColors.Accent))
    }
   }
   @Composable fun Notices(modifier:Modifier)=Column(modifier.onFocusChanged{inside=it.hasFocus}.focusGroup()){

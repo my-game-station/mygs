@@ -121,7 +121,7 @@ fun TvButton(text:String,onClick:()->Unit,modifier:Modifier=Modifier,kind:Button
   // Centred: a button given a width (a pairing card's equal buttons) keeps its label in the middle.
   verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(10.dp,Alignment.CenterHorizontally)){
   if(busy)Spinner(18.dp,ink) else glyph?.let{GlyphIcon(it,18.dp,ink)}
-  Txt(text,Tv.Row.copy(color=ink,fontWeight=androidx.compose.ui.text.font.FontWeight.SemiBold))
+  Txt(text,Tv.Button.copy(color=ink))
  }
 }
 
@@ -138,7 +138,7 @@ fun WindowButton(text:String,onClick:()->Unit,modifier:Modifier=Modifier,kind:Bu
  val strong=if(danger)Tv.DangerFill else Tv.Accent
  Box(modifier.heightIn(min=44.dp).tvFocus(onClick,radius=Tv.ControlRadius,grow=0.02f,kind=FocusLook.FILL,progress=focus).clip(RoundedCornerShape(Tv.ControlRadius))
   .drawBehind{drawRect(androidx.compose.ui.graphics.lerp(Tv.Raised,strong,focus.value.coerceIn(0f,1f)))}.padding(horizontal=8.dp,vertical=4.dp),contentAlignment=Alignment.Center){
-  Txt(text,Tv.Row.copy(color=windowInk(danger,lit),fontWeight=androidx.compose.ui.text.font.FontWeight.SemiBold,textAlign=androidx.compose.ui.text.style.TextAlign.Center),maxLines=maxLines)
+  Txt(text,Tv.Button.copy(color=windowInk(danger,lit),textAlign=androidx.compose.ui.text.style.TextAlign.Center),maxLines=maxLines)
  }
 }
 /** The words on a [WindowButton]: readable on its fill (WCAG AA) focused and not. */

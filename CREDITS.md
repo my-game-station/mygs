@@ -21,7 +21,8 @@ Much of the code was written together with AI assistants, Claude and Codex, and 
 - [umu-launcher](https://github.com/Open-Wine-Components/umu-launcher), Proton by Valve, GE-Proton by GloriousEggroll,
   Proton-CachyOS and Proton-Wineland, for Windows games.
 - [iced](https://github.com/iced-rs/iced), GStreamer, SDL, Quinn and many more Rust libraries.
-- [Lucide](https://lucide.dev) icons, [Kenney](https://kenney.nl) input prompts and the Nunito Sans typeface.
+- [Lucide](https://lucide.dev) icons, [Kenney](https://kenney.nl) input prompts and the Nunito Sans typeface,
+  from which the MyGS fonts are made.
 
 ## Projects that showed the way
 

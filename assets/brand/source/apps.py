@@ -8,6 +8,7 @@ box as vectors come from apps/android/tools/generate_icons.py --logos.
 Needs Python 3 with Pillow and rsvg-convert.
 """
 import io, pathlib, subprocess
+import xml.etree.ElementTree as ET
 from PIL import Image, ImageDraw, ImageFont
 
 BRAND = pathlib.Path("assets/brand/svg")
@@ -26,8 +27,9 @@ def render(svg, width):
 
 def wordmark():
     """The name of logo.svg without its box, which ends 254 units in."""
-    png = subprocess.run(["rsvg-convert", "-w", "3080", str(ICON / "logo.svg")], check=True, capture_output=True).stdout
-    im = Image.open(io.BytesIO(png)).convert("RGBA").crop((4 * 256, 0, 3080, 1024))
+    wide = 4 * int(ET.parse(ICON / "logo.svg").getroot().get("viewBox").split()[2])
+    png = subprocess.run(["rsvg-convert", "-w", str(wide), str(ICON / "logo.svg")], check=True, capture_output=True).stdout
+    im = Image.open(io.BytesIO(png)).convert("RGBA").crop((4 * 256, 0, wide, 1024))
     return im.crop(im.getbbox())
 
 
@@ -52,16 +54,18 @@ def ground(w, h):
 def banner(path, caption=None):
     canvas = ground(1280, 720)
     box = render(ICON / "app-icon.svg", 1228).resize((308, 308), Image.LANCZOS)
-    name = fit(wordmark(), 636, 300)
-    # The capitals stand level with the middle of the box; the y hangs below.
-    capitals = round(name.width * 45.5 / 196.5)
+    # The capitals are 147 high and stand level with the middle of the box; the y hangs below. Box and name together stand in the middle.
+    capitals = 147
+    letters = ET.parse("assets/brand/source/wordmark.svg").getroot().get("viewBox").split()
+    name = fit(wordmark(), capitals * (float(letters[2]) - 2.5) / 45.5, 300)
+    left = (1280 - 384 - name.width) // 2
     middle = 360 if caption is None else 342
-    canvas.alpha_composite(box, (122, middle - 154))
-    canvas.alpha_composite(name, (506, middle - capitals // 2 - (0 if caption is None else 24)))
+    canvas.alpha_composite(box, (left, middle - 154))
+    canvas.alpha_composite(name, (left + 384, middle - capitals // 2 - (0 if caption is None else 24)))
     if caption is not None:
-        font = ImageFont.truetype("apps/desktop-native/assets/fonts/NunitoSans-SemiBold.ttf", 76)
-        left, top, *_ = font.getbbox(caption)
-        ImageDraw.Draw(canvas).text((508 - left, middle + 130 - top), caption, font=font, fill=(0xB9, 0xC6, 0xDC, 255))
+        font = ImageFont.truetype("assets/fonts/res/font/mygs_title_semibold.ttf", 76)
+        inset, top, *_ = font.getbbox(caption)
+        ImageDraw.Draw(canvas).text((left + 386 - inset, middle + 130 - top), caption, font=font, fill=(0xB9, 0xC6, 0xDC, 255))
     path.parent.mkdir(parents=True, exist_ok=True)
     canvas.convert("RGB").save(path, optimize=True)
 

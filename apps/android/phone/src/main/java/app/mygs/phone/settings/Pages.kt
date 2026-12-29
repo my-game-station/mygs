@@ -29,6 +29,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import app.mygs.phone.LABEL_FIT
 import app.mygs.phone.LocalUpright
 import app.mygs.phone.Phone
 import app.mygs.phone.PhoneApp
@@ -69,7 +70,7 @@ fun Icon(res:Int,size:Int=16,tint:androidx.compose.ui.graphics.Color?=MygsColors
 fun AboutPane(app:PhoneApp,sup:DecodeSupport?,scroll:ScrollState,entry:FocusRequester,modifier:Modifier){
  Column(modifier.verticalScroll(scroll).padding(12.dp).padding(bottom=LocalBottomRoom.current),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(14.dp)){
   Column(horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(4.dp)){
-   Image(painterResource(R.drawable.mygs_box_logo),"MyGS",Modifier.padding(top=4.dp,bottom=8.dp).height(64.dp).aspectRatio(770f/256f,matchHeightConstraintsFirst=true))
+   Image(painterResource(R.drawable.mygs_box_logo),"MyGS",Modifier.padding(top=4.dp,bottom=8.dp).height(64.dp).aspectRatio(690f/256f,matchHeightConstraintsFirst=true))
    BasicText("All your games in one place. Play them anywhere.",style=Phone.Row.copy(textAlign=androidx.compose.ui.text.style.TextAlign.Center))
    BasicText("Version ${appVersion()}",style=Phone.Caption)
   }
@@ -88,7 +89,7 @@ private const val PRIVACY="https://files.mygamestation.app/privacy/"
 @Composable
 private fun AboutButton(label:String,modifier:Modifier,press:()->Unit)=
  Box(modifier.height(Phone.RowHeight).phoneFocus(press).clip(RoundedCornerShape(Phone.ControlRadius)).background(MygsColors.Raised).padding(horizontal=16.dp),contentAlignment=Alignment.Center){
-  BasicText(label,style=Phone.Row.copy(fontWeight=FontWeight.SemiBold),maxLines=1)
+  BasicText(label,style=Phone.Button,maxLines=1,autoSize=LABEL_FIT)
  }
 
 private val PHONE_ABOUT=AboutSizes(label=Phone.Hint.copy(fontWeight=FontWeight.Bold),partGap=8.dp,

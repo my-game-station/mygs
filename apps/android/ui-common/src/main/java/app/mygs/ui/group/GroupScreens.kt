@@ -46,6 +46,7 @@ import app.mygs.core.group.NearbyRow
 import app.mygs.core.group.Screen
 import app.mygs.ui.LocalControls
 import app.mygs.ui.MygsColors
+import app.mygs.ui.MygsFonts
 import app.mygs.ui.BasicText
 
 // The group's screens as the TV and the phone both draw them (one layout, docs/design.md): the
@@ -116,7 +117,7 @@ fun NumberCircle(digits:Int,size:Dp,style:CircleStyle,modifier:Modifier=Modifier
   .then(if(onClick!=null)Modifier.clickable(source,null,onClick=onClick) else Modifier)
   .clip(CircleShape).background(fill).border(1.dp,if(lit||style==CircleStyle.REQUESTER)MygsColors.Accent else MygsColors.Line,CircleShape),
   contentAlignment=Alignment.Center){
-  BasicText(digitsText(digits),style=TextStyle(fontSize=40.sp*(size/CHOICE_CIRCLE).coerceAtMost(1f),fontWeight=FontWeight.Bold,color=if(fill==MygsColors.Accent)MygsColors.OnAccent else MygsColors.Foreground))
+  BasicText(digitsText(digits),style=TextStyle(fontFamily=MygsFonts.Display,fontSize=40.sp*(size/CHOICE_CIRCLE).coerceAtMost(1f),fontWeight=FontWeight.Bold,color=if(fill==MygsColors.Accent)MygsColors.OnAccent else MygsColors.Foreground))
  }
 }
 
@@ -146,7 +147,7 @@ fun DigitsCard(digits:Int,to:String,secondsLeft:Int,modifier:Modifier=Modifier){
 fun ChoicesDialog(title:String,line:String?,choices:List<Int>,onPick:(Int?)->Unit,
  button:@Composable (label:String,onClick:()->Unit)->Unit,
  modifier:Modifier=Modifier,circle:(index:Int,pick:()->Unit)->Modifier={_,_->Modifier},gap:Dp=24.dp,
- titleStyle:TextStyle=TextStyle(fontSize=28.sp,fontWeight=FontWeight.SemiBold,color=MygsColors.Foreground),size:Dp=CHOICE_CIRCLE,
+ titleStyle:TextStyle=TextStyle(fontFamily=MygsFonts.Display,fontSize=28.sp,fontWeight=FontWeight.SemiBold,color=MygsColors.Foreground),size:Dp=CHOICE_CIRCLE,
  below:@Composable ()->Unit={}){
  var picked by remember(choices){mutableStateOf<Int?>(null)}
  Column(modifier,horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(gap)){

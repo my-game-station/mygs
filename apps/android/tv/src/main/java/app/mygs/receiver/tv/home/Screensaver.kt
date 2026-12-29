@@ -196,13 +196,13 @@ private fun DreamClock(showDate:Boolean,black:Boolean,turnOffIn:Int?,ink:ClockIn
   }).graphicsLayer{alpha=light();compositingStrategy=if(black)CompositingStrategy.Offscreen else CompositingStrategy.Auto}.onPlaced{ink.box=it},
   horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(6.dp)){
   InkText(ink,time,DREAM_TIME.copy(color=white,shadow=lift))
-  if(showDate)InkText(ink,date,Tv.ItemTitle.copy(fontWeight=FontWeight.Normal,color=white.copy(alpha=0.8f),shadow=lift))
+  if(showDate)InkText(ink,date,Tv.ItemTitle.copy(fontFamily=null,fontWeight=FontWeight.Normal,color=white.copy(alpha=0.8f),shadow=lift))
   // Small badges: everything under the bell, and the items waiting on the owner.
   if(notices.isNotEmpty())Row(horizontalArrangement=Arrangement.spacedBy(8.dp),verticalAlignment=Alignment.CenterVertically){
    Image(painterResource(R.drawable.ic_bell_ring),null,Modifier.size(18.dp).inked(ink,bell),colorFilter=ColorFilter.tint(white.copy(alpha=0.8f)))
-   InkText(ink,notices.size.toString(),Tv.ScreenTitle.copy(fontWeight=FontWeight.Normal,color=white.copy(alpha=0.8f),shadow=lift))
-   if(needs>0)InkText(ink,"· $needs waiting",Tv.ScreenTitle.copy(fontWeight=FontWeight.Normal,color=if(black)white else Tv.Accent))
+   InkText(ink,notices.size.toString(),Tv.ScreenTitle.copy(fontFamily=null,fontWeight=FontWeight.Normal,color=white.copy(alpha=0.8f),shadow=lift))
+   if(needs>0)InkText(ink,"· $needs waiting",Tv.ScreenTitle.copy(fontFamily=null,fontWeight=FontWeight.Normal,color=if(black)white else Tv.Accent))
   }
-  if(turnOffIn!=null)InkText(ink,"Turning off in $turnOffIn",Tv.ItemTitle.copy(color=white,shadow=lift))
+  if(turnOffIn!=null)InkText(ink,"Turning off in $turnOffIn",Tv.ItemTitle.copy(fontFamily=null,color=white,shadow=lift))
  }
 }

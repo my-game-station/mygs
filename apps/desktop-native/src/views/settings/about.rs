@@ -32,7 +32,7 @@ const WIDTH: f32 = 760.;
 const STORY: f32 = 620.;
 const LOGO: f32 = 96.;
 /// The box and the name beside it, as wide as the drawing.
-const LOGO_ASPECT: f32 = 770. / 256.;
+const LOGO_ASPECT: f32 = 690. / 256.;
 /// How far the update's button is under the top of the page, and the row Set up MyGS under it.
 const HERO: f32 = 232.1;
 const UNDER: f32 = t::BUTTON_HEIGHT + t::SPACE_2 + t::FIELD_LINE + t::SPACE_4;

@@ -47,8 +47,7 @@ def sheet(root, manifest):
     hero = sample('horizontal-color', 44, 0, 850, 324).replace('mygs-', 'hero-mygs-')
     parts = ['<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="1752">',
              '<rect width="2048" height="1752" fill="#151A21"/>', hero,
-             caption('MY GAME STATION', 1420, 109, 1.7, '#4C8DFF'),
-             caption(f"C2 / {manifest['option']}", 1420, 159, 4.3)]
+             caption('MY GAME STATION', 1420, 140, 1.7, '#4C8DFF')]
     columns = [('icon', 324, 156), ('wordmark', 564, 286),
                ('horizontal', 922, 378), ('horizontal-reversed', 1320, 378),
                ('stacked', 1611, 160), ('stacked-reversed', 1780, 160),
