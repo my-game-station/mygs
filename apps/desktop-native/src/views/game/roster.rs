@@ -110,7 +110,7 @@ pub(super) fn view<'a>(app: &App, game: &Game, r: &Value, p: Palette) -> Element
         row![
             text(tr("Now playing"))
                 .size(tokens::TYPE_20)
-                .font(tokens::face(800))
+                .font(tokens::TITLE)
                 .color(p.fg),
             ui::icon("monitor-smartphone", tokens::TYPE_16, p.ok),
             text(format!("{screen} · {host}"))
@@ -224,7 +224,7 @@ pub(super) fn view<'a>(app: &App, game: &Game, r: &Value, p: Palette) -> Element
                 ))
                 .center_y(tokens::SHOT_HEIGHT),
                 text(name)
-                    .font(tokens::FONT_BOLD)
+                    .font(tokens::TITLE)
                     .size(tokens::TYPE_16)
                     .color(ink),
                 text(device.to_owned())
@@ -246,7 +246,7 @@ pub(super) fn view<'a>(app: &App, game: &Game, r: &Value, p: Palette) -> Element
                     .height(tokens::TILE_WIDTH),
                 container(
                     text(format!("P{n}"))
-                        .font(tokens::face(800))
+                        .font(tokens::TITLE)
                         .size(tokens::TYPE_16)
                         .color(if taken { p.ok } else { ink })
                 )

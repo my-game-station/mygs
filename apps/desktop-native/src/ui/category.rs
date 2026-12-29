@@ -28,7 +28,7 @@ pub fn card<'a, M: Clone + 'static>(
             p.fg,
             text(label)
                 .size(tokens::TYPE_16)
-                .font(tokens::face(750))
+                .font(tokens::TITLE)
                 .line_height(Pixels(tokens::SECTION_HEIGHT))
                 .shaping(text::Shaping::Advanced)
                 .color(p.fg)

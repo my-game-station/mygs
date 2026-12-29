@@ -43,6 +43,7 @@ import app.mygs.phone.phoneFocus
 import app.mygs.phone.play.GYRO_SENSITIVITY
 import app.mygs.phone.play.gyroChoices
 import app.mygs.ui.MygsColors
+import app.mygs.ui.MygsFonts
 import kotlin.math.roundToInt
 import app.mygs.core.virtual.GyroSetting
 
@@ -131,7 +132,7 @@ fun ControlSheet(vc:VirtualController,chosen:Control?,w:Float,h:Float,edit:Edit,
    Palette.entries.forEachIndexed{i,p->
     Box(Modifier.then(if(i==0)Modifier.focusRequester(adding) else Modifier).phoneFocus({add(p)}).clip(RoundedCornerShape(Phone.ControlRadius))
      .background(MygsColors.Raised).padding(horizontal=10.dp,vertical=6.dp)){
-     BasicText("+ ${p.label}",style=Phone.Caption.copy(color=MygsColors.Foreground))
+     BasicText("+ ${p.label}",style=Phone.Caption.copy(fontFamily=MygsFonts.Text,color=MygsColors.Foreground))
     }
    }
   }

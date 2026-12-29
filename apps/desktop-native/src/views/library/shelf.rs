@@ -448,9 +448,10 @@ pub(super) fn view<'a>(app: &'a App, titles: &[Title]) -> Element<'a, Message> {
     let name = titles::title_name(&lib.games, title, i);
     let words = ui::words(name.clone());
     let side = ui::start(&words);
+    let font = ui::display(&words);
     let words = text(words)
         .size(tokens::TYPE_28)
-        .font(tokens::GAME_FONT)
+        .font(font)
         .align_x(side)
         .shaping(iced::widget::text::Shaping::Advanced)
         .line_height(iced::widget::text::LineHeight::Relative(1.15))

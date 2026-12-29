@@ -238,7 +238,7 @@ fun GameDetails(app:PhoneApp,chosen:Shown,modifier:Modifier=Modifier,name:Dp=56.
   val primary=target!=null
   Box(Modifier.phoneFocus({if(target!=null)app.play(s.title,target) else app.open(s)},look=if(primary)PhoneLook.GLOW else PhoneLook.FLAT).clip(RoundedCornerShape(Phone.ControlRadius))
    .background(if(primary)MygsColors.Accent else MygsColors.Raised).height(Phone.RowHeight).width(128.dp),Alignment.Center){
-   BasicText(label,style=Phone.Row.copy(color=if(primary)MygsColors.OnAccent else MygsColors.Foreground))
+   BasicText(label,style=Phone.Button.copy(color=if(primary)MygsColors.OnAccent else MygsColors.Foreground))
   }
  }
 }
@@ -274,6 +274,6 @@ private fun Empty(line:String,action:String,onClick:()->Unit){
 @Composable
 private fun EmptyAction(label:String,onClick:()->Unit){
  Box(Modifier.phoneFocus(onClick).clip(RoundedCornerShape(Phone.ControlRadius)).background(MygsColors.Raised).height(Phone.RowHeight).padding(horizontal=16.dp),Alignment.Center){
-  BasicText(label,style=Phone.Row)
+  BasicText(label,style=Phone.Button)
  }
 }

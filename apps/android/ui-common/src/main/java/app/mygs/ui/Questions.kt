@@ -124,7 +124,7 @@ private fun Modifier.faded(busy:Boolean)=graphicsLayer{alpha=if(busy)0.5f else 1
 private fun AskButton(label:String,modifier:Modifier,fill:Color,ink:Color,lines:Int,height:Dp=Dp.Unspecified,onClick:()->Unit){
  val c=LocalControls.current;val z=c.sizes
  Box(c.focus(modifier,onClick,z.radius,0.02f,Cue.CONFIRM).clip(RoundedCornerShape(z.radius)).background(fill).heightIn(min=height.takeOrElse{z.rowHeight}).padding(horizontal=8.dp,vertical=4.dp),
-  contentAlignment=Alignment.Center){CText(label,z.row.copy(color=ink,fontWeight=FontWeight.SemiBold,textAlign=TextAlign.Center),maxLines=lines)}
+  contentAlignment=Alignment.Center){CText(label,z.row.copy(fontFamily=MygsFonts.Text,color=ink,fontWeight=FontWeight.SemiBold,textAlign=TextAlign.Center),maxLines=lines)}
 }
 
 /**
@@ -185,7 +185,7 @@ fun QuestionContent(a:HostAsk,first:FocusRequester,error:String?,busy:Boolean,cl
      val filled=i==safe&&!(centred&&q.choices.any{it.role==AskRole.DANGER})
      if(c.locked&&centred)Row(modifier.clip(RoundedCornerShape(z.radius)).background(MygsColors.Raised.copy(alpha=0.45f)).heightIn(min=CENTRED_BUTTON).padding(horizontal=16.dp,vertical=4.dp),
       verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(10.dp,Alignment.CenterHorizontally)){
-      CText(c.label,z.row.copy(color=MygsColors.Muted,fontWeight=FontWeight.SemiBold,textAlign=TextAlign.Center),Modifier.weight(1f,fill=false),2)
+      CText(c.label,z.row.copy(fontFamily=MygsFonts.Text,color=MygsColors.Muted,fontWeight=FontWeight.SemiBold,textAlign=TextAlign.Center),Modifier.weight(1f,fill=false),2)
       CText("Do this on ${a.host}",z.caption)
      }
      else if(c.locked)LockedRow(c.label,"Do this on ${a.host}",focused)

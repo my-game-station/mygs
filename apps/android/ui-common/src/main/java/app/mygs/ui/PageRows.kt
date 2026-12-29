@@ -309,7 +309,7 @@ private fun PageButton(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     icon?.let { Image(it, null, Modifier.size(18.dp)) }
-                    CText(item.label, z.row.copy(color = ink, fontWeight = FontWeight.SemiBold))
+                    CText(item.label, z.row.copy(fontFamily = MygsFonts.Text, color = ink, fontWeight = FontWeight.SemiBold))
                 }
             }
         } else {

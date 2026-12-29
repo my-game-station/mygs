@@ -95,6 +95,7 @@ import app.mygs.receiver.PadBit
 import app.mygs.receiver.PhoneMotion
 import app.mygs.receiver.VirtualPad
 import app.mygs.ui.MygsColors
+import app.mygs.ui.MygsFonts
 import app.mygs.ui.Cue
 import java.util.Locale
 import app.mygs.phone.solid
@@ -332,7 +333,7 @@ private fun Toolbar(vc:VirtualController,testing:Boolean,canUndo:Boolean,failed:
 @Composable
 private fun Pill(label:String,accent:Boolean,enabled:Boolean,onClick:()->Unit){
  Box(Modifier.phoneFocus(onClick,look=if(accent)PhoneLook.GLOW else PhoneLook.FLAT).clip(RoundedCornerShape(Phone.ControlRadius)).background(if(accent)MygsColors.Accent else MygsColors.Raised).padding(horizontal=12.dp,vertical=6.dp)){
-  BasicText(label,style=Phone.Caption.copy(color=if(accent)MygsColors.OnAccent else if(enabled)MygsColors.Foreground else MygsColors.Muted))
+  BasicText(label,style=Phone.Caption.copy(fontFamily=MygsFonts.Text,color=if(accent)MygsColors.OnAccent else if(enabled)MygsColors.Foreground else MygsColors.Muted))
  }
 }
 

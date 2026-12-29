@@ -369,7 +369,7 @@ fn card<'a>(app: &App, g: &Game, selected: bool, p: Palette) -> Element<'a, Mess
         });
     let mut heading = row![
         text(label(g))
-            .font(tokens::face(780))
+            .font(tokens::TITLE)
             .size(tokens::TYPE_16)
             .line_height(iced::Pixels(tokens::SECTION_HEIGHT))
             .color(p.fg)
@@ -518,7 +518,7 @@ pub(super) fn view<'a>(app: &'a App, game: &Game, p: Palette) -> Element<'a, Mes
             row![
                 ui::icon("layers", tokens::ICON, p.fg),
                 text(tr("Variants"))
-                    .font(tokens::DIALOG_FONT)
+                    .font(tokens::TITLE)
                     .size(tokens::TYPE_20)
                     .line_height(iced::Pixels(tokens::TYPE_28 - tokens::LINE))
                     .color(p.fg),

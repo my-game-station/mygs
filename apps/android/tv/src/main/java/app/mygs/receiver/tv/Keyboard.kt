@@ -40,7 +40,7 @@ internal fun Keyboard(value:String,action:String,onChange:(String)->Unit,onDone:
  // The keys keep their places and the typed value (an address, a password) reads left to right.
  LeftToRight{Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
   Box(Modifier.width(560.dp).height(48.dp).clip(RoundedCornerShape(Tv.ControlRadius)).background(Tv.Surface).padding(horizontal=16.dp),Alignment.CenterStart){
-   Txt(value.ifEmpty{" "},Tv.ItemTitle)
+   Txt(value.ifEmpty{" "},Tv.ItemTitle.copy(fontFamily=null))
   }
   Spacer(Modifier.height(6.dp))
   TEXT_KEYS.forEachIndexed{r,row->
@@ -48,7 +48,7 @@ internal fun Keyboard(value:String,action:String,onChange:(String)->Unit,onDone:
     row.forEachIndexed{i,k->
      val ch=if(upper&&k.isLetter())k.uppercaseChar() else k
      Box(Modifier.remembered("keyboard","$r:$i",first=r==0&&i==0).then(if(r==0&&i==0)Modifier.focusRequester(first) else Modifier).size(46.dp).tvFocus({onChange(value+ch)},radius=Tv.ControlRadius,grow=0.12f,cue=Cue.NAVIGATE)
-      .clip(RoundedCornerShape(Tv.ControlRadius)).background(Tv.Raised),Alignment.Center){Txt(ch.toString(),Tv.ScreenTitle)}
+      .clip(RoundedCornerShape(Tv.ControlRadius)).background(Tv.Raised),Alignment.Center){Txt(ch.toString(),Tv.ScreenTitle.copy(fontFamily=null))}
     }
    }
   }

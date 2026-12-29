@@ -48,7 +48,7 @@ fn cover(name: &str) -> image::RgbaImage {
     let ground = picture::Handle::from_rgba(WIDTH, HEIGHT, ground(name).into_raw());
     let title = text(name.to_owned())
         .size(tokens::TYPE_28 * 2.)
-        .font(tokens::GAME_FONT)
+        .font(crate::ui::display(name))
         .color(tokens::DARK.fg);
     // Above the middle, which the game page blurs behind its own words.
     let title = container(title)

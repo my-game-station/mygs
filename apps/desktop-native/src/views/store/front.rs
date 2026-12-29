@@ -157,7 +157,7 @@ fn stand_in<'a>(name: &str, width: f32) -> Element<'a, Message> {
     let line = 1.15;
     let room = width - 2. * tokens::SPACE_6;
     let fits = |words: &str| {
-        let (font, size) = (tokens::face(850), tokens::TYPE_20);
+        let (font, size) = (tokens::TITLE, tokens::TYPE_20);
         ui::measure(words, font, size, line, room).height < 3.5 * line * size
     };
     fallback::caption(ui::shorten(name, fits), width, false)
@@ -344,7 +344,7 @@ fn nothing<'a>(app: &'a App, p: Palette) -> Element<'a, Message> {
     let said = t(line);
     let page = column![
         game_card::emblem(icon, colours),
-        words(t(line), tokens::TYPE_28, p.fg),
+        words(t(line), tokens::TYPE_28, p.fg).font(ui::display(&said)),
         words(t(more), tokens::TYPE_14, p.muted),
     ]
     .spacing(tokens::SPACE_4)

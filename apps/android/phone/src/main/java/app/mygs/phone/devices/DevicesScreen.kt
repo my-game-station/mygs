@@ -184,7 +184,7 @@ internal const val THIS_DEVICE="me"
 @Composable
 private fun Action(label:String,asking:Boolean,onClick:()->Unit){
  Box(Modifier.size(if(LocalUpright.current)104.dp else 140.dp,Phone.RowHeight).phoneFocus(onClick).clip(RoundedCornerShape(Phone.ControlRadius)).background(MygsColors.Raised).padding(horizontal=8.dp),contentAlignment=Alignment.Center){
-  if(asking)Asking(MygsColors.Foreground) else BasicText(label,style=Phone.Row.copy(fontWeight=FontWeight.SemiBold),maxLines=1,overflow=TextOverflow.Ellipsis)
+  if(asking)Asking(MygsColors.Foreground) else BasicText(label,style=Phone.Button,maxLines=1,overflow=TextOverflow.Ellipsis)
  }
 }
 

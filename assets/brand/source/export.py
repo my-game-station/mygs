@@ -1,4 +1,4 @@
-"""Validate and rasterize every MyGS asset and package the C2 Flow family."""
+"""Validate and rasterize every MyGS asset and package the family."""
 import io
 import json
 import re
@@ -76,7 +76,7 @@ def export(original):
     assert set(PIXELS) == {f.stem for f in png.glob('*.png')}
     subprocess.run(['rsvg-convert', '-o', str(ROOT / 'preview.png')],
                    input=sheet(ROOT, manifest), check=True)
-    print('C2 Flow: 49 SVGs passed, including 14 neutral grayscale renders.')
+    print('MyGS: 49 SVGs passed, including 14 neutral grayscale renders.')
     print('Color icon matches the approved ribbon pixel for pixel at 720 px.')
 
 

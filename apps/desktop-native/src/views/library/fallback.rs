@@ -45,7 +45,7 @@ pub(crate) fn caption<'a>(name: String, width: f32, dimmed: bool) -> Element<'a,
         .opacity(if dimmed { 0.35_f32 } else { 0.7 });
     let label = text(name)
         .size(tokens::TYPE_20)
-        .font(tokens::face(850))
+        .font(tokens::TITLE)
         .color(tokens::FALLBACK_FG.scale_alpha(if dimmed { 0.5 } else { 1. }))
         .line_height(iced::widget::text::LineHeight::Relative(1.15))
         .center();

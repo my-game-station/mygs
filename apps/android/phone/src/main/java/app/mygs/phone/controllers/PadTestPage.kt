@@ -134,6 +134,6 @@ fun PadTestPage(app:PhoneApp,pad:Route.PadTest){
 @Composable
 private fun Chip(label:String,modifier:Modifier,onClick:()->Unit){
  Row(modifier.height(36.dp).phoneFocus(onClick).clip(RoundedCornerShape(Phone.ControlRadius)).background(MygsColors.Raised).padding(horizontal=12.dp),verticalAlignment=Alignment.CenterVertically){
-  BasicText(label,style=Phone.Row)
+  BasicText(label,style=Phone.Button)
  }
 }

@@ -173,7 +173,7 @@ pub(super) fn view(app: &App, p: Palette) -> Element<'_, Message> {
     let mut content = column![ui::motion::baseline(
         text(ui::words(title))
             .size(tokens::TYPE_20)
-            .font(tokens::face(750))
+            .font(tokens::TITLE)
             .shaping(text::Shaping::Advanced)
             .color(p.fg),
         -tokens::LINE

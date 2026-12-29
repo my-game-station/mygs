@@ -91,7 +91,7 @@ pub(super) fn view<'a>(
     let header = column![
         text(game.title.clone())
             .size(tokens::TYPE_20)
-            .font(tokens::face(800))
+            .font(tokens::TITLE)
             .line_height(iced::Pixels(tokens::SPACE_6))
             .color(p.fg),
         row![

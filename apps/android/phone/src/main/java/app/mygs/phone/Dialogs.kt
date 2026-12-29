@@ -17,6 +17,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -35,11 +36,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.platform.LocalInputModeManager
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import app.mygs.ui.BasicText
@@ -65,8 +66,11 @@ internal fun answerLook(a:Answer,focused:Boolean,touch:Boolean,rest:Color=MygsCo
 @Composable
 internal fun Asking(ink:Color)=Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
  Spinner(14.dp,ink)
- BasicText("Asking",style=Phone.Row.copy(color=ink,fontWeight=FontWeight.SemiBold),maxLines=1)
+ BasicText("Asking",style=Phone.Button.copy(color=ink),maxLines=1)
 }
+
+/** A button's label shrinks a little before it loses a letter: narrow phones with large text. */
+internal val LABEL_FIT=TextAutoSize.StepBased(minFontSize=11.sp,maxFontSize=Phone.Button.fontSize,stepSize=0.25.sp)
 
 /** [asking]: [Asking] stands in place of the label. */
 @Composable
@@ -74,7 +78,7 @@ fun AnswerButton(label:String,answer:Answer,modifier:Modifier,cue:Cue=Cue.CONFIR
  var focused by remember{mutableStateOf(false)}
  val (fill,ink)=answerLook(answer,focused,LocalInputModeManager.current.inputMode==InputMode.Touch,rest)
  Box(modifier.onFocusChanged{focused=it.isFocused}.phoneFocus(onClick,cue=cue,look=PhoneLook.FILL).clip(RoundedCornerShape(Phone.ControlRadius)).background(fill).heightIn(min=Phone.RowHeight).padding(horizontal=8.dp,vertical=4.dp),contentAlignment=Alignment.Center){
-  if(asking)Asking(ink) else BasicText(label,style=Phone.Row.copy(color=ink,fontWeight=FontWeight.SemiBold,textAlign=TextAlign.Center),maxLines=2)
+  if(asking)Asking(ink) else BasicText(label,style=Phone.Button.copy(color=ink,textAlign=TextAlign.Center),maxLines=2,autoSize=LABEL_FIT)
  }
 }
 @Composable

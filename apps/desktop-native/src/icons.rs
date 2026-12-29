@@ -368,5 +368,8 @@ mod tests {
         assert!(handle("no-such-icon").is_none());
         assert!(std::panic::catch_unwind(|| known("no-such-icon")).is_err());
         assert!(LOGO.contains("<svg") && BOX_LOGO.contains("<svg"));
+        // The footer's box has the drawing's own proportions.
+        let brand = crate::tokens::BRAND_MARK / crate::tokens::BRAND_HEIGHT;
+        assert!(LOGO.contains(r#"viewBox="0 0 321 144""#) && (brand - 321. / 144.).abs() < 0.01);
     }
 }

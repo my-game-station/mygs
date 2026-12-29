@@ -24,7 +24,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -182,7 +181,7 @@ internal fun MemberMenu(app:PhoneApp,m:Member,v:HostView?,now:Long,remove:()->Un
 @Composable
 private fun MenuRow(label:String,modifier:Modifier,ink:Color=MygsColors.Foreground,onClick:()->Unit)=
  Box(modifier.fillMaxWidth().height(Phone.RowHeight).phoneFocus(onClick,grow=0.02f).clip(RoundedCornerShape(Phone.ControlRadius)).background(MygsColors.Raised).padding(horizontal=12.dp),contentAlignment=Alignment.Center){
-  BasicText(label,style=Phone.Row.copy(color=ink,fontWeight=FontWeight.SemiBold),maxLines=1,overflow=TextOverflow.Ellipsis)
+  BasicText(label,style=Phone.Button.copy(color=ink),maxLines=1,overflow=TextOverflow.Ellipsis)
  }
 
 /** A detail in a menu: one small muted line. */

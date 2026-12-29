@@ -1,7 +1,7 @@
 <h1 align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/brand/app-icon/logo.svg">
-    <img src="assets/brand/app-icon/logo-on-light.svg" width="380" alt="MyGS">
+    <img src="assets/brand/app-icon/logo-on-light.svg" width="340" alt="MyGS">
   </picture>
 </h1>
 

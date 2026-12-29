@@ -379,7 +379,7 @@ private fun NoticePanel(app:TvApp){
     val firstKey=rows.firstOrNull()?.key?:if(!granted)ALLOW else EMPTY
     if(canClear)Box(Modifier.height(PILL_H).focusProperties{down=req(firstKey)}.onFocusChanged{if(it.isFocused){layers.toCard=null;layers.group=null}}
      .tvFocus({clearAll()},radius=Tv.CardRadius,grow=0f,kind=FocusLook.ROW).background(Tv.Surface,CARD).padding(horizontal=PAD),contentAlignment=Alignment.Center){
-     Txt("Clear all",Tv.Row.copy(fontWeight=FontWeight.SemiBold))
+     Txt("Clear all",Tv.Button)
     }
    }
   }

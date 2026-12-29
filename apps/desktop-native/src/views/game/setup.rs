@@ -158,7 +158,7 @@ pub(super) fn status(app: &App, p: Palette) -> Option<Element<'_, Message>> {
     if let Some(progress) = s.progress {
         heading = heading.push(
             text(format!("{:.0}%", progress * 100.))
-                .font(tokens::face(850))
+                .font(tokens::DISPLAY)
                 .size(tokens::TYPE_28)
                 .line_height(iced::Pixels(tokens::TYPE_28))
                 .color(p.fg),
