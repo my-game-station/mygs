@@ -13,7 +13,7 @@ fn link<'a>(
     if let Some(detail) = detail {
         words = words.push(text(detail).size(tokens::TYPE_12).color(palette.muted));
     }
-    let words = words.push(text(label).font(tokens::face(700)).size(tokens::TYPE_16));
+    let words = words.push(text(label).font(tokens::TITLE).size(tokens::TYPE_16));
     let focused = lit(app, &key);
     let content = row![
         words,
@@ -126,6 +126,7 @@ fn pane<'a>(app: &'a App, category: &'static str, palette: Palette) -> Element<'
                 ui::icon("arrow-left", tokens::SUBPAGE_ICON, ink),
                 text(title)
                     .size(tokens::TYPE_16)
+                    .font(tokens::TITLE_SEMIBOLD)
                     .line_height(iced::Pixels(tokens::SECTION_HEIGHT))
                     .shaping(text::Shaping::Advanced)
             ]

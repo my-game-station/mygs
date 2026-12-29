@@ -127,7 +127,7 @@ pub fn cover<'a, M: 'a>(
                     .height(tokens::AVATAR),
                 text(name.to_owned())
                     .size(tokens::TYPE_20)
-                    .font(tokens::face(850))
+                    .font(tokens::TITLE)
                     .line_height(iced::widget::text::LineHeight::Relative(1.15))
                     .color(tokens::FALLBACK_FG)
                     .center(),
@@ -284,7 +284,7 @@ pub fn game_title<'a, M: 'a>(name: String, size: f32, palette: Palette) -> Eleme
         super::motion::baseline(
             text(name)
                 .size(size)
-                .font(tokens::GAME_FONT)
+                .font(tokens::DISPLAY)
                 .shaping(iced::widget::text::Shaping::Advanced)
                 .color(palette.fg),
             tokens::LINE

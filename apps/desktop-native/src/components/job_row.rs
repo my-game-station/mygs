@@ -208,7 +208,7 @@ pub fn job_row<'a, M: 'a>(
     let mut heading = row![ui::line::Line {
         size: tokens::TYPE_16,
         height: tokens::SECTION_HEIGHT,
-        font: tokens::CAPTION_FONT,
+        font: tokens::TITLE,
         ink: Some(palette.fg),
         ..ui::line::Line::new(name)
     }]

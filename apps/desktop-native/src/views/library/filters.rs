@@ -175,7 +175,7 @@ pub fn view(app: &App, count: usize) -> Element<'_, Message> {
     let group = |title: &str, rows: &[FilterRow]| {
         let label = text(title.to_owned())
             .size(tokens::TYPE_16)
-            .font(tokens::face(750))
+            .font(tokens::TITLE)
             .line_height(iced::Pixels(tokens::SECTION_HEIGHT));
         let list = column(rows.iter().map(|item| filter_row(app, item, palette)))
             .spacing(tokens::UTILITY_GAP);
@@ -184,7 +184,7 @@ pub fn view(app: &App, count: usize) -> Element<'_, Message> {
     let heading = row![
         text(tr("Filter & sort"))
             .size(tokens::TYPE_20)
-            .font(tokens::FONT_BOLD)
+            .font(tokens::TITLE)
             .color(palette.fg),
         Space::new().width(Length::Fill),
         ui::bound(

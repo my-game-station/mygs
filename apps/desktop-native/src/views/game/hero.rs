@@ -307,7 +307,7 @@ pub fn view(app: &App) -> Element<'_, Message> {
         .round()
         .clamp(1., 4096.) as u32;
     let words = text(ui::words(name.clone()))
-        .font(tokens::GAME_FONT)
+        .font(tokens::DISPLAY)
         .align_x(ui::start(&name))
         .size(tokens::TYPE_28)
         .line_height(iced::Pixels(tokens::TYPE_28 * 1.15))

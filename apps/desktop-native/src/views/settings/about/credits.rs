@@ -35,9 +35,14 @@ macro_rules! license {
         include_str!(concat!("../../../../assets/licenses/", $file, ".txt"))
     };
 }
-pub const CREDITS: [(&str, &str, &str); 4] = [
+pub const CREDITS: [(&str, &str, &str); 5] = [
     ("Lucide", "ISC", license!("lucide")),
     ("Nunito Sans", "OFL-1.1", license!("nunito-sans")),
+    (
+        "MyGS Fonts",
+        "OFL-1.1",
+        include_str!("../../../../../../assets/fonts/OFL.txt"),
+    ),
     (
         "Xalia",
         "MIT",

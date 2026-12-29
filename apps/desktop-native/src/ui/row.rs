@@ -205,7 +205,7 @@ impl<'a, M: Clone + 'static> Row<'a, M> {
     /// The parts in their places, without the ground.
     pub fn parts(self, p: Palette, name: iced::Color, value: iced::Color) -> Element<'a, M> {
         let (size, font) = match self.lead {
-            Some((_, tall)) if tall > 0. => (tokens::TYPE_16, tokens::FONT_BOLD),
+            Some((_, tall)) if tall > 0. => (tokens::TYPE_16, tokens::TITLE),
             _ => (tokens::TYPE_14, tokens::face(650)),
         };
         let (lead, tall) = self
@@ -471,7 +471,7 @@ pub fn group<'a, M: 'a>(
         group = group
             .push(
                 text(title.clone())
-                    .font(super::heading_font(&title, tokens::face(750)))
+                    .font(tokens::TITLE)
                     .size(tokens::TYPE_16)
                     .line_height(iced::Pixels(tokens::SECTION_HEIGHT))
                     .color(palette.fg),

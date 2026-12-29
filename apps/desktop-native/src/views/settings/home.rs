@@ -9,7 +9,7 @@ pub(super) fn view(app: &App, p: Palette) -> Element<'_, Message> {
             container(crate::accessibility::mark(
                 ui::motion::baseline(
                     text(i18n::t(app.language, "nav.settings"))
-                        .font(tokens::TOOLBAR_FONT)
+                        .font(tokens::DISPLAY)
                         .size(tokens::TYPE_28)
                         .line_height(iced::widget::text::LineHeight::Relative(
                             tokens::HOME_HEADER_LINE

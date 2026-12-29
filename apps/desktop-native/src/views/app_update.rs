@@ -278,7 +278,7 @@ pub fn card_view<'a>(
     let title = Line {
         size: tokens::TYPE_20,
         height: tokens::ITEM_NORMAL_LINE,
-        font: tokens::FONT_BOLD,
+        font: tokens::TITLE,
         ink: Some(palette.fg),
         ..Line::new(card.title)
     };

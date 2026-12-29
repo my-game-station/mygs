@@ -47,7 +47,7 @@ pub fn kept<'a>(
 /// A page's title at the place the Library has its own, and at the end of the line what sits
 /// beside it (a status line, actions). The parts begin right under it.
 pub fn header<'a, M: 'a>(title: String, beside: Element<'a, M>) -> Element<'a, M> {
-    let font = super::heading_font(&title, tokens::PAGE_FONT);
+    let font = tokens::DISPLAY;
     let line = row![crate::accessibility::mark(
         text(super::words(title))
             .size(tokens::TYPE_28)
@@ -74,7 +74,7 @@ pub fn section_header<'a, M: 'a>(
     actions: Option<Element<'a, M>>,
     palette: Palette,
 ) -> Element<'a, M> {
-    let font = super::heading_font(&title, tokens::SECTION_FONT);
+    let font = tokens::TITLE;
     let mut heading = row![crate::accessibility::mark(
         text(super::words(title))
             .size(tokens::TYPE_16)

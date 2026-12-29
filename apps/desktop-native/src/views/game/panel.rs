@@ -464,7 +464,7 @@ pub(super) fn view<'a>(
     let heading = row![
         crate::accessibility::mark(
             text(ui::words(game.title.clone()))
-                .font(tokens::DIALOG_FONT)
+                .font(tokens::TITLE)
                 .align_x(ui::start(&game.title))
                 .size(tokens::TYPE_20)
                 .color(p.fg)

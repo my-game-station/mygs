@@ -106,7 +106,7 @@ pub fn view<'a>(app: &'a App, shelf: &[Title]) -> Element<'a, Message> {
         if library.shelf_view && !shelf.is_empty() {
             Element::from(Space::new())
         } else {
-            let shown = ui::elide(&name, tokens::GAME_FONT, tokens::TYPE_28, room);
+            let shown = ui::elide(&name, tokens::DISPLAY, tokens::TYPE_28, room);
             let words = ui::cover::game_title(shown, tokens::TYPE_28, palette);
             match focused {
                 Some(at) => {

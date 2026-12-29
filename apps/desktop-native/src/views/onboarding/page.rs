@@ -108,7 +108,7 @@ fn heading<'a>(words: impl Into<String>) -> Element<'a, Message> {
     crate::accessibility::mark(
         text(ui::words(words.clone()))
             .size(tokens::TYPE_28)
-            .font(ui::heading_font(&words, tokens::PAGE_FONT))
+            .font(tokens::DISPLAY)
             .line_height(text::LineHeight::Relative(tokens::TITLE_HEIGHT))
             .shaping(text::Shaping::Advanced)
             .into(),

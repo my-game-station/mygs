@@ -12,7 +12,7 @@ fn stat<'a>(
     column![
         text(label).size(tokens::TYPE_12).color(p.muted),
         text(value)
-            .font(tokens::face(750))
+            .font(tokens::TITLE)
             .size(tokens::TYPE_16)
             .color(ink)
     ]
@@ -147,7 +147,7 @@ pub(super) fn triggers(l: &Live, p: Palette) -> Element<'static, Message> {
         let big = row![
             text((v * 100.).round().to_string())
                 .size(tokens::TYPE_28)
-                .font(tokens::face(750)),
+                .font(tokens::DISPLAY),
             text("%").size(tokens::TYPE_12).color(p.muted)
         ]
         .align_y(iced::Alignment::End);

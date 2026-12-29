@@ -8,7 +8,7 @@ use iced::{Border, Element};
 fn digits<'a, M: 'a>(number: u8, ink: iced::Color) -> Element<'a, M> {
     text(format!("{number:02}"))
         .size(tokens::TYPE_MATCH)
-        .font(tokens::face(750))
+        .font(tokens::DISPLAY)
         .color(ink)
         .into()
 }

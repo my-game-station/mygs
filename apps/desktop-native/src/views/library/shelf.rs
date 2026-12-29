@@ -450,7 +450,7 @@ pub(super) fn view<'a>(app: &'a App, titles: &[Title]) -> Element<'a, Message> {
     let side = ui::start(&words);
     let words = text(words)
         .size(tokens::TYPE_28)
-        .font(tokens::GAME_FONT)
+        .font(tokens::DISPLAY)
         .align_x(side)
         .shaping(iced::widget::text::Shaping::Advanced)
         .line_height(iced::widget::text::LineHeight::Relative(1.15))

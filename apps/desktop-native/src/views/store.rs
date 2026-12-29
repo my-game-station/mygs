@@ -789,7 +789,7 @@ fn title<'a>(words: String, p: Palette) -> Element<'a, Message> {
     let words = text(ui::words(words))
         .size(tokens::TYPE_28)
         .align_x(side)
-        .font(tokens::TOOLBAR_FONT)
+        .font(tokens::DISPLAY)
         .shaping(text::Shaping::Advanced)
         .wrapping(text::Wrapping::WordOrGlyph)
         .color(p.fg);

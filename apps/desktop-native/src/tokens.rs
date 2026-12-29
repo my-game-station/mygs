@@ -477,31 +477,37 @@ pub fn face(weight: u16) -> Font {
         750 => Font::with_name("Nunito Sans 750"),
         780 => Font::with_name("Nunito Sans 780"),
         800 => Font::with_name("Nunito Sans 800"),
-        850 => Font::with_name("Nunito Sans 850"),
         _ => FONT,
     }
 }
-pub const SECTION_FONT: Font = Font::with_name("Nunito Sans Section");
-pub const EMPTY_FONT: Font = Font::with_name("Nunito Sans Empty");
+/// Titles: `DISPLAY` from 28 px, `TITLE` from 16 px. Nunito Sans has everything else.
+pub const DISPLAY: Font = Font {
+    weight: font::Weight::Bold,
+    ..Font::with_name("MyGS Display")
+};
+pub const TITLE: Font = Font {
+    weight: font::Weight::Bold,
+    ..Font::with_name("MyGS Title")
+};
+pub const TITLE_SEMIBOLD: Font = Font {
+    weight: font::Weight::Semibold,
+    ..TITLE
+};
 pub const ITEM_NORMAL_LINE: f32 = 27.;
 pub const TITLE_NORMAL_LINE: f32 = 38.;
 pub const SECTION_BADGE_HEIGHT: f32 = SECTION_HEIGHT + SPACE_1;
 pub const RAIL_SELECTED: Color = hex(0xc0d7f7);
-pub const FONT_FILES: [&[u8]; 17] = [
-    include_bytes!("../assets/fonts/NunitoSans-Section.ttf"),
-    include_bytes!("../assets/fonts/NunitoSans-Empty.ttf"),
+pub const FONT_FILES: [&[u8]; 13] = [
+    include_bytes!("../../../assets/fonts/res/font/mygs_display_bold.ttf"),
+    include_bytes!("../../../assets/fonts/res/font/mygs_title_bold.ttf"),
+    include_bytes!("../../../assets/fonts/res/font/mygs_title_semibold.ttf"),
     include_bytes!("../assets/fonts/NunitoSans-Caption.ttf"),
-    include_bytes!("../assets/fonts/NunitoSans-Dialog.ttf"),
-    include_bytes!("../assets/fonts/NunitoSans-Toolbar.ttf"),
-    include_bytes!("../assets/fonts/NunitoSans-Game.ttf"),
-    include_bytes!("../assets/fonts/NunitoSans-Page.ttf"),
     include_bytes!("../assets/fonts/NunitoSans-400.ttf"),
     include_bytes!("../assets/fonts/NunitoSans-500.ttf"),
     include_bytes!("../assets/fonts/NunitoSans-650.ttf"),
     include_bytes!("../assets/fonts/NunitoSans-750.ttf"),
     include_bytes!("../assets/fonts/NunitoSans-780.ttf"),
     include_bytes!("../assets/fonts/NunitoSans-800.ttf"),
-    include_bytes!("../assets/fonts/NunitoSans-850.ttf"),
     include_bytes!("../assets/fonts/NunitoSans-Regular.ttf"),
     include_bytes!("../assets/fonts/NunitoSans-SemiBold.ttf"),
     include_bytes!("../assets/fonts/NunitoSans-Bold.ttf"),
@@ -786,8 +792,9 @@ mod tests {
 
     #[test]
     fn weights_have_distinct_faces() {
-        let weights = [400, 450, 500, 600, 650, 700, 750, 780, 800, 850];
-        assert_eq!(weights.len() + 7, FONT_FILES.len());
+        let weights = [400, 450, 500, 600, 650, 700, 750, 780, 800];
+        // And the caption's face, and the three of the titles.
+        assert_eq!(weights.len() + 4, FONT_FILES.len());
         for (i, w) in weights.iter().enumerate() {
             assert!(!weights[..i].iter().any(|other| face(*other) == face(*w)));
         }
@@ -960,10 +967,6 @@ pub const STATUS_SHADOW: Shadow = Shadow {
     blur_radius: 9.,
 };
 pub const CAPTION_FONT: Font = Font::with_name("Nunito Sans Caption");
-pub const DIALOG_FONT: Font = Font::with_name("Nunito Sans Dialog");
-pub const TOOLBAR_FONT: Font = Font::with_name("Nunito Sans Toolbar");
-pub const GAME_FONT: Font = Font::with_name("Nunito Sans Game");
-pub const PAGE_FONT: Font = Font::with_name("Nunito Sans Page");
 pub const TEXT_ACTION: Color = hex(0x9ec2ff);
 pub const TEXT_ACTION_HOVER: Color = hex(0xd0e2ff);
 pub const BUTTON_LARGE_HEIGHT: f32 = 49.;

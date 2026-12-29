@@ -81,8 +81,8 @@ fn marked(mut text: String, rtl: bool) -> String {
     text
 }
 
-/// `font` for `words`. The heading faces have no Arabic, and what stands in for them is found
-/// by weight, so Arabic asks for the bold face.
+/// `font` for `words`. A face with its weight in its name has no Arabic, and what stands in for it
+/// is found by weight, so Arabic asks for the bold face.
 pub fn heading_font(words: &str, font: iced::Font) -> iced::Font {
     if arabic(words) {
         tokens::FONT_BOLD

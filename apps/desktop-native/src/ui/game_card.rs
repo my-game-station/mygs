@@ -133,16 +133,26 @@ pub fn category<'a, M: Clone + 'static>(
         crate::accessibility::press(|| crate::accessibility::Spec::button(&label, true), &press);
     // Where the words have the room for it.
     let large = width > tokens::CATEGORY_WIDE;
-    let (size, icon_size, pad) = if large {
-        (tokens::TYPE_20, tokens::CATEGORY_ICON, tokens::SPACE_5)
+    let (size, font, icon_size, pad) = if large {
+        (
+            tokens::TYPE_20,
+            tokens::TITLE,
+            tokens::CATEGORY_ICON,
+            tokens::SPACE_5,
+        )
     } else {
-        (tokens::TYPE_14, tokens::SPACE_6, tokens::SPACE_3)
+        (
+            tokens::TYPE_14,
+            tokens::FONT_BOLD,
+            tokens::SPACE_6,
+            tokens::SPACE_3,
+        )
     };
     let words = row![
         super::icon(icon, icon_size, ink),
         text(label)
             .size(size)
-            .font(tokens::FONT_BOLD)
+            .font(font)
             .shaping(text::Shaping::Advanced)
             .wrapping(text::Wrapping::None)
             .color(ink),
@@ -303,7 +313,7 @@ pub fn way<'a, M: Clone + 'static>(
             ..Default::default()
         });
     let words = column![
-        clipped(name, tokens::TYPE_16, tokens::FONT_BOLD, p.fg),
+        clipped(name, tokens::TYPE_16, tokens::TITLE, p.fg),
         clipped(state, tokens::TYPE_12, tokens::FONT, p.muted),
     ];
     let content = row![icon, words]
@@ -397,7 +407,7 @@ pub fn logo<'a, M: 'a>(art: Option<&Art>, name: String, size: Size, p: Palette) 
             let name = text(super::words(name))
                 .size(tokens::TYPE_28)
                 .align_x(side)
-                .font(tokens::GAME_FONT)
+                .font(tokens::DISPLAY)
                 .shaping(text::Shaping::Advanced)
                 .wrapping(text::Wrapping::WordOrGlyph)
                 .color(p.fg);
@@ -516,7 +526,7 @@ pub fn recomp<'a, M: Clone + 'static>(view: Recomp<'_>, p: Palette, press: M) ->
         &press,
     );
     let name = column![
-        super::row::ellipsis(view.name, tokens::TYPE_20, tokens::FONT_BOLD, p.fg),
+        super::row::ellipsis(view.name, tokens::TYPE_20, tokens::TITLE, p.fg),
         super::row::ellipsis(view.by, tokens::TYPE_12, tokens::FONT, p.muted),
     ]
     .width(Length::Fill);
@@ -650,7 +660,7 @@ pub fn add_on<'a, M: Clone + 'static>(view: AddOn<'_>, p: Palette, press: M) -> 
         .height(tokens::SPACE_6)
         .align_y(Alignment::Center);
     let words = column![
-        super::row::ellipsis(view.name, tokens::TYPE_16, tokens::FONT_BOLD, p.fg),
+        super::row::ellipsis(view.name, tokens::TYPE_16, tokens::TITLE, p.fg),
         super::row::ellipsis(view.about, tokens::TYPE_14, tokens::FONT, p.muted),
         Space::new().height(Length::Fill),
         container(facts).width(Length::Fill).clip(true),
@@ -686,7 +696,7 @@ pub fn panel<'a, M: 'a>(
     let title = title.map(|words| {
         let words = text(words)
             .size(tokens::TYPE_16)
-            .font(tokens::FONT_BOLD)
+            .font(tokens::TITLE)
             .shaping(text::Shaping::Advanced)
             .color(p.fg);
         crate::accessibility::mark(words.into(), || crate::accessibility::Spec::heading(2))
@@ -707,7 +717,7 @@ pub fn stats<'a, M: 'a>(facts: Vec<(String, String)>, p: Palette) -> Element<'a,
     let facts = facts.into_iter().map(|(name, value)| {
         column![
             clipped(name, tokens::TYPE_12, tokens::FONT, p.muted),
-            clipped(value, tokens::TYPE_20, tokens::FONT_BOLD, p.fg),
+            clipped(value, tokens::TYPE_20, tokens::TITLE, p.fg),
         ]
         .spacing(tokens::SPACE_1)
         .width(Length::Fill)

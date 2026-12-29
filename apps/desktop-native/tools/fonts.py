@@ -15,20 +15,15 @@ FACES = [(450, 400, "Regular"), (600, 600, "SemiBold"), (700, 700, "Bold")]
 
 # Give intermediate weights distinct families so iced's discrete weight enum
 # cannot substitute a neighbouring instance.
+# The app has no 850: assets/fonts/build.py makes MyGS Display from it.
 EXTRA = (400, 500, 650, 750, 780, 800, 850)
 FACES.extend((w, 400, str(w)) for w in EXTRA)
 
 # CSS letter-spacing for a fixed type role in logical pixels. iced does not
 # expose tracking, so adjust each nonzero advance in font units at build time.
 TRACKING = {
-    "Section": (750, 16, -0.65),
-    "Empty": (800, 20, -0.65),
     "Caption": (780, 14, -0.2),
-    "Dialog": (800, 28, -0.9),
-    "Toolbar": (750, 28, -0.65),
-    "Game": (850, 28, -0.5),
     "Mark": (800, 28, 28 * 0.06),
-    "Page": (850, 28, -1.2),
 }
 FACES.extend((weight, 400, name) for name, (weight, _, _) in TRACKING.items())
 

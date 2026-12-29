@@ -208,7 +208,7 @@ pub fn view(app: &App, p: Palette) -> Element<'_, Message> {
         text(word("about.tagline"))
             .size(t::TYPE_20)
             .line_height(text::LineHeight::Relative(1.65))
-            .font(t::FONT_SEMIBOLD),
+            .font(t::TITLE_SEMIBOLD),
         container(
             row![
                 container(
@@ -271,7 +271,7 @@ pub fn view(app: &App, p: Palette) -> Element<'_, Message> {
                             .shaping(text::Shaping::Advanced)
                             .line_height(text::LineHeight::Relative(1.45))
                             .size(t::TYPE_16)
-                            .font(t::FONT_BOLD),
+                            .font(t::TITLE),
                         -t::LINE
                     ))
                     .center_x(Length::Fill)

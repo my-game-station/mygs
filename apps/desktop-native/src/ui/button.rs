@@ -31,10 +31,11 @@ fn back_style<'a, M: Clone + 'static>(
     on_press: M,
     compact: bool,
 ) -> Element<'a, M> {
-    let (icon, size, gap, height) = if compact {
+    let (icon, size, font, gap, height) = if compact {
         (
             tokens::BUTTON_ICON,
             tokens::TYPE_14,
+            tokens::FONT_BOLD,
             tokens::SPACE_2,
             tokens::TEXT_ACTION_HEIGHT,
         )
@@ -42,6 +43,7 @@ fn back_style<'a, M: Clone + 'static>(
         (
             tokens::TYPE_16,
             tokens::TYPE_16,
+            tokens::TITLE,
             tokens::BUTTON_GAP,
             tokens::BUTTON_PLAIN_HEIGHT,
         )
@@ -58,7 +60,7 @@ fn back_style<'a, M: Clone + 'static>(
                 ),
                 text(label)
                     .size(size)
-                    .font(tokens::FONT_BOLD)
+                    .font(font)
                     .shaping(text::Shaping::Advanced)
                     .color(ink),
             ]

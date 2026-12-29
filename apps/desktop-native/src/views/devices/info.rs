@@ -73,10 +73,8 @@ fn metric_tiles<'a>(app: &'a App, palette: Palette) -> Option<Element<'a, Messag
                     text(tile.value.clone())
                         .size(tokens::TYPE_28)
                         .line_height(iced::Pixels(tokens::TYPE_28))
-                        .font(tokens::face(750)),
-                    text(tile.unit)
-                        .size(tokens::TYPE_16)
-                        .font(tokens::FONT_BOLD),
+                        .font(tokens::DISPLAY),
+                    text(tile.unit).size(tokens::TYPE_16).font(tokens::TITLE),
                 ]
                 .spacing(tokens::SPACE_1)
                 .align_y(iced::Alignment::End);
@@ -143,7 +141,7 @@ pub(super) fn info_view<'a>(
                 ui::line::Line {
                     size: tokens::TYPE_28,
                     height: tokens::TYPE_28 * tokens::TITLE_HEIGHT,
-                    font: ui::heading_font(&device.name, tokens::PAGE_FONT),
+                    font: tokens::DISPLAY,
                     ..ui::line::Line::new(device.name.clone())
                 },
                 device::status(device.state, app.language, palette)
