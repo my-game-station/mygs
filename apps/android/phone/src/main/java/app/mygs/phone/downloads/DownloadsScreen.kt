@@ -108,7 +108,7 @@ fun DownloadsScreen(app:PhoneApp){
  Column(Modifier.weight(1f).fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(12.dp,Alignment.CenterVertically),horizontalAlignment=Alignment.CenterHorizontally){
   Image(painterResource(R.drawable.ic_download),null,Modifier.size(28.dp),colorFilter=ColorFilter.tint(MygsColors.Muted))
   BasicText("No downloads",style=Phone.ScreenTitle)
-  Box((if(update==null)Modifier.focusRequester(first) else Modifier).phoneFocus({app.go(Route.Library)}).clip(RoundedCornerShape(Phone.ControlRadius)).background(MygsColors.Raised).height(Phone.RowHeight).padding(horizontal=16.dp),Alignment.Center){BasicText("Open Library",style=Phone.Button.copy(fontWeight=FontWeight.Normal))}
+  Box((if(update==null)Modifier.focusRequester(first) else Modifier).phoneFocus({app.go(Route.Library)}).clip(RoundedCornerShape(Phone.ControlRadius)).background(MygsColors.Raised).height(Phone.RowHeight).padding(horizontal=16.dp),Alignment.Center){BasicText("Open Library",style=Phone.Button)}
  }
  }
  val sections=downloadSections(rows)
