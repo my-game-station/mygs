@@ -302,7 +302,7 @@ private fun RailItem(c:Cat,selected:Boolean,open:()->Unit){
  Row(Modifier.focusProperties{canFocus=false}.fillMaxWidth().height(40.dp).phoneFocus(open,grow=0.03f,cue=Cue.PAGE).background(if(selected)MygsColors.AccentSoft else Color.Transparent,RoundedCornerShape(Phone.ControlRadius)).padding(horizontal=14.dp),
   verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(14.dp)){
   Icon(c.icon,24,ink,Modifier.scale(0.8f))
-  BasicText(c.label,Modifier.graphicsLayer{scaleX=0.875f;scaleY=0.875f;transformOrigin=TransformOrigin(0f,0.5f)},style=Phone.ScreenTitle.copy(color=ink),maxLines=1,overflow=TextOverflow.Ellipsis)
+  BasicText(c.label,Modifier.graphicsLayer{scaleX=0.875f;scaleY=0.875f;transformOrigin=TransformOrigin(0f,0.5f)},style=Phone.ScreenTitle.copy(color=ink,fontFamily=null),maxLines=1,overflow=TextOverflow.Ellipsis)
  }
 }
 
