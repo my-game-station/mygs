@@ -35,7 +35,7 @@ fn back_style<'a, M: Clone + 'static>(
         (
             tokens::BUTTON_ICON,
             tokens::TYPE_14,
-            tokens::FONT_BOLD,
+            tokens::BUTTON,
             tokens::SPACE_2,
             tokens::TEXT_ACTION_HEIGHT,
         )
@@ -125,7 +125,7 @@ pub fn action<'a, M: Clone + 'static>(
 /// How wide `action` draws a button with this label, with an icon before it or without.
 pub fn width(label: &str, icon: bool, look: Look) -> f32 {
     let line = tokens::TITLE_HEIGHT;
-    let (font, size) = (tokens::FONT_BOLD, tokens::TYPE_14);
+    let (font, size) = (tokens::BUTTON, tokens::TYPE_14);
     let words = super::measure(label, font, size, line, f32::INFINITY);
     let icon = if icon {
         tokens::BUTTON_ICON + tokens::BUTTON_GAP
@@ -142,7 +142,7 @@ pub fn width(label: &str, icon: bool, look: Look) -> f32 {
 pub fn side_by_side(labels: &[String], size: f32, pad: f32, gap: f32, room: f32) -> bool {
     let width = |label: &String| {
         let line = tokens::TITLE_HEIGHT;
-        let words = super::measure(label, tokens::FONT_BOLD, size, line, f32::INFINITY);
+        let words = super::measure(label, tokens::BUTTON, size, line, f32::INFINITY);
         words.width.ceil() + 2. * pad
     };
     labels.iter().map(width).sum::<f32>() + gap * labels.len().saturating_sub(1) as f32 <= room
@@ -278,7 +278,7 @@ impl Action {
         if !label.is_empty() {
             line = line.push(
                 text(super::words(label))
-                    .font(tokens::FONT_BOLD)
+                    .font(tokens::BUTTON)
                     .shaping(iced::widget::text::Shaping::Advanced)
                     .size(tokens::TYPE_14)
                     .line_height(iced::Pixels(tokens::FIELD_LINE)),
@@ -478,7 +478,7 @@ pub fn toggle<'a, M: Clone + 'static>(
         content = content.push(
             iced::widget::text(name)
                 .size(tokens::TYPE_14)
-                .font(tokens::FONT_BOLD)
+                .font(tokens::BUTTON)
                 .shaping(iced::widget::text::Shaping::Advanced)
                 .wrapping(iced::widget::text::Wrapping::None)
                 .color(if on { p.fg } else { p.muted }),

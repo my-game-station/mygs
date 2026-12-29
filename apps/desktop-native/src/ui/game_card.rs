@@ -143,7 +143,7 @@ pub fn category<'a, M: Clone + 'static>(
     } else {
         (
             tokens::TYPE_14,
-            tokens::FONT_BOLD,
+            tokens::BUTTON,
             tokens::SPACE_6,
             tokens::SPACE_3,
         )

@@ -197,7 +197,7 @@ fn answer<'a, M: Clone + 'static>(
 ) -> Element<'a, M> {
     let words = container(
         text(super::words(label))
-            .font(tokens::FONT_BOLD)
+            .font(tokens::BUTTON)
             .size(tokens::TYPE_12)
             .line_height(iced::Pixels(tokens::TYPE_16))
             .shaping(text::Shaping::Advanced),

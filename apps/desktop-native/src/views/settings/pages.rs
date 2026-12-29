@@ -313,7 +313,7 @@ fn line_view<'a>(app: &'a App, line: Line, palette: Palette) -> Element<'a, Mess
         let action = if let Some(activate) = on_press {
             let word = text(tr("Download"))
                 .size(tokens::TYPE_14)
-                .font(tokens::FONT_BOLD)
+                .font(tokens::BUTTON)
                 .shaping(text::Shaping::Advanced);
             let body = row![
                 ui::icon("download", tokens::TYPE_16, palette.fg),

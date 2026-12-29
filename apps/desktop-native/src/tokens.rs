@@ -480,7 +480,8 @@ pub fn face(weight: u16) -> Font {
         _ => FONT,
     }
 }
-/// Titles: `DISPLAY` from 28 px, `TITLE` from 16 px. Nunito Sans has everything else.
+/// Titles: `DISPLAY` from 28 px, `TITLE` from 16 px. `BUTTON` is for buttons, and Nunito Sans
+/// has everything else.
 pub const DISPLAY: Font = Font {
     weight: font::Weight::Bold,
     ..Font::with_name("MyGS Display")
@@ -488,6 +489,11 @@ pub const DISPLAY: Font = Font {
 pub const TITLE: Font = Font {
     weight: font::Weight::Bold,
     ..Font::with_name("MyGS Title")
+};
+/// The words on a button, under 16 px.
+pub const BUTTON: Font = Font {
+    weight: font::Weight::Bold,
+    ..Font::with_name("MyGS Text")
 };
 pub const TITLE_SEMIBOLD: Font = Font {
     weight: font::Weight::Semibold,
@@ -497,7 +503,8 @@ pub const ITEM_NORMAL_LINE: f32 = 27.;
 pub const TITLE_NORMAL_LINE: f32 = 38.;
 pub const SECTION_BADGE_HEIGHT: f32 = SECTION_HEIGHT + SPACE_1;
 pub const RAIL_SELECTED: Color = hex(0xc0d7f7);
-pub const FONT_FILES: [&[u8]; 13] = [
+pub const FONT_FILES: [&[u8]; 14] = [
+    include_bytes!("../../../assets/fonts/res/font/mygs_text_bold.ttf"),
     include_bytes!("../../../assets/fonts/res/font/mygs_display_bold.ttf"),
     include_bytes!("../../../assets/fonts/res/font/mygs_title_bold.ttf"),
     include_bytes!("../../../assets/fonts/res/font/mygs_title_semibold.ttf"),
@@ -793,8 +800,8 @@ mod tests {
     #[test]
     fn weights_have_distinct_faces() {
         let weights = [400, 450, 500, 600, 650, 700, 750, 780, 800];
-        // And the caption's face, and the three of the titles.
-        assert_eq!(weights.len() + 4, FONT_FILES.len());
+        // And the caption's face, and the four of titles and buttons.
+        assert_eq!(weights.len() + 5, FONT_FILES.len());
         for (i, w) in weights.iter().enumerate() {
             assert!(!weights[..i].iter().any(|other| face(*other) == face(*w)));
         }

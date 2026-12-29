@@ -136,11 +136,8 @@ pub fn layout(
         }
         top += t::SPACE_10 + t::SPACE_1;
     }
-    let w = measure(
-        &i18n::t(language, "about.license"),
-        t::FONT_BOLD,
-        t::TYPE_14,
-    ) + 2. * (t::BUTTON_PAD + t::LINE);
+    let w = measure(&i18n::t(language, "about.license"), t::BUTTON, t::TYPE_14)
+        + 2. * (t::BUTTON_PAD + t::LINE);
     items.push((
         format!("{PREFIX}{COUNT}"),
         Rect::new(center - w / 2., footer, w, t::BUTTON_HEIGHT),

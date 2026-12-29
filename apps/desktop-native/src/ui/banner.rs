@@ -69,7 +69,7 @@ pub fn banner<'a, M: Clone + 'static>(
             crate::accessibility::button(
                 text(super::words(action_label(language, action)))
                     .size(tokens::TYPE_12)
-                    .font(tokens::FONT_BOLD)
+                    .font(tokens::BUTTON)
                     .color(palette.on_accent),
             )
             .padding([tokens::SPACE_1, tokens::SPACE_4])
