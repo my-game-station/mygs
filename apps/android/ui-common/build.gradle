@@ -8,8 +8,6 @@ android {
  kotlin { compilerOptions { jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17 } }
  buildFeatures { compose true }
  testOptions { unitTests.returnDefaultValues = true }
- // The MyGS fonts, once for every app: R.font.mygs_display_heavy and the others.
- sourceSets { main { res.srcDir rootProject.file('../../assets/fonts/res') } }
  sourceSets { test { kotlin.srcDir rootProject.file('core/src/sharedTest/java') } }
 }
 dependencies {

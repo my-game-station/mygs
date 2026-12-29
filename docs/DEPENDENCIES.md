@@ -43,7 +43,7 @@ The size reporters in `mss/vulkan-layer` are MIT C code and contain Khronos Vulk
 | Steam core service | MIT, with OpenSteamworks (MIT) | Built with the pinned .NET 10 SDK that `dependencies/dotnet/fetch.py` checks by hash; downloaded for Steam |
 | MyNav helper `mynav.exe` | MIT; its rule format and behaviour follow Xalia (MIT) | Built with the pinned LLVM-MinGW from `dependencies/llvm-mingw/fetch.py` |
 | Nunito Sans | SIL Open Font License 1.1 | `apps/desktop-native/assets/fonts/` |
-| MyGS Display, MyGS Title, MyGS Text | SIL Open Font License 1.1, changed from Nunito Sans | `assets/fonts/res/font/`, once for every app. `assets/fonts/build.py` makes them (Python with fontTools, shapely and numpy); no build of an app needs it |
+| MyGS Display, MyGS Title, MyGS Text | SIL Open Font License 1.1, changed from Nunito Sans | `assets/fonts/res/font/`, and copies with Android's line height in `apps/android/ui-common/src/main/res/font/`. `assets/fonts/build.py` makes them (Python with fontTools, shapely and numpy); no build of an app needs it |
 | Lucide icons | ISC, parts MIT | `apps/desktop-native/assets/icons/`, Android drawables |
 | Kenney Input Prompts | CC0-1.0 | Controller prompts |
 

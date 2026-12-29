@@ -4,7 +4,7 @@ Tall small letters, heavy strokes, tight spacing and round ends. Most letters st
 G, Q, l, i, j, 6 and 9 are drawn here. y, k and K have a slanted cut, like the gap in the cross of the logo. Nunito Sans is under the SIL
 Open Font License 1.1, which also covers these fonts (OFL.txt).
 
-Needs Python 3 with fontTools, shapely and numpy. Run: python3 assets/fonts/build.py [name ...]   Writes res/font/.
+Needs Python 3 with fontTools, shapely and numpy. Run: python3 assets/fonts/build.py [name ...]   Writes res/font/, and the copies for Android.
 """
 import math
 import sys
@@ -27,7 +27,11 @@ HERE = Path(__file__).resolve().parent
 from outline import S, at, flat, outline, soften  # noqa: E402
 
 SOURCE = HERE.parents[1] / 'apps/desktop-native/assets/fonts'
-OUT = HERE / 'res/font'          # Android's folder and names, so that both apps read the same files
+OUT = HERE / 'res/font'
+# The Android apps use the system's Roboto beside these fonts, so their copies have its line height. Nothing else differs (tools/test_fonts.py).
+ANDROID = HERE.parents[1] / 'apps/android/ui-common/src/main/res/font'
+ANDROID_FONTS = 'Display Bold', 'Title Bold', 'Title SemiBold', 'Text Bold', 'Text SemiBold'
+ROBOTO = .9277, .2441            # up and down, in parts of the em
 
 # source: weight of Nunito Sans; cap, low: how much capitals and small letters gain on every side; ends: corner radius; cut: width of the slanted gap in y, k and K (0 is none); air: space between letters, 1 is Display Heavy's; share: how
 # much of WIDE is taken over; high: heights of x and l
@@ -328,6 +332,14 @@ def build(name, p):
     font.recalcTimestamp = False        # the same script writes the same bytes
     OUT.mkdir(parents=True, exist_ok=True)
     font.save(OUT / file_name(name))
+    if name in ANDROID_FONTS:
+        copy = TTFont(OUT / file_name(name), recalcTimestamp=False)
+        up, down = (round(v * copy['head'].unitsPerEm) for v in ROBOTO)
+        for table, high, low, gap in (('hhea', 'ascent', 'descent', 'lineGap'), ('OS/2', 'sTypoAscender', 'sTypoDescender', 'sTypoLineGap')):
+            for field, value in ((high, up), (low, -down), (gap, 0)):
+                setattr(copy[table], field, value)
+        ANDROID.mkdir(parents=True, exist_ok=True)
+        copy.save(ANDROID / file_name(name))
     return name
 
 

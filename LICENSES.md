@@ -42,7 +42,7 @@ from the web app's variable font (SIL Open Font License 1.1, copyright The Nunit
 Authors; `apps/desktop-native/assets/fonts/OFL.txt`) and the web app's Lucide 0.468.0 icons as
 SVG files (ISC; portions from Feather, MIT; `apps/desktop-native/assets/icons/LICENSE`).
 
-The MyGS fonts (`assets/fonts/res/font/`: MyGS Display, MyGS Title and MyGS Text) are changed versions of
+The MyGS fonts (`assets/fonts/res/font/`, `apps/android/ui-common/src/main/res/font/`: MyGS Display, MyGS Title and MyGS Text) are changed versions of
 Nunito Sans under the same SIL Open Font License 1.1. `assets/fonts/OFL.txt` has both copyright lines and
 goes with every copy of the fonts. Their build scripts are MIT.
 

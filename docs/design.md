@@ -125,7 +125,9 @@ The rules for every screen of MyGS on desktop, phone and TV. The principles behi
 - **Type:** by size, the same in every app. The files are in `assets/fonts/res/font/`.
   - 28 px and up: MyGS Display (Heavy 900, Bold 700).
   - 16 to 28 px, titles and buttons: MyGS Title (Bold 700, SemiBold 600).
-  - Under 16 px, and all running text: Nunito Sans for now. MyGS Text is ready for it, but is not used yet.
+  - Button labels under 16 px: MyGS Text (Bold 700, SemiBold 600).
+  - All other text under 16 px, and all running text: Nunito Sans on the desktop and the system's font on Android, for now.
+  - The Android apps use copies with the line height of Android's Roboto (`apps/android/ui-common/src/main/res/font/`).
   - The MyGS fonts cover the same signs as the Nunito Sans files. The system's font draws every other letter; a typeface for Arabic is not decided.
   - One fixed scale app-wide: 28 page title, 20 selected item title, 16 screen title, 14 row, 12 caption, 11 hint, as `--type-*` tokens. The phone app uses the same roles (20, 16, 14, 12, 11 and 44 dp rows). A test on each side refuses other sizes.
 - **Spacing and shape:** a 4 px grid; rows at least 44 px tall; card radius 16 px (`--radius-card`), control radius 10 px (`--radius-control`), and `--radius-round` for pills. These are the desktop's numbers; the corners of art are 8% of its short side, controls and panels one value per app. On the TV, app and input tiles are a little rounder than game covers (11% of their short side), and device and controller cards take 12.

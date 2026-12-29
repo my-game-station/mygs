@@ -4,13 +4,14 @@
 | --- | --- | --- |
 | MyGS Display | `mygs_display_heavy.ttf` (900), `mygs_display_bold.ttf` (700) | 28 px and up, and the logo |
 | MyGS Title | `mygs_title_bold.ttf` (700), `mygs_title_semibold.ttf` (600) | 16 to 28 px: titles and buttons |
-| MyGS Text | `mygs_text_bold.ttf` (700), `mygs_text_semibold.ttf` (600), `mygs_text_regular.ttf` (400) | under 16 px |
+| MyGS Text | `mygs_text_bold.ttf` (700), `mygs_text_semibold.ttf` (600), `mygs_text_regular.ttf` (400) | button labels under 16 px |
 
 They cover the same signs as the Nunito Sans files of the desktop app and have the same line height. All digits of a font are equally wide.
 The letters themselves have other widths than in Nunito Sans.
 
-The folder is laid out as an Android resource folder, so that every app reads the same files: `apps/android/ui-common` adds `res` to its
-resources (`R.font.mygs_display_heavy`), and the desktop app includes the files by path.
+The desktop app includes the files by path. The Android apps have copies of the ones they use in
+`apps/android/ui-common/src/main/res/font`: the same letters with the line height of Android's Roboto, so that rows keep their height
+beside the system's font. The build script writes them too (`ANDROID_FONTS`), and `tools/test_fonts.py` compares them.
 
 `python3 assets/fonts/build.py`, run from the repository root, makes them again from the Nunito Sans files in
 `apps/desktop-native/assets/fonts` and writes the same bytes every time. It needs Python 3 with fontTools, shapely and numpy.
