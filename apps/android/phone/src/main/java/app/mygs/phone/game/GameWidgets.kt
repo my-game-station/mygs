@@ -81,7 +81,7 @@ internal fun PageButton(label:String,modifier:Modifier,primary:Boolean=false,dan
   val ink=if(primary)MygsColors.OnAccent else MygsColors.Foreground
   Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
    if(busy)Spinner(16.dp,ink)
-   BasicText(label,style=Phone.Button.copy(color=ink,fontWeight=FontWeight.Normal),maxLines=1,overflow=TextOverflow.Ellipsis)
+   BasicText(label,style=Phone.Button.copy(color=ink),maxLines=1,overflow=TextOverflow.Ellipsis)
   }
  }
 }
@@ -104,7 +104,7 @@ internal fun ControllerButton(vc:VirtualController,modifier:Modifier,onClick:()-
  Row(modifier.phoneFocus(onClick).clip(RoundedCornerShape(Phone.ControlRadius)).background(MygsColors.Raised).height(Phone.RowHeight)
   .widthIn(max=240.dp).padding(horizontal=12.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
   Image(painterResource(R.drawable.ic_gamepad_2),"Controller",Modifier.size(18.dp),colorFilter=ColorFilter.tint(MygsColors.Muted))
-  BasicText(vc.name,Modifier.weight(1f,fill=false),style=Phone.Button.copy(fontWeight=FontWeight.Normal),maxLines=1,overflow=TextOverflow.Ellipsis)
+  BasicText(vc.name,Modifier.weight(1f,fill=false),style=Phone.Button,maxLines=1,overflow=TextOverflow.Ellipsis)
   Image(painterResource(R.drawable.ic_chevron_right),null,Modifier.size(14.dp),colorFilter=ColorFilter.tint(MygsColors.Muted))
  }
 }
