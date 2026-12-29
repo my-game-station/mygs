@@ -29,6 +29,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import app.mygs.phone.LABEL_FIT
 import app.mygs.phone.LocalUpright
 import app.mygs.phone.Phone
 import app.mygs.phone.PhoneApp
@@ -88,7 +89,7 @@ private const val PRIVACY="https://files.mygamestation.app/privacy/"
 @Composable
 private fun AboutButton(label:String,modifier:Modifier,press:()->Unit)=
  Box(modifier.height(Phone.RowHeight).phoneFocus(press).clip(RoundedCornerShape(Phone.ControlRadius)).background(MygsColors.Raised).padding(horizontal=16.dp),contentAlignment=Alignment.Center){
-  BasicText(label,style=Phone.Row.copy(fontWeight=FontWeight.SemiBold),maxLines=1)
+  BasicText(label,style=Phone.Button,maxLines=1,autoSize=LABEL_FIT)
  }
 
 private val PHONE_ABOUT=AboutSizes(label=Phone.Hint.copy(fontWeight=FontWeight.Bold),partGap=8.dp,

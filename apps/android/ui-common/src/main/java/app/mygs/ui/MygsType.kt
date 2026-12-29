@@ -16,6 +16,8 @@ abstract class MygsType {
  val ItemTitle=TextStyle(fontFamily=MygsFonts.Title,fontSize=20.sp,fontWeight=FontWeight.SemiBold,color=MygsColors.Foreground)
  val ScreenTitle=TextStyle(fontFamily=MygsFonts.Title,fontSize=16.sp,fontWeight=FontWeight.SemiBold,color=MygsColors.Foreground)
  val Row=TextStyle(fontSize=14.sp,color=MygsColors.Foreground)
+ /** A button's label. */
+ val Button=Row.copy(fontFamily=MygsFonts.Text,fontWeight=FontWeight.SemiBold)
  val Caption=TextStyle(fontSize=12.sp,color=MygsColors.Muted)
  val Hint=TextStyle(fontSize=11.sp,color=MygsColors.Muted)
 }

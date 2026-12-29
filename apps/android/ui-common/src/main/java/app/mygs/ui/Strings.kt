@@ -3,6 +3,7 @@ package app.mygs.ui
 import android.content.Context
 import android.content.res.Configuration
 import androidx.compose.foundation.text.BasicText as PlainText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -76,5 +77,5 @@ fun AppDirection(content:@Composable ()->Unit)=CompositionLocalProvider(LocalLay
 /** The screens' text: Compose's BasicText with [text] in the app's language ([Catalogue]). */
 @Composable
 fun BasicText(text:String,modifier:Modifier=Modifier,style:TextStyle=TextStyle.Default,onTextLayout:((TextLayoutResult)->Unit)?=null,
- overflow:TextOverflow=TextOverflow.Clip,softWrap:Boolean=true,maxLines:Int=Int.MAX_VALUE,minLines:Int=1,color:ColorProducer?=null)=
- PlainText(tr(text),modifier,style,onTextLayout,overflow,softWrap,maxLines,minLines,color)
+ overflow:TextOverflow=TextOverflow.Clip,softWrap:Boolean=true,maxLines:Int=Int.MAX_VALUE,minLines:Int=1,color:ColorProducer?=null,autoSize:TextAutoSize?=null)=
+ PlainText(tr(text),modifier,style,onTextLayout,overflow,softWrap,maxLines,minLines,color,autoSize)

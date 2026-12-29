@@ -41,7 +41,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.platform.LocalInputModeManager
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import app.mygs.ui.PadKeysInDialog
 import app.mygs.phone.LocalUpright
@@ -115,7 +114,7 @@ private fun ChoiceRow(c:SheetChoice,main:Boolean,modifier:Modifier){
   .heightIn(min=Phone.RowHeight).padding(horizontal=12.dp,vertical=if(c.detail.isEmpty())4.dp else 8.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)){
   BasicText(c.mark,Modifier.width(24.dp),style=Phone.ScreenTitle.copy(color=ink,textAlign=TextAlign.Center))
   Column(verticalArrangement=Arrangement.spacedBy(2.dp)){
-   BasicText(c.label,style=Phone.Row.copy(color=ink,fontWeight=FontWeight.SemiBold))
+   BasicText(c.label,style=Phone.Button.copy(color=ink))
    if(c.detail.isNotEmpty())BasicText(c.detail,style=Phone.Caption.copy(color=if(fill==MygsColors.Raised)MygsColors.Muted else ink),maxLines=3)
   }
  }
